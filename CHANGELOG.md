@@ -48,6 +48,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   de doelen, de modelversie, en zie in een gesplitst scherm het model naast de
   doelen met de koppelingen die er al zijn. Tot de scan van de plugin is
   aangesloten, een opgenomen scan of een voorbeeld uit het register.
+- **Producticonen**: een product heeft een optioneel veld `icon` (SVG uit de
+  bibliotheek, een pad of een URL). MusicBrain toont het boven de drie
+  productkaarten op de home, boven de kop van de productpagina en in de
+  products-widget; de lijniconen van Cortex (patchpaneel), Reflex (drie
+  pedalen) en Relay (versterker op speakerkast) komen van het nieuwe
+  visitekaartje en staan in `public/icons/products/`.
 - **paratmos.nl: de drie-eenheid in de indeling van de rolbanner.** Processen
   boven, gegevens linksonder, regels rechtsonder, als gelijkzijdige driehoek;
   in de ring bovenaan diensten tussen doelen en visie, onderaan de externe
