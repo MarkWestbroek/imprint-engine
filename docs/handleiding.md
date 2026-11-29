@@ -1178,6 +1178,46 @@ andere leden krijgen een mededeling. Op de pagina van het evenement zelf
 kun je het bewerken of verwijderen; beheerders van de community kunnen elk
 evenement verwijderen.
 
+## Een moment prikken (prikker)
+
+Op een site met de prikker staat onder **/prik** een formulier om samen een
+moment te kiezen, zonder advertenties en zonder dat deelnemers een account
+nodig hebben.
+
+**Een prikking maken.** Geef een titel, eventueel een toelichting en een
+plaats. Kies *Dagen met tijden* (met een duur) of *Hele dagen*. Voeg dagen
+toe; een nieuwe dag neemt de tijden van de vorige over, dus "dezelfde tijden
+op een andere dag" is één klik. Onder *Instellingen* kies je ja/nee of
+ja/misschien/nee, of deelnemers elkaars antwoorden zien, of ze een
+e-mailadres moeten geven, tot wanneer antwoorden kan en hoeveel mensen er
+per moment maximaal 'ja' kunnen zeggen (voor inschrijven op een tijdslot).
+Tijden voer je in je eigen tijdzone in.
+
+**Bevestigen.** Zonder account krijg je een mail met je **beheerlink**.
+Door die te openen bevestig je de prikking; pas daarna kunnen anderen
+antwoorden. Een prikking die niet binnen twee dagen bevestigd wordt,
+verdwijnt vanzelf. Ben je ingelogd met een bevestigd e-mailadres, dan staat
+de prikking meteen klaar en zie je beide links direct.
+
+**Rondsturen en antwoorden.** Op de beheerpagina staat de **link voor de
+deelnemers**. Wie die opent, ziet de momenten in de eigen tijdzone, vult een
+naam in en kiest per moment ja, misschien of nee. Een e-mailadres is
+optioneel, tenzij je erom vroeg. De browser onthoudt het antwoord, zodat
+de deelnemer het later kan aanpassen of intrekken. Wie een adres gaf, krijgt
+ook een eigen wijziglink per mail.
+
+**Kiezen.** De beheerpagina toont de beste momenten bovenaan (ja telt
+dubbel, misschien enkel) en het hele overzicht als tabel. *Dit moment
+kiezen* sluit de prikking voor nieuwe antwoorden; je kunt de keuze
+ongedaan maken en de prikking weer openzetten. *Definitief verwijderen*
+haalt alles meteen weg.
+
+**Privacy.** Uitleg voor deelnemers staat op **/prik/privacy**. Kort: geen
+advertenties of trackers, e-mailadressen van deelnemers ziet niemand op het
+scherm, en dertig dagen na het laatste moment is alles echt weg. Er is
+geen archief. Bewaar je beheerlink goed: wie hem heeft, beheert de
+prikking.
+
 ## Mededelingen
 
 De bel in de balk telt wat er nieuw voor je is; klik erop voor je

@@ -12,6 +12,18 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   de versie, zag een opgeslagen lijn daardoor zonder doel en e-dienstversie
   en toonde hem niet; wissen zou de relatie op de e-dienstversie hebben
   laten hangen. Gevonden bij de eerste echte schrijfproef.
+- **Plugin-opslag: plugins met eigen tabellen** (design/plugin-opslag.md).
+  Een plugin kan naast zijn contenttypen een eigen drizzle-schema met eigen
+  migraties meebrengen (`storage` in het plugincontract), voor gegevens die
+  geen content zijn en echt weg moeten kunnen. `npm run db:migrate:plugins --
+  --site=<naam>` draait ze; `deploy.sh` doet dat in de migratiestap. De plugin
+  bereikt zijn tabellen via `imprint.pluginDatabase(naam)`.
+- **Nieuwe plugin `plugin-prikker`** (fase 1 van Agendaas,
+  design/prikker-en-agenda-delen.md): samen een moment prikken onder `/prik`.
+  Aanmaken met bevestigd mailadres of account, deelnemen zonder account via
+  de link, ja/misschien/nee, de beste momenten bovenaan, kiezen, sluiten en
+  hard verwijderen. Tijden in de zone van de kijker, de codes in links achter
+  de `#`, bewaartermijn van dertig dagen. Nog op geen enkele site aan.
 - **Licentie: van MIT naar EUPL-1.2.** De code van Imprint valt vanaf deze
   release onder de European Union Public Licence v. 1.2 (copyleft, ook bij
   aanbieden als online dienst); `"license": "EUPL-1.2"` in alle

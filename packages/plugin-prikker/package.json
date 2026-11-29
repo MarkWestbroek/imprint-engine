@@ -1,0 +1,35 @@
+{
+  "name": "@imprint/plugin-prikker",
+  "version": "0.15.0",
+  "license": "EUPL-1.2",
+  "private": true,
+  "description": "Plugin: prikker (Agendaas) — find a moment together without ads: an organiser proposes moments, participants answer without an account through a personal link, the organiser picks one. Own tables (plugin storage), no ContentStore: personal data with a retention period.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./storage": "./src/storage.ts",
+    "./service": "./src/service.ts",
+    "./memory-store": "./src/store.memory.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "db:generate": "drizzle-kit generate --config drizzle.config.pg.ts"
+  },
+  "dependencies": {
+    "@imprint/content-core": "*",
+    "@imprint/extension-api": "*",
+    "@imprint/runtime-admin": "*",
+    "drizzle-orm": "^0.45.3",
+    "zod": "^4.1.5"
+  },
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

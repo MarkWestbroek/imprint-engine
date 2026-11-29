@@ -25,7 +25,7 @@ import {
   type ContentType,
   type WritableContentStore,
 } from "@imprint/content-core";
-import { dialectOf, openContentDatabase, type Dialect } from "@imprint/content-core/db";
+import { dialectOf, openContentDatabase, type DatabaseHandle, type Dialect, type PluginStorageSpec } from "@imprint/content-core/db";
 import { S3AssetStore, type S3AssetConfig } from "@imprint/content-core/asset-store.s3";
 import type { UserStore } from "@imprint/content-core/user-store";
 import { createMailer, type MailConfig, type Mailer } from "./mail";
@@ -58,6 +58,14 @@ export interface ImprintPluginCore {
   relations?: RelationRule[];
   /** Admin menu items. */
   menu?: { group: string; label?: string; section?: string; adminOnly?: boolean; items: { href: string; label: string }[] }[];
+  /**
+   * Tables of its own, beside the content (design/plugin-opslag.md), for data
+   * that is not content and must be removable for good. Optional: content
+   * types need none of this. The migrations run per site at deploy
+   * (`npm run db:migrate:plugins`); the plugin reaches its tables through
+   * `imprint.pluginDatabase(name)`.
+   */
+  storage?: PluginStorageSpec;
 }
 
 export interface ImprintConfig {
@@ -169,6 +177,12 @@ export interface ImprintInstance {
   pdp: PolicyDecisionPoint;
   /** Users/roles for admin login; null in file mode (no database, no users). */
   users: UserStore | null;
+  /**
+   * The connection for a plugin's own tables: only for a plugin that is
+   * switched on, declared `storage` and supports this dialect; else null
+   * (file mode included). Never for content — that goes through the stores.
+   */
+  pluginDatabase(plugin: string): DatabaseHandle | null;
   widgets: WidgetTypeRegistry;
   /** The active content types (design/fase-3 §7). */
   contentTypes: ContentTypeCatalog;
@@ -311,6 +325,10 @@ export function resolveImprint(config: ImprintConfig): ImprintInstance {
     writableStore: opened?.store ?? null,
     pdp,
     users: opened?.users ?? null,
+    pluginDatabase: (name) => {
+      const spec = (cfg.plugins ?? []).find((p) => p.name === name)?.storage;
+      return opened && spec?.migrations[opened.dialect] ? opened.handle : null;
+    },
     widgets,
     contentTypes: new ContentTypeCatalog(registry, activeTypesOf(cfg)),
     plugins: cfg.plugins ?? [],

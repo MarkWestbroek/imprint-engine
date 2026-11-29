@@ -1,0 +1,307 @@
+"use client";
+
+import { useCallback, useEffect, useId, useState } from "react";
+import type { PluginCall } from "@imprint/runtime-admin";
+import type { ActionResult } from "./actions";
+import { participatePath, privacyPath, readHash } from "./href";
+import type { PollView } from "./service";
+import type { Answer } from "./store";
+import { browserZone, formatDateTime, formatMoment, zoneLabel } from "./time";
+import { ANSWER_LABEL, AnswerMark, CopyLink, ErrorText, Field, inputClass, primaryButton, secondaryButton } from "./ui";
+import { RESULT_RETENTION_TEXT } from "./texts";
+
+const remembered = (token: string) => (typeof localStorage === "undefined" ? null : localStorage.getItem(`prikker:${token}`));
+const remember = (token: string, edit: string | null) => {
+  if (typeof localStorage === "undefined") return;
+  if (edit) localStorage.setItem(`prikker:${token}`, edit);
+  else localStorage.removeItem(`prikker:${token}`);
+};
+
+/** The overview of everyone's answers: a real table, moments as columns, people as rows. */
+export function AnswersTable({ poll, zone, highlight }: { poll: Pick<PollView, "options" | "participants" | "chosenOptionId">; zone: string; highlight?: string }) {
+  if (poll.participants.length === 0) return null;
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-sm">
+        <caption className="mb-2 text-left font-semibold">Antwoorden</caption>
+        <thead>
+          <tr>
+            <th scope="col" className="sticky left-0 bg-background p-2 text-left">
+              Naam
+            </th>
+            {poll.options.map((o) => {
+              const { date, time } = formatMoment(o, zone);
+              return (
+                <th key={o.id} scope="col" className={`p-2 text-center align-bottom font-normal ${poll.chosenOptionId === o.id ? "outline-2 outline-accent" : ""}`}>
+                  <span className="block font-semibold">{date}</span>
+                  <span className="block text-muted">{time}</span>
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {poll.participants.map((p, i) => (
+            <tr key={i} className="border-t border-line">
+              <th scope="row" className={`sticky left-0 bg-background p-2 text-left font-normal ${highlight === p.name ? "font-semibold" : ""}`}>
+                {p.name}
+                {p.note && <span className="block text-xs text-muted">{p.note}</span>}
+              </th>
+              {poll.options.map((o) => (
+                <td key={o.id} className="p-2 text-center">
+                  <AnswerMark answer={p.answers[String(o.id)]} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr className="border-t-2 border-line">
+            <th scope="row" className="sticky left-0 bg-background p-2 text-left">
+              Ja
+            </th>
+            {poll.options.map((o) => (
+              <td key={o.id} className="p-2 text-center font-semibold">
+                {o.counts?.yes ?? ""}
+                {o.counts && o.counts.maybe > 0 && <span className="block text-xs font-normal text-muted">+{o.counts.maybe} misschien</span>}
+              </td>
+            ))}
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
+}
+
+export function PollHeader({ poll, zone }: { poll: PollView | Omit<PollView, "mine">; zone: string }) {
+  const chosen = poll.options.find((o) => o.id === poll.chosenOptionId);
+  return (
+    <header className="space-y-3">
+      <p className="text-sm text-muted">Prikking van {poll.organizerName}</p>
+      <h1 className="text-3xl font-semibold tracking-tight">{poll.title}</h1>
+      {poll.description && <p className="whitespace-pre-line">{poll.description}</p>}
+      <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 text-[15px]">
+        {(poll.location || poll.online) && (
+          <>
+            <dt className="font-semibold">Waar</dt>
+            <dd>
+              {poll.location}
+              {poll.online && <span className="block text-muted">Ook online bij te wonen</span>}
+            </dd>
+          </>
+        )}
+        {poll.durationMinutes && (
+          <>
+            <dt className="font-semibold">Duur</dt>
+            <dd>{poll.durationMinutes < 60 ? `${poll.durationMinutes} minuten` : `${(poll.durationMinutes / 60).toString().replace(".", ",")} uur`}</dd>
+          </>
+        )}
+        {poll.closesAt && (
+          <>
+            <dt className="font-semibold">Antwoorden tot</dt>
+            <dd>{formatDateTime(poll.closesAt, zone)}</dd>
+          </>
+        )}
+      </dl>
+      {poll.options.some((o) => !o.day) && zone !== poll.timeZone && (
+        <p className="text-sm text-muted">
+          Tijden staan in jouw tijdzone, {zoneLabel(zone)}. De organisator zit in {zoneLabel(poll.timeZone)}.
+        </p>
+      )}
+      {chosen && (
+        <p className="rounded-md border-2 border-accent p-3 font-semibold" role="status">
+          Gekozen: {formatMoment(chosen, zone).date}, {formatMoment(chosen, zone).time}
+        </p>
+      )}
+    </header>
+  );
+}
+
+/** A participant's page (plan §4.1): the link's token from the `#`, the own edit token from the link or this browser. */
+export function Participate({ call, prefix }: { call?: PluginCall; prefix: string }) {
+  const [token, setToken] = useState<string | null>(null);
+  const [edit, setEdit] = useState<string | null>(null);
+  const [poll, setPoll] = useState<PollView | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [zone, setZone] = useState("UTC");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [note, setNote] = useState("");
+  const [answers, setAnswers] = useState<Record<string, Answer>>({});
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const ids = useId();
+
+  const load = useCallback(
+    async (t: string, e: string | null) => {
+      if (!call) return;
+      const r = (await call("prikker", "view", t, e ?? undefined)) as ActionResult & { poll?: PollView };
+      if (!r.ok || !r.poll) {
+        setLoadError(r.error ?? "Deze prikking is niet gevonden.");
+        return;
+      }
+      setPoll(r.poll);
+      if (r.poll.mine) {
+        setName(r.poll.mine.name);
+        setEmail(r.poll.mine.email ?? "");
+        setNote(r.poll.mine.note);
+        setAnswers(r.poll.mine.answers);
+      } else if (e) {
+        // The edit token belongs to nobody (any more): forget it.
+        remember(t, null);
+        setEdit(null);
+      }
+    },
+    [call]
+  );
+
+  useEffect(() => {
+    setZone(browserZone());
+    const { token: t, edit: fromLink } = readHash(window.location.hash);
+    if (!t) {
+      setLoadError("In deze link ontbreekt de code. Gebruik de volledige link die je kreeg.");
+      return;
+    }
+    const e = fromLink ?? remembered(t);
+    if (fromLink) remember(t, fromLink);
+    setToken(t);
+    setEdit(e);
+    load(t, e).catch(() => setLoadError("De prikking kon niet worden geladen."));
+  }, [load]);
+
+  if (loadError) return <ErrorText error={loadError} />;
+  if (!poll || !token) return <p className="text-muted">Prikking laden…</p>;
+
+  const choices: Answer[] = poll.answerKind === "yes-no" ? ["yes", "no"] : ["yes", "maybe", "no"];
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!call) return;
+    setBusy(true);
+    setError(null);
+    setSaved(false);
+    try {
+      const r = (await call("prikker", "respond", token, { name, email, note, answers }, edit ?? undefined)) as ActionResult & { editToken?: string };
+      if (!r.ok) setError(r.error ?? "Dat lukte niet.");
+      else {
+        setEdit(r.editToken!);
+        remember(token, r.editToken!);
+        setSaved(true);
+        await load(token, r.editToken!);
+      }
+    } catch {
+      setError("Dat lukte niet; probeer het nog eens.");
+    }
+    setBusy(false);
+  };
+
+  const withdraw = async () => {
+    if (!call || !edit || !window.confirm("Je antwoorden, naam en adres bij deze prikking verwijderen?")) return;
+    const r = (await call("prikker", "withdraw", token, edit)) as ActionResult;
+    if (!r.ok) return setError(r.error ?? "Dat lukte niet.");
+    remember(token, null);
+    setEdit(null);
+    setSaved(false);
+    setName("");
+    setEmail("");
+    setNote("");
+    setAnswers({});
+    await load(token, null);
+  };
+
+  const origin = window.location.origin;
+  const others = poll.showAnswers ? "de organisator en de andere deelnemers" : "alleen de organisator";
+
+  return (
+    <div className="space-y-8">
+      <PollHeader poll={poll} zone={zone} />
+      <AnswersTable poll={poll} zone={zone} highlight={poll.mine?.name} />
+      {!poll.showAnswers && (
+        <p className="text-sm text-muted">
+          {poll.participantCount} {poll.participantCount === 1 ? "persoon heeft" : "mensen hebben"} geantwoord. De organisator houdt de antwoorden voor zich.
+        </p>
+      )}
+
+      {poll.open ? (
+        <form onSubmit={submit} className="space-y-6" noValidate>
+          <h2 className="text-xl font-semibold">{poll.mine ? "Je antwoord aanpassen" : "Wanneer kun je?"}</h2>
+          <div className="space-y-3">
+            {poll.options.map((o) => {
+              const { date, time } = formatMoment(o, zone);
+              const current = answers[String(o.id)];
+              const fullForMe = o.full && current !== "yes" && poll.mine?.answers[String(o.id)] !== "yes";
+              return (
+                <fieldset key={o.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-md border border-line p-3">
+                  <legend className="sr-only">
+                    {date}, {time}
+                  </legend>
+                  <span aria-hidden="true" className="min-w-48">
+                    <span className="font-semibold">{date}</span> <span className="text-muted">{time}</span>
+                    {o.counts && <span className="block text-xs text-muted">{o.counts.yes} ja{o.counts.maybe ? ` · ${o.counts.maybe} misschien` : ""}</span>}
+                    {fullForMe && <span className="block text-xs font-semibold">vol</span>}
+                  </span>
+                  <span className="flex flex-wrap gap-4">
+                    {choices.map((c) => (
+                      <label key={c} className="flex items-center gap-1.5">
+                        <input
+                          type="radio"
+                          name={`${ids}-${o.id}`}
+                          checked={current === c}
+                          disabled={c === "yes" && fullForMe}
+                          onChange={() => setAnswers({ ...answers, [String(o.id)]: c })}
+                        />
+                        {ANSWER_LABEL[c]}
+                      </label>
+                    ))}
+                  </span>
+                </fieldset>
+              );
+            })}
+          </div>
+          <Field id={`${ids}-name`} label="Je naam" required>
+            <input id={`${ids}-name`} className={inputClass} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required autoComplete="name" />
+          </Field>
+          <Field
+            id={`${ids}-email`}
+            label="Je e-mailadres"
+            required={poll.requireEmail}
+            hint={poll.requireEmail ? "De organisator vraagt erom, voor de uitnodiging." : "Optioneel: voor de uitnodiging en een link om je antwoord later aan te passen."}
+          >
+            <input id={`${ids}-email`} type="email" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} maxLength={254} autoComplete="email" />
+          </Field>
+          <Field id={`${ids}-note`} label="Opmerking" hint="Optioneel.">
+            <input id={`${ids}-note`} className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
+          </Field>
+          <p className="text-sm text-muted">
+            Je naam, opmerking en antwoorden ziet {others}. Je e-mailadres ziet niemand; het dient alleen voor de uitnodiging. {RESULT_RETENTION_TEXT}{" "}
+            <a href={privacyPath(prefix)} className="underline">
+              Meer over privacy
+            </a>
+          </p>
+          <ErrorText error={error} />
+          <div className="flex flex-wrap gap-3">
+            <button type="submit" className={primaryButton} disabled={busy || !call}>
+              {busy ? "Bezig…" : poll.mine ? "Wijziging opslaan" : "Versturen"}
+            </button>
+            {poll.mine && (
+              <button type="button" className={secondaryButton} onClick={withdraw}>
+                Antwoord intrekken
+              </button>
+            )}
+          </div>
+        </form>
+      ) : (
+        <p className="rounded-md border border-line bg-surface p-4">Deze prikking is gesloten; antwoorden kan niet meer.</p>
+      )}
+
+      {saved && edit && (
+        <div className="space-y-2 rounded-md border border-line bg-surface p-4" role="status">
+          <p className="font-semibold">Je antwoord is opgeslagen.</p>
+          <p className="text-sm">Deze browser onthoudt het. Op een ander apparaat aanpassen? Bewaar dan je eigen link{email ? " (die staat ook in je mail)" : ""}:</p>
+          <CopyLink label="Jouw wijziglink" url={origin + participatePath(prefix, token, edit)} />
+        </div>
+      )}
+    </div>
+  );
+}
