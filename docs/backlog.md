@@ -712,6 +712,34 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 
 ---
 
+- [ ] **Prikker en agenda delen (Agendaas)** (29-11-2026): plan in
+      [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md),
+      `@imprint/plugin-prikker`, eigen tabellen via
+      [plugin-opslag](design/plugin-opslag.md). Naam en domein: Agendaas,
+      `agendaas.nl` (nog registreren); tijdelijk `afspraak.imprint-engine.nl`.
+      - [x] Plugin-opslag in de engine (`storage`, `db:migrate:plugins`,
+            `imprint.pluginDatabase`) (30-11).
+      - [x] Fase 1, kern (30-11): aanmaken met mailbevestiging of account,
+            deelnemerslink, antwoorden aanpassen en intrekken, overzicht en
+            ranglijst, kiezen, sluiten, hard verwijderen, tijdzones,
+            privacypagina; tests op geheugen en Postgres; in de browser
+            doorgelopen (tijdelijk op commonground, niet gecommit).
+      - [ ] Fase 1, rest: prikking bewerken (tekst, sluitdatum, momenten
+            toevoegen), "mijn prikkingen" voor wie ingelogd is, rooster op
+            een telefoon in een echte browser controleren.
+      - [ ] Fase 2: `.ics`-uitnodiging na kiezen (`METHOD:REQUEST`, vaste
+            UID, SEQUENCE), herinnering vóór de sluitdatum, opruimen via cron
+            (`PrikkerService.purge()`), prikking → `event` in een groep,
+            DPIA-sjabloon en verwerkersovereenkomst, browsertests.
+      - [ ] Fase 3: `sites/agendaas` (alleen deze plugin, Postgres), DNS en
+            Caddy voor `afspraak.imprint-engine.nl`, mail met SPF/DKIM/DMARC.
+            Eerst VPS opruimen (bouwcache, images) en 2 GB swap (vraagt akkoord).
+      - [ ] Fase 4: agenda delen, eerst **per prikking** ("vul in vanuit
+            mijn agenda", besluit 29-11), daarna per groep.
+      - [ ] Plugin-opslag: een opdracht om de tabellen van een uitgezette
+            plugin bewust te verwijderen; MariaDB-migraties voor de prikker als
+            een MariaDB-site hem wil.
+
 ## 4. Board/MMB-spoor
 
 - [x] ~~**Overige 12 borden publiceren**~~ — gedaan: MMB heeft de volledige set

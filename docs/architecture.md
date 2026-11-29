@@ -1274,6 +1274,49 @@ niet van elkaar afwijken.
   (puntkomma's, BOM, formule-tekens onschadelijk gemaakt), beide alleen
   met een redactiesessie; afdrukken is de browser, met `print:`-klassen in
   de admin-shell.
+- **Plugin-opslag** ([design/plugin-opslag.md](design/plugin-opslag.md)):
+  een optionele haak voor gegevens die geen content zijn en echt weg moeten
+  kunnen. Een plugin declareert `storage: { migrations: { postgres: "<map>" } }`
+  en levert een eigen drizzle-schema en eigen migraties in zijn package.
+  `npm run db:migrate:plugins -- --site=<naam>`
+  ([scripts/migrate-plugins.ts](../scripts/migrate-plugins.ts)) draait ze na
+  het kernschema, elk met een eigen journal (`plugin_<naam>_migrations`,
+  `migratePluginStorage` in
+  [plugin-storage.ts](../packages/content-core/src/plugin-storage.ts)). De
+  plugin bereikt zijn tabellen via `imprint.pluginDatabase(naam)`: die geeft de
+  verbinding alleen terug aan een aangezette plugin met `storage` voor dit
+  dialect. Contenttypen van plugins blijven gewoon in de bitemporele store.
+- **Prikker** ([plugin-prikker](../packages/plugin-prikker/src/index.ts), plan
+  [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)): de
+  eerste plugin met eigen opslag en zonder contenttypen. Vier tabellen
+  (`prikker_polls`, `_options`, `_participants`, `_answers`, met cascade),
+  regels in `PrikkerService` boven een `PrikkerStore` (geheugen voor tests en
+  proeven zonder database, Postgres in bedrijf). Er worden geen geheimen
+  bewaard, alleen hun SHA-256: de beheerlink, de deelnemerslink (afgeleid van
+  de beheerlink) en per deelnemer een wijziglink. Die staan achter de `#`.
+  De vier pagina's onder `/prik` zijn daardoor statisch en gelijk voor
+  iedereen. De eilanden lezen de code in de browser en geven hem als argument
+  aan de dispatcher, zodat hij niet in logbestanden of de paginacache komt.
+  Zonder geverifieerd account wacht een prikking (`pending`) tot de gemailde
+  beheerlink geopend wordt. Elke prikking heeft een `delete_after` (dertig
+  dagen na het laatste moment) en wordt daarna hard verwijderd.
+
+```mermaid
+sequenceDiagram
+  participant O as Organisator
+  participant B as Browser (eiland)
+  participant D as pluginAction (dispatcher)
+  participant S as PrikkerService
+  O->>B: formulier /prik
+  B->>D: create(input)
+  D->>S: create → pending
+  D-->>O: mail met /prik/beheer#<beheercode>
+  O->>B: opent beheerlink
+  B->>D: manage(code uit #)
+  D->>S: manage → open (bevestigd)
+  Note over B: deelnemerslink /prik/meedoen#<code>
+  B->>D: respond(code, antwoorden) → wijzigcode
+```
 - **Patch-pool** ([plugin-patches](../packages/plugin-patches/src/index.ts),
   MusicBrain `doc/plans/patch-pool.md`): type `patch` met `file`/`syx` als
   `asset:`-verwijzingen (de library bewaart de bestanden, de gc ziet de
