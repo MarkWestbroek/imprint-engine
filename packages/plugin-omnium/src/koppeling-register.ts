@@ -39,12 +39,19 @@ export type VastgelegdeKoppeling = {
   edienstversies: { edienstversie_id: number; rel_id: number }[];
 };
 
-/** The hubs of a GE or relation with their rel_id and current values. */
+/**
+ * The hubs of a GE or relation with their rel_id and current values. The
+ * register puts the key of a relation (`component_id`, `koppeling_id`) on
+ * the hub, not in `data[]` (seen on common-ground, 29-11-2026): the hub's own
+ * plain fields come along, the current version wins where both have a value.
+ */
 function rijen(r: FullRecord | undefined, key: string): (Record<string, unknown> & { rel_id: number })[] {
   return currentHubs(r, key).flatMap((h) => {
     const v = currentVersion(h);
     const rel = num(h.rel_id) ?? num(v?.rel_id);
-    return v && rel !== undefined ? [{ ...v, rel_id: rel }] : [];
+    if (!v || rel === undefined) return [];
+    const hub = Object.fromEntries(Object.entries(h).filter(([k, x]) => k !== "data" && k !== "aanvang" && k !== "einde" && (x === null || typeof x !== "object")));
+    return [{ ...hub, ...v, rel_id: rel }];
   });
 }
 
