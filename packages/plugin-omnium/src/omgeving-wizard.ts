@@ -2,8 +2,8 @@ import type { FullRecord } from "./register";
 import { ge, geRows, relation } from "./register";
 import { own, type Inrichting } from "./inrichting";
 import { herken, type Scan, type ScanComponent } from "./omgeving-scan";
-import type { VastgelegdeKoppeling } from "./koppeling-register";
-import { LAGEN } from "./component-opname";
+import { vastgelegdeKoppelingen, type VastgelegdeKoppeling } from "./koppeling-register";
+import { LAGEN, isAfvoerbaar, type AfvoerKandidaat } from "./component-opname";
 
 /**
  * The omgevingswizard (Fundament docs/inrichtingstool-als-plugin.md §4), read
@@ -321,4 +321,22 @@ export async function opnameGegevens(i: Inrichting): Promise<{ bestaandeNamen: s
     a.localeCompare(b, "nl", { numeric: true })
   );
   return { bestaandeNamen, lagen };
+}
+
+/**
+ * The Components the wizard may withdraw again (component-opname.ts
+ * `isAfvoerbaar`): nothing points at them. Every list must be readable; when
+ * one is not, none is offered rather than one that is in use.
+ */
+export async function afvoerKandidaten(i: Inrichting): Promise<AfvoerKandidaat[]> {
+  const [comps, versies, artefacten, stand] = await Promise.all([i.list("componenten"), i.list("component_versies"), i.list("artefacten"), vastgelegdeKoppelingen(i)]);
+  const verwezen = new Set<number>([
+    ...versies.flatMap((v) => relation(v, "componentversie_componenten", own("component_versies")).map((l) => l.id)),
+    ...artefacten.flatMap((a) => relation(a, "artefact_doelcomponenten", own("artefacten")).map((l) => l.id)),
+    ...stand.flatMap((k) => (k.doel ? [k.doel.component_id] : [])),
+  ]);
+  return comps
+    .filter((c) => i.componentNaam(c) && isAfvoerbaar(c, verwezen))
+    .map((c) => ({ id: c.id, naam: i.componentNaam(c)!, weergavenaam: String(ge(c, "component_namen")?.weergavenaam || i.componentNaam(c)) }))
+    .sort((a, b) => a.weergavenaam.localeCompare(b.weergavenaam, "nl"));
 }

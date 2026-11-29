@@ -318,10 +318,14 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
                   kolommen, aanwijzen licht de andere kant op.
             - [x] Lijnen actief (25-11, lokaal getest met een nep-register):
                   trekken, verleggen, wissen; één registratie per handeling.
-            - [ ] Schrijfaccount (rol bouwer) aanmaken en als Secret
-                  `omnium-koppelaar` zetten; daarna één echte proef (nieuw,
-                  verleggen, wissen) en nagaan of de afvoer van een Koppeling
-                  zo werkt als BACKEND verwacht.
+            - [x] Schrijfaccount (rol bouwer) aanmaken en als Secret
+                  `omnium-koppelaar` zetten; daarna één echte proef (29-11:
+                  nieuw, verleggen, wissen, component op- en afvoeren; nagelezen
+                  door INRICHTEN_VIZ). Leverde de fix voor hubvelden op.
+            - [x] Verleggen van het doel op de dag van aanmaken: afvoer + nieuw
+                  voorkomen, geen einde vóór begin (regel INRICHTEN_VIZ, Mark 29-11).
+            - [x] Afvoerknop in stap 3 voor componenten waar niets naar
+                  verwijst (Mark 29-11).
             - [x] Lijnen vanaf gegevenselementen en velden (25-11; een veld als
                   zijn gegevenselement met het veld in het naampad).
             - [ ] Lijnen leggen met het toetsenbord.

@@ -1871,8 +1871,12 @@ flowchart LR
     full/koppelingen staat. `planKoppeling()` maakt van één handeling één
     registratie: nieuw = opvoer van de Koppeling met haar GE's genest plus
     `edienstversiekoppeling`; verleggen = afvoer + opvoer van de bron, of een
-    opvolger van het doel met `aanvang` (correctie alleen als het doel vandaag
-    al begon); wissen = afvoer van de Koppeling plus, in dezelfde registratie,
+    opvolger van het doel met `aanvang` (het register geeft het oude voorkomen
+    einde gisteren). Begon het oude doel vandaag (eigen aanvang, anders die van
+    de Koppeling), dan in één gewone registratie afvoer van het oude voorkomen
+    plus een nieuw, zonder einde vóór begin; geen correctie, want die slaat de
+    opvoer van een nieuwe hub over en de doel-id staat op de hub. `rijen()` neemt
+    de velden van de hub mee (daar staan `component_id` en `koppeling_id`); wissen = afvoer van de Koppeling plus, in dezelfde registratie,
     van elk relatievoorkomen op een e-dienstversie. Dubbelen weigert de site op
     de sleutel e-dienstversie + bronelement + doelcomponent.
   - `slaKoppelingOp()` (`koppeling-opslaan.ts`, alleen server) leest vlak
@@ -1936,7 +1940,14 @@ flowchart LR
     `COMPONENT_TOEGESTAAN`; het register filtert het account zelf ook
     (schrijffilter: koppeling*, component*, omgeving*, edienstversiekoppeling;
     alleen `POST /registratie/`). Na een time-out: opnieuw lezen en de naam
-    zoeken. `leesWeigering()` maakt van een 403 (schrijffilter, beide vormen)
+    zoeken. Weer afvoeren: `afvoerKandidaten()` (`omgeving-wizard.ts`) geeft
+    de componenten waar niets naar verwijst (koppelingdoel, artefactdoel,
+    componentversie) en met geen levende hub buiten naam, laag en herkenning
+    (`isAfvoerbaar()`); kan één lijst niet gelezen worden, dan geen enkele.
+    `voerComponentAf()` controleert dat vers en stuurt `{afvoer:{component}}`.
+    ComponentVersie staat in het register op `/full/componentversies`
+    (`REGISTER_PAD` in `inrichting.ts`; de sleutel `component_versies` blijft
+    voor de routes). `leesWeigering()` maakt van een 403 (schrijffilter, beide vormen)
     of 422 (de `reason`s; de naam is uniek in het register) één leesbare zin,
     ook bij de lijnen.
   - Stap 5 slaat een kale Component (`{id, opvoer}`, nog zonder naam) over

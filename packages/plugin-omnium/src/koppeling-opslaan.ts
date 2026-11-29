@@ -1,7 +1,8 @@
 import { OmniumRegister, registerConfigFromEnv } from "./client";
 import { Inrichting } from "./inrichting";
 import { binnenWhitelist, isDoorgevoerd, leesWeigering, planKoppeling, vastgelegdeKoppelingen, type KoppelingHandeling, type Registratie } from "./koppeling-register";
-import { COMPONENT_TOEGESTAAN, controleerOpname, LAGEN, planComponent, type Opname } from "./component-opname";
+import { COMPONENT_TOEGESTAAN, controleerOpname, LAGEN, planComponent, planComponentAfvoer, type Opname } from "./component-opname";
+import { afvoerKandidaten } from "./omgeving-wizard";
 
 /**
  * Saving one action on the lines (draw, move, erase) as one registration in
@@ -134,6 +135,58 @@ export async function slaComponentOp(
       fout: opnieuw
         ? "Geen antwoord van het register, en de component staat er niet in. Probeer het opnieuw."
         : "Geen antwoord van het register; of de component is aangekomen, is niet na te gaan. Ververs de pagina voordat je het opnieuw probeert.",
+    };
+  }
+}
+
+/**
+ * Withdraw a Component again (step 3): only one the wizard may withdraw
+ * (`afvoerKandidaten`: nothing points at it), checked against a fresh read,
+ * as one registration with the same writing account. After a time-out: read
+ * again; gone = ok, never resend blindly.
+ */
+export async function voerComponentAf(
+  id: number,
+  namens: string,
+  opties: { fetch?: typeof fetch; env?: Record<string, string | undefined> } = {}
+): Promise<KoppelingResultaat> {
+  const schrijf = schrijfConfigFromEnv(opties.env);
+  if (!schrijf) return { ok: false, fout: "Afvoeren staat uit: de site heeft (nog) geen schrijfaccount voor het register." };
+  const fetcher = opties.fetch ?? fetch;
+  const lees = verse(fetcher);
+  if (!lees) return { ok: false, fout: "De site heeft geen register ingesteld." };
+
+  let kandidaat;
+  try {
+    kandidaat = (await afvoerKandidaten(lees)).find((c) => c.id === id);
+  } catch {
+    return { ok: false, fout: "Het register is niet te lezen; er is niets afgevoerd." };
+  }
+  if (!kandidaat) return { ok: false, fout: "Deze component kan de wizard niet afvoeren: er hangt iets aan, of hij is al weg. Ververs de pagina." };
+  const plan = planComponentAfvoer(kandidaat);
+  if (!binnenWhitelist(plan, COMPONENT_TOEGESTAAN)) return { ok: false, fout: "Deze wijziging valt buiten wat de site mag schrijven." };
+
+  try {
+    const res = await fetcher(`${schrijf.baseUrl}/registratie/`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${schrijf.token}` },
+      body: JSON.stringify({
+        registratie: { opmerking: `${plan.opmerking} (via Imprint, namens ${namens})`, registratietype: plan.registratietype, bron: "imprint-omgevingswizard" },
+        wijzigingen: plan.wijzigingen,
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (res.ok) return { ok: true, melding: `${kandidaat.weergavenaam} is uit het register gehaald.` };
+    return { ok: false, fout: leesWeigering(res.status, await res.text().catch(() => "")) };
+  } catch {
+    const na = verse(fetcher);
+    const nog = na ? await na.list("componenten").then((cs) => cs.some((c) => c.id === id)).catch(() => undefined) : undefined;
+    if (nog === false) return { ok: true, melding: "Afgevoerd (na een time-out bevestigd door opnieuw te lezen)." };
+    return {
+      ok: false,
+      fout: nog
+        ? "Geen antwoord van het register, en de component staat er nog. Probeer het opnieuw."
+        : "Geen antwoord van het register; of de afvoer is aangekomen, is niet na te gaan. Ververs de pagina voordat je het opnieuw probeert.",
     };
   }
 }

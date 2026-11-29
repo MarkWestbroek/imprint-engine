@@ -7,7 +7,7 @@ import type { Koppeling, ModelKnoop } from "./omgeving-wizard";
 import type { KoppelingHandeling } from "./koppeling-register";
 import type { KoppelingResultaat } from "./koppeling-opslaan";
 import type { ScanComponent } from "./omgeving-scan";
-import { controleerOpname, isOpneembaar, type Opname } from "./component-opname";
+import { controleerOpname, isOpneembaar, type AfvoerKandidaat, type Opname } from "./component-opname";
 
 /**
  * The browser side of the omgevingswizard: the "doel" ticks (kept in this
@@ -748,5 +748,58 @@ function Knoop({
         </ul>
       </details>
     </li>
+  );
+}
+
+/**
+ * Step 3: the Components nothing points at yet, with a button to withdraw
+ * one again (a test component, a wrong name). Asks first; one registration
+ * per component; the page is read again afterwards.
+ */
+export function AfvoerLijst({ kandidaten, afvoeren }: { kandidaten: AfvoerKandidaat[]; afvoeren: (id: number) => Promise<KoppelingResultaat> }) {
+  const [vraag, setVraag] = useState<number>();
+  const [uitslag, setUitslag] = useState<{ id: number; ok: boolean; tekst: string }>();
+  const [bezig, start] = useTransition();
+  const router = useRouter();
+  const voerAf = (c: AfvoerKandidaat) =>
+    start(async () => {
+      setUitslag(undefined);
+      const r = await afvoeren(c.id);
+      setVraag(undefined);
+      setUitslag(r.ok ? { id: c.id, ok: true, tekst: r.melding } : { id: c.id, ok: false, tekst: r.fout });
+      if (r.ok) router.refresh();
+    });
+  return (
+    <section aria-labelledby="afvoer-kop" className="rounded-xl border border-line p-4 text-sm">
+      <h3 id="afvoer-kop" className="font-semibold">Opgenomen, nog nergens aan gekoppeld</h3>
+      <p className="mt-1 text-xs text-muted">
+        Componenten waar in het register niets naar verwijst: geen koppeling, geen artefact, geen componentversie. Een verkeerd of proefonderdeel haal je hier weer weg.
+      </p>
+      {uitslag?.ok && <p role="status" className="mt-2">{uitslag.tekst}</p>}
+      <ul className="mt-2 space-y-2">
+        {kandidaten.map((c) => (
+          <li key={c.id} className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">{c.weergavenaam}</span>
+            <code className="text-xs text-muted">{c.naam}</code>
+            {vraag === c.id ? (
+              <>
+                <span>{c.weergavenaam} uit het register halen?</span>
+                <button type="button" disabled={bezig} onClick={() => voerAf(c)} className="rounded border border-accent px-2 py-0.5 text-accent">
+                  {bezig ? "Bezig…" : "Afvoeren"}
+                </button>
+                <button type="button" disabled={bezig} onClick={() => setVraag(undefined)} className="rounded border border-line px-2 py-0.5">
+                  Annuleren
+                </button>
+              </>
+            ) : (
+              <button type="button" onClick={() => { setUitslag(undefined); setVraag(c.id); }} className="rounded border border-line px-2 py-0.5">
+                Uit het register halen…
+              </button>
+            )}
+            {uitslag && !uitslag.ok && uitslag.id === c.id && <p role="alert" className="w-full">{uitslag.tekst}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

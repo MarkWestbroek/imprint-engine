@@ -1,5 +1,6 @@
 import type { ScanComponent } from "./omgeving-scan";
 import type { Registratie } from "./koppeling-register";
+import type { FullRecord } from "./register";
 
 /**
  * Taking an unrecognised workload into the register as a Component (step 3 of
@@ -125,4 +126,33 @@ export function planComponent(o: Opname, vandaag: string): Registratie {
       { opvoer: { componentherkenning: { component_id: NIEUW, soort: o.herkenning.soort, patroon: o.herkenning.patroon } } },
     ],
   };
+}
+
+// ── Withdrawing a Component again (step 3, Mark's ja 29-11-2026) ────────────
+
+/** The hubs the wizard lays down on a Component (besides its aanvang). */
+export const OPNAME_HUBS: ReadonlySet<string> = new Set(["component_namen", "component_lagen", "component_herkenningen"]);
+
+export type AfvoerKandidaat = { id: number; naam: string; weergavenaam: string };
+
+/**
+ * May the wizard withdraw this Component? Only one that looks like what the
+ * wizard itself takes in, and that nothing points at: no live hub beyond
+ * name, layer and recognition (a supplier, artefact kinds… mean someone
+ * modelled it), and its id not in `verwezen` (the targets of live Koppelingen
+ * and artefacts, and the components of component versions). Pure.
+ */
+export function isAfvoerbaar(c: FullRecord, verwezen: ReadonlySet<number>): boolean {
+  if (c.afvoer || verwezen.has(c.id)) return false;
+  for (const [k, v] of Object.entries(c)) {
+    if (!Array.isArray(v) || k === "aanvang" || k === "einde") continue;
+    const levend = v.some((h) => h && typeof h === "object" && !(h as { afvoer?: unknown }).afvoer);
+    if (levend && !OPNAME_HUBS.has(k)) return false;
+  }
+  return true;
+}
+
+/** Withdraw a Component: one registration, the afvoer of the entity (the register withdraws its hubs with it). */
+export function planComponentAfvoer(c: AfvoerKandidaat): Registratie {
+  return { opmerking: `Component ${c.naam} afgevoerd`, registratietype: "registratie", wijzigingen: [{ afvoer: { component: { id: c.id } } }] };
 }
