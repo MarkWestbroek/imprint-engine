@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: vastgelegde lijnen weer zichtbaar en goed te wissen** (fix,
+  stap 5): het register zet de sleutel van een relatie (`component_id`,
+  `koppeling_id`) op de relatie zelf, niet in de versie. De site las alleen
+  de versie, zag een opgeslagen lijn daardoor zonder doel en e-dienstversie
+  en toonde hem niet; wissen zou de relatie op de e-dienstversie hebben
+  laten hangen. Gevonden bij de eerste echte schrijfproef.
 - **Licentie: van MIT naar EUPL-1.2.** De code van Imprint valt vanaf deze
   release onder de European Union Public Licence v. 1.2 (copyleft, ook bij
   aanbieden als online dienst); `"license": "EUPL-1.2"` in alle
