@@ -5,8 +5,9 @@ import { test } from "node:test";
 import { OmniumRegister } from "../src/client";
 import { Inrichting } from "../src/inrichting";
 import { binnenWhitelist, leesWeigering, planKoppeling, vastgelegdeKoppelingen, type VastgelegdeKoppeling } from "../src/koppeling-register";
-import { COMPONENT_TOEGESTAAN, planComponent, voorstelVoor, type Opname } from "../src/component-opname";
-import { slaComponentOp, slaKoppelingOp } from "../src/koppeling-opslaan";
+import { COMPONENT_TOEGESTAAN, isAfvoerbaar, planComponent, planComponentAfvoer, voorstelVoor, type Opname } from "../src/component-opname";
+import { afvoerKandidaten } from "../src/omgeving-wizard";
+import { slaComponentOp, slaKoppelingOp, voerComponentAf } from "../src/koppeling-opslaan";
 
 const dir = path.join(import.meta.dirname, "fixture", "full");
 const lijst = (pad: string) => JSON.parse(readFileSync(path.join(dir, `${pad}.json`), "utf8"));
@@ -97,6 +98,27 @@ test("move: the source is replaced (afvoer + opvoer); the target gets a successo
   assert.equal(doel.registratie.registratietype, "registratie");
   assert.deepEqual(doel.registratie.wijzigingen, [{ opvoer: { koppelingdoelcomponent: { koppeling_id: 1, component_id: 1, aanvang: "2026-11-26" } } }]);
   assert.equal(planKoppeling({ soort: "verleg-doel", koppelingId: 1, componentId: 3 }, s, "2026-11-26").ok, false, "already there");
+});
+
+test("move the target on the day the line was drawn: old occurrence withdrawn and a new one laid down, one ordinary registration (no correctie); earlier: einde via a successor", () => {
+  // As on common-ground 29-11: the Koppeling has aanvang today, its target none of its own.
+  const lijn: VastgelegdeKoppeling = { id: 1, naam: "proef", aanvang: "2026-11-29", bronnen: [{ rel_id: 1, bronSoort: "entiteit", bronElementId: "Aanvraag" }], doel: { rel_id: 1, component_id: 3 }, edienstversies: [{ edienstversie_id: 2, rel_id: 1 }] };
+  const zelfdeDag = planKoppeling({ soort: "verleg-doel", koppelingId: 1, componentId: 4 }, [lijn], "2026-11-29");
+  assert.ok(zelfdeDag.ok);
+  assert.equal(zelfdeDag.registratie.registratietype, "registratie", "a correctie would skip the new hub");
+  assert.deepEqual(zelfdeDag.registratie.wijzigingen, [
+    { afvoer: { koppelingdoelcomponent: { koppeling_id: 1, rel_id: 1 } } },
+    { opvoer: { koppelingdoelcomponent: { koppeling_id: 1, component_id: 4 } } },
+  ]);
+  assert.ok(binnenWhitelist(zelfdeDag.registratie));
+  // The target has its own aanvang today (moved earlier today): withdrawn too, the new one keeps an aanvang.
+  const eigen = planKoppeling({ soort: "verleg-doel", koppelingId: 1, componentId: 4 }, [{ ...lijn, aanvang: "2026-11-01", doel: { rel_id: 2, component_id: 3, aanvang: "2026-11-29" } }], "2026-11-29");
+  assert.ok(eigen.ok);
+  assert.deepEqual(eigen.registratie.wijzigingen[1], { opvoer: { koppelingdoelcomponent: { koppeling_id: 1, component_id: 4, aanvang: "2026-11-29" } } });
+  // Drawn on an earlier day: an ordinary registration, a successor with aanvang today.
+  const later = planKoppeling({ soort: "verleg-doel", koppelingId: 1, componentId: 4 }, [lijn], "2026-11-30");
+  assert.ok(later.ok);
+  assert.deepEqual(later.registratie.wijzigingen, [{ opvoer: { koppelingdoelcomponent: { koppeling_id: 1, component_id: 4, aanvang: "2026-11-30" } } }]);
 });
 
 test("whitelist: anything but Koppeling and its relation is refused", () => {
@@ -222,4 +244,57 @@ test("voorstelVoor + planComponent: the plugin's proposal goes straight into the
   const v = voorstelVoor({ namespace: "ns", naam: "zaken", bron: "deployment", image: "ghcr.io/oneground/zaken-api:1.0", herkend: null, bereikbaar: null, voorstel: { componentNaam: "zaken-api", soort: "image", patroon: "(^|/)oneground/zaken-api$" } });
   const r = planComponent({ ...v, laag: "3 verbinding" }, "2026-11-25");
   assert.deepEqual(r.wijzigingen[3], { opvoer: { componentherkenning: { component_id: "$nieuw.component", soort: "image", patroon: "(^|/)oneground/zaken-api$" } } });
+});
+
+// ── Withdrawing a Component (step 3) ─────────────────────────────────────────
+
+const hub = (key: string, id: number, velden: Record<string, unknown>) => ({ [key]: [{ component_id: id, rel_id: 1, opvoer: "2026-11-29T22:50:50Z", data: [{ component_id: id, rel_id: 1, versie: 1, opvoer: "2026-11-29T22:50:50Z", ...velden }] }] });
+/** As the wizard lays it down: aanvang, name, layer, recognition; nothing points at it. */
+const proef = { id: 9, opvoer: "2026-11-29T22:50:50Z", aanvang: [{ component_id: 9, datum: "2026-11-29", opvoer: "2026-11-29T22:50:50Z", versie: 1 }], ...hub("component_namen", 9, { naam: "proef-imprint-wizard", weergavenaam: "Proef Imprint-wizard" }), ...hub("component_lagen", 9, { laag: "3 verbinding" }), ...hub("component_herkenningen", 9, { soort: "image", patroon: "^proef$" }) };
+/** Someone modelled this one further (artefact kinds): not the wizard's to withdraw. */
+const gemodelleerd = { id: 10, opvoer: "2026-11-29T22:50:50Z", ...hub("component_namen", 10, { naam: "uitgewerkt", weergavenaam: "Uitgewerkt" }), ...hub("component_artefactsoorten", 10, { artefactsoort_id: 1 }) };
+/** The fake register with the two extra Components; `weg` = component 9 gone (after its afvoer). */
+function metProef(opts: Parameters<typeof nepRegister>[0] = {}, weg = () => false) {
+  const f = nepRegister(opts);
+  return (async (input: string | URL | Request, init?: RequestInit) => {
+    const r = await f(input, init);
+    if (new URL(String(input)).pathname.split("/")[2] !== "componenten") return r;
+    const body = (await r.json()) as { componenten: unknown[] };
+    return new Response(JSON.stringify({ ...body, componenten: [...body.componenten, ...(weg() ? [] : [proef]), gemodelleerd] }));
+  }) as typeof fetch;
+}
+
+test("which Components the wizard may withdraw: only one shaped as it takes them in, and nothing pointing at it", async () => {
+  assert.equal(isAfvoerbaar(proef, new Set()), true);
+  assert.equal(isAfvoerbaar(proef, new Set([9])), false, "a koppeling, artefact or component version points at it");
+  assert.equal(isAfvoerbaar(gemodelleerd, new Set()), false, "a hub beyond name, layer and recognition");
+  assert.equal(isAfvoerbaar({ ...proef, afvoer: "2026-11-29T22:57:04Z" }, new Set()), false, "already withdrawn");
+  // In the fixture components 1-3 all have a version, an artefact or a Koppeling pointing at them.
+  assert.deepEqual(await afvoerKandidaten(inrichting(metProef())), [{ id: 9, naam: "proef-imprint-wizard", weergavenaam: "Proef Imprint-wizard" }]);
+  const plan = planComponentAfvoer({ id: 9, naam: "proef-imprint-wizard", weergavenaam: "Proef Imprint-wizard" });
+  assert.deepEqual(plan.wijzigingen, [{ afvoer: { component: { id: 9 } } }]);
+  assert.ok(binnenWhitelist(plan, COMPONENT_TOEGESTAAN));
+});
+
+test("withdrawing a Component: off without the token; one in use refused before any POST; else one POST; after a time-out read again", async () => {
+  process.env.OMNIUM_REGISTER_URL = "http://register.test";
+  try {
+    assert.equal((await voerComponentAf(9, "Mark", { fetch: metProef(), env: { OMNIUM_REGISTER_URL: "http://register.test" } })).ok, false);
+    const posts: unknown[] = [];
+    assert.equal((await voerComponentAf(3, "Mark", { fetch: metProef({ posts }), env })).ok, false);
+    assert.equal(posts.length, 0, "component 3 is the target of a Koppeling: no POST");
+    const r = await voerComponentAf(9, "Mark", { fetch: metProef({ posts }), env });
+    assert.deepEqual(r, { ok: true, melding: "Proef Imprint-wizard is uit het register gehaald." });
+    assert.equal(posts.length, 1);
+    const body = posts[0] as { registratie: { opmerking: string }; wijzigingen: unknown[] };
+    assert.deepEqual(body.wijzigingen, [{ afvoer: { component: { id: 9 } } }]);
+    assert.match(body.registratie.opmerking, /namens Mark/);
+    // Time-out, and on the second read component 9 is gone: ok, never a second POST.
+    let gepost = 0;
+    const traag = metProef({ traag: true, posts: { push: () => ++gepost } as unknown as unknown[] }, () => gepost > 0);
+    assert.equal((await voerComponentAf(9, "Mark", { fetch: traag, env })).ok, true);
+    assert.equal(gepost, 1);
+  } finally {
+    delete process.env.OMNIUM_REGISTER_URL;
+  }
 });

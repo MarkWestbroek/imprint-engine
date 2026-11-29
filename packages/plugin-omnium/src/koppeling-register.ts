@@ -32,6 +32,8 @@ export type VastgelegdeKoppeling = {
   naam: string;
   omschrijving?: string;
   status?: string;
+  /** The Koppeling's own aanvang (koppeling_aanvang): when its target has none, the target began then. */
+  aanvang?: string;
   bronnen: KoppelingBron[];
   doel?: { rel_id: number; component_id: number; apiPad?: string; aanvang?: string };
   transformatie?: { rel_id: number; transformatie_id: number };
@@ -63,6 +65,13 @@ function aanvangVan(r: FullRecord | undefined, key: string, rel: number): string
   return lijst.filter((x) => x?.datum && !x.afvoer).map((x) => x.datum!).sort().at(-1);
 }
 
+/** The live aanvang of the record itself (`aanvang`: a list or one object). */
+function eigenAanvang(r: FullRecord): string | undefined {
+  const a = r.aanvang;
+  const lijst = (Array.isArray(a) ? a : a ? [a] : []) as { datum?: string; afvoer?: string }[];
+  return lijst.filter((x) => x?.datum && !x.afvoer).map((x) => x.datum!).sort().at(-1);
+}
+
 /** What the register holds: every live Koppeling with its sources, target, transformation and e-dienstversies. */
 export async function vastgelegdeKoppelingen(i: Inrichting): Promise<VastgelegdeKoppeling[]> {
   const [koppelingen, versies] = await Promise.all([i.list("koppelingen").catch(() => []), i.list("edienstversies").catch(() => [])]);
@@ -80,6 +89,7 @@ export async function vastgelegdeKoppelingen(i: Inrichting): Promise<Vastgelegde
       naam: str(ge(k, "koppeling_namen")?.naam) ?? `Koppeling ${k.id}`,
       omschrijving: str(ge(k, "koppeling_namen")?.omschrijving),
       status: str(ge(k, "koppeling_verlopen")?.status),
+      aanvang: eigenAanvang(k),
       bronnen: rijen(k, "koppeling_bronnen").flatMap((b) =>
         str(b.bronElementId) ? [{ rel_id: b.rel_id, bronSoort: str(b.bronSoort) ?? "entiteit", bronElementId: str(b.bronElementId)!, naampad: str(b.naampad) }] : []
       ),
@@ -226,26 +236,37 @@ export function planKoppeling(h: KoppelingHandeling, stand: VastgelegdeKoppeling
       },
     };
   }
-  // verleg-doel: a materieel enkelvoudig relation, so a successor with aanvang today; corrected when it already began today.
+  // verleg-doel: a materieel enkelvoudig relation. Did the current target begin earlier: a successor with
+  // aanvang today (the register ends the old one yesterday). Did it begin today (its own aanvang, else the
+  // Koppeling's: a line drawn today): the old occurrence withdrawn and a new one laid down, so no occurrence
+  // ends before it began (rule INRICHTEN_VIZ, Mark's ja 29-11-2026). In one ordinary registration, not a
+  // correctie: a correctie skips the opvoer of a new hub, and the target id sits on the hub, so replacing
+  // the data would not move it; a predecessor withdrawn in the same registration gets no einde and does not
+  // block an aanvang today (OMNIUM-UI from the engine code, 29-11-2026).
   if (k.doel?.component_id === h.componentId) return { ok: false, fout: "De lijn ligt daar al." };
   if (k.edienstversies.some((v) => k.bronnen.some((b) => bestaand.get(sleutel(v.edienstversie_id, b.bronElementId, h.componentId)) !== undefined)))
     return { ok: false, fout: "Daar ligt al een koppeling vanuit hetzelfde modelelement." };
-  const vandaagBegonnen = k.doel?.aanvang?.slice(0, 10) === vandaag;
+  const begin = (k.doel?.aanvang ?? k.aanvang)?.slice(0, 10);
+  if (k.doel && begin === vandaag) {
+    return {
+      ok: true,
+      registratie: {
+        opmerking: `Koppeling verlegd (doel, dezelfde dag): ${k.naam}`,
+        registratietype: "registratie",
+        wijzigingen: [
+          { afvoer: { koppelingdoelcomponent: { koppeling_id: k.id, rel_id: k.doel.rel_id } } },
+          { opvoer: { koppelingdoelcomponent: k.doel.aanvang ? { koppeling_id: k.id, component_id: h.componentId, aanvang: vandaag } : { koppeling_id: k.id, component_id: h.componentId } } },
+        ],
+      },
+    };
+  }
   return {
     ok: true,
     registratie: {
       opmerking: `Koppeling verlegd (doel): ${k.naam}`,
-      registratietype: vandaagBegonnen ? "correctie" : "registratie",
+      registratietype: "registratie",
       wijzigingen: [
-        {
-          opvoer: {
-            koppelingdoelcomponent: vandaagBegonnen
-              ? { koppeling_id: k.id, rel_id: k.doel!.rel_id, component_id: h.componentId }
-              : k.doel
-                ? { koppeling_id: k.id, component_id: h.componentId, aanvang: vandaag }
-                : { koppeling_id: k.id, component_id: h.componentId },
-          },
-        },
+        { opvoer: { koppelingdoelcomponent: k.doel ? { koppeling_id: k.id, component_id: h.componentId, aanvang: vandaag } : { koppeling_id: k.id, component_id: h.componentId } } },
       ],
     },
   };
