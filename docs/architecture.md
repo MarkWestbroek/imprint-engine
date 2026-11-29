@@ -516,7 +516,13 @@ Modelleerkeuzes (naar het UML van Mark):
   blijft aan de fallback) en in de products-widget. Decoratief: `alt=""`,
   want de naam staat ernaast. De drie MusicBrain-iconen staan in
   `sites/musicbrain/public/icons/products/`, getekend voor het standaard
-  donkere amber-thema.
+  donkere amber-thema. Optioneel `iconLight` is dezelfde tekening voor een
+  lichte ondergrond: `ProductIcon` rendert dan beide (`.icon-for-dark` /
+  `.icon-for-light` in globals.css) en `ThemeStyles` zet per thema twee
+  CSS-variabelen om als `isLight(background)` (WCAG-luminantie van een
+  hex-kleur > 0,5; een andere notatie telt als donker, de standaard). Zo
+  beslist de kleur van het thema en niet zijn naam, werkt een nieuw thema
+  vanzelf mee, en wisselt het zonder script of flits.
 
 **board-spec** (hardware-documentatie, D1–D10) is de eerste gedifferentieerde
 documentatievorm: een eigen contenttype voor de machinaal gegenereerde

@@ -143,7 +143,7 @@ merken hier niets van.
 | type | wat het is |
 |---|---|
 | **Pages** | vrije pagina's — bewerk je in de studio (zie onder) |
-| **Products** | producten met specs, status, foto's en componenten. Het veld **icon** is het lijnicoontje boven de productkaart op de home en boven de kop van de productpagina: kies een SVG uit de bibliotheek of vul een pad in (MusicBrain: `/icons/products/cortex.svg`). Leeg = geen icoon |
+| **Products** | producten met specs, status, foto's en componenten. Het veld **icon** is het lijnicoontje boven de productkaart op de home en boven de kop van de productpagina: kies een SVG uit de bibliotheek of vul een pad in (MusicBrain: `/icons/products/cortex.svg`). Leeg = geen icoon. Met **iconLight** geef je dezelfde tekening voor een lichte achtergrond; de site kiest per thema zelf, op de achtergrondkleur van het thema (niet op de naam). Zonder iconLight staat het gewone icoon op elk thema |
 | **Components** | herbruikbare bouwblokken (één component kan in meerdere producten zitten); kunnen nesten. Het veld **kind** (board, software, …) bepaalt de versiekop op de site |
 | **Board specs** | machinaal gegenereerde borddocumentatie (komt binnen via de hardware-toolkit). Met een 3D-model erbij krijgt het bord een **3D**-knop: vrij draaien en zoomen; het model laadt pas als een bezoeker erop klikt |
 | **Releases** | uitgaves van een product, met per component de meegeleverde versie |

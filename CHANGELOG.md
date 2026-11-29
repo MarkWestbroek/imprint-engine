@@ -53,7 +53,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   productkaarten op de home, boven de kop van de productpagina en in de
   products-widget; de lijniconen van Cortex (patchpaneel), Reflex (drie
   pedalen) en Relay (versterker op speakerkast) komen van het nieuwe
-  visitekaartje en staan in `public/icons/products/`.
+  visitekaartje en staan in `public/icons/products/`. Met `iconLight` een
+  tweede tekening voor een lichte ondergrond; welke er staat, beslist de
+  achtergrondkleur van het thema (op MusicBrain krijgt alleen *light* de
+  lichte variant).
 - **paratmos.nl: de drie-eenheid in de indeling van de rolbanner.** Processen
   boven, gegevens linksonder, regels rechtsonder, als gelijkzijdige driehoek;
   in de ring bovenaan diensten tussen doelen en visie, onderaan de externe
