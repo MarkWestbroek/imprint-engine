@@ -103,6 +103,18 @@ body {
   color: var(--accent);
 }
 
+/*
+ * Een icoon in twee tekeningen, voor een donkere en een lichte ondergrond
+ * (ProductIcon). De standaard (:root) is donker; ThemeStyles zet de twee
+ * schakelaars om voor elk thema met een lichte achtergrond.
+ */
+.icon-for-dark {
+  display: var(--icon-for-dark, block);
+}
+.icon-for-light {
+  display: var(--icon-for-light, none);
+}
+
 /* Markdown body styling (pages, posts, release notes). */
 .markdown {
   line-height: 1.7;

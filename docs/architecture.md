@@ -472,7 +472,7 @@ via de write-API; het landt in dezelfde bitemporal-store als alle content.
 
 ```mermaid
 classDiagram
-    class Product { slug, name, status, components[] }
+    class Product { slug, name, status, icon?, components[] }
     class Component { slug, name, children[], versions[] }
     class ComponentVersion { number, date, notes, spec? }
     class BoardSpec { slug, component, version, connectors[], assets, sections[] }
@@ -507,6 +507,22 @@ Modelleerkeuzes (naar het UML van Mark):
 - **Documentatie** hangt (voorlopig simpel) als optioneel `docs`-veld aan
   product/component: een pagina-slug of inline markdown. Differentiëren kan
   later.
+- **Icoon**: optioneel `icon` (`assetSrc(["svg", "image"])`: een
+  bibliotheek-asset, een pad onder public/ of een URL), dus het
+  schemaformulier geeft er vanzelf de bibliotheekkiezer bij. MusicBrain toont
+  het via één server-component (`components/product-icon.tsx`, `resolveMedia`
+  via de `WidgetContext`) op de homekaarten, in `ProductHeader` (de
+  productpagina én de subjectheader-widget, zodat een studio-view gelijk
+  blijft aan de fallback) en in de products-widget. Decoratief: `alt=""`,
+  want de naam staat ernaast. De drie MusicBrain-iconen staan in
+  `sites/musicbrain/public/icons/products/`, getekend voor het standaard
+  donkere amber-thema. Optioneel `iconLight` is dezelfde tekening voor een
+  lichte ondergrond: `ProductIcon` rendert dan beide (`.icon-for-dark` /
+  `.icon-for-light` in globals.css) en `ThemeStyles` zet per thema twee
+  CSS-variabelen om als `isLight(background)` (WCAG-luminantie van een
+  hex-kleur > 0,5; een andere notatie telt als donker, de standaard). Zo
+  beslist de kleur van het thema en niet zijn naam, werkt een nieuw thema
+  vanzelf mee, en wisselt het zonder script of flits.
 
 **board-spec** (hardware-documentatie, D1–D10) is de eerste gedifferentieerde
 documentatievorm: een eigen contenttype voor de machinaal gegenereerde

@@ -240,6 +240,17 @@ export const ProductSchema = z.object({
   tagline: z.string().min(1),
   /** Small-caps audience line above the name on cards, e.g. "for modular synths". */
   audience: z.string().default(""),
+  /**
+   * Line icon on the product's cards and above its page header: a library
+   * asset (`asset:<slug>`), a path relative to public/, or a URL. An SVG
+   * stays sharp at every size; drawn for the site's default theme.
+   */
+  icon: assetSrc(["svg", "image"]).optional(),
+  /**
+   * The same icon drawn for a light background. Optional: without it `icon`
+   * shows on every theme; with it the site picks per theme (its background).
+   */
+  iconLight: assetSrc(["svg", "image"]).optional(),
   status: ProductStatus,
   description: z.string().default(""),
   /** Ordered key/value spec list, rendered as the specs table (W3). */
