@@ -1,6 +1,7 @@
 {
   "name": "@imprint/plugin-planning",
   "version": "0.15.0",
+  "license": "EUPL-1.2",
   "private": true,
   "description": "Plugin: planning boards — a board per product with phases as columns and cards you drag between them; content types, relation rules, the planning widget and the board admin.",
   "type": "module",

@@ -1,6 +1,7 @@
 {
   "name": "@imprint/plugin-presentations",
   "version": "0.15.0",
+  "license": "EUPL-1.2",
   "private": true,
   "description": "Plugin: presentations — a deck of slides (fixed 1920×1080 HTML canvases) as a content type, the speaker notes kept apart, and a widget that shows the slides scaled, with previous/next, keys and fullscreen.",
   "type": "module",

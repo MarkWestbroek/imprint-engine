@@ -1,6 +1,7 @@
 {
   "name": "@imprint/content-core",
   "version": "0.15.0",
+  "license": "EUPL-1.2",
   "private": true,
   "description": "Content schemas (zod) and the ContentStore interface. Storage-agnostic: file-backed, MariaDB or Postgres (bitemporal-light).",
   "type": "module",

@@ -435,3 +435,17 @@ beslissingen die nog gemaakt moeten worden). De eerstvolgende dingen:
 - [x] ~~Deploy naar Plesk~~ — live op https://musicbrain.nl sinds juli 2026
 - [ ] CI (GitHub Actions: build + lint + typecheck per PR)
 - [ ] Placeholder-content (productteksten, links, domein) vervangen
+
+## Licentie
+
+Copyright (c) 2026 Mark Westbroek
+
+Licensed under the EUPL (European Union Public Licence) v. 1.2; de volledige
+tekst staat in [LICENSE](LICENSE). Imprint stond tot en met v0.15.0 onder de
+MIT-licentie; die releases blijven onder MIT beschikbaar.
+
+De licentie geldt voor de code. Inhoud van de sites (teksten, beelden en andere
+bestanden onder `sites/*/content` en `sites/*/public`) is van de betreffende
+site-eigenaar en valt er niet onder, tenzij daar anders staat. Bestanden van
+derden houden hun eigen licentie, zoals de Fluent Emoji in
+`sites/taal/public/beeld/` (MIT, zie het `LICENSE.txt` daar).

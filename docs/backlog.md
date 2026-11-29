@@ -37,6 +37,8 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
 - [ ] **Open-source-/dependencybeleid toetsen**: benodigde functies,
       licenties, containerdistributie, self-hosting en volledige data-export;
       ook de bestaande Go-library en gekozen objectopslag meenemen.
+      _Licentie van Imprint zelf: EUPL-1.2 sinds v0.16.0 (was MIT); de
+      afhankelijkheden zijn permissief of MPL/LGPL en passen daarbij._
 - [ ] **Go-backendcontract en adapterproef**: echte library inspecteren,
       generieke tijd-/taalbewuste reads, conflicten, historie-import,
       service-authenticatie, site-isolatie en cachegedrag aantonen.

@@ -1,6 +1,7 @@
 {
   "name": "imprint",
   "version": "0.15.0",
+  "license": "EUPL-1.2",
   "private": true,
   "description": "Imprint — one publishing engine, many brand sites (imprints). Reusable content core + per-site front-ends. First imprint: MusicBrain.",
   "workspaces": [

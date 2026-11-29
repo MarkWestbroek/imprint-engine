@@ -6,6 +6,11 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Licentie: van MIT naar EUPL-1.2.** De code van Imprint valt vanaf deze
+  release onder de European Union Public Licence v. 1.2 (copyleft, ook bij
+  aanbieden als online dienst); `"license": "EUPL-1.2"` in alle
+  `package.json`'s. Releases tot en met v0.15.0 blijven MIT. Site-inhoud en
+  bestanden van derden vallen er niet onder (README, § Licentie).
 - **Inrichting: component in het register opnemen** (stap 3): een
   niet-herkend onderdeel wordt met één registratie een Component met naam,
   laag en herkenningsregel, met hetzelfde schrijfaccount als de lijnen. Een
