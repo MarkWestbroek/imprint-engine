@@ -41,6 +41,33 @@ test("reading: a Koppeling with its source, target and transformation; a withdra
   );
 });
 
+/** The register's real shape (common-ground, 29-11-2026): the key of a relation only on the hub, not in data[]. */
+function sleutelAlleenOpHub(rows: unknown[]): unknown[] {
+  // Every `*_id` (bar rel_id) moves from the versions to the hub, as the register gives it.
+  const kaal = (hub: Record<string, unknown>) => {
+    const data = hub.data as Record<string, unknown>[];
+    const sleutels = Object.fromEntries(data.flatMap((v) => Object.entries(v).filter(([k]) => k.endsWith("_id") && k !== "rel_id")));
+    return { ...hub, ...sleutels, data: data.map((v) => Object.fromEntries(Object.entries(v).filter(([k]) => !(k in sleutels)))) };
+  };
+  return (rows as Record<string, unknown>[]).map((r) =>
+    Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Array.isArray(v) ? v.map((h) => (h && typeof h === "object" && Array.isArray((h as { data?: unknown }).data) ? kaal(h as Record<string, unknown>) : h)) : v]))
+  );
+}
+
+test("reading the real shape: component_id and koppeling_id only on the hub still give target and e-dienstversie (erase then also ends the relation)", async () => {
+  const echt = (async (input: string | URL | Request) => {
+    const pad = new URL(String(input)).pathname.split("/")[2]!;
+    return new Response(JSON.stringify({ [pad]: sleutelAlleenOpHub(lijst(pad)), has_more: false }));
+  }) as typeof fetch;
+  const kaal = sleutelAlleenOpHub(lijst("koppelingen")) as { koppeling_doelcomponenten?: { data: Record<string, unknown>[] }[] }[];
+  assert.equal(kaal[0]!.koppeling_doelcomponenten![0]!.data[0]!.component_id, undefined, "the test really strips the key from data[]");
+  const s = await vastgelegdeKoppelingen(inrichting(echt));
+  assert.deepEqual({ doel: s[0]!.doel?.component_id, tr: s[0]!.transformatie?.transformatie_id, ev: s[0]!.edienstversies }, { doel: 3, tr: 1, ev: [{ edienstversie_id: 2, rel_id: 90 }] });
+  const wis = planKoppeling({ soort: "wis", koppelingId: 1 }, s, "2026-11-29");
+  assert.ok(wis.ok);
+  assert.deepEqual(wis.registratie.wijzigingen, [{ afvoer: { koppeling: { id: 1 } } }, { afvoer: { edienstversiekoppeling: { edienstversie_id: 2, rel_id: 90 } } }]);
+});
+
 const stand = async (): Promise<VastgelegdeKoppeling[]> => vastgelegdeKoppelingen(inrichting());
 
 test("new line: one registration, the Koppeling with its elements nested and the relation on the e-dienstversie; a double is refused", async () => {

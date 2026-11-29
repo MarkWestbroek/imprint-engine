@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: vastgelegde lijnen weer zichtbaar en goed te wissen** (fix,
+  stap 5): het register zet de sleutel van een relatie (`component_id`,
+  `koppeling_id`) op de relatie zelf, niet in de versie. De site las alleen
+  de versie, zag een opgeslagen lijn daardoor zonder doel en e-dienstversie
+  en toonde hem niet; wissen zou de relatie op de e-dienstversie hebben
+  laten hangen. Gevonden bij de eerste echte schrijfproef.
 - **Plugin-opslag: plugins met eigen tabellen** (design/plugin-opslag.md).
   Een plugin kan naast zijn contenttypen een eigen drizzle-schema met eigen
   migraties meebrengen (`storage` in het plugincontract), voor gegevens die

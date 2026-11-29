@@ -9,9 +9,9 @@ De eerste is de inrichtings-UI op het Omnium-register
 `inrichting.fundament.common-ground-lab.nl`. De manifesten staan in
 [`deploy/k8s/`](../deploy/k8s/) (kustomize, ingebouwd in `kubectl`).
 
-> **Stand (25-11-2026):** de site draait op cluster `common-ground` op
+> **Stand (29-11-2026):** de site draait op cluster `common-ground` op
 > https://inrichting.fundament.common-ground-lab.nl, met image
-> `0.15.0-8dac4b3` (registerschema v7, werkplaats Fase A, proefbewerken en opslaan in de Studio-branch, omgevingswizard alleen-lezen op de live scan van de plugin via Secret `inrichting-scan`, de opgenomen scan uit ConfigMap `scan-opname` als terugval, lijnen tussen model en doelen, stap 1 Installatie op `/inrichtingstool`, stap 6 Transformaties, vastgelegde koppelingen, niet-herkende onderdelen opnemen in stap 3 (alleen in de browser); lijnen leggen pas met Secret `omnium-koppelaar`). Migratie en beginteksten staan in de database (teruggezet uit de dump van 12-11; de bucket is opnieuw aangemaakt, de oude was leeg). De pod leest
+> `0.15.0-26cb047` (registerschema v7, werkplaats Fase A, proefbewerken en opslaan in de Studio-branch, omgevingswizard op de live scan van de plugin via Secret `inrichting-scan`, de opgenomen scan uit ConfigMap `scan-opname` als terugval, lijnen tussen model en doelen, stap 1 Installatie op `/inrichtingstool`, stap 6 Transformaties, vastgelegde koppelingen, niet-herkende onderdelen als Component in het register opnemen in stap 3; lijnen en componenten schrijven met Secret `omnium-koppelaar`, account met rol bouwer onder het schrijffilter van api 0.33.0). Migratie en beginteksten staan in de database (teruggezet uit de dump van 12-11; de bucket is opnieuw aangemaakt, de oude was leeg). De pod leest
 > het register met `omnium-lezer`. De backup neemt de database mee, en ook de
 > bucket zodra FUNDAMENT `ensure-backup-secret.ps1` heeft gedraaid.
 
