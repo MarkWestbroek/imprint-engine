@@ -11,21 +11,27 @@ export function browserZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 }
 
-export function formatDay(day: string): string {
+export function formatDay(day: string, withYear = true): string {
   // Noon UTC: the same calendar date in every zone.
-  return new Intl.DateTimeFormat(LOCALE, { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
+  return new Intl.DateTimeFormat(LOCALE, { weekday: "short", day: "numeric", month: "short", year: withYear ? "numeric" : undefined, timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
 }
 
-/** "di 8 dec 2026" and "14:00–15:00" (or "14:00"), in `zone`. */
-export function formatMoment(m: MomentLike, zone: string): { date: string; time: string } {
-  if (m.day) return { date: formatDay(m.day), time: "hele dag" };
+/** "di 8 dec 2026" (or without the year) and "14:00–15:00" (or "14:00"), in `zone`. */
+export function formatMoment(m: MomentLike, zone: string, withYear = true): { date: string; time: string } {
+  if (m.day) return { date: formatDay(m.day, withYear), time: "hele dag" };
   const start = new Date(m.startsAt!);
-  const date = new Intl.DateTimeFormat(LOCALE, { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: zone }).format(start);
+  const date = new Intl.DateTimeFormat(LOCALE, { weekday: "short", day: "numeric", month: "short", year: withYear ? "numeric" : undefined, timeZone: zone }).format(start);
   const hm = (d: Date) => new Intl.DateTimeFormat(LOCALE, { hour: "2-digit", minute: "2-digit", timeZone: zone }).format(d);
   if (!m.endsAt) return { date, time: hm(start) };
   const end = new Date(m.endsAt);
   const sameDay = new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(start) === new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(end);
   return { date, time: sameDay ? `${hm(start)}–${hm(end)}` : `${hm(start)} – ${new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", timeZone: zone }).format(end)} ${hm(end)}` };
+}
+
+/** Whether the moments lie in more than one calendar year (then a column head needs the year). */
+export function spansYears(moments: MomentLike[], zone: string): boolean {
+  const year = (m: MomentLike) => (m.day ? m.day.slice(0, 4) : new Intl.DateTimeFormat("en-CA", { year: "numeric", timeZone: zone }).format(new Date(m.startsAt!)));
+  return new Set(moments.map(year)).size > 1;
 }
 
 export function formatMomentLine(m: MomentLike, zone: string): string {

@@ -16,8 +16,8 @@
                   "eyebrow": "Zonder advertenties, zonder trackers",
                   "title": "Door de agenda's het moment weer zien.",
                   "lead": "Stel een paar momenten voor, stuur de link rond en zie wie wanneer kan. Deelnemers hebben geen account nodig. Na 30 dagen is alles weg.",
-                  "primaryLabel": "Maak een prikking",
-                  "primaryUrl": "/prik",
+                  "primaryLabel": "Maak een agendaas",
+                  "primaryUrl": "/a",
                   "secondaryLabel": "Zo werkt het",
                   "secondaryUrl": "#zo-werkt-het"
                 }
@@ -47,7 +47,7 @@
                     },
                     {
                       "title": "Kies het moment",
-                      "text": "Je ziet meteen de beste momenten. Eén klik, en de prikking is rond."
+                      "text": "Je ziet meteen de beste momenten. Eén klik, en de agendaas is rond."
                     }
                   ]
                 }
@@ -75,7 +75,7 @@
                     {
                       "icon": "timer",
                       "title": "Na 30 dagen echt weg",
-                      "text": "Dertig dagen na het laatste moment wissen we de prikking met alle antwoorden. Geen archief, geen historie."
+                      "text": "Dertig dagen na het laatste moment wissen we de agendaas met alle antwoorden. Geen archief, geen historie."
                     },
                     {
                       "icon": "eye-off",
@@ -84,7 +84,7 @@
                     }
                   ],
                   "linkLabel": "Zo ziet een deelnemerslink eruit",
-                  "linkBase": "agendaas.nl/prik/meedoen",
+                  "linkBase": "agendaas.nl/a/meedoen",
                   "linkCode": "yrgl1xHp43JX6j1Nkzr_rg",
                   "linkHint": "Het gemarkeerde deel blijft in de browser van de ontvanger.",
                   "soonTitle": "Agenda's delen, over organisaties heen",

@@ -15,6 +15,58 @@ export const primaryButton =
 export const secondaryButton =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 border-muted bg-transparent px-[1.15rem] py-3 font-bold leading-tight text-foreground hover:border-foreground hover:bg-surface disabled:opacity-60";
 
+/** Line icons of the design (decorative: the text next to them says it). */
+const iconProps = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, className: "size-[1.1rem] flex-none" } as const;
+export const ICON = {
+  pin: (
+    <svg {...iconProps}>
+      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </svg>
+  ),
+  clock: (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </svg>
+  ),
+  person: (
+    <svg {...iconProps}>
+      <circle cx="12" cy="8" r="3.8" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+    </svg>
+  ),
+  info: (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5" />
+      <circle cx="12" cy="8" r=".6" fill="currentColor" />
+    </svg>
+  ),
+  lock: (
+    <svg {...iconProps}>
+      <path d="M7 11V8a5 5 0 0 1 9.6-2" />
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+    </svg>
+  ),
+  copy: (
+    <svg {...iconProps}>
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+      <path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" />
+    </svg>
+  ),
+};
+
+/** A quiet note on the surface with an icon (design: `.notice`). */
+export function Notice({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-3 rounded-md bg-surface px-4 py-3.5 text-[.95rem] text-foreground [&>svg]:mt-[.15rem] [&>svg]:size-5 [&>svg]:text-accent">
+      {icon}
+      <div>{children}</div>
+    </div>
+  );
+}
+
 export function Field({ id, label, hint, required, optional, children }: { id: string; label: string; hint?: string; required?: boolean; optional?: boolean; children: React.ReactNode }) {
   return (
     <div className="grid gap-1.5">
@@ -54,6 +106,7 @@ export function CopyLink({ label, url }: { label: string; url: string }) {
             setTimeout(() => setCopied(false), 2000);
           }}
         >
+          {ICON.copy}
           {copied ? "Gekopieerd" : "Kopieer"}
         </button>
       </div>

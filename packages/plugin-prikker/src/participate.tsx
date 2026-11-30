@@ -6,8 +6,8 @@ import type { ActionResult } from "./actions";
 import { participatePath, privacyPath, readHash } from "./href";
 import type { PollView } from "./service";
 import type { Answer } from "./store";
-import { browserZone, formatDateTime, formatMoment, zoneLabel } from "./time";
-import { ANSWER_LABEL, AnswerMark, BestLabel, CopyLink, ErrorText, Field, inputClass, primaryButton, secondaryButton, SPOT_BAND } from "./ui";
+import { browserZone, formatDateTime, formatMoment, spansYears, zoneLabel } from "./time";
+import { ANSWER_LABEL, AnswerMark, BestLabel, CopyLink, ErrorText, Field, ICON, inputClass, Notice, primaryButton, secondaryButton, SPOT_BAND } from "./ui";
 import { RESULT_RETENTION_TEXT } from "./texts";
 import { W } from "./words";
 
@@ -20,7 +20,7 @@ const remember = (token: string, edit: string | null) => {
 
 /** One answer as a segment of a button group: the word always visible; chosen = filled (ja), dashed (misschien) or struck through (nee). */
 const SEGMENT_BASE =
-  "flex min-h-11 cursor-pointer items-center gap-1.5 px-4 font-semibold peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-4 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-40";
+  "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 px-2 font-semibold sm:px-4 peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-4 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-40";
 const SEGMENT: Record<Answer, string> = {
   yes: `${SEGMENT_BASE} peer-checked:bg-accent-strong peer-checked:text-background`,
   maybe: `${SEGMENT_BASE} peer-checked:bg-surface peer-checked:outline-2 peer-checked:outline-dashed peer-checked:-outline-offset-4 peer-checked:outline-accent`,
@@ -44,9 +44,11 @@ export function AnswersTable({ poll, zone, highlight, bestId }: { poll: Pick<Pol
   if (poll.participants.length === 0) return null;
   const marked = poll.chosenOptionId ?? bestId;
   const band = (id: number) => (id === marked ? SPOT_BAND : "");
+  // The year only when the moments span years; the page head already dates them.
+  const withYear = spansYears(poll.options, zone);
   return (
     <div className="overflow-x-auto rounded-md border border-line" role="region" aria-label="Alle antwoorden" tabIndex={0}>
-      <table className="w-full border-collapse text-sm">
+      <table className="w-full border-collapse whitespace-nowrap text-sm">
         <caption className="p-3 text-left text-base font-bold">Alle antwoorden</caption>
         <thead>
           <tr>
@@ -54,7 +56,7 @@ export function AnswersTable({ poll, zone, highlight, bestId }: { poll: Pick<Pol
               Naam
             </th>
             {poll.options.map((o) => {
-              const { date, time } = formatMoment(o, zone);
+              const { date, time } = formatMoment(o, zone, withYear);
               return (
                 <th key={o.id} scope="col" className={`bg-surface p-2 text-center align-bottom font-normal ${o.id === marked ? "border-t-4 border-[var(--color-accent-2,var(--color-accent))]" : ""}`}>
                   {o.id === marked && <span className="mb-1 block">{poll.chosenOptionId === o.id ? <span className="text-xs font-bold">Gekozen</span> : <BestLabel />}</span>}
@@ -107,29 +109,42 @@ export function PollHeader({ poll, zone }: { poll: PollView | Omit<PollView, "mi
       </p>
       <h1 className="text-3xl font-semibold tracking-tight">{poll.title}</h1>
       {poll.description && <p className="whitespace-pre-line">{poll.description}</p>}
-      <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 text-[15px]">
+      <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-1.5 p-0 text-muted">
         {(poll.location || poll.online) && (
-          <>
-            <dt className="font-semibold">Waar</dt>
-            <dd>
-              {poll.location}
-              {poll.online && <span className="block text-muted">Ook online bij te wonen</span>}
-            </dd>
-          </>
+          <li className="inline-flex items-center gap-1.5">
+            {ICON.pin}
+            <span>
+              <span className="sr-only">Waar: </span>
+              {poll.location && <b className="font-semibold text-foreground">{poll.location}</b>}
+              {poll.location && poll.online ? " en online" : poll.online ? <b className="font-semibold text-foreground">Online</b> : ""}
+            </span>
+          </li>
         )}
         {poll.durationMinutes && (
-          <>
-            <dt className="font-semibold">Duur</dt>
-            <dd>{poll.durationMinutes < 60 ? `${poll.durationMinutes} minuten` : `${(poll.durationMinutes / 60).toString().replace(".", ",")} uur`}</dd>
-          </>
+          <li className="inline-flex items-center gap-1.5">
+            {ICON.clock}
+            <span>
+              <span className="sr-only">Duur: </span>
+              <b className="font-semibold text-foreground">
+                {poll.durationMinutes < 60 ? `${poll.durationMinutes} minuten` : `${(poll.durationMinutes / 60).toString().replace(".", ",")} uur`}
+              </b>
+            </span>
+          </li>
         )}
+        <li className="inline-flex items-center gap-1.5">
+          {ICON.person}
+          <span>
+            <b className="font-semibold text-foreground">{poll.participantCount}</b> {poll.participantCount === 1 ? "deelnemer" : "deelnemers"}
+          </span>
+        </li>
         {poll.closesAt && (
-          <>
-            <dt className="font-semibold">Antwoorden tot</dt>
-            <dd>{formatDateTime(poll.closesAt, zone)}</dd>
-          </>
+          <li className="inline-flex items-center gap-1.5">
+            <span>
+              Antwoorden tot <b className="font-semibold text-foreground">{formatDateTime(poll.closesAt, zone)}</b>
+            </span>
+          </li>
         )}
-      </dl>
+      </ul>
       {poll.options.some((o) => !o.day) && zone !== poll.timeZone && (
         <p className="text-sm text-muted">
           Tijden staan in jouw tijdzone, {zoneLabel(zone)}. De organisator zit in {zoneLabel(poll.timeZone)}.
@@ -253,16 +268,16 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
               const current = answers[String(o.id)];
               const fullForMe = o.full && current !== "yes" && poll.mine?.answers[String(o.id)] !== "yes";
               return (
-                <fieldset key={o.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-md border border-line p-3">
+                <fieldset key={o.id} className="grid items-center gap-x-6 gap-y-2 rounded-md border border-line p-3 sm:grid-cols-[1fr_auto]">
                   <legend className="sr-only">
                     {date}, {time}
                   </legend>
-                  <span aria-hidden="true" className="min-w-48">
+                  <span aria-hidden="true">
                     <span className="font-semibold">{date}</span> <span className="text-muted">{time}</span>
                     {o.counts && <span className="block text-xs text-muted">{o.counts.yes} ja{o.counts.maybe ? ` · ${o.counts.maybe} misschien` : ""}</span>}
                     {fullForMe && <span className="block text-xs font-semibold">vol</span>}
                   </span>
-                  <span className="flex overflow-hidden rounded-md border border-muted">
+                  <span className={`grid overflow-hidden rounded-md border border-muted sm:inline-flex ${choices.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
                     {choices.map((c, i) => (
                       <label key={c} className={`relative ${i > 0 ? "border-l border-muted" : ""}`}>
                         <input
@@ -298,12 +313,12 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
           <Field id={`${ids}-note`} label="Opmerking" hint="Optioneel.">
             <input id={`${ids}-note`} className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
           </Field>
-          <p className="text-sm text-muted">
+          <Notice icon={ICON.info}>
             Je naam, opmerking en antwoorden ziet {others}. Je e-mailadres ziet niemand; het dient alleen voor de uitnodiging. {RESULT_RETENTION_TEXT}{" "}
             <a href={privacyPath(prefix)} className="underline">
               Meer over privacy
             </a>
-          </p>
+          </Notice>
           <ErrorText error={error} />
           <div className="flex flex-wrap gap-3">
             <button type="submit" className={primaryButton} disabled={busy || !call}>

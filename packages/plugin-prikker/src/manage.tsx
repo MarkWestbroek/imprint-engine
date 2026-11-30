@@ -7,7 +7,7 @@ import { createPath, participatePath, readHash } from "./href";
 import { AnswersTable, PollHeader } from "./participate";
 import type { ManageView } from "./service";
 import { browserZone, formatDateTime, formatMoment } from "./time";
-import { BestLabel, CopyLink, ErrorText, primaryButton, secondaryButton, SPOT_BG } from "./ui";
+import { BestLabel, CopyLink, ErrorText, ICON, Notice, primaryButton, secondaryButton, SPOT_BG } from "./ui";
 import { W } from "./words";
 
 /** The organiser's page (plan §4.1, steps 4–6): the link to share, the overview with the best moments first, pick, close, remove. */
@@ -80,6 +80,9 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
         </p>
       )}
       <PollHeader poll={poll} zone={zone} />
+      <Notice icon={ICON.lock}>
+        Dit is je <b>beheerpagina</b>. Bewaar de link uit je mail; wie hem heeft, kan {W.the} beheren.
+      </Notice>
       <CopyLink label="Link voor de deelnemers" url={origin + participatePath(prefix, poll.publicToken)} />
 
       <section className="space-y-3">

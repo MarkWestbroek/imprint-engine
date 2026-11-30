@@ -561,7 +561,7 @@ De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
    ./deploy.sh seed agendaas --only=site,page,menu --lang=nl
    ./deploy.sh user agendaas add <naam> admin
    SITES=agendaas ./deploy.sh
-   curl -sI http://127.0.0.1:3950/prik | head -1   # 200
+   curl -sI http://127.0.0.1:3950/a | head -1   # 200
    ```
 
 2. **DNS** (bij de registrar van agendaas.nl): A-records `agendaas.nl` en

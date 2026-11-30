@@ -3,6 +3,7 @@ import type { Menu } from "@imprint/content-core";
 import { W } from "@imprint/plugin-prikker";
 import { ICONS } from "@/components/icons";
 import { NavLinks } from "@/components/nav-links";
+import { MAKE, PRIVACY } from "@/lib/paths";
 
 /**
  * The chrome of agendaas.nl (design: AGENDAAS-DESIGN, marketing/agendaas):
@@ -48,7 +49,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
           <nav aria-label="Hoofdmenu" className="ag-nav">
             <NavLinks nav={nav} />
           </nav>
-          <Link href="/prik" className="ag-btn ag-cta">
+          <Link href={MAKE} className="ag-btn ag-cta">
             {W.make}
           </Link>
         </div>
@@ -67,7 +68,7 @@ export function SiteFooter() {
           <li>{ICONS.timer} Na 30 dagen echt weg</li>
         </ul>
         <p className="ag-footer-links">
-          <Link href="/prik/privacy">Privacy</Link> · <a href="https://github.com/MarkWestbroek/imprint-engine">Broncode (EUPL)</a>
+          <Link href={PRIVACY}>Privacy</Link> · <a href="https://github.com/MarkWestbroek/imprint-engine">Broncode (EUPL)</a>
         </p>
       </div>
     </footer>
