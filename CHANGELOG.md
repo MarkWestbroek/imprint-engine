@@ -9,7 +9,8 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 - **Inrichting: component weer uit het register halen** (stap 3): onder de
   kaarten staan de componenten waar nog niets naar verwijst en die alleen
   naam, laag en herkenning hebben, met *Uit het register halen…* (eerst een
-  vraag, dan één registratie, vers gecontroleerd).
+  vraag, dan één registratie, vers gecontroleerd). De bevestiging blijft
+  staan, ook na het afvoeren van de laatste kandidaat.
 - **Inrichting: doel verleggen op de dag van aanmaken** is herstel: het oude
   doel wordt afgevoerd en er komt een nieuw, zodat er geen voorkomen meer
   ontstaat met een einde vóór het begin.

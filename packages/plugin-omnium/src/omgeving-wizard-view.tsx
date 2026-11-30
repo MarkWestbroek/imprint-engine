@@ -204,7 +204,7 @@ async function StapComponenten({ i, ns, opslaan, afvoeren }: { i: Inrichting; ns
           </ul>
         </div>
       ))}
-      {afvoeren && kandidaten.length > 0 && <AfvoerLijst kandidaten={kandidaten} afvoeren={afvoeren} />}
+      {afvoeren && <AfvoerLijst kandidaten={kandidaten} afvoeren={afvoeren} />}
       {aantal > 0 && (
         <p className="text-xs text-muted">
           De vinkjes "doel voor uitrol" bewaart deze browser, net als de keuzes bij niet-herkende onderdelen
