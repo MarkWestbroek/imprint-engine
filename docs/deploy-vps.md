@@ -530,14 +530,17 @@ later bijwerken: dezelfde `put:content`-regel; ongewijzigde items en items die
 in de admin zijn bewerkt, slaat hij over (tenzij `--force`). Daarna
 `SITES=paratmos ./deploy.sh` voor de SSG-pagina's.
 
-**agendaas.nl** (`agendaas`, poort 3950; **nog niet live**): de prikker
-(`plugin-prikker`, plan in [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)).
+**agendaas.nl** (`agendaas`, poort 3950; **live sinds 30 november 2026**, nog
+met `noindex`, zo uitgerold): de prikker (`plugin-prikker`, plan in
+[design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)). De
+adressen van de prikker staan onder `/a` (`/a/meedoen`, `/a/beheer`,
+`/a/privacy`; `sites/agendaas/src/lib/paths.ts`).
 De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
 `db:migrate:pg` ook `db:migrate:plugins -- --site=agendaas`
 ([design/plugin-opslag.md](design/plugin-opslag.md)).
 
-0. **Eerst ruimte maken** (gemeten 29-11: 5,8 GB vrij, geen swap). Vraagt
-   akkoord van Mark:
+0. **Eerst ruimte maken** (gemeten 29-11: 5,8 GB vrij, geen swap; gedaan
+   op 29-11, sindsdien 2 GB swap). Vraagt akkoord van Mark:
 
    ```bash
    docker builder prune -f      # ~7,6 GB bouwcache
@@ -564,22 +567,46 @@ De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
    curl -sI http://127.0.0.1:3950/a | head -1   # 200
    ```
 
-2. **DNS** (bij de registrar van agendaas.nl): A-records `agendaas.nl` en
+   Valkuil: `docker compose run` (dus ook `migrate`, `seed` en `user`) leest
+   stdin leeg. In een script via `ssh … bash -s` draait daarna niets meer;
+   zet zo'n script met `scp` op de VPS en start het met `bash script.sh`.
+   Na de build stond de swap op 1,8 van de 2 GB: een zwaardere build past er
+   niet meer naast.
+
+2. **DNS** (bij mijn.host, waar agendaas.nl staat): A-records `agendaas.nl` en
    `www.agendaas.nl` naar het VPS-adres (hetzelfde als `imprint-engine.nl`),
-   **geen AAAA**. Daarna de blokken `agendaas.nl`, `www.agendaas.nl` (en,
+   **geen AAAA**; de wildcard-records van mijn.host zijn weg. De MX-records
+   van mijn.host blijven (ontvangen loopt daar). Daarna de blokken `agendaas.nl`, `www.agendaas.nl` (en,
    als dat A-record er ook komt, `afspraak.imprint-engine.nl`) uit
    [Caddyfile.snippet](../deploy/vps/Caddyfile.snippet) erbij en
    `sudo systemctl reload caddy` (zie de valkuil over `caddy validate`).
+   Op 30-11 alleen `agendaas.nl` en `www`; `afspraak.imprint-engine.nl` heeft
+   nog geen A-record.
 3. **Mail** (beheerlink, wijziglink). Zonder `AGENDAAS_SMTP_*` kan in
-   productie alleen een ingelogd account met bevestigd adres een prikking
+   productie alleen een ingelogd account met bevestigd adres een agendaas
    maken, en registreren lukt dan ook niet: zonder mail is de site voor
-   bezoekers dus nog niet bruikbaar. Nodig: een relay voor het afzenddomein
-   `agendaas.nl` (zie [design/mail.md](design/mail.md); voor de overheid bij
-   voorkeur een EU-dienst) met SPF, DKIM en DMARC in de DNS. Waarden in
-   `.env`, daarna `docker compose up -d agendaas`.
-4. Bij livegang: `noindex` eraf (`sites/agendaas/src/app/layout.tsx`).
+   bezoekers dus niet bruikbaar. De relay is **Scaleway Transactional Email**
+   (EU, Parijs; zie [design/mail.md](design/mail.md)): organisatie "Paratmos",
+   project "Imprint", domein `agendaas.nl` geverifieerd.
+   - DNS bij mijn.host: SPF
+     `v=spf1 a mx include:spf.mijn.host include:_spf.tem.scaleway.com ~all`,
+     de DKIM-TXT op `<project-id>._domainkey` (waarde uit de Scaleway-console),
+     DMARC `p=reject` stond er al.
+   - `.env`: `AGENDAAS_SMTP_HOST=smtp.tem.scaleway.com`, `AGENDAAS_SMTP_PORT=465`,
+     `AGENDAAS_SMTP_USER=<project-id>`, `AGENDAAS_MAIL_FROM="Agendaas <noreply@agendaas.nl>"`
+     en `AGENDAAS_SMTP_PASS` = de secret key van een eigen IAM-application
+     (`agendaas-smtp`, alleen `TransactionalEmailEmailFullAccess` op het
+     project). Daarna `docker compose up -d agendaas`.
+   - Getest op 30-11: DKIM, SPF en DMARC pass.
+   - Let op: het VPS-adres valt in een Spamhaus-SBL-vermelding van de hele
+     range van mijn.host (SBL701186, 30-11, spam van andere klanten). De
+     mail zelf gaat via Scaleway, maar links naar agendaas.nl scoren daardoor
+     iets slechter (`URIBL_SBL_A`). Delisting via mijn.host aangevraagd;
+     anders een ander IP-adres.
+4. Bij livegang: `noindex` eraf (`sites/agendaas/src/app/layout.tsx`), na
+   de tekstcontrole van Mark.
 
-Opruimen van verlopen prikkingen gebeurt nu bij elke nieuwe prikking; een
+Opruimen van verlopen agendazen gebeurt nu bij elke nieuwe agendaas; een
 dagelijkse taak (`PrikkerService.purge()`) volgt in fase 2.
 
 **De taaltraining** (`taal`, poort 3700, `taal.imprint-engine.nl`; live sinds

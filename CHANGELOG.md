@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Agendaas live** (docs): agendaas.nl draait op de VPS (nog `noindex`), met
+  mail via Scaleway Transactional Email; de runbook in `docs/deploy-vps.md`
+  beschrijft de uitrol zoals hij ging, met de valkuilen en de
+  Spamhaus-vermelding van de VPS-range.
 - **Inrichting: juiste menu-item onderstreept en uitleg bijgewerkt** (fix):
   in de wizard is "Omgeving inrichten" actief in plaats van "Inrichting" (het
   meest specifieke pad wint), en de uitleg noemt nu ook componenten opnemen en
