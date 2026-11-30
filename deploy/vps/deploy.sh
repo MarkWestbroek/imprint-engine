@@ -162,5 +162,11 @@ for site in $SITES; do
   dc up -d --wait "$site"
 done
 
-docker image prune -f >/dev/null
+# Opruimen, zodat de schijf niet volloopt (30-11-2026: 90% vol, ~7 GB bouwcache):
+# losgeraakte images weg, en de bouwcache terug tot BUILD_CACHE_MAX (standaard
+# 3 GB). Het recentste deel blijft, zodat de volgende build snel is. Mislukt
+# opruimen, dan is de deploy toch geslaagd.
+docker image prune -f >/dev/null || true
+docker builder prune -f --max-used-space "${BUILD_CACHE_MAX:-3gb}" >/dev/null || true
 dc ps
+echo "── schijf: $(df -h / | awk 'NR==2 {print $3 " van " $2 " in gebruik (" $5 "), " $4 " vrij"}')"

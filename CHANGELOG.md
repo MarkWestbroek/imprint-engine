@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Deploy ruimt zelf op** (VPS): `deploy.sh` brengt na elke deploy de
+  Docker-bouwcache terug tot `BUILD_CACHE_MAX` (standaard 3 GB) en meldt de
+  vrije schijfruimte, zodat de schijf niet meer ongemerkt volloopt.
 - **Agendaas: eerlijker "Beste"** (fix): momenten worden gerangschikt op
   meeste ja, dan meeste misschien, dan minste nee (een zeker ja weegt zwaarder
   dan twee keer misschien). Gelijke momenten krijgen allemaal het label
