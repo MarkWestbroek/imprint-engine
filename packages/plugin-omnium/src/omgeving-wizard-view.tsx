@@ -62,7 +62,7 @@ export async function OmgevingWizardView({
       </nav>
       <p role="note" className="rounded-xl border border-line bg-surface p-3 text-sm text-muted">
         {opslaan
-          ? "De wizard schrijft alleen koppelingen naar het register (stap 5); de rest is bekijken. Het cluster raakt hij niet aan."
+          ? "De wizard schrijft naar het register: componenten opnemen of weer afvoeren (stap 3) en koppelingen (stap 5); de rest is bekijken. Het cluster raakt hij niet aan."
           : "Alleen bekijken: de wizard schrijft niets naar het register of het cluster."}{" "}
         Installeren zelf gebeurt buiten deze site, via de plugin; stap 1 laat zien wat zij vond en koos.
       </p>

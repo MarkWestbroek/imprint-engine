@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: juiste menu-item onderstreept en uitleg bijgewerkt** (fix):
+  in de wizard is "Omgeving inrichten" actief in plaats van "Inrichting" (het
+  meest specifieke pad wint), en de uitleg noemt nu ook componenten opnemen en
+  afvoeren in stap 3.
 - **Agendaas: het woord "prikking" heet nu "agendaas"** (meervoud "agendazen"),
   in de prikker (`words.ts`) en de teksten van agendaas.nl.
 - **Agendaas: adressen onder `/a`** in plaats van `/prik` (`/a`, `/a/meedoen`, `/a/beheer`,
