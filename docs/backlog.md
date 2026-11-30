@@ -720,7 +720,8 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md),
       `@imprint/plugin-prikker`, eigen tabellen via
       [plugin-opslag](design/plugin-opslag.md). Naam en domein: Agendaas,
-      `agendaas.nl` (nog registreren); tijdelijk `afspraak.imprint-engine.nl`.
+      `agendaas.nl` (live sinds 30-11, nog `noindex`); het woord voor een
+      peiling is "agendaas", adressen onder `/a`.
       - [x] Plugin-opslag in de engine (`storage`, `db:migrate:plugins`,
             `imprint.pluginDatabase`) (30-11).
       - [x] Fase 1, kern (30-11): aanmaken met mailbevestiging of account,
@@ -741,9 +742,13 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             beeld in de hero, antwoordtekens en segmentknoppen, volgorde op
             /meedoen en ranglijst met balkjes (keuzes voor Mark in
             `marketing/agendaas/README.md`), thema-schakelaar.
-      - [ ] Fase 3, rest: `sites/agendaas` in compose en de deploy, DNS en
-            Caddy voor `afspraak.imprint-engine.nl`, mail met SPF/DKIM/DMARC.
-            Eerst VPS opruimen (bouwcache, images) en 2 GB swap (vraagt akkoord).
+      - [x] Fase 3, uitrol (30-11): VPS opgeruimd en 2 GB swap,
+            `sites/agendaas` op de VPS (database, plugin-tabellen, seed,
+            admin), DNS en Caddy voor `agendaas.nl` en `www`, mail via
+            Scaleway Transactional Email (SPF/DKIM/DMARC pass).
+      - [ ] Fase 3, rest: `noindex` eraf na de tekstcontrole; Spamhaus-SBL
+            van de VPS-range (SBL701186) laten opheffen door mijn.host of
+            een ander IP-adres; eventueel `afspraak.imprint-engine.nl`.
       - [ ] Fase 4: agenda delen, eerst **per prikking** ("vul in vanuit
             mijn agenda", besluit 29-11), daarna per groep.
       - [ ] Plugin-opslag: een opdracht om de tabellen van een uitgezette
