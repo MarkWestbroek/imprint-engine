@@ -1294,6 +1294,10 @@ niet van elkaar afwijken.
   proeven zonder database, Postgres in bedrijf). Er worden geen geheimen
   bewaard, alleen hun SHA-256: de beheerlink, de deelnemerslink (afgeleid van
   de beheerlink) en per deelnemer een wijziglink. Die staan achter de `#`.
+  De rangschikking van de momenten is puur en gedeeld door service en
+  browser (`rank.ts`): meeste ja, dan meeste misschien, dan minste nee;
+  `best` bevat alle momenten die gelijk zijn aan de beste (geen schijnwinnaar
+  op invoervolgorde).
   De vier pagina's onder `/prik` zijn daardoor statisch en gelijk voor
   iedereen. De eilanden lezen de code in de browser en geven hem als argument
   aan de dispatcher, zodat hij niet in logbestanden of de paginacache komt.

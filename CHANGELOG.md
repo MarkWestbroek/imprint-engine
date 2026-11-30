@@ -6,6 +6,11 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Agendaas: eerlijker "Beste"** (fix): momenten worden gerangschikt op
+  meeste ja, dan meeste misschien, dan minste nee (een zeker ja weegt zwaarder
+  dan twee keer misschien). Gelijke momenten krijgen allemaal het label
+  *Beste* en hetzelfde plaatsnummer, met "de keuze is aan jou"; eerder won bij
+  gelijke stand stilletjes het eerst ingevoerde moment.
 - **Agendaas live** (docs): agendaas.nl draait op de VPS (nog `noindex`), met
   mail via Scaleway Transactional Email; de runbook in `docs/deploy-vps.md`
   beschrijft de uitrol zoals hij ging, met de valkuilen en de

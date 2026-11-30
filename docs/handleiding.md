@@ -1217,8 +1217,12 @@ optioneel, tenzij je erom vroeg. De browser onthoudt het antwoord, zodat
 de deelnemer het later kan aanpassen of intrekken. Wie een adres gaf, krijgt
 ook een eigen wijziglink per mail.
 
-**Kiezen.** De beheerpagina toont de beste momenten bovenaan (ja telt
-dubbel, misschien enkel) en het hele overzicht als tabel. *Dit moment
+**Kiezen.** De beheerpagina toont de beste momenten bovenaan en het hele
+overzicht als tabel. Het beste moment is het moment met de meeste "ja"; bij
+gelijke stand telt het aantal "misschien", daarna het minste aantal "nee".
+Eén zeker ja weegt dus zwaarder dan twee keer misschien. Zijn er meer
+momenten even goed, dan krijgen ze allemaal het label *Beste* en hetzelfde
+plaatsnummer, met de melding dat de keuze aan jou is. *Dit moment
 kiezen* sluit de prikking voor nieuwe antwoorden; je kunt de keuze
 ongedaan maken en de prikking weer openzetten. *Definitief verwijderen*
 haalt alles meteen weg.

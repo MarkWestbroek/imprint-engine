@@ -193,6 +193,7 @@ describe("managing", () => {
     const m = await svc.manage(r.adminToken);
     assert.ok(m.ok);
     assert.deepEqual(m.poll.ranking.map(String), [b, c, a]);
+    assert.deepEqual(m.poll.best.map(String), [b]);
     assert.equal(m.poll.withEmail, 1);
     assert.equal(m.poll.publicToken, r.publicToken);
 

@@ -5,6 +5,7 @@ import type { PluginCall } from "@imprint/runtime-admin";
 import type { ActionResult } from "./actions";
 import { createPath, participatePath, readHash } from "./href";
 import { AnswersTable, PollHeader } from "./participate";
+import { compareTally } from "./rank";
 import type { ManageView } from "./service";
 import { browserZone, formatDateTime, formatMoment } from "./time";
 import { BestLabel, CopyLink, ErrorText, ICON, Notice, primaryButton, secondaryButton, SPOT_BG } from "./ui";
@@ -70,6 +71,8 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
 
   const byId = new Map(poll.options.map((o) => [o.id, o]));
   const best = poll.ranking.map((id) => byId.get(id)!);
+  // Equal moments share a place (1, 1, 3): the number never suggests a winner that isn't one.
+  const place = (i: number) => best.findIndex((o) => compareTally(o.counts!, best[i]!.counts!) === 0) + 1;
   const origin = window.location.origin;
 
   return (
@@ -94,7 +97,7 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
             {best.map((o, i) => {
               const { date, time } = formatMoment(o, zone);
               const chosen = poll.chosenOptionId === o.id;
-              const top = i === 0;
+              const top = poll.best.includes(o.id);
               const c = o.counts!;
               const open = poll.participantCount - c.yes - c.maybe - c.no;
               const parts = [`${c.yes} ja`, c.maybe ? `${c.maybe} misschien` : "", `${c.no} nee`, open > 0 ? `${open} open` : ""].filter(Boolean).join(" · ");
@@ -104,7 +107,7 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
                   className={`grid grid-cols-[2.25rem_1fr] items-center gap-x-4 gap-y-2 rounded-md bg-background p-4 sm:grid-cols-[2.25rem_1fr_auto] ${chosen || top ? "border-2 border-accent-strong" : "border border-line"}`}
                 >
                   <span className={`grid size-8 place-items-center rounded-full font-extrabold ${top ? `${SPOT_BG} text-[var(--color-on-spot,var(--color-foreground))]` : "bg-surface"}`} aria-hidden="true">
-                    {i + 1}
+                    {place(i)}
                   </span>
                   <span>
                     <span className="font-bold">{date}</span> <span className="text-muted">{time}</span> {top && <BestLabel />}
@@ -130,12 +133,17 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
             })}
           </ol>
         )}
+        {poll.best.length > 1 && !poll.chosenOptionId && (
+          <p className="text-sm">
+            {poll.best.length} momenten scoren even goed; de keuze is aan jou.
+          </p>
+        )}
         <p className="text-sm text-muted">
           {poll.participantCount} {poll.participantCount === 1 ? "deelnemer" : "deelnemers"}, van wie {poll.withEmail} met e-mailadres. Kiezen sluit {W.the} voor nieuwe antwoorden.
         </p>
       </section>
 
-      <AnswersTable poll={poll} zone={zone} bestId={poll.participantCount ? poll.ranking[0] : undefined} />
+      <AnswersTable poll={poll} zone={zone} bestIds={poll.best} />
 
       <section className="space-y-3 border-t border-line pt-6">
         <h2 className="text-xl font-semibold">Beheer</h2>
