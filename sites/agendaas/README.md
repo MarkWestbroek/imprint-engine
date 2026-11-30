@@ -5,8 +5,8 @@ prikker (`@imprint/plugin-prikker`, plan in
 `docs/design/prikker-en-agenda-delen.md`, fase 3). Staat op `noindex` tot de
 livegang (`src/app/layout.tsx`).
 
-- **De prikker** staat onder `/prik` (maken), `/prik/meedoen`, `/prik/beheer`
-  en `/prik/privacy`. Statische pagina's; de codes staan achter de `#` van de
+- **De prikker** staat onder `/a` (maken), `/a/meedoen`, `/a/beheer`
+  en `/a/privacy` (`src/lib/paths.ts`). Statische pagina's; de codes staan achter de `#` van de
   links en gaan via de plugin-dispatcher (`pluginAction`) naar de server.
 - **Pagina's en menu** (home, "Hoe werkt het") komen uit de contentstore
   (`content/pages`, `content/menus/main.json`).

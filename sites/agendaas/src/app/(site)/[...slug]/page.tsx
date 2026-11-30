@@ -4,18 +4,19 @@ import { pluginPublicRoute, readOpts } from "@imprint/runtime-admin";
 import { pluginAction } from "@/app/admin/actions";
 import { isInternal, PageView } from "@/components/page-view";
 import { imprint, store } from "@/lib/content";
+import { PREFIX } from "@/lib/paths";
 
 /**
  * Every page from the store (Postgres with DATABASE_URL, content/ without),
  * rendered through the engine renderer with this site's widgets. `home` is
  * served on /; `_view/*` templates are no pages. A page from the store wins;
- * after that the prikker claims `/prik`, `/prik/meedoen`, `/prik/beheer` and
- * `/prik/privacy` — static pages whose islands act through the dispatcher.
+ * after that the prikker claims `/a`, `/a/meedoen`, `/a/beheer` and
+ * `/a/privacy` (src/lib/paths.ts) — static pages whose islands act through the dispatcher.
  */
 
 type Props = { params: Promise<{ slug: string[] }> };
 
-const PRIKKER_PAGES = [["prik"], ["prik", "meedoen"], ["prik", "beheer"], ["prik", "privacy"]];
+const PRIKKER_PAGES = [[PREFIX], [PREFIX, "meedoen"], [PREFIX, "beheer"], [PREFIX, "privacy"]];
 
 export async function generateStaticParams() {
   const pages = await store.listPages();

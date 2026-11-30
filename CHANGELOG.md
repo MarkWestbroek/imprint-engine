@@ -6,6 +6,11 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Agendaas: het woord "prikking" heet nu "agendaas"** (meervoud "agendazen"),
+  in de prikker (`words.ts`) en de teksten van agendaas.nl.
+- **Agendaas: adressen onder `/a`** in plaats van `/prik` (`/a`, `/a/meedoen`, `/a/beheer`,
+  `/a/privacy`; `sites/agendaas/src/lib/paths.ts`), vóór de livegang.
+- **Prikker: dichter bij het ontwerp** - antwoordknoppen per moment recht onder elkaar (mobiel over de volle breedte), tabelkoppen zonder jaar en zonder afbreken, kop met iconen (waar, duur, deelnemers), privacytekst en beheerlink-uitleg in een notice-blok, kopieerknop met icoon.
 - **Inrichting: component weer uit het register halen** (stap 3): onder de
   kaarten staan de componenten waar nog niets naar verwijst en die alleen
   naam, laag en herkenning hebben, met *Uit het register halen…* (eerst een

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { readOpts } from "@imprint/runtime-admin";
 import { PageView } from "@/components/page-view";
 import { store } from "@/lib/content";
+import { MAKE } from "@/lib/paths";
 
 /** The home page is the page `home` from the store, like every other page. */
 
@@ -18,7 +19,7 @@ export default async function Home() {
       <>
         <h1>Agendaas</h1>
         <p>
-          Er is nog geen startpagina. Maak in de admin een pagina met de slug <code>home</code>, of ga meteen naar <Link href="/prik">een prikking maken</Link>.
+          Er is nog geen startpagina. Maak in de admin een pagina met de slug <code>home</code>, of ga meteen naar <Link href={MAKE}>een agendaas maken</Link>.
         </p>
       </>
     );

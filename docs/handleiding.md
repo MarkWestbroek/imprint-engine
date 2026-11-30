@@ -1191,7 +1191,8 @@ evenement verwijderen.
 
 Op een site met de prikker staat onder **/prik** een formulier om samen een
 moment te kiezen, zonder advertenties en zonder dat deelnemers een account
-nodig hebben.
+nodig hebben (een site kan dat adres anders noemen; op agendaas.nl is het **/a**). Op agendaas.nl heet zo'n peiling een *agendaas* (meervoud
+*agendazen*); hieronder staat het algemene woord *prikking*.
 
 **Een prikking maken.** Geef een titel, eventueel een toelichting en een
 plaats. Kies *Dagen met tijden* (met een duur) of *Hele dagen*. Voeg dagen
