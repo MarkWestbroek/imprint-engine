@@ -46,6 +46,7 @@ export async function omniumPage({
   ns,
   koppelingOpslaan,
   componentOpslaan,
+  componentAfvoeren,
 }: {
   path: string[];
   viewers: WidgetViewers;
@@ -76,6 +77,8 @@ export async function omniumPage({
   koppelingOpslaan?: (h: KoppelingHandeling) => Promise<KoppelingResultaat>;
   /** Likewise for step 3: take an unrecognised workload into the register as a Component (`slaComponentOp`). */
   componentOpslaan?: (o: Opname) => Promise<KoppelingResultaat>;
+  /** Withdraw a Component nothing points at again (step 3); same account and rules. */
+  componentAfvoeren?: (id: number) => Promise<KoppelingResultaat>;
 }): Promise<OmniumPage | null> {
   const i = inrichtingFor(prefix, peiltijdstip, geldigOp);
   if (!i) return problem("Deze site heeft geen register ingesteld (OMNIUM_REGISTER_URL).");
@@ -96,7 +99,7 @@ export async function omniumPage({
             <p className="mt-3 text-xs uppercase tracking-wide text-muted">Wizard</p>
             <h1 className="text-3xl font-semibold tracking-tight">Omgeving inrichten</h1>
           </header>
-          <OmgevingWizardView i={i} stap={stap} ns={gekozen} prefix={prefix} opslaan={koppelingOpslaan} componentOpslaan={componentOpslaan} />
+          <OmgevingWizardView i={i} stap={stap} ns={gekozen} prefix={prefix} opslaan={koppelingOpslaan} componentOpslaan={componentOpslaan} componentAfvoeren={componentAfvoeren} />
         </article>
       ),
     };

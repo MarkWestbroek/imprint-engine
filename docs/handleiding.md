@@ -1113,6 +1113,12 @@ een schrijfaccount voor het register heeft; de rest is bekijken.
    het onderdeel dan zelf. Weigert het register, dan staat de reden bij de
    kaart, bijvoorbeeld dat de naam al bestaat of dat het schrijfaccount dit
    niet mag.
+   Onder de kaarten staat **Opgenomen, nog nergens aan gekoppeld**: componenten
+   waar in het register nog niets naar verwijst (geen koppeling, geen artefact,
+   geen componentversie) en die alleen een naam, laag en herkenningsregel hebben,
+   zoals de wizard ze opneemt. Een verkeerd of proefonderdeel haal je daar weg
+   met *Uit het register halen…*; de wizard vraagt eerst of het zeker is.
+   Componenten die iemand verder heeft uitgewerkt, staan er nooit tussen.
    Bovenaan staat of de plugin herkende volgens het register of volgens
    haar eigen tabel.
 4. **Model koppelen**: nu kan alleen de actuele modelversie.
@@ -1132,7 +1138,10 @@ een schrijfaccount voor het register heeft; de rest is bekijken.
    gegevenselement, met het veld in het naampad): de wijziging komt onder *Wijzigingen*, waar je de naam aanpast en op
    *Opslaan* klikt. Een vastgelegde lijn verleg je door een van haar
    eindpunten naar een ander modelelement of een ander doel te slepen; wissen doe
-   je met *Lijn wissen…* bij de gekozen koppeling. Elke wijziging is één
+   je met *Lijn wissen…* bij de gekozen koppeling. Verleg je het doel van een
+   lijn die je vandaag hebt gelegd, dan telt dat als herstel van een vergissing:
+   het oude doel verdwijnt helemaal. Bij een oudere lijn blijft zichtbaar dat
+   het doel tot gisteren het oude was. Elke wijziging is één
    registratie in het register; pas *Opslaan* schrijft, *Weg* laat haar vallen.
    Een koppeling die er al is (zelfde e-dienstversie, entiteit en doel) legt de
    wizard niet nog eens.

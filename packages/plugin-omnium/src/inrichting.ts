@@ -78,6 +78,14 @@ export const REF_FIELDS: Record<string, Pad> = { soort: "artefactsoorten", forma
 
 /** Ids of the owner type, for reading its relations. */
 export const own = (pad: Pad) => ownIdKey(INRICHTING_TYPES[pad].typenaam);
+
+/**
+ * Where the register serves a type when that differs from the site's key
+ * (which also names the site's routes): ComponentVersie is
+ * `/full/componentversies` (seen on common-ground 30-11-2026; the old path
+ * gives 404, so component versions read as empty).
+ */
+export const REGISTER_PAD: Partial<Record<Pad, string>> = { component_versies: "componentversies" };
 const str = (v: unknown) => (typeof v === "string" ? v : v === undefined || v === null ? undefined : String(v));
 
 export class AmbiguousKey extends Error {
@@ -122,7 +130,7 @@ export class Inrichting {
       // there now, nor at a peiltijdstip after its afvoer. Withdrawn hubs and versions are skipped where they are read (register.ts).
       const peil = this.at.peiltijdstip ? Date.parse(this.at.peiltijdstip) : Number.POSITIVE_INFINITY;
       const weg = (r: FullRecord) => typeof r.afvoer === "string" && Date.parse(r.afvoer) <= peil;
-      p = this.register.list(pad, this.at).then((rows) => rows.filter((r) => !weg(r) && validAt(r, at)).map((r) => asAt(r, at)));
+      p = this.register.list(REGISTER_PAD[pad] ?? pad, this.at).then((rows) => rows.filter((r) => !weg(r) && validAt(r, at)).map((r) => asAt(r, at)));
       this.lists.set(pad, p);
     }
     return p;

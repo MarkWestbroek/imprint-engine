@@ -6,6 +6,16 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: component weer uit het register halen** (stap 3): onder de
+  kaarten staan de componenten waar nog niets naar verwijst en die alleen
+  naam, laag en herkenning hebben, met *Uit het register halen…* (eerst een
+  vraag, dan één registratie, vers gecontroleerd).
+- **Inrichting: doel verleggen op de dag van aanmaken** is herstel: het oude
+  doel wordt afgevoerd en er komt een nieuw, zodat er geen voorkomen meer
+  ontstaat met een einde vóór het begin.
+- **Inrichting: componentversies weer gelezen** (fix): het register serveert
+  ze op `/full/componentversies`; de site vroeg `/full/component_versies` en
+  kreeg een 404, waardoor "wat draait waar" leeg bleef.
 - **Inrichting: vastgelegde lijnen weer zichtbaar en goed te wissen** (fix,
   stap 5): het register zet de sleutel van een relatie (`component_id`,
   `koppeling_id`) op de relatie zelf, niet in de versie. De site las alleen
