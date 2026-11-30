@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { OmniumRegister } from "../src/client";
+import { dienstOverzicht } from "../src/dienst-overzicht";
+import { Inrichting } from "../src/inrichting";
+
+/**
+ * E-dienst × omgeving from the register: the fixture's e-diensten and
+ * versions, with omgevingen and uitrollen shaped as the register serves them
+ * (the foreign key on the hub).
+ */
+
+const dir = path.join(import.meta.dirname, "fixture", "full");
+const T = "2026-11-05T10:00:00Z";
+const hub = (owner: string, id: number, rel: number, hubVelden: object, data: object) => ({ [owner]: id, rel_id: rel, opvoer: T, ...hubVelden, data: [{ [owner]: id, rel_id: rel, versie: 1, opvoer: T, ...data }] });
+const omgeving = (id: number, naam: string) => ({ id, opvoer: T, omgeving_namen: [hub("omgeving_id", id, 1, {}, { naam, soort: "test" })] });
+const uitrol = (id: number, versie: number, omg: number | undefined, status: string, gestartOp: string) => ({
+  id,
+  opvoer: T,
+  uitrol_verlopen: [hub("uitrol_id", id, 1, {}, { status, gestartOp })],
+  uitrol_edienstversies: [hub("uitrol_id", id, 1, { edienstversie_id: versie }, {})],
+  uitrol_omgevingen: omg === undefined ? [] : [hub("uitrol_id", id, 1, { omgeving_id: omg }, {})],
+});
+const eigen: Record<string, unknown[]> = {
+  omgevingen: [omgeving(2, "pd"), omgeving(1, "cg-test"), omgeving(3, "ws")],
+  uitrollen: [
+    uitrol(1, 2, 1, "geslaagd", "2026-11-05T10:00:00Z"),
+    uitrol(2, 2, 1, "deels", "2026-11-23T18:00:00Z"),
+    uitrol(3, 2, 2, "geslaagd", "2026-11-23T17:00:00Z"),
+    uitrol(4, 3, 1, "mislukt", "2026-11-06T09:00:00Z"),
+    uitrol(5, 1, 1, "geslaagd", "2026-11-07T09:00:00Z"),
+    uitrol(6, 2, undefined, "geslaagd", "2026-11-01T09:00:00Z"),
+  ],
+};
+const registerFetch = (async (input: string | URL | Request) => {
+  const pad = new URL(String(input)).pathname.split("/")[2]!;
+  return new Response(JSON.stringify({ [pad]: eigen[pad] ?? JSON.parse(readFileSync(path.join(dir, `${pad}.json`), "utf8")), has_more: false }));
+}) as typeof fetch;
+
+test("per e-dienst and omgeving the latest uitrol: its version, outcome and how many there were; omgevingen and e-diensten by name", async () => {
+  const o = await dienstOverzicht(new Inrichting(new OmniumRegister({ baseUrl: "http://register.test", fetch: registerFetch })));
+  assert.deepEqual(o.omgevingen.map((x) => [x.naam, x.soort]), [["cg-test", "test"], ["pd", "test"], ["ws", "test"]]);
+  assert.deepEqual(o.rijen.map((r) => r.naam), ["Aanvraag (voorbeeld)", "Gehandicaptenparkeerkaart aanvragen"]);
+
+  const [aanvraag, gpk] = o.rijen;
+  // GPK (e-dienst 2, version 2): twice to cg-test, the later one counts; once to pd; never to ws.
+  assert.deepEqual({ ...gpk!.cellen[1], versieHref: undefined, uitrolHref: undefined }, { versienummer: "0.1.0", status: "deels", gestartOp: "2026-11-23T18:00:00Z", aantal: 2, versieHref: undefined, uitrolHref: undefined });
+  assert.equal(gpk!.cellen[2]!.status, "geslaagd");
+  assert.equal(gpk!.cellen[3], undefined, "not rolled out is an empty cell, not an error");
+  assert.ok(gpk!.cellen[1]!.versieHref?.startsWith("/inrichting/ediensten/"));
+  assert.ok(gpk!.cellen[1]!.uitrolHref);
+
+  // Aanvraag (e-dienst 1) has two versions rolled out to cg-test: the latest start wins, whatever the version.
+  assert.equal(aanvraag!.cellen[1]!.versienummer, "0.2.0");
+  assert.equal(aanvraag!.cellen[1]!.status, "geslaagd");
+  assert.equal(aanvraag!.cellen[1]!.aantal, 2);
+  assert.equal(aanvraag!.cellen[2], undefined);
+
+  assert.equal(o.zonderOmgeving, 1, "an uitrol without omgeving is counted, not shown");
+});

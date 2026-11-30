@@ -196,3 +196,14 @@ test("unknown key: null (the site answers 404); refused token: a visible message
   token = "omt_ok";
   assert.match(await html(page!.render as ReactElement), /weigert het leestoken/);
 });
+
+test("dienstoverzicht: e-diensten against omgevingen; nothing rolled out there reads as such, an uitrol without omgeving is mentioned", async () => {
+  const { OmniumDienstoverzicht } = await import("../src/widgets");
+  const out = await html((await OmniumDienstoverzicht({ config: { title: "Diensten per omgeving" }, ctx: ctx() })) as ReactElement);
+  assert.match(out, /Diensten per omgeving/);
+  assert.match(out, /cg-test/);
+  assert.match(out, /Gehandicaptenparkeerkaart aanvragen/);
+  assert.match(out, /Niet uitgerold/);
+  assert.match(out, /1 uitrol heeft geen omgeving/);
+  assert.match(out, /geen controle of de dienst er nu werkt/);
+});

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { readOpts } from "@imprint/runtime-admin";
-import { OmniumLijst } from "@imprint/plugin-omnium";
+import { OmniumDienstoverzicht, OmniumLijst } from "@imprint/plugin-omnium";
 import { PageView } from "@/components/page-view";
 import { store } from "@/lib/content";
 import { widgetContext } from "@/lib/widget-context";
@@ -16,6 +16,7 @@ export default async function Overview() {
   return (
     <div className="space-y-10">
       <h1>Inrichting</h1>
+      <OmniumDienstoverzicht config={{ title: "Diensten per omgeving" }} ctx={ctx} />
       <OmniumLijst config={{ title: "E-diensten", pad: "ediensten" }} ctx={ctx} />
       <OmniumLijst config={{ title: "Componenten", pad: "componenten" }} ctx={ctx} />
     </div>

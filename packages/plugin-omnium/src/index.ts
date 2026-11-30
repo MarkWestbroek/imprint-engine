@@ -22,11 +22,12 @@ export function omniumPlugin(): ImprintPlugin {
   });
 }
 
-export { omniumWidgets, OmniumBeslistabelConfig, OmniumDetailConfig, OmniumFormulierConfig, OmniumLijstConfig, OmniumTekeningConfig } from "./schemas";
-export { omniumViewers, OmniumBeslistabel, OmniumDetail, OmniumFormulier, OmniumLijst, OmniumTekening } from "./widgets";
+export { omniumWidgets, OmniumBeslistabelConfig, OmniumDetailConfig, OmniumDienstoverzichtConfig, OmniumFormulierConfig, OmniumLijstConfig, OmniumTekeningConfig } from "./schemas";
+export { omniumViewers, OmniumBeslistabel, OmniumDetail, OmniumDienstoverzicht, OmniumFormulier, OmniumLijst, OmniumTekening } from "./widgets";
 export { omniumPage, omniumViewType } from "./page";
 export { OmniumRegister, OmniumRegisterError, registerConfigFromEnv, registerProblem, type ReadMoment } from "./client";
 export { Inrichting, AmbiguousKey, INRICHTING_TYPES, PADS, type Pad, type Located } from "./inrichting";
+export { dienstOverzicht, type DienstOverzicht } from "./dienst-overzicht";
 export { isOmniumSubject, type OmniumSubject } from "./context";
 export { fromBron, fromXml, BeslistabelView, type Beslistabel } from "./beslistabel";
 export { fromFormio, fromNeutraal, visible, type NeutralForm, type Question, type QuestionType } from "./neutral-form";
