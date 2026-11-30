@@ -12,7 +12,7 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   Spamhaus-vermelding van de VPS-range.
 - **Inrichting: juiste menu-item onderstreept en uitleg bijgewerkt** (fix):
   in de wizard is "Omgeving inrichten" actief in plaats van "Inrichting" (het
-  meest specifieke pad wint), en de uitleg noemt nu ook componenten opnemen en
+  meest specifieke pad wint; de wizardlink doet nu mee in die keuze), en de uitleg noemt nu ook componenten opnemen en
   afvoeren in stap 3.
 - **Agendaas: het woord "prikking" heet nu "agendaas"** (meervoud "agendazen"),
   in de prikker (`words.ts`) en de teksten van agendaas.nl.

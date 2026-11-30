@@ -24,7 +24,11 @@ export function menuToNav(menu: Menu | null): NavItem[] {
   }));
 }
 
+/** The omgevingswizard (plugin-omnium): a tool, not a page, so not in the editable menu — but it takes part in marking the active item. */
+const WIZARD: NavItem = { href: "/inrichting/omgevingswizard", label: "Omgeving inrichten", children: [] };
+
 export function SiteHeader({ nav, user }: { nav: NavItem[]; user?: string }) {
+  const items = [...nav, WIZARD];
   return (
     <header className="ir-header">
       <div className="ir-container ir-header-row">
@@ -33,9 +37,7 @@ export function SiteHeader({ nav, user }: { nav: NavItem[]; user?: string }) {
           <span>Inrichting</span>
         </Link>
         <nav aria-label="Hoofdmenu" className="ir-nav">
-          <NavLinks nav={nav} />
-          {/* The omgevingswizard (plugin-omnium): a tool, not a page, so not in the editable menu. */}
-          <Link href="/inrichting/omgevingswizard">Omgeving inrichten</Link>
+          <NavLinks nav={items} />
           <Link href="/admin">{user ? `Beheer (${user})` : "Inloggen"}</Link>
         </nav>
         <WidthToggle />
@@ -44,8 +46,7 @@ export function SiteHeader({ nav, user }: { nav: NavItem[]; user?: string }) {
             <MenuIcon size={22} />
           </summary>
           <div>
-            <NavLinks nav={nav} />
-            <Link href="/inrichting/omgevingswizard">Omgeving inrichten</Link>
+            <NavLinks nav={items} />
             <Link href="/admin">{user ? "Beheer" : "Inloggen"}</Link>
           </div>
         </details>
