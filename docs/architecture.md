@@ -2310,6 +2310,16 @@ flowchart LR
 - De woonwagen is een sectie (`/woonwagen`) van dezelfde instantie;
   `woonwagen.markwestbroek.nl` is alleen een doorverwijzing in Caddy.
 
+Een negende site, `sites/agendaas`, is **Agendaas** (poort 3950, agendaas.nl;
+nog niet live): de zelfstandige prikker. Eén plugin aan (`prikkerPlugin()`, onder
+`/prik`), pagina's en menu uit de store, en de huisstijl van AGENDAAS-DESIGN
+(bron in `marketing/agendaas/`, niet gecommit): tokens licht en donker via
+`prefers-color-scheme`, `--color-accent-2` als de gele "open plek" (beste of
+gekozen moment), het woordmerk als SVG in `public/brand`. De prikker gebruikt
+`accent-2` met terugval op `accent`, dus op een site zonder dat token werkt hij
+ook. De catch-all geeft `call: pluginAction` mee en zet de vier prikkerpagina's in
+`generateStaticParams`, zodat ze statisch zijn.
+
 Een achtste site, `sites/paratmos`, is de **zakelijke site van Paratmos**
 (poort 3900, paratmos.nl; nog niet live). Het is de eerste kleine site die
 pagina's combineert met drie plugins zonder ledendeel:

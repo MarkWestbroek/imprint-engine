@@ -735,7 +735,13 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             UID, SEQUENCE), herinnering vóór de sluitdatum, opruimen via cron
             (`PrikkerService.purge()`), prikking → `event` in een groep,
             DPIA-sjabloon en verwerkersovereenkomst, browsertests.
-      - [ ] Fase 3: `sites/agendaas` (alleen deze plugin, Postgres), DNS en
+      - [x] Fase 3, begin (30-11): `sites/agendaas` lokaal (poort 3950),
+            huisstijl van AGENDAAS-DESIGN (tokens, logo, favicon, home).
+            Open uit het ontwerp: Atkinson Hyperlegible Next zelf hosten,
+            beeld in de hero, antwoordtekens en segmentknoppen, volgorde op
+            /meedoen en ranglijst met balkjes (keuzes voor Mark in
+            `marketing/agendaas/README.md`), thema-schakelaar.
+      - [ ] Fase 3, rest: `sites/agendaas` in compose en de deploy, DNS en
             Caddy voor `afspraak.imprint-engine.nl`, mail met SPF/DKIM/DMARC.
             Eerst VPS opruimen (bouwcache, images) en 2 GB swap (vraagt akkoord).
       - [ ] Fase 4: agenda delen, eerst **per prikking** ("vul in vanuit

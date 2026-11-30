@@ -1,0 +1,193 @@
+@import "tailwindcss";
+/*
+ * Engine-packages leveren de renderer, de standaardwidgets en de prikker, met
+ * classes die buiten deze site-map staan; Tailwind moet ze dus expliciet scannen.
+ */
+@source "../../../../packages/runtime-admin/src";
+@source "../../../../packages/widgets-standard/src";
+@source "../../../../packages/plugin-prikker/src";
+
+/*
+ * Huisstijl van Agendaas (ontwerp AGENDAAS-DESIGN, 30-11-2026; bron:
+ * marketing/agendaas). "Daas" is de spiraal die zich ontrolt tot één lijn en
+ * eindigt in een stip: het gekozen moment, de open plek in het bos (geel,
+ * --accent-2). Bosgroen op warm papier, licht en donker.
+ *
+ * Contrast (licht / donker): foreground 14.3 / 15.6, muted 6.1 / 7.6, accent
+ * 6.1 / 10.2, knoptekst op accent-strong 9.1 / 12.6. --border (line) is
+ * ALLEEN decoratief (1.4:1); een rand die iets betekent (invoerveld, knop
+ * zonder vulling) gebruikt --muted. accent-2 is nooit tekstkleur; tekst erop
+ * is --on-spot (licht: de inkt, donker: het papier).
+ */
+:root {
+	--background: #fbfaf6;
+	--surface: #f1efe7;
+	--border: #d8d3c4;
+	--foreground: #1d2a24;
+	--muted: #56625b;
+	--accent: #1f6b4f;
+	--accent-strong: #174f3b;
+	--accent-2: #e8b931;
+	--on-spot: #1d2a24;
+	--sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", monospace;
+	--ag-width: 1160px;
+	--ag-text: 44rem;
+	--ag-gutter: clamp(16px, 4vw, 40px);
+	--ag-radius: .625rem;
+	--ag-radius-sm: .375rem;
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--background: #0f1714;
+		--surface: #17221d;
+		--border: #2b3a33;
+		--foreground: #e9efe9;
+		--muted: #9aaba1;
+		--accent: #7fd3a6;
+		--accent-strong: #a6e4c2;
+		--on-spot: #0f1714;
+		color-scheme: dark;
+	}
+}
+
+/* Tokencontract van de standaardwidgets (architecture.md §3). */
+@theme inline {
+	--color-background: var(--background);
+	--color-surface: var(--surface);
+	--color-line: var(--border);
+	--color-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-accent-strong: var(--accent-strong);
+	--color-accent-2: var(--accent-2);
+	--color-on-spot: var(--on-spot);
+	--font-sans: var(--sans);
+}
+
+/* In de base-laag van Tailwind, zodat utilities (zoals de tekstkleur van widgetknoppen) winnen. */
+@layer base {
+	* { box-sizing: border-box; }
+	html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+	body {
+		margin: 0;
+		background: var(--background);
+		color: var(--foreground);
+		font-family: var(--sans);
+		font-size: 1.0625rem;
+		line-height: 1.55;
+		-webkit-font-smoothing: antialiased;
+	}
+	a { color: inherit; text-decoration: none; }
+	:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+}
+
+.ag-container { max-width: var(--ag-width); margin: 0 auto; padding: 0 var(--ag-gutter); }
+
+/* ---------- kop en voet (ontwerp: .site-header, .site-footer) ---------- */
+.ag-skip { position: absolute; left: 1rem; top: -3rem; z-index: 50; background: var(--accent-strong); color: var(--background); padding: .5rem 1rem; border-radius: var(--ag-radius-sm); }
+.ag-skip:focus { top: 1rem; }
+.ag-header { border-bottom: 1px solid var(--border); background: var(--background); }
+.ag-header-row { display: flex; align-items: center; gap: 1.5rem; min-height: 4.25rem; }
+.ag-logo { display: inline-flex; flex: none; }
+.ag-logo img { height: 2.3rem; width: auto; display: block; }
+.ag-header-right { margin-left: auto; display: flex; align-items: center; gap: 1.5rem; }
+.ag-nav { display: flex; gap: 1.5rem; }
+.ag-nav a { font-weight: 600; color: var(--foreground); }
+.ag-nav a:hover, .ag-nav a.is-active { text-decoration: underline; text-underline-offset: .18em; }
+.ag-cta { white-space: nowrap; }
+@media (max-width: 40rem) {
+	.ag-header-row { gap: .75rem; }
+	.ag-logo img { height: 1.9rem; }
+	.ag-nav { display: none; }
+	.ag-header .ag-btn { padding: .5rem .8rem; }
+}
+
+.ag-footer { margin-top: 5rem; border-top: 1px solid var(--border); background: var(--surface); }
+.ag-footer-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 2rem; align-items: center; justify-content: space-between; }
+.ag-promise { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; margin: 0; padding: 0; font-weight: 600; }
+.ag-promise li { display: inline-flex; align-items: center; gap: .45rem; }
+.ag-promise svg { width: 1.1rem; height: 1.1rem; color: var(--accent); flex: none; }
+.ag-footer-links { font-size: .9rem; color: var(--muted); margin: 0; }
+.ag-footer-links a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+
+/* ---------- knoppen (ontwerp: .btn) ---------- */
+.ag-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+	font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer;
+	padding: .75rem 1.15rem; min-height: 2.75rem; border-radius: var(--ag-radius-sm);
+	border: 2px solid var(--accent-strong); background: var(--accent-strong); color: var(--background);
+}
+.ag-btn:hover { background: var(--accent); border-color: var(--accent); }
+.ag-btn-secondary { background: transparent; color: var(--foreground); border-color: var(--muted); }
+.ag-btn-secondary:hover { border-color: var(--foreground); background: var(--surface); }
+.ag-btn-lg { font-size: 1.125rem; padding: .9rem 1.4rem; }
+.ag-btn svg { width: 1.15em; height: 1.15em; }
+
+/* ---------- pagina ---------- */
+.ag-page { padding-top: 2.5rem; }
+.ag-page h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; font-weight: 750; letter-spacing: -.01em; margin: 0 0 1rem; text-wrap: balance; }
+.ag-page h2 { line-height: 1.15; letter-spacing: -.01em; }
+
+/* ---------- home (ontwerp: .hero, .section, .steps, .priv) ---------- */
+.ag-hero { padding: clamp(.5rem, 4vw, 3rem) 0 clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; }
+.ag-page .ag-hero h1 { margin: 0; }
+.ag-lead { font-size: 1.25rem; color: var(--muted); margin: 1.1rem 0 0; max-width: 34rem; }
+.ag-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.ag-art svg { width: 100%; height: auto; display: block; }
+.ag-tangle { stroke: var(--muted); }
+.ag-tangle-b { stroke: var(--border); }
+.ag-clear { stroke: var(--accent-strong); }
+.ag-spot { fill: var(--accent-2); }
+.ag-card-bg { fill: var(--background); stroke: var(--border); }
+.ag-art text { fill: var(--foreground); font-family: var(--sans); }
+.ag-art .ag-t-muted { fill: var(--muted); }
+@media (max-width: 52rem) { .ag-hero { grid-template-columns: 1fr; } .ag-art { max-width: 30rem; } }
+.ag-eyebrow { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; color: var(--accent); font-size: .95rem; margin: 0 0 1rem; }
+.ag-eyebrow svg { width: 1.15rem; height: 1.15rem; flex: none; }
+
+/* Een band over de volle breedte, ook binnen de paginakolom; de inhoud blijft op de kolombreedte. */
+.ag-band {
+	margin-inline: calc(50% - 50vw);
+	padding-block: clamp(2.5rem, 6vw, 4.5rem);
+	padding-inline: max(var(--ag-gutter), calc(50vw - var(--ag-width) / 2 + var(--ag-gutter)));
+	scroll-margin-top: 1rem;
+}
+.ag-band-alt { background: var(--surface); }
+.ag-band h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; color: var(--foreground); }
+.ag-band h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.15; margin: 0; }
+.ag-steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: s; }
+.ag-steps li { background: var(--background); border: 1px solid var(--border); border-radius: var(--ag-radius); padding: 1.35rem; }
+.ag-steps li::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 800; margin-bottom: .9rem; }
+.ag-steps p, .ag-priv p { color: var(--muted); margin: .4rem 0 0; }
+.ag-priv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.ag-priv svg { width: 2rem; height: 2rem; color: var(--accent); }
+.ag-priv h3 { margin-top: .6rem; }
+.ag-split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin-top: 2.5rem; }
+.ag-split > * { min-width: 0; }
+.ag-stack > * { margin-block: 0; }
+.ag-stack > * + * { margin-top: 1rem; }
+.ag-label { font-weight: 700; }
+.ag-hint { color: var(--muted); font-size: .92rem; }
+.ag-muted { color: var(--muted); }
+.ag-code { font-family: var(--mono); font-size: .92rem; background: var(--background); border: 1px solid var(--border); border-radius: var(--ag-radius-sm); padding: .7rem .9rem; overflow-x: auto; white-space: nowrap; }
+.ag-code mark { background: var(--accent-2); color: var(--on-spot); border-radius: 3px; padding: 0 .15rem; }
+.ag-deluxe { border: 1.5px dashed var(--muted); border-radius: var(--ag-radius); padding: 1.35rem; }
+@media (max-width: 52rem) { .ag-steps, .ag-priv, .ag-split { grid-template-columns: 1fr; } }
+
+/* De vaste classes van de standaardwidgets (architecture.md §3). */
+.eyebrow { text-transform: uppercase; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+.markdown { line-height: 1.65; max-width: var(--ag-text); }
+.markdown > * + * { margin-top: 1em; }
+.markdown > :first-child { margin-top: 0; }
+.markdown h2 { margin-top: 1.8em; font-size: 1.5rem; font-weight: 700; }
+.markdown h3 { font-size: 1.125rem; font-weight: 700; margin-top: 1.5em; }
+.markdown a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+.markdown a:hover { text-decoration-thickness: 2px; }
+.markdown ul { list-style: disc; padding-left: 1.3em; }
+.markdown ol { list-style: decimal; padding-left: 1.3em; }
+.markdown li + li { margin-top: .3em; }
+.markdown code { font-size: .88em; padding: .1em .35em; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); }
+.markdown blockquote { border-left: 3px solid var(--accent); padding-left: 16px; color: var(--muted); }

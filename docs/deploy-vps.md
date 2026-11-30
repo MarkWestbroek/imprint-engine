@@ -530,6 +530,58 @@ later bijwerken: dezelfde `put:content`-regel; ongewijzigde items en items die
 in de admin zijn bewerkt, slaat hij over (tenzij `--force`). Daarna
 `SITES=paratmos ./deploy.sh` voor de SSG-pagina's.
 
+**agendaas.nl** (`agendaas`, poort 3950; **nog niet live**): de prikker
+(`plugin-prikker`, plan in [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)).
+De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
+`db:migrate:pg` ook `db:migrate:plugins -- --site=agendaas`
+([design/plugin-opslag.md](design/plugin-opslag.md)).
+
+0. **Eerst ruimte maken** (gemeten 29-11: 5,8 GB vrij, geen swap). Vraagt
+   akkoord van Mark:
+
+   ```bash
+   docker builder prune -f      # ~7,6 GB bouwcache
+   docker image prune -a -f     # ~4,3 GB ongebruikte images (draaiende blijven)
+   sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile
+   sudo mkswap /swapfile && sudo swapon /swapfile
+   echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+   ```
+
+1. Database, geheimen en eerste deploy:
+
+   ```bash
+   cd /srv/imprint/deploy/vps
+   printf 'AGENDAAS_DB_PASSWORD=%s\nAGENDAAS_SESSION_SECRET=%s\n' \
+     "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" >> .env
+   # met de hand in .env: SITES aanvullen met agendaas
+   set -a; . ./.env; set +a
+   docker compose exec -T postgres psql -U postgres -c "CREATE ROLE agendaas LOGIN PASSWORD '$AGENDAAS_DB_PASSWORD'" -c "CREATE DATABASE agendaas OWNER agendaas"
+   docker compose build tools           # het tools-image moet de nieuwe site en plugin kennen
+   ./deploy.sh migrate agendaas         # kernschema én de tabellen van de prikker
+   ./deploy.sh seed agendaas --only=site,page,menu --lang=nl
+   ./deploy.sh user agendaas add <naam> admin
+   SITES=agendaas ./deploy.sh
+   curl -sI http://127.0.0.1:3950/prik | head -1   # 200
+   ```
+
+2. **DNS** (bij de registrar van agendaas.nl): A-records `agendaas.nl` en
+   `www.agendaas.nl` naar het VPS-adres (hetzelfde als `imprint-engine.nl`),
+   **geen AAAA**. Daarna de blokken `agendaas.nl`, `www.agendaas.nl` (en,
+   als dat A-record er ook komt, `afspraak.imprint-engine.nl`) uit
+   [Caddyfile.snippet](../deploy/vps/Caddyfile.snippet) erbij en
+   `sudo systemctl reload caddy` (zie de valkuil over `caddy validate`).
+3. **Mail** (beheerlink, wijziglink). Zonder `AGENDAAS_SMTP_*` kan in
+   productie alleen een ingelogd account met bevestigd adres een prikking
+   maken, en registreren lukt dan ook niet: zonder mail is de site voor
+   bezoekers dus nog niet bruikbaar. Nodig: een relay voor het afzenddomein
+   `agendaas.nl` (zie [design/mail.md](design/mail.md); voor de overheid bij
+   voorkeur een EU-dienst) met SPF, DKIM en DMARC in de DNS. Waarden in
+   `.env`, daarna `docker compose up -d agendaas`.
+4. Bij livegang: `noindex` eraf (`sites/agendaas/src/app/layout.tsx`).
+
+Opruimen van verlopen prikkingen gebeurt nu bij elke nieuwe prikking; een
+dagelijkse taak (`PrikkerService.purge()`) volgt in fase 2.
+
 **De taaltraining** (`taal`, poort 3700, `taal.imprint-engine.nl`; live sinds
 12 november 2026, zo uitgerold).
 De opnamen gaan vanaf het begin naar een eigen bucket, dus er valt niets te

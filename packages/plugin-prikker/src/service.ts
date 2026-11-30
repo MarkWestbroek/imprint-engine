@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { ANSWER_KINDS, ANSWERS, type Answer, type AnswerKind, type AnswerRow, type NewOption, type OptionRow, type ParticipantRow, type PollRow, type PrikkerStore } from "./store";
 import { PENDING_DAYS, RETENTION_DAYS } from "./retention";
 import { hashToken, isToken, newToken } from "./tokens";
+import { W } from "./words";
 
 /**
  * The prikker's rules (plan §4), over any `PrikkerStore`. React-free and
@@ -311,8 +312,8 @@ export class PrikkerService {
   /** What a participant sees through the shared link (and their own answers, with their edit token). */
   async view(publicToken: unknown, editToken?: unknown): Promise<Result<{ poll: PollView }>> {
     const poll = await this.byPublic(publicToken);
-    if (!poll) return fail("Deze prikking bestaat niet (meer). Controleer de link.");
-    if (poll.status === "pending") return fail("De organisator heeft deze prikking nog niet bevestigd. Probeer het later nog eens.");
+    if (!poll) return fail(`${W.This} bestaat niet (meer). Controleer de link.`);
+    if (poll.status === "pending") return fail(`De organisator heeft ${W.this} nog niet bevestigd. Probeer het later nog eens.`);
     const { base, participants, view } = await this.assemble(poll, poll.showAnswers);
     const me = await this.participantOf(poll, editToken);
     const mine = me ? { ...view(me), email: participants.find((p) => p.id === me.id)?.email ?? null } : null;
@@ -322,8 +323,8 @@ export class PrikkerService {
   /** Answer (or change one's answers, with the edit token). Returns the edit token: new for a new participant, the same one back otherwise. */
   async respond(publicToken: unknown, input: RespondInput, editToken?: unknown, userName?: string): Promise<Result<{ editToken: string; isNew: boolean }>> {
     const poll = await this.byPublic(publicToken);
-    if (!poll || poll.status === "pending") return fail("Deze prikking bestaat niet (meer).");
-    if (!this.isOpen(poll)) return fail("Deze prikking is gesloten; antwoorden kan niet meer.");
+    if (!poll || poll.status === "pending") return fail(`${W.This} bestaat niet (meer).`);
+    if (!this.isOpen(poll)) return fail(`${W.This} is gesloten; antwoorden kan niet meer.`);
     const name = text(input?.name, 80);
     if (!name) return fail("Vul je naam in.");
     const email = text(input.email, 254).toLowerCase() || null;
@@ -367,7 +368,7 @@ export class PrikkerService {
   /** A participant takes their answers back (and their name and address with them). */
   async withdraw(publicToken: unknown, editToken: unknown): Promise<Result> {
     const poll = await this.byPublic(publicToken);
-    if (!poll) return fail("Deze prikking bestaat niet (meer).");
+    if (!poll) return fail(`${W.This} bestaat niet (meer).`);
     const me = await this.participantOf(poll, editToken);
     if (!me) return fail("Je antwoord is niet gevonden.");
     await this.store.deleteParticipant(me.id);
@@ -377,7 +378,7 @@ export class PrikkerService {
   /** The organiser's overview. The first opening of a pending poll confirms it. */
   async manage(adminToken: unknown): Promise<Result<{ poll: ManageView; organizerEmail: string }>> {
     let poll = await this.byAdmin(adminToken);
-    if (!poll) return fail("Deze beheerlink klopt niet, of de prikking is al verwijderd.");
+    if (!poll) return fail(`Deze beheerlink klopt niet, of ${W.the} is al verwijderd.`);
     let confirmedNow = false;
     if (poll.status === "pending") {
       const now = this.now();
@@ -421,7 +422,7 @@ export class PrikkerService {
     }
     const options = await this.store.optionsOf(poll.id);
     const option = options.find((o) => o.id === optionId);
-    if (!option) return fail("Dat moment hoort niet bij deze prikking.");
+    if (!option) return fail(`Dat moment hoort niet bij ${W.this}.`);
     await this.store.updatePoll(poll.id, { chosenOptionId: option.id, status: "closed", updatedAt: now });
     return { ok: true };
   }
@@ -441,7 +442,7 @@ export class PrikkerService {
   /** Remove the poll for good, now — with everyone's answers. */
   async remove(adminToken: unknown): Promise<Result> {
     const poll = await this.byAdmin(adminToken);
-    if (!poll) return fail("Deze beheerlink klopt niet, of de prikking is al verwijderd.");
+    if (!poll) return fail(`Deze beheerlink klopt niet, of ${W.the} is al verwijderd.`);
     await this.store.deletePoll(poll.id);
     return { ok: true };
   }

@@ -1,0 +1,100 @@
+{
+  "slug": "home",
+  "title": "Agendaas",
+  "description": "Door de agenda's het moment weer zien: samen een moment kiezen, zonder advertenties en zonder account voor de deelnemers.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "daas-hero",
+                "config": {
+                  "eyebrow": "Zonder advertenties, zonder trackers",
+                  "title": "Door de agenda's het moment weer zien.",
+                  "lead": "Stel een paar momenten voor, stuur de link rond en zie wie wanneer kan. Deelnemers hebben geen account nodig. Na 30 dagen is alles weg.",
+                  "primaryLabel": "Maak een prikking",
+                  "primaryUrl": "/prik",
+                  "secondaryLabel": "Zo werkt het",
+                  "secondaryUrl": "#zo-werkt-het"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "daas-stappen",
+                "config": {
+                  "title": "Van daas naar datum, in drie stappen",
+                  "anchor": "zo-werkt-het",
+                  "items": [
+                    {
+                      "title": "Stel momenten voor",
+                      "text": "Kies een paar dagen en tijden. Hele dagen kan ook."
+                    },
+                    {
+                      "title": "Deel de link",
+                      "text": "Per mail, chat of Teams. Deelnemers kruisen aan wat past: ja, misschien of nee."
+                    },
+                    {
+                      "title": "Kies het moment",
+                      "text": "Je ziet meteen de beste momenten. Eén klik, en de prikking is rond."
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "daas-privacy",
+                "config": {
+                  "eyebrow": "Privacy by design",
+                  "title": "Gemaakt om door te sturen naar je privacy officer",
+                  "items": [
+                    {
+                      "icon": "hash",
+                      "title": "De sleutel staat achter de #",
+                      "text": "De code in je link staat na het hekje. Browsers sturen dat deel nooit naar een server, dus het komt in geen enkel logbestand."
+                    },
+                    {
+                      "icon": "timer",
+                      "title": "Na 30 dagen echt weg",
+                      "text": "Dertig dagen na het laatste moment wissen we de prikking met alle antwoorden. Geen archief, geen historie."
+                    },
+                    {
+                      "icon": "eye-off",
+                      "title": "Niets van derden",
+                      "text": "Geen advertenties, geen analytics, geen fonts of scripts van andere partijen. Deelnemers hebben geen account en geen cookie nodig."
+                    }
+                  ],
+                  "linkLabel": "Zo ziet een deelnemerslink eruit",
+                  "linkBase": "agendaas.nl/prik/meedoen",
+                  "linkCode": "yrgl1xHp43JX6j1Nkzr_rg",
+                  "linkHint": "Het gemarkeerde deel blijft in de browser van de ontvanger.",
+                  "soonTitle": "Agenda's delen, over organisaties heen",
+                  "soonText": "Koppel Outlook of Google en bepaal zelf wat anderen zien: alleen bezet of vrij, nooit de inhoud. Dan zie je in één oogopslag wanneer iemand bij een andere organisatie kan."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

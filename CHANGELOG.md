@@ -22,6 +22,18 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   de versie, zag een opgeslagen lijn daardoor zonder doel en e-dienstversie
   en toonde hem niet; wissen zou de relatie op de e-dienstversie hebben
   laten hangen. Gevonden bij de eerste echte schrijfproef.
+- **Nieuwe site `sites/agendaas`** (agendaas.nl, poort 3950): alleen de
+  prikker aan, pagina's en menu uit de store, Postgres of `content/`. Huisstijl
+  uit het ontwerp van AGENDAAS-DESIGN: bosgroen op warm papier met een gele
+  "open plek", licht en donker, logo met de spiraal die een stip wordt.
+  Invoervelden en omlijnde knoppen van de prikker hebben nu een rand die
+  3:1 haalt (`border-muted`, WCAG 1.4.11).
+- **Prikker volgens het ontwerp van Agendaas**: maakformulier in genummerde
+  stappen met een voorbeeldkaart, tijden als chips, de verzendknop nooit
+  uitgeschakeld (wat ontbreekt staat erbij na verzenden); deelnemen eerst, dan
+  de tabel met de beste kolom; antwoorden als segmentknoppen en cirkeltekens;
+  ranglijst met balkjes. Het woord "prikking" staat in alle vormen op één plek
+  (`plugin-prikker/src/words.ts`, export `W`).
 - **Plugin-opslag: plugins met eigen tabellen** (design/plugin-opslag.md).
   Een plugin kan naast zijn contenttypen een eigen drizzle-schema met eigen
   migraties meebrengen (`storage` in het plugincontract), voor gegevens die

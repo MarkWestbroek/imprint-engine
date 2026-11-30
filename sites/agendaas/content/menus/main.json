@@ -1,0 +1,13 @@
+{
+  "name": "main",
+  "items": [
+    {
+      "label": "Zo werkt het",
+      "page": "hoe-werkt-het"
+    },
+    {
+      "label": "Privacy",
+      "url": "/prik/privacy"
+    }
+  ]
+}
