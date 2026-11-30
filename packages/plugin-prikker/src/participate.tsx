@@ -4,6 +4,8 @@ import { useCallback, useEffect, useId, useState } from "react";
 import type { PluginCall } from "@imprint/runtime-admin";
 import type { ActionResult } from "./actions";
 import { participatePath, privacyPath, readHash } from "./href";
+import type { Suggestion } from "./busy";
+import { CalendarNote, FromCalendar } from "./from-calendar";
 import { bestIds } from "./rank";
 import type { PollView } from "./service";
 import type { Answer } from "./store";
@@ -171,6 +173,8 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  // What the participant's own calendar said per moment: shown only here, never sent.
+  const [fromCalendar, setFromCalendar] = useState<Record<string, Suggestion> | null>(null);
   const ids = useId();
 
   const load = useCallback(
@@ -214,6 +218,21 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
   if (!poll || !token) return <p className="text-muted">{W.loading}</p>;
 
   const choices: Answer[] = poll.answerKind === "yes-no" ? ["yes", "no"] : ["yes", "maybe", "no"];
+
+  const applyCalendar = (s: Record<string, Suggestion>) => {
+    const next = { ...answers };
+    for (const o of poll.options) {
+      const k = String(o.id);
+      const a = s[k]?.answer;
+      if (!a) continue;
+      // A full moment can't take a new yes; leave that one to the participant.
+      if (a === "yes" && o.full && poll.mine?.answers[k] !== "yes") continue;
+      next[k] = a;
+    }
+    setAnswers(next);
+    setFromCalendar(s);
+    setSaved(false);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -260,6 +279,7 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
       {poll.open ? (
         <form onSubmit={submit} className="space-y-6" noValidate>
           <h2 className="text-xl font-semibold">{poll.mine ? "Je antwoord aanpassen" : "Wanneer kun jij?"}</h2>
+          <FromCalendar moments={poll.options} durationMinutes={poll.durationMinutes} zone={zone} maybe={choices.includes("maybe")} onSuggest={applyCalendar} />
           <div className="space-y-3">
             {poll.options.map((o) => {
               const { date, time } = formatMoment(o, zone);
@@ -274,6 +294,7 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
                     <span className="font-semibold">{date}</span> <span className="text-muted">{time}</span>
                     {o.counts && <span className="block text-xs text-muted">{o.counts.yes} ja{o.counts.maybe ? ` · ${o.counts.maybe} misschien` : ""}</span>}
                     {fullForMe && <span className="block text-xs font-semibold">vol</span>}
+                    {fromCalendar && <CalendarNote suggestion={fromCalendar[String(o.id)]} zone={zone} />}
                   </span>
                   <span className={`grid overflow-hidden rounded-md border border-muted sm:inline-flex ${choices.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
                     {choices.map((c, i) => (

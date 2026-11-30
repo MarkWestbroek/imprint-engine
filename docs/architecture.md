@@ -1294,6 +1294,12 @@ niet van elkaar afwijken.
   proeven zonder database, Postgres in bedrijf). Er worden geen geheimen
   bewaard, alleen hun SHA-256: de beheerlink, de deelnemerslink (afgeleid van
   de beheerlink) en per deelnemer een wijziglink. Die staan achter de `#`.
+  *Vul in vanuit mijn agenda* (`busy.ts`, `from-calendar.tsx`) draait alleen
+  in de browser: `ical.js` (pas geladen bij de klik) leest een `.ics`-export
+  binnen het venster rond de momenten (RRULE/EXDATE/RECURRENCE-ID, VTIMEZONE
+  ook met Windows-namen, VFREEBUSY; tijden zonder bekende zone in de zone van
+  de deelnemer) en `suggest()` zet per moment ja/misschien/nee klaar. Er gaat
+  niets naar de server tot de deelnemer verstuurt; er is geen action voor.
   De rangschikking van de momenten is puur en gedeeld door service en
   browser (`rank.ts`): meeste ja, dan meeste misschien, dan minste nee;
   `best` bevat alle momenten die gelijk zijn aan de beste (geen schijnwinnaar

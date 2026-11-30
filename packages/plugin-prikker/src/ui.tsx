@@ -49,6 +49,12 @@ export const ICON = {
       <rect x="5" y="11" width="14" height="10" rx="2" />
     </svg>
   ),
+  calendar: (
+    <svg {...iconProps}>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+    </svg>
+  ),
   copy: (
     <svg {...iconProps}>
       <rect x="8.5" y="8.5" width="11" height="11" rx="2" />

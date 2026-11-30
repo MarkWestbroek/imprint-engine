@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Agendaas: vul in vanuit mijn agenda**: een deelnemer kiest een export
+  van de eigen agenda (`.ics`) en krijgt per moment ja/misschien/nee klaar
+  gezet, met eronder wat de agenda zei. De browser leest het bestand; het
+  wordt niet verstuurd of bewaard. Terugkerende afspraken, verplaatste en
+  geschrapte keren, tijdzones (ook de Windows-namen van Outlook) en
+  vrij/bezet-exports worden gelezen (`ical.js`).
 - **Deploy ruimt zelf op** (VPS): `deploy.sh` brengt na elke deploy de
   Docker-bouwcache terug tot `BUILD_CACHE_MAX` (standaard 3 GB) en meldt de
   vrije schijfruimte, zodat de schijf niet meer ongemerkt volloopt.

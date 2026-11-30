@@ -1217,6 +1217,20 @@ optioneel, tenzij je erom vroeg. De browser onthoudt het antwoord, zodat
 de deelnemer het later kan aanpassen of intrekken. Wie een adres gaf, krijgt
 ook een eigen wijziglink per mail.
 
+**Invullen vanuit je agenda.** Een deelnemer kan op de pagina om mee te
+doen kiezen voor *Vul in vanuit mijn agenda* en een export van de eigen
+agenda kiezen (een `.ics`-bestand uit Outlook, Google Agenda of Apple
+Agenda; uitleg staat erbij). Bij elk moment staat dan een antwoord klaar:
+**nee** als er een afspraak overlapt, **misschien** bij een afspraak onder
+voorbehoud (bij een agendaas zonder "misschien": nee), anders **ja**. Bij een
+moment van een hele dag: nee bij een afspraak die de hele dag beslaat,
+misschien als er overdag iets staat. Vrij gemarkeerde en geannuleerde
+afspraken tellen niet mee. Onder elk moment staat wat de agenda zei; dat ziet
+alleen de deelnemer. Het bestand wordt niet verstuurd: de browser leest het,
+en pas als de deelnemer op *Versturen* drukt, gaan de antwoorden weg. Een
+volle plek krijgt geen automatisch "ja". In de nieuwe Outlook en Outlook op
+het web kan exporteren (nog) niet; daar komt een koppeling via een adres.
+
 **Kiezen.** De beheerpagina toont de beste momenten bovenaan en het hele
 overzicht als tabel. Het beste moment is het moment met de meeste "ja"; bij
 gelijke stand telt het aantal "misschien", daarna het minste aantal "nee".

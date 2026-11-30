@@ -749,8 +749,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [ ] Fase 3, rest: `noindex` eraf na de tekstcontrole; Spamhaus-SBL
             van de VPS-range (SBL701186) laten opheffen door mijn.host of
             een ander IP-adres; eventueel `afspraak.imprint-engine.nl`.
-      - [ ] Fase 4: agenda delen, eerst **per prikking** ("vul in vanuit
-            mijn agenda", besluit 29-11), daarna per groep.
+      - [x] Fase 4, stap 1 (1-12): **vul in vanuit mijn agenda** per
+            agendaas met een `.ics`-bestand (niveau A), alleen in de browser.
+      - [ ] Fase 4, stap 2: hetzelfde met een gepubliceerd agenda-adres
+            (niveau B; de server haalt het één keer op, bewaart niets).
+            Daarna per groep (warmtekaart, momenten voorstellen).
       - [ ] Plugin-opslag: een opdracht om de tabellen van een uitgezette
             plugin bewust te verwijderen; MariaDB-migraties voor de prikker als
             een MariaDB-site hem wil.
