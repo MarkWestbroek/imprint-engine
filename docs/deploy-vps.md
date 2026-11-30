@@ -382,8 +382,20 @@ achter; op 24 september 2026 stond hij op 15 GB (schijf 61% vol) na een week
 met veel builds op de VPS. `ssh vps1 'docker builder prune -f'` gaf 11,5 GB
 terug en bracht de schijf naar 32%; de cache die nog actief in gebruik is,
 blijft staan, dus de volgende deploy is niet merkbaar langzamer. Loopt de
-schijf boven ~70%, dan is dit het eerste dat je doet. Dangling images ruimt
-`deploy.sh` zelf al op (`docker image prune -f`).
+schijf boven ~70%, dan is dit het eerste dat je doet. Sinds 30 november 2026
+ruimt `deploy.sh` na elke deploy zelf op: losgeraakte images
+(`docker image prune -f`) en de bouwcache terug tot `BUILD_CACHE_MAX`
+(standaard 3 GB, `docker builder prune --max-used-space`); aan het eind meldt
+hij hoeveel schijf er vrij is. Toen stond de schijf op 90% (7 GB cache,
+1,8 GB oude images); na opruimen 67%. Ongebruikte images met een tag (van een
+uitgezette site) ruimt hij niet op: dat blijft `docker image prune -a -f`
+met de hand.
+
+**Geheugen.** 7,7 GB werkgeheugen, sinds 30-11 4 GB swap (`/swapfile` en
+`/swapfile2`, beide in `/etc/fstab`). De sites samen gebruiken ~3,5 GB; een
+`next build` vraagt er tijdelijk een paar GB bij, daarom bouwt `deploy.sh` de
+sites na elkaar. Breekt een build af met `Killed` (exit 137), of komen er nog
+meer sites bij, dan is 16 GB de volgende stap.
 
 Op de NAS: in **Data Protection** moeten de twee Rsync-taken op SUCCESS staan en
 de snapshot-taak (`Pool1/backup/vps1`, 07:00, 2 weken) moet snapshots maken.
