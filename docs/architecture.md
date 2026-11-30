@@ -2034,6 +2034,12 @@ Een vijfde site, `sites/inrichting`, is de **werkplek** op dit register
 - `app/(site)/inrichting/[...path]` roept `omniumPage()` aan, met de viewers
   van de site.
 - Het overzicht is de pagina `home`, met de widgets `omnium-lijst`.
+- `omnium-dienstoverzicht` (`dienstOverzicht()` in `dienst-overzicht.ts`,
+  React-vrij) leest e-diensten, versies, uitrollen en omgevingen en neemt per
+  e-dienst en omgeving de uitrol met de laatste `gestartOp`
+  (`uitrol_omgevingen` × `uitrol_edienstversies`). Uitrollen zonder omgeving
+  worden geteld en onder de tabel genoemd. Eerste stap van de
+  inrichtingsatlas (Fundament `docs/ux-inrichtingsatlas-ontwerp.md`, fase 1).
 - De site draait op Fundament: [deploy-fundament.md](deploy-fundament.md).
 
 Een zesde site, `sites/taal`, is de **taaltraining** (poort 3700; ontwerp in

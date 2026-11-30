@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: dienstoverzicht** (widget *Omnium: dienstoverzicht*): de
+  e-diensten tegenover de omgevingen uit het register, met per cel de laatst
+  uitgerolde versie, de uitslag en de datum. Eerste stap van de
+  inrichtingsatlas; alleen lezen.
 - **Deploy ruimt zelf op** (VPS): `deploy.sh` brengt na elke deploy de
   Docker-bouwcache terug tot `BUILD_CACHE_MAX` (standaard 3 GB) en meldt de
   vrije schijfruimte, zodat de schijf niet meer ongemerkt volloopt.

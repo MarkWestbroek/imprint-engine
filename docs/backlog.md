@@ -345,6 +345,14 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
                   Marks besluit over koppeling per omgeving of per e-dienstversie.
             - [ ] OpenAPI per component in de doelboom; koppeling verfijnen;
                   transformatie kiezen of maken (stap 6, assistent).
+      - [ ] **Inrichtingsatlas** (Fundament `docs/ux-inrichtingsatlas-ontwerp.md`,
+            30-11), fase 1 alleen-lezen:
+            - [x] Dienstoverzicht e-dienst × omgeving uit de uitrollen
+                  (widget `omnium-dienstoverzicht`, 1-12).
+            - [ ] Inrichtingspaspoort per dienst × omgeving (gewenst,
+                  uitgerold, waargenomen, beschikbaar uit elkaar).
+            - [ ] Waterstede als omgeving in het register; componentversies
+                  bij `pd` (FUNDAMENT).
       - [ ] **Werkplaats per dienst** (Fundament `docs/werkplaats-plan.md`,
             Mark akkoord 9-11). Fase A, de leesweergave:
             - [x] Route `…/versies/<nr>/werkplaats/<stap>`, afgeleide
