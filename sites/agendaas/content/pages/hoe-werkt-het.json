@@ -1,0 +1,25 @@
+{
+  "slug": "hoe-werkt-het",
+  "title": "Hoe werkt het",
+  "description": "Een prikking maken, rondsturen en een moment kiezen.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "## Een prikking maken\n\nGeef een titel en kies een paar dagen, met of zonder tijden. Een nieuwe dag neemt de tijden van de vorige over. Zonder account krijg je een mail met je beheerlink; door die te openen bevestig je de prikking.\n\n## Rondsturen\n\nOp de beheerpagina staat de link voor de deelnemers. Wie hem opent, ziet de momenten in de eigen tijdzone en kiest per moment ja, misschien of nee.\n\n## Kiezen\n\nDe beheerpagina zet de beste momenten bovenaan. Kies er een, en de prikking sluit voor nieuwe antwoorden.\n\n[Maak een prikking →](/prik)\n"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

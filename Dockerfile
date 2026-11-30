@@ -43,6 +43,7 @@ COPY sites/inrichting/package.json sites/inrichting/
 COPY sites/taal/package.json sites/taal/
 COPY sites/markwestbroek/package.json sites/markwestbroek/
 COPY sites/paratmos/package.json sites/paratmos/
+COPY sites/agendaas/package.json sites/agendaas/
 RUN --mount=type=cache,target=/root/.npm npm ci --include=dev --no-audit --no-fund
 COPY . .
 

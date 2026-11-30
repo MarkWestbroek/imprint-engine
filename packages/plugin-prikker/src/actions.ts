@@ -8,6 +8,7 @@ import type { PrikkerStore } from "./store";
 import { MemoryPrikkerStore } from "./store.memory";
 import { PgPrikkerStore } from "./store.pg";
 import { PRIKKER } from "./storage";
+import { W } from "./words";
 
 /**
  * The prikker's actions, through the site's plugin dispatcher. Nobody needs
@@ -90,7 +91,7 @@ export function prikkerActions(prefix: string) {
     const svc = service(admin);
     if (!svc) return NO_STORE;
     if (honeypot) return { ok: true, pending: true }; // a bot filled the hidden field: pretend it worked
-    if (limited(await clientIp(), "prikker-create", 10)) return { ok: false, error: "Te veel prikkingen achter elkaar; probeer het over tien minuten nog eens." };
+    if (limited(await clientIp(), "prikker-create", 10)) return { ok: false, error: `Te veel ${W.nouns} achter elkaar; probeer het over tien minuten nog eens.` };
     const who = await visitorOf(admin);
     const verifiedUser = who.verified ? who.name! : undefined;
     const made = await svc.create(verifiedUser ? { ...input, organizerEmail: who.email! } : input, { verifiedUser });
@@ -104,7 +105,7 @@ export function prikkerActions(prefix: string) {
       if (!made.pending) return { ok: true, ...shown, mailed: false };
       if (process.env.NODE_ENV === "production") {
         await svc.remove(made.adminToken);
-        return { ok: false, error: "Mail is op deze site nog niet ingesteld. Log in met een bevestigd account om toch een prikking te maken." };
+        return { ok: false, error: `Mail is op deze site nog niet ingesteld. Log in met een bevestigd account om toch ${W.a} te maken.` };
       }
       console.info(`[prikker] no mailer configured; management link: ${manageUrl}`);
       return { ok: true, pending: true, devManageUrl: manageUrl };
@@ -140,7 +141,7 @@ export function prikkerActions(prefix: string) {
     const mailer = admin.imprint.mail;
     if (r.isNew && email && mailer) {
       const [{ name, baseUrl }, v] = await Promise.all([site(admin), svc.view(publicToken)]);
-      const title = v.ok ? v.poll.title : "prikking";
+      const title = v.ok ? v.poll.title : `${W.noun}`;
       await mailer
         .send({ to: email, ...respondedMail({ site: name, title, name: String(input.name).trim(), editUrl: baseUrl + participatePath(prefix, publicToken, r.editToken) }) })
         .catch((err) => console.error("[prikker] mail failed", err));

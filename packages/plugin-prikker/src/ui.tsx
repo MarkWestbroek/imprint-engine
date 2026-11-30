@@ -3,21 +3,28 @@
 import { useState } from "react";
 import type { Answer } from "./store";
 
-/** Small shared pieces of the prikker's islands, on the site's tokens only. */
+/**
+ * Small shared pieces of the prikker's islands, on the site's tokens only.
+ * A border that means something (an input, a button without fill) is `muted`,
+ * not `line`: `line` is decorative and misses the 3:1 of WCAG 1.4.11.
+ */
 
-export const inputClass = "rounded-md border border-line bg-background px-3 py-2 text-foreground focus:outline-2 focus:outline-accent";
-export const primaryButton = "rounded-md bg-accent px-4 py-2 font-semibold text-background hover:bg-accent-strong disabled:opacity-50";
-export const secondaryButton = "rounded-md border border-line px-4 py-2 hover:bg-surface disabled:opacity-50";
+export const inputClass = "min-h-11 w-full rounded-md border-[1.5px] border-muted bg-background px-3 py-2.5 text-foreground";
+export const primaryButton =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 border-accent-strong bg-accent-strong px-[1.15rem] py-3 font-bold leading-tight text-background hover:border-accent hover:bg-accent disabled:opacity-60";
+export const secondaryButton =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 border-muted bg-transparent px-[1.15rem] py-3 font-bold leading-tight text-foreground hover:border-foreground hover:bg-surface disabled:opacity-60";
 
-export function Field({ id, label, hint, required, children }: { id: string; label: string; hint?: string; required?: boolean; children: React.ReactNode }) {
+export function Field({ id, label, hint, required, optional, children }: { id: string; label: string; hint?: string; required?: boolean; optional?: boolean; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="font-semibold">
+    <div className="grid gap-1.5">
+      <label htmlFor={id} className="font-bold">
         {label}
-        {required && <span className="text-muted"> (verplicht)</span>}
+        {required && <span className="font-normal text-muted"> (verplicht)</span>}
+        {optional && <span className="font-normal text-muted"> (optioneel)</span>}
       </label>
       {children}
-      {hint && <span className="text-sm text-muted">{hint}</span>}
+      {hint && <span className="text-[.92rem] text-muted">{hint}</span>}
     </div>
   );
 }
@@ -54,17 +61,37 @@ export function CopyLink({ label, url }: { label: string; url: string }) {
   );
 }
 
-/** An answer as symbol and word — never by colour alone (NL Design System). */
+/** An answer as shape, sign and word — never by colour alone (NL Design System; design AGENDAAS-DESIGN). */
 export const ANSWER_LABEL: Record<Answer, string> = { yes: "ja", maybe: "misschien", no: "nee" };
-const SYMBOL: Record<Answer, string> = { yes: "✓", maybe: "?", no: "✗" };
-const STYLE: Record<Answer, string> = { yes: "bg-accent text-background", maybe: "border border-dashed border-accent", no: "text-muted" };
+const SYMBOL: Record<Answer, string> = { yes: "✓", maybe: "?", no: "×" };
+/** ja = filled circle, misschien = dashed circle, nee = thin circle. */
+const STYLE: Record<Answer, string> = {
+  yes: "bg-accent-strong text-background",
+  maybe: "border-2 border-dashed border-accent text-accent font-bold",
+  no: "border border-muted text-muted",
+};
 
 export function AnswerMark({ answer }: { answer: Answer | undefined }) {
-  if (!answer) return <span className="text-muted" aria-label="geen antwoord">–</span>;
+  if (!answer)
+    return (
+      <span className="text-muted">
+        <span aria-hidden="true">–</span>
+        <span className="sr-only">geen antwoord</span>
+      </span>
+    );
   return (
-    <span className={`inline-flex min-w-7 items-center justify-center rounded px-1 ${STYLE[answer]}`}>
+    <span className={`inline-grid size-7 place-items-center rounded-full text-sm leading-none ${STYLE[answer]}`}>
       <span aria-hidden="true">{SYMBOL[answer]}</span>
       <span className="sr-only">{ANSWER_LABEL[answer]}</span>
     </span>
   );
+}
+
+/** The "open plek" of the design: --color-accent-2 where a site has it, else the accent. */
+export const SPOT_BG = "bg-[var(--color-accent-2,var(--color-accent))]";
+export const SPOT_BAND = "bg-[color-mix(in_srgb,var(--color-accent-2,var(--color-accent))_16%,transparent)]";
+
+/** A label "Beste" on the open spot; text in the foreground colour (never yellow text). */
+export function BestLabel() {
+  return <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[var(--color-on-spot,var(--color-foreground))] ${SPOT_BG}`}>Beste</span>;
 }

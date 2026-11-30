@@ -1,12 +1,13 @@
 import { PENDING_DAYS, RETENTION_DAYS } from "./retention";
+import { W } from "./words";
 
 /** Fixed texts the islands and the privacy page share (Dutch; the site's UI language). */
-export const RESULT_RETENTION_TEXT = `Alles verdwijnt ${RETENTION_DAYS} dagen na het laatste moment, of eerder als de organisator de prikking verwijdert.`;
+export const RESULT_RETENTION_TEXT = `Alles verdwijnt ${RETENTION_DAYS} dagen na het laatste moment, of eerder als de organisator ${W.the} verwijdert.`;
 
 export const PRIVACY_POINTS: { title: string; body: string }[] = [
   {
     title: "Wat we bewaren",
-    body: "Van de organisator: naam, e-mailadres en de prikking zelf (titel, toelichting, plaats, momenten). Van een deelnemer: naam, antwoorden, een eventuele opmerking en, als die het opgeeft, een e-mailadres. Geen IP-adressen bij de antwoorden, geen account nodig.",
+    body: `Van de organisator: naam, e-mailadres en ${W.the} zelf (titel, toelichting, plaats, momenten). Van een deelnemer: naam, antwoorden, een eventuele opmerking en, als die het opgeeft, een e-mailadres. Geen IP-adressen bij de antwoorden, geen account nodig.`,
   },
   {
     title: "Wie wat ziet",
@@ -14,11 +15,11 @@ export const PRIVACY_POINTS: { title: string; body: string }[] = [
   },
   {
     title: "Hoe lang",
-    body: `Een prikking verdwijnt ${RETENTION_DAYS} dagen na het laatste moment of de sluitdatum, met alle antwoorden. Echt weg: er is geen archief en geen historie. Een prikking die niet binnen ${PENDING_DAYS} dagen bevestigd wordt, verdwijnt eerder. De organisator kan hem ook direct verwijderen, en een deelnemer het eigen antwoord.`,
+    body: `${W.A} verdwijnt ${RETENTION_DAYS} dagen na het laatste moment of de sluitdatum, met alle antwoorden. Echt weg: er is geen archief en geen historie. ${W.A} die niet binnen ${PENDING_DAYS} dagen bevestigd wordt, verdwijnt eerder. De organisator kan hem ook direct verwijderen, en een deelnemer het eigen antwoord.`,
   },
   {
     title: "De links",
-    body: "Wie de deelnemerslink heeft, kan antwoorden; wie de beheerlink heeft, beheert de prikking. De code in een link staat achter het #-teken. Dat deel stuurt de browser niet mee naar de server, dus het komt niet in logbestanden of statistieken. In de database staat van elke code alleen een vingerafdruk (hash).",
+    body: `Wie de deelnemerslink heeft, kan antwoorden; wie de beheerlink heeft, beheert ${W.the}. De code in een link staat achter het #-teken. Dat deel stuurt de browser niet mee naar de server, dus het komt niet in logbestanden of statistieken. In de database staat van elke code alleen een vingerafdruk (hash).`,
   },
   {
     title: "Geen advertenties, geen volgers",

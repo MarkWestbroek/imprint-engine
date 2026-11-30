@@ -36,3 +36,4 @@ export { createPath, managePath, participatePath, privacyPath, DEFAULT_PREFIX } 
 export { PrikkerService, type CreateInput, type ManageView, type PollView, type RespondInput } from "./service";
 export { prikkerStorage, pluginStorage } from "./storage";
 export type { Answer, AnswerKind, PrikkerStore } from "./store";
+export { W } from "./words";
