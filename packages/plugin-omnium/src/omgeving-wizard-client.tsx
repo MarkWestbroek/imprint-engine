@@ -769,6 +769,9 @@ export function AfvoerLijst({ kandidaten, afvoeren }: { kandidaten: AfvoerKandid
       setUitslag(r.ok ? { id: c.id, ok: true, tekst: r.melding } : { id: c.id, ok: false, tekst: r.fout });
       if (r.ok) router.refresh();
     });
+  // Always mounted (the view renders it even with no candidates), so the confirmation
+  // survives the refresh that empties the list after the last one is withdrawn.
+  if (kandidaten.length === 0) return uitslag?.ok ? <p role="status" className="rounded-xl border border-line p-4 text-sm">{uitslag.tekst}</p> : null;
   return (
     <section aria-labelledby="afvoer-kop" className="rounded-xl border border-line p-4 text-sm">
       <h3 id="afvoer-kop" className="font-semibold">Opgenomen, nog nergens aan gekoppeld</h3>

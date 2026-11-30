@@ -1117,7 +1117,8 @@ een schrijfaccount voor het register heeft; de rest is bekijken.
    waar in het register nog niets naar verwijst (geen koppeling, geen artefact,
    geen componentversie) en die alleen een naam, laag en herkenningsregel hebben,
    zoals de wizard ze opneemt. Een verkeerd of proefonderdeel haal je daar weg
-   met *Uit het register halen…*; de wizard vraagt eerst of het zeker is.
+   met *Uit het register halen…*; de wizard vraagt eerst of het zeker is, en
+   meldt daarna dat hij weg is (ook als het blok daarmee leeg is en verdwijnt).
    Componenten die iemand verder heeft uitgewerkt, staan er nooit tussen.
    Bovenaan staat of de plugin herkende volgens het register of volgens
    haar eigen tabel.
