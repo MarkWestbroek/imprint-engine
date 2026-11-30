@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: dienstoverzicht** (widget *Omnium: dienstoverzicht*): de
+  e-diensten tegenover de omgevingen uit het register, met per cel de laatst
+  uitgerolde versie, de uitslag en de datum. Eerste stap van de
+  inrichtingsatlas; alleen lezen.
 - **Agendaas: vul in vanuit mijn agenda**: een deelnemer kiest een export
   van de eigen agenda (`.ics`) en krijgt per moment ja/misschien/nee klaar
   gezet, met eronder wat de agenda zei. De browser leest het bestand; het

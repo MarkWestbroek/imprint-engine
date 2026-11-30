@@ -998,6 +998,13 @@ toont wat het register nu weet.
     (`gegenereerd`) of de **bronnen** (`bron`, elk met links naar zijn
     tekeningen). Met *groepeer: component* staan de resultaten per component,
     in de volgorde van de keten.
+  - *Omnium: dienstoverzicht* zet de e-diensten tegenover de omgevingen uit
+    het register. In elke cel staat de versie die daar het laatst is
+    uitgerold, met de uitslag en de datum van die uitrol; klik door naar de
+    versie of de uitrol. *Niet uitgerold* betekent alleen dat het register
+    geen uitrol naar die omgeving kent. De tabel zegt wat er is uitgerold,
+    niet of de dienst er nu werkt. Een nieuwe omgeving of e-dienst in het
+    register verschijnt vanzelf als kolom of rij.
 - **Live**: bij een formulier staat een link naar het formulier zoals
   inwoners het zien, in Open Formulieren.
 - **Beslistabel**: op de pagina van een DMN (de bron en het resultaat voor
