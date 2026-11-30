@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import type { PluginCall } from "@imprint/runtime-admin";
 import type { ActionResult } from "./actions";
 import { participatePath, privacyPath, readHash } from "./href";
+import { bestIds } from "./rank";
 import type { PollView } from "./service";
 import type { Answer } from "./store";
 import { browserZone, formatDateTime, formatMoment, spansYears, zoneLabel } from "./time";
@@ -28,22 +29,19 @@ const SEGMENT: Record<Answer, string> = {
 };
 const SEGMENT_SIGN: Record<Answer, string> = { yes: "✓", maybe: "?", no: "×" };
 
-/** The option most can make (yes counts double, then maybe), when the counts are visible. */
-export function bestOf(poll: Pick<PollView, "options">): number | undefined {
-  let best: { id: number; score: number } | undefined;
-  for (const o of poll.options) {
-    if (!o.counts) return undefined;
-    const score = o.counts.yes * 2 + o.counts.maybe;
-    if (score > 0 && (!best || score > best.score)) best = { id: o.id, score };
-  }
-  return best?.id;
+/** The best options (all that are equally good, `rank.ts`), when the counts are visible. */
+export function bestOf(poll: Pick<PollView, "options">): number[] {
+  if (poll.options.some((o) => !o.counts)) return [];
+  return bestIds(poll.options, (o) => o.counts!);
 }
 
 /** The overview of everyone's answers: a real table, moments as columns, people as rows. */
-export function AnswersTable({ poll, zone, highlight, bestId }: { poll: Pick<PollView, "options" | "participants" | "chosenOptionId">; zone: string; highlight?: string; bestId?: number }) {
+export function AnswersTable({ poll, zone, highlight, bestIds = [] }: { poll: Pick<PollView, "options" | "participants" | "chosenOptionId">; zone: string; highlight?: string; bestIds?: number[] }) {
   if (poll.participants.length === 0) return null;
-  const marked = poll.chosenOptionId ?? bestId;
-  const band = (id: number) => (id === marked ? SPOT_BAND : "");
+  // Once chosen, only that moment is marked; before, every equally good one.
+  const marked = poll.chosenOptionId !== null ? [poll.chosenOptionId] : bestIds;
+  const isMarked = (id: number) => marked.includes(id);
+  const band = (id: number) => (isMarked(id) ? SPOT_BAND : "");
   // The year only when the moments span years; the page head already dates them.
   const withYear = spansYears(poll.options, zone);
   return (
@@ -58,8 +56,8 @@ export function AnswersTable({ poll, zone, highlight, bestId }: { poll: Pick<Pol
             {poll.options.map((o) => {
               const { date, time } = formatMoment(o, zone, withYear);
               return (
-                <th key={o.id} scope="col" className={`bg-surface p-2 text-center align-bottom font-normal ${o.id === marked ? "border-t-4 border-[var(--color-accent-2,var(--color-accent))]" : ""}`}>
-                  {o.id === marked && <span className="mb-1 block">{poll.chosenOptionId === o.id ? <span className="text-xs font-bold">Gekozen</span> : <BestLabel />}</span>}
+                <th key={o.id} scope="col" className={`bg-surface p-2 text-center align-bottom font-normal ${isMarked(o.id) ? "border-t-4 border-[var(--color-accent-2,var(--color-accent))]" : ""}`}>
+                  {isMarked(o.id) && <span className="mb-1 block">{poll.chosenOptionId === o.id ? <span className="text-xs font-bold">Gekozen</span> : <BestLabel />}</span>}
                   <span className="block font-semibold">{date}</span>
                   <span className="block text-muted">{time}</span>
                 </th>
@@ -335,7 +333,7 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
         <p className="rounded-md border border-line bg-surface p-4">{W.This} is gesloten; antwoorden kan niet meer.</p>
       )}
 
-      <AnswersTable poll={poll} zone={zone} highlight={poll.mine?.name} bestId={bestOf(poll)} />
+      <AnswersTable poll={poll} zone={zone} highlight={poll.mine?.name} bestIds={bestOf(poll)} />
       {!poll.showAnswers && (
         <p className="text-sm text-muted">
           {poll.participantCount} {poll.participantCount === 1 ? "persoon heeft" : "mensen hebben"} geantwoord. De organisator houdt de antwoorden voor zich.

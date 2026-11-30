@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { ANSWER_KINDS, ANSWERS, type Answer, type AnswerKind, type AnswerRow, type NewOption, type OptionRow, type ParticipantRow, type PollRow, type PrikkerStore } from "./store";
+import { bestIds, rankIds } from "./rank";
 import { PENDING_DAYS, RETENTION_DAYS } from "./retention";
 import { hashToken, isToken, newToken } from "./tokens";
 import { W } from "./words";
@@ -86,8 +87,10 @@ export type PollView = {
 export type ManageView = Omit<PollView, "mine"> & {
   status: "open" | "closed";
   publicToken: string;
-  /** Option ids, best first (yes counts double, then maybe, then order). */
+  /** Option ids, best first: most yes, then most maybe, then fewest no, then the order entered (`rank.ts`). */
   ranking: number[];
+  /** Every option equal to the best one; empty when nobody can make any (`rank.ts`). */
+  best: number[];
   /** Participants who left an address (for the invitation, phase 2). */
   withEmail: number;
   /** This visit confirmed the poll (the first opening of the mailed link). */
@@ -389,13 +392,9 @@ export class PrikkerService {
       confirmedNow = true;
     }
     const { base, options, participants, counts } = await this.assemble(poll, true);
-    const ranking = [...options]
-      .sort((a, b) => {
-        const ca = counts.get(a.id)!;
-        const cb = counts.get(b.id)!;
-        return cb.yes * 2 + cb.maybe - (ca.yes * 2 + ca.maybe) || a.position - b.position;
-      })
-      .map((o) => o.id);
+    const tally = (o: OptionRow) => counts.get(o.id)!;
+    const ranking = rankIds(options, tally);
+    const best = bestIds(options, tally);
     return {
       ok: true,
       organizerEmail: poll.organizerEmail,
@@ -404,6 +403,7 @@ export class PrikkerService {
         status: poll.status === "closed" ? "closed" : "open",
         publicToken: publicTokenFor(adminToken as string),
         ranking,
+        best,
         withEmail: participants.filter((p) => p.email).length,
         confirmedNow,
         deleteAfter: poll.deleteAfter.toISOString(),
