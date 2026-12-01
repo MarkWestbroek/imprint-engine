@@ -12,6 +12,8 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 - **Contactformulier: uitslag in het serverlog**: per inzending één regel
   (`[contact] sent`, `failed`, `no-mail`, `rate-limited` of `honeypot`),
   zonder naam, adres of tekst. Zo is na te gaan of een bericht is verstuurd.
+
+## [0.16.0] - 2026-12-01
 - **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact
   meldde staat als lijst in plaats van als één lange regel; bij meer dan drie
   stappen ingeklapt achter het aantal.
