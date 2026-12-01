@@ -1649,7 +1649,9 @@ De tweede is **`plugins`** (schema `PluginCatalogConfig`, viewer
 `src/widgets/plugin-catalog.tsx`), de plugincatalogus op `/plugins`
 (`content/pages/plugins.json`): een kaart per plugin met wat hij meebrengt en
 de sites die hem gebruiken. Het `id` van een kaart is de pluginnaam, en de
-plugintags in de galerij linken daarheen (`/plugins#<naam>`). De catalogus is
+plugintags in de galerij linken daarheen (`/plugins#<naam>`). Een kaart kan
+een beeld hebben (`public/plugins/`) en linkt per site naar de plek waar de
+plugin daar te zien is. De catalogus is
 content en leest de packages niet uit: de test van de site bewaakt dat er
 twaalf kaarten zijn, dat elke plugin die de galerij noemt een kaart heeft, en
 dat een kaart precies de sites noemt die hem in de galerij gebruiken.

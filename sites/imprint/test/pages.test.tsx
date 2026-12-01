@@ -88,11 +88,13 @@ describe("Imprint site: pages through the shared renderer", () => {
     );
     assert.match(html, /<article class="plugcat-card" id="wiki">/, "the card's anchor is the plugin's name");
     assert.match(html, /<h3[^>]*>Wiki(&#x27;|')s<\/h3>/, "with the name a visitor reads");
-    assert.match(html, /<a href="\/gemaakt-met">Paratmos<\/a>/, "the sites that run it link to the gallery");
+    assert.match(html, /<a href="https:\/\/paratmos.nl\/kennisbank"[^>]*>Paratmos/, "a site links to where the plugin is at work");
+    assert.match(html, /<a href="\/gemaakt-met">Omnium<\/a>/, "and to the gallery when there is no such place");
+    assert.match(html, /<a class="plugcat-shot" href="\/plugins\/annotations.jpg"/, "a picture of the plugin at work, full size on click");
     assert.match(html, /nog geen live site/, "a plugin no live site runs says so");
     assert.match(html, /packages\/plugin-prikker"/, "link to the code");
 
-    type Item = { name: string; plugins?: string[]; sites?: string[] };
+    type Item = { name: string; plugins?: string[]; sites?: { name: string }[] };
     type Layout = { rows: { cells: { widgets: { type: string; config: { items?: Item[] } }[] }[] }[] };
     const items = async (slug: string, type: string) =>
       ((await store.getPage(slug))?.layout as unknown as Layout).rows
@@ -109,7 +111,7 @@ describe("Imprint site: pages through the shared renderer", () => {
     // Both pages tell the same story: a plugin lists exactly the sites that name it.
     for (const card of cards) {
       const users = sites.filter((site) => site.plugins?.includes(card.name)).map((site) => site.name);
-      assert.deepEqual([...(card.sites ?? [])].sort(), users.sort(), `sites of plugin "${card.name}"`);
+      assert.deepEqual((card.sites ?? []).map((site) => site.name).sort(), users.sort(), `sites of plugin "${card.name}"`);
     }
   });
 });

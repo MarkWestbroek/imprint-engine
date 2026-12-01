@@ -54,8 +54,16 @@ export const PluginCatalogConfig = z.object({
         markdown: z.string().default(""),
         /** What comes along: content types, widgets, pages, admin screens. */
         brings: z.array(z.string()).default([]),
-        /** The sites that run it, by their name in the gallery; empty = not on a live site yet. */
-        sites: z.array(z.string()).default([]),
+        /** The plugin at work: a library asset, a URL or a public/ path. Opens full size on click. */
+        image: assetSrc().optional(),
+        /** What the picture shows, for who cannot see it. */
+        imageAlt: z.string().default(""),
+        /**
+         * The sites that run it, by their name in the gallery; empty = not on
+         * a live site yet. With a url the name links to the place on that site
+         * where the plugin is at work, without one to the gallery.
+         */
+        sites: z.array(z.object({ name: z.string().min(1), url: z.string().optional() })).default([]),
         /** Where the code is, e.g. the package's folder on GitHub. */
         source: z.string().optional(),
       })

@@ -932,8 +932,13 @@ item:
 - **markdown**: wat hij doet;
 - **brings**: wat er meekomt (contenttypen, widgets, pagina's, schermen),
   één regel per punt;
-- **sites**: de sites die hem gebruiken, met de naam uit de galerij. Leeg
-  betekent "nog geen live site";
+- **image** en **imageAlt**: een beeld van de plugin in gebruik (uit de
+  beeldbibliotheek of een pad onder `/plugins/`) en wat erop staat. Een klik
+  opent het beeld op volle grootte;
+- **sites**: de sites die hem gebruiken, met de **name** uit de galerij en
+  een **url**: het adres op die site waar de plugin te zien is (bijvoorbeeld
+  `https://paratmos.nl/begrippen`). Zonder url gaat de link naar de galerij.
+  Geen sites betekent "nog geen live site";
 - **source**: het adres van de code.
 
 Komt er een site bij die een plugin gebruikt, werk dan beide pagina's bij:
