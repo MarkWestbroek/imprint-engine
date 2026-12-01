@@ -731,7 +731,7 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md),
       `@imprint/plugin-prikker`, eigen tabellen via
       [plugin-opslag](design/plugin-opslag.md). Naam en domein: Agendaas,
-      `agendaas.nl` (live sinds 30-11, nog `noindex`); het woord voor een
+      `agendaas.nl` (live sinds 30-11, vindbaar sinds december 2026); het woord voor een
       peiling is "agendaas", adressen onder `/a`.
       - [x] Plugin-opslag in de engine (`storage`, `db:migrate:plugins`,
             `imprint.pluginDatabase`) (30-11).
@@ -1094,8 +1094,9 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [ ] **Posts doorzetten naar LinkedIn** — eerst handmatig delen met een
       goede voorvertoning (zie hierboven); automatisch plaatsen vraagt een
       LinkedIn-app met OAuth en loont pas bij regelmatig publiceren. _(L)_
-- [ ] **markwestbroek.nl afmaken** — `noindex` eraf als Mark de teksten heeft
-      nagelopen ("Utrecht", moduleteksten, Omnium-link); later modules
+- [ ] **markwestbroek.nl afmaken** — `noindex` is eraf (december 2026, de
+      site is goed genoeg); nog `[aanvullen]` in de tabel op `/woonwagen`
+      invullen of weghalen; later modules
       "Te koop", Antonio en muziek (SoundCloud-account onbereikbaar). De
       woonwagenpagina's komen voorlopig uit de JSON in de repo (alleen die twee
       pagina's via de store bijwerken, geen volledige seed).

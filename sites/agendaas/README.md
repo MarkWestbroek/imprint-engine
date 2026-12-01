@@ -2,8 +2,7 @@
 
 Samen een moment kiezen, zonder advertenties: de zelfstandige site van de
 prikker (`@imprint/plugin-prikker`, plan in
-`docs/design/prikker-en-agenda-delen.md`, fase 3). Staat op `noindex` tot de
-livegang (`src/app/layout.tsx`).
+`docs/design/prikker-en-agenda-delen.md`, fase 3). Live en vindbaar voor zoekmachines sinds december 2026.
 
 - **De prikker** staat onder `/a` (maken), `/a/meedoen`, `/a/beheer`
   en `/a/privacy` (`src/lib/paths.ts`). Statische pagina's; de codes staan achter de `#` van de
