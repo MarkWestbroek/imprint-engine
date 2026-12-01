@@ -91,10 +91,27 @@ export function busyFromIcs(ics: string, from: number, to: number, zone: string)
   const root = new ICAL.Component(ICAL.parse(ics) as unknown[]);
   if (root.name !== "vcalendar") throw new Error("geen agenda");
   // Zones first: the times of the appointments are read lazily, after this.
+  // ical.js keeps zones in one global registry; on the server that is shared
+  // by every visitor. So a file's zones live only during this (synchronous)
+  // call: whatever was there before comes back afterwards.
+  const previous = new Map<string, ICAL.Timezone | null>();
   for (const tz of root.getAllSubcomponents("vtimezone")) {
     const id = text(tz.getFirstPropertyValue("tzid"));
-    if (id && !ICAL.TimezoneService.has(id)) ICAL.TimezoneService.register(tz);
+    if (!id || previous.has(id)) continue;
+    previous.set(id, ICAL.TimezoneService.has(id) ? ICAL.TimezoneService.get(id)! : null);
+    ICAL.TimezoneService.register(tz);
   }
+  try {
+    return readBusy(root, from, to, zone);
+  } finally {
+    for (const [id, before] of previous) {
+      ICAL.TimezoneService.remove(id);
+      if (before) ICAL.TimezoneService.register(before, id);
+    }
+  }
+}
+
+function readBusy(root: ICAL.Component, from: number, to: number, zone: string): Busy[] {
   const out: Busy[] = [];
   const add = (start: number, end: number, kind: BusyKind | null, summary: string, allDay: boolean) => {
     if (kind && end > from && start < to && end > start) out.push({ start, end, kind, summary, allDay });

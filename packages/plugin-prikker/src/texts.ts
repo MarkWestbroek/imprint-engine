@@ -23,7 +23,7 @@ export const PRIVACY_POINTS: { title: string; body: string }[] = [
   },
   {
     title: "Invullen vanuit je agenda",
-    body: "Kies je een agendabestand om je antwoorden in te vullen, dan leest je eigen browser dat bestand. Het wordt niet verstuurd en nergens bewaard; wat je agenda zegt, zie alleen jij. Alleen de antwoorden die je daarna zelf verstuurt, komen bij de organisator.",
+    body: "Kies je een agendabestand om je antwoorden in te vullen, dan leest je eigen browser dat bestand. Het wordt niet verstuurd en nergens bewaard. Plak je in plaats daarvan het adres van je agenda, dan haalt onze server die agenda één keer op en geeft alleen terug wanneer je bezet bent rond de voorgestelde momenten, zonder onderwerpen. Het adres en je agenda worden niet bewaard en niet gelogd; alleen als je zelf kiest voor \"onthoud dit adres\", staat het in je eigen browser. Wat je agenda zegt, zie alleen jij. Alleen de antwoorden die je daarna zelf verstuurt, komen bij de organisator.",
   },
   {
     title: "Geen advertenties, geen volgers",
