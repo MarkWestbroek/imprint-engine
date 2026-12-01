@@ -14,6 +14,27 @@ const tijd = (iso: string | undefined) => (iso ? `${dag(iso)} ${iso.slice(11, 16
 const A = ({ href, children }: { href?: string; children: ReactNode }) =>
   href ? <Link href={href} className="text-accent underline-offset-2 hover:underline">{children}</Link> : <>{children}</>;
 
+/**
+ * The melding of a result: the plugin strings its steps together with "; ".
+ * One step stays a line, a few become a list, many fold behind their count.
+ */
+function Melding({ tekst }: { tekst: string }) {
+  const stappen = tekst.split(/;\s+/).map((t) => t.trim()).filter(Boolean);
+  if (stappen.length < 2) return <span className="block text-xs text-muted">{tekst}</span>;
+  const lijst = (
+    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-muted">
+      {stappen.map((t, n) => <li key={n}>{t}</li>)}
+    </ul>
+  );
+  if (stappen.length <= 3) return lijst;
+  return (
+    <details className="mt-1 text-xs">
+      <summary className="cursor-pointer text-muted">{`${stappen.length} stappen`}</summary>
+      {lijst}
+    </details>
+  );
+}
+
 function Blok({ titel, children }: { titel: string; children: ReactNode }) {
   return (
     <section className="rounded-xl border border-line bg-surface p-5">
@@ -137,7 +158,7 @@ export function PaspoortView({ p }: { p: Paspoort }) {
                       <td className="py-1.5 pr-4">{r.component ?? "—"}</td>
                       <td className="py-1.5 pr-4">
                         {r.actie ?? "—"}
-                        {r.melding && <span className="block text-xs text-muted">{r.melding}</span>}
+                        {r.melding && <Melding tekst={r.melding} />}
                       </td>
                       <td className="break-all py-1.5 text-xs">{r.doelUrl ? <a href={r.doelUrl} className="text-accent underline-offset-2 hover:underline">{r.doelUrl}</a> : "—"}</td>
                     </tr>

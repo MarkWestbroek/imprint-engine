@@ -6,6 +6,7 @@ import type { ReactElement } from "react";
 import { createMemoryDb, MemoryContentStore } from "@imprint/content-core/memory-store";
 import type { WidgetContext } from "@imprint/runtime-admin";
 import { omniumPage } from "../src/page";
+import { PaspoortView } from "../src/paspoort-view";
 import { omniumViewers } from "../src/widgets";
 
 /**
@@ -219,4 +220,24 @@ test("paspoort: the four states apart; the fixture's uitrol has no omgeving, so 
   assert.match(out, /Niet onafhankelijk gecontroleerd/);
   assert.match(out, /href="\/inrichting\/ediensten\/gehandicaptenparkeerkaart-aanvragen\/versies\/0.1.0"/);
   assert.equal(await omniumPage({ path: ["ediensten", "Gehandicaptenparkeerkaart aanvragen", "omgevingen", "bestaat-niet"], viewers: omniumViewers, ctx: ctx() }), null);
+});
+
+test("paspoort: a melding of several steps is a list; more than three fold behind their count", async () => {
+  const resultaat = (naam: string, melding: string) => ({ naam, actie: "aangemaakt", melding });
+  const out = await html(
+    <PaspoortView
+      p={{
+        edienst: { naam: "E" },
+        omgeving: { naam: "ws" },
+        uitgerold: { resultaten: [resultaat("een", "alleen dit"), resultaat("drie", "a; b; c"), resultaat("vijf", "a; b; c; d; e")] },
+        beschikbaar: [],
+        componenten: [],
+        historie: [],
+      }}
+    />
+  );
+  assert.match(out, /<span[^>]*>alleen dit<\/span>/);
+  assert.equal(out.match(/<details/g)?.length, 1);
+  assert.match(out, /<summary[^>]*>5 stappen<\/summary>/);
+  assert.equal(out.match(/<li>/g)?.length, 8);
 });

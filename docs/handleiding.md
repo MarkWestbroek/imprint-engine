@@ -1021,7 +1021,9 @@ toont wat het register nu weet.
   Daarnaast staan de componenten die de versie vraagt tegenover wat er volgens
   het register op die omgeving draait (*onbekend* = het register weet het
   niet), wat de laatste uitrol per artefact deed en waar het terechtkwam, en
-  alle uitrollen naar die omgeving.
+  alle uitrollen naar die omgeving. Meldde de uitrol bij een artefact meer
+  stappen, dan staan die als lijst; bij meer dan drie ingeklapt achter het
+  aantal (*19 stappen*), te openen met een klik.
 - **Live**: bij een formulier staat een link naar het formulier zoals
   inwoners het zien, in Open Formulieren.
 - **Beslistabel**: op de pagina van een DMN (de bron en het resultaat voor
