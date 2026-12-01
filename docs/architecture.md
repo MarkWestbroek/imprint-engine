@@ -2185,7 +2185,11 @@ flowchart LR
   meegeeft (`CONTACT_TO` uit de omgeving), met het adres van de afzender als
   Reply-To; niets wordt opgeslagen. Honeypot en limiet per IP delen de code
   met `members.ts` (`rateLimited`). Zonder mailer of ontvanger: in
-  ontwikkeling in het log, in productie een foutcode (`no-mail`).
+  ontwikkeling in het log, in productie een foutcode (`no-mail`). Elke
+  inzending die de validatie haalt geeft één logregel met alleen de uitslag
+  (`[contact] sent|failed|no-mail|rate-limited|honeypot`). De mailer
+  (`extension-api/src/mail.ts`) meldt zich bij de relay aan met het domein
+  van de afzender (`greetingName`), niet met het adres van de container.
 - **Vormen per leerling** (`tekst.ts`, `vorm.tsx`): een tekst in de steuntaal
   mag `{mannelijk|vrouwelijk}` bevatten (`Pracował{em|am}`). `vormen(tekst,
   keuze)` kiest er één, of toont zonder keuze beide ("Pracowałem/am"). De
