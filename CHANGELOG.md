@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Imprint-site: galerij "Gemaakt met Imprint"** (`/gemaakt-met`, in het
+  menu): acht sites op de motor, elk met schermafbeelding, omschrijving,
+  plugins, thema en status. Eigen domeinwidget `showcase` van de site; de
+  sites zijn items in de widget en dus in de studio te bewerken.
 - **markwestbroek.nl: kaartje voor Agendaas** onder de woonwagen op de voorpagina
   met de kringels van agendaas.nl als achtergrond en de knop in een nieuw
   tabblad (eenmalig script `agendaas-kaart`, werkt op de inhoud in de database).
