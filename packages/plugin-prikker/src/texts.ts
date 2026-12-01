@@ -22,6 +22,10 @@ export const PRIVACY_POINTS: { title: string; body: string }[] = [
     body: `Wie de deelnemerslink heeft, kan antwoorden; wie de beheerlink heeft, beheert ${W.the}. De code in een link staat achter het #-teken. Dat deel stuurt de browser niet mee naar de server, dus het komt niet in logbestanden of statistieken. In de database staat van elke code alleen een vingerafdruk (hash).`,
   },
   {
+    title: "Invullen vanuit je agenda",
+    body: "Kies je een agendabestand om je antwoorden in te vullen, dan leest je eigen browser dat bestand. Het wordt niet verstuurd en nergens bewaard; wat je agenda zegt, zie alleen jij. Alleen de antwoorden die je daarna zelf verstuurt, komen bij de organisator.",
+  },
+  {
     title: "Geen advertenties, geen volgers",
     body: "Geen advertenties, geen trackers, geen lettertypen of scripts van derden. Alles draait op een server in de EU.",
   },
