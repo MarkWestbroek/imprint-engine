@@ -9,6 +9,8 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 - **Inrichting: paspoort toont de generatie**: bij elk artefact van de
   laatste uitrol staat het generatielabel dat het nu in het register draagt,
   zodat een gewijzigde inhoud onder hetzelfde versienummer zichtbaar is.
+
+## [0.16.0] - 2026-12-01
 - **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact
   meldde staat als lijst in plaats van als één lange regel; bij meer dan drie
   stappen ingeklapt achter het aantal.
