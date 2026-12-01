@@ -6,6 +6,14 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Agendaas: exportperiode van Outlook** (fix): Outlook exporteert standaard
+  alleen vandaag. Momenten buiten die periode (`X-CLIPSTART`/`X-CLIPEND`)
+  krijgen nu geen "ja" meer maar blijven open met "buiten de periode van je
+  export"; vallen ze er allemaal buiten, dan zegt de pagina dat. De uitleg
+  noemt het *Datumbereik*.
+- **Agendaas: "nee" gekozen is rood** (baksteenrood, token `--color-no` in
+  de site; doorstrepen vervalt). Het × en het woord blijven, dus kleur is
+  nooit het enige kenmerk. Sites zonder dat token houden de voorgrondkleur.
 - **Inrichting: dienstoverzicht** (widget *Omnium: dienstoverzicht*): de
   e-diensten tegenover de omgevingen uit het register, met per cel de laatst
   uitgerolde versie, de uitslag en de datum. Eerste stap van de

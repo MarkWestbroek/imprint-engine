@@ -29,6 +29,10 @@
 	--accent-strong: #174f3b;
 	--accent-2: #e8b931;
 	--on-spot: #1d2a24;
+	/* "Nee" gekozen: baksteenrood, met --color-on-no erop (6:1). Nooit alleen de kleur: × en het woord staan erbij.
+	   Rechtstreeks als --color-*, niet via @theme inline: de prikker leest ze met var() en een terugval. */
+	--color-no: #a63d2f;
+	--color-on-no: #fbfaf6;
 	--sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	--mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", monospace;
 	--ag-width: 1160px;
@@ -49,6 +53,8 @@
 		--accent: #7fd3a6;
 		--accent-strong: #a6e4c2;
 		--on-spot: #0f1714;
+		--color-no: #f08a7a;
+		--color-on-no: #0f1714;
 		color-scheme: dark;
 	}
 }

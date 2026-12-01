@@ -1235,7 +1235,11 @@ misschien als er overdag iets staat. Vrij gemarkeerde en geannuleerde
 afspraken tellen niet mee. Onder elk moment staat wat de agenda zei; dat ziet
 alleen de deelnemer. Het bestand wordt niet verstuurd: de browser leest het,
 en pas als de deelnemer op *Versturen* drukt, gaan de antwoorden weg. Een
-volle plek krijgt geen automatisch "ja". In de nieuwe Outlook en Outlook op
+volle plek krijgt geen automatisch "ja". Outlook exporteert standaard alleen
+vandaag: momenten buiten de periode van de export krijgen geen antwoord en
+"buiten de periode van je export", en vallen ze er allemaal buiten, dan zegt
+de pagina dat (met de periode) in plaats van overal "ja" te zetten. Bij
+Outlook dus het *Datumbereik* opgeven. In de nieuwe Outlook en Outlook op
 het web kan exporteren (nog) niet; daar komt een koppeling via een adres.
 
 **Kiezen.** De beheerpagina toont de beste momenten bovenaan en het hele
