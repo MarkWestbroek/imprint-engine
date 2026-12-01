@@ -368,7 +368,11 @@ flowchart LR
     `gallery`, `carousel`, `album`, `map`, `kanban`, `hero`, `video`,
     `accordion`, `divider`, `specs`, `posts`, `template`, `list`, `callout`,
     `embed`, `treeview`, `api`. Ze kennen alleen generieke contracten
-    (pagina's, content-items).
+    (pagina's, content-items). Elke link in een standaardwidget heeft een
+    optioneel `newTab`/`buttonNewTab` (helper `newTab()` in `schemas.ts`;
+    in de viewers `tabProps` + `NewTabNote` voor `target`, `rel="noopener"`
+    en de sr-only-melding). `callout` kan een `image` achter de tekst tonen
+    (`imagePosition`, `imageOpacity`); zonder `image` is de markup ongewijzigd.
   - *domein*, in de site: `planning`, `itinerary`, `downloads`, `board`,
     `boardspec`, `releases`, `products`, `subjectheader`, `spectable`,
     `components`. Ze kennen producten, componenten, releases, board-specs of

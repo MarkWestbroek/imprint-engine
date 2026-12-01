@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Widgets: nieuw tabblad als keuze per link**: Hero, Callout, Media + tekst,
+  Cards, Logos, People en Pricing hebben nu net als Buttons een vinkje om een
+  link in een nieuw tabblad te openen; een schermlezer meldt het. Standaard
+  uit, dus bestaande pagina's veranderen niet.
+- **Widgets: Callout met achtergrondafbeelding**: optioneel `image`, gedimd
+  achter de tekst, rechts uitgelijnd of vullend, met instelbare sterkte.
 
 ## [0.16.0] - 2026-12-01
 - **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact

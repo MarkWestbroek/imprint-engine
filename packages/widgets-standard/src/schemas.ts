@@ -11,6 +11,12 @@ import { assetSrc } from "@imprint/content-core";
  * catalogue; there is no all-or-nothing bundle.
  */
 
+/**
+ * "Open in a new tab", a choice on every link a widget has (optional, so
+ * existing content and configs built in code stay valid; absent = same tab).
+ */
+const newTab = () => z.boolean().optional();
+
 export const TextConfig = z.object({
   title: z.string().optional(),
   /** Markdown body. */
@@ -82,6 +88,13 @@ export const CalloutConfig = z.object({
   /** Optional call-to-action button. */
   buttonLabel: z.string().optional(),
   buttonUrl: z.string().optional(),
+  buttonNewTab: newTab(),
+  /** Optional image behind the text, dimmed: a library asset, a URL or a public/ path. */
+  image: assetSrc().optional(),
+  /** "right" (default) = whole image against the right edge; "cover" = fills the block. */
+  imagePosition: z.enum(["right", "cover"]).optional(),
+  /** How strongly the image shows, in percent (default 25). */
+  imageOpacity: z.number().int().min(5).max(100).optional(),
 });
 export type CalloutConfig = z.infer<typeof CalloutConfig>;
 
@@ -190,6 +203,7 @@ export const HeroConfig = z.object({
   image: assetSrc().optional(),
   buttonLabel: z.string().optional(),
   buttonUrl: z.string().optional(),
+  buttonNewTab: newTab(),
   align: z.enum(["left", "center"]).default("left"),
   /** "panel" = card on a surface; "open" = straight on the page background. */
   variant: z.enum(["panel", "open"]).default("panel"),
@@ -389,6 +403,7 @@ export const CardsConfig = z.object({
         title: z.string().min(1),
         markdown: z.string().default(""),
         href: z.string().optional(),
+        newTab: newTab(),
       })
     )
     .default([]),
@@ -412,7 +427,7 @@ export type ButtonsConfig = z.infer<typeof ButtonsConfig>;
 
 export const LogosConfig = z.object({
   title: z.string().optional(),
-  items: z.array(z.object({ src: assetSrc(), alt: z.string().default(""), href: z.string().optional() })).default([]),
+  items: z.array(z.object({ src: assetSrc(), alt: z.string().default(""), href: z.string().optional(), newTab: newTab() })).default([]),
   columns: z.number().int().min(2).max(8).default(5),
   /** Grey until hovered. */
   grayscale: z.boolean().default(true),
@@ -480,6 +495,7 @@ export const MediaTextConfig = z.object({
   imageWidth: z.enum(["third", "half"]).default("half"),
   buttonLabel: z.string().optional(),
   buttonUrl: z.string().optional(),
+  buttonNewTab: newTab(),
 });
 export type MediaTextConfig = z.infer<typeof MediaTextConfig>;
 
@@ -493,7 +509,7 @@ export const PeopleConfig = z.object({
         role: z.string().optional(),
         photo: assetSrc().optional(),
         bio: z.string().optional(),
-        links: z.array(z.object({ label: z.string().min(1), href: z.string().min(1) })).default([]),
+        links: z.array(z.object({ label: z.string().min(1), href: z.string().min(1), newTab: newTab() })).default([]),
       })
     )
     .default([]),
@@ -528,6 +544,7 @@ export const PricingConfig = z.object({
         features: z.array(z.string()).default([]),
         buttonLabel: z.string().optional(),
         buttonUrl: z.string().optional(),
+        buttonNewTab: newTab(),
         highlighted: z.boolean().default(false),
       })
     )
