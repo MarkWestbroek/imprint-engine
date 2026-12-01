@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact
+  meldde staat als lijst in plaats van als één lange regel; bij meer dan drie
+  stappen ingeklapt achter het aantal.
 - **Inrichting: inrichtingspaspoort**: één e-dienst op één omgeving, te
   openen vanuit het dienstoverzicht. Gewenst, laatst uitgerold, waargenomen
   en beschikbaar staan uit elkaar; daarbij de vereiste componenten tegenover

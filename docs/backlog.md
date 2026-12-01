@@ -353,8 +353,9 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
                   uitgerold, waargenomen, beschikbaar uit elkaar; 1-12).
             - [ ] Gewenst en waargenomen echt vullen: vraagt een gekozen
                   versie per omgeving en teruglezing in het register.
-            - [ ] Waterstede als omgeving in het register; componentversies
-                  bij `pd` (FUNDAMENT).
+            - [x] Waterstede als omgeving in het register (`ws`, 1-12).
+            - [ ] Componentversies bij `pd` en `ws` in het register
+                  (FUNDAMENT); tot dan toont het paspoort daar *onbekend*.
       - [ ] **Werkplaats per dienst** (Fundament `docs/werkplaats-plan.md`,
             Mark akkoord 9-11). Fase A, de leesweergave:
             - [x] Route `…/versies/<nr>/werkplaats/<stap>`, afgeleide
