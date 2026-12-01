@@ -22,6 +22,7 @@ import {
 } from "@/components/product-sections";
 import { BoardSpecView } from "@/components/board-spec-view";
 import { AssemblyScene, type AssemblyPart } from "@/components/assembly-scene";
+import { ProductIcon } from "@/components/product-icon";
 import { StatusBadge } from "@/components/status-badge";
 import { displayVersion } from "@/lib/format";
 import { BoardCanvas } from "./board-canvas";
@@ -369,15 +370,18 @@ function NoSubjectHint({ what }: { what: string }) {
 async function SubjectHeaderWidget({
   config,
   subject,
+  ctx,
 }: {
   config: SubjectHeaderConfig;
   subject?: unknown;
+  ctx: WidgetContext;
 }) {
   const product = subject as Product | undefined;
   if (!product?.name) return <NoSubjectHint what="Subject header" />;
   return (
     <ProductHeader
       product={product}
+      ctx={ctx}
       title={config.title}
       showStatus={config.showStatus}
       showTagline={config.showTagline}
@@ -430,6 +434,7 @@ async function ProductsWidget({ config, ctx }: { config: ProductsConfig; ctx: Wi
             href={`/products/${p.slug}`}
             className="rounded-lg border border-line p-4 hover:border-accent"
           >
+            <ProductIcon product={p} ctx={ctx} className="mb-3 h-auto w-12" />
             {p.audience && (
               <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                 {p.audience}

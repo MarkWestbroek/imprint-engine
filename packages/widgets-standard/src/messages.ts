@@ -26,6 +26,8 @@ export type WidgetMessages = {
   next: string;
   /** The word before a photo's number: "Photo 3". */
   photo: string;
+  /** Read out after a link that opens a new tab. */
+  opensInNewTab: string;
 };
 
 export const messages = {
@@ -47,6 +49,7 @@ export const messages = {
     previous: "Previous",
     next: "Next",
     photo: "Photo",
+    opensInNewTab: "opens in a new tab",
   },
   nl: {
     nothingYet: "Hier staat nog niets.",
@@ -66,6 +69,7 @@ export const messages = {
     previous: "Vorige",
     next: "Volgende",
     photo: "Foto",
+    opensInNewTab: "opent in een nieuw tabblad",
   },
   pl: {
     nothingYet: "Tu jeszcze nic nie ma.",
@@ -85,5 +89,6 @@ export const messages = {
     previous: "Poprzednie",
     next: "Następne",
     photo: "Zdjęcie",
+    opensInNewTab: "otwiera się w nowej karcie",
   },
 } satisfies Catalog<WidgetMessages>;

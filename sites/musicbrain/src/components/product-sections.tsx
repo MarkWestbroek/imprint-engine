@@ -3,6 +3,7 @@ import type { BoardSpec, Component, Product } from "@imprint/content-core";
 import { Markdown, type WidgetContext } from "@imprint/runtime-admin";
 import { StatusBadge } from "@/components/status-badge";
 import { BoardSpecView } from "@/components/board-spec-view";
+import { ProductIcon } from "@/components/product-icon";
 import { displayVersion, kindLabel } from "@/lib/format";
 
 /**
@@ -13,15 +14,17 @@ import { displayVersion, kindLabel } from "@/lib/format";
  * construction, not by copy-paste.
  */
 
-/** Header: audience eyebrow, name + status badge, tagline, description. */
-export function ProductHeader({
+/** Header: icon, audience eyebrow, name + status badge, tagline, description. */
+export async function ProductHeader({
   product,
+  ctx,
   title,
   showStatus = true,
   showTagline = true,
   showDescription = true,
 }: {
   product: Product;
+  ctx: WidgetContext;
   title?: string;
   showStatus?: boolean;
   showTagline?: boolean;
@@ -30,6 +33,7 @@ export function ProductHeader({
   return (
     <div className="max-w-3xl space-y-10">
       <header>
+        <ProductIcon product={product} ctx={ctx} className="mb-4 h-auto w-20" />
         {product.audience && <p className="eyebrow mb-1">{product.audience}</p>}
         <div className="flex items-center gap-3">
           <h1 className="text-3xl font-semibold tracking-tight">{title || product.name}</h1>

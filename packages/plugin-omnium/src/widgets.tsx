@@ -9,7 +9,8 @@ import { sanitizeSvg } from "@imprint/widgets-standard/svg-sanitize";
 import { JsonTree, parseJsonish } from "./json-tree";
 import { ResizableTable } from "./resizable-table";
 import { OpenFormulier, type Trace } from "./formulier";
-import { OmniumBeslistabelConfig, OmniumDetailConfig, OmniumFormulierConfig, OmniumLijstConfig, OmniumTekeningConfig } from "./schemas";
+import { OmniumBeslistabelConfig, OmniumDetailConfig, OmniumDienstoverzichtConfig, OmniumFormulierConfig, OmniumLijstConfig, OmniumTekeningConfig } from "./schemas";
+import { dienstOverzicht } from "./dienst-overzicht";
 import { BeslistabelView, fromBron, fromXml } from "./beslistabel";
 
 /**
@@ -623,7 +624,78 @@ export async function OmniumFormulier({ config: raw, subject }: { config: unknow
   }
 }
 
+const dag = (iso: string | undefined) => (iso ? iso.slice(0, 10).split("-").reverse().join("-") : undefined);
+
+/**
+ * E-diensten × omgevingen (inrichtingsatlas, fase 1): per cell the latest
+ * uitrol in the register. Status is always text; an empty cell says "niet
+ * uitgerold", which is not an error.
+ */
+export async function OmniumDienstoverzicht({ config: raw, subject }: { config: unknown; subject?: unknown; ctx: WidgetContext }) {
+  const config = OmniumDienstoverzichtConfig.parse(raw ?? {});
+  const i = inrichtingOf(subject);
+  if (!i) return <WidgetFrame title={config.title}><Note>Deze site heeft geen register (OMNIUM_REGISTER_URL).</Note></WidgetFrame>;
+  try {
+    const o = await dienstOverzicht(i);
+    if (!o.rijen.length) return <WidgetFrame title={config.title}><Note>Het register kent nog geen e-diensten.</Note></WidgetFrame>;
+    if (!o.omgevingen.length) return <WidgetFrame title={config.title}><Note>Het register kent nog geen omgevingen.</Note></WidgetFrame>;
+    return (
+      <WidgetFrame title={config.title}>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-line text-left text-muted">
+                <th scope="col" className="py-2 pr-4 font-medium">E-dienst</th>
+                {o.omgevingen.map((om) => (
+                  <th key={om.id} scope="col" className="py-2 pr-4 font-medium">
+                    {om.href ? <Link href={om.href} className="underline-offset-2 hover:underline">{om.naam}</Link> : om.naam}
+                    {om.soort && <span className="ml-1 font-normal">· {om.soort}</span>}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {o.rijen.map((r) => (
+                <tr key={r.id} className="border-b border-line/60 align-top">
+                  <th scope="row" className="py-2 pr-4 text-left font-medium">
+                    {r.href ? <Link href={r.href} className="underline-offset-2 hover:underline">{r.naam}</Link> : r.naam}
+                  </th>
+                  {o.omgevingen.map((om) => {
+                    const c = r.cellen[om.id];
+                    // The cell opens the paspoort of this e-dienst on this omgeving, also where nothing was rolled out.
+                    const pas = r.paspoorten[om.id];
+                    const naar = `Paspoort van ${r.naam} op ${om.naam}`;
+                    if (!c) return <td key={om.id} className="py-2 pr-4 text-muted">{pas ? <Link href={pas} aria-label={`Niet uitgerold. ${naar}`} className="underline-offset-2 hover:underline">Niet uitgerold</Link> : "Niet uitgerold"}</td>;
+                    const versie = c.versienummer ?? "versie onbekend";
+                    const uitslag = `${c.status ?? "status onbekend"}${dag(c.gestartOp) ? ` · ${dag(c.gestartOp)}` : ""}`;
+                    return (
+                      <td key={om.id} className="py-2 pr-4">
+                        <div className="font-medium">{pas ? <Link href={pas} aria-label={`${versie}. ${naar}`} className="underline-offset-2 hover:underline">{versie}</Link> : versie}</div>
+                        <div className="text-xs text-muted">
+                          Laatste uitrol: {c.uitrolHref ? <Link href={c.uitrolHref} className="underline-offset-2 hover:underline">{uitslag}</Link> : uitslag}
+                          {c.aantal > 1 && ` · ${c.aantal} uitrollen`}
+                        </div>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-muted">
+          Per omgeving de versie die er het laatst is uitgerold, volgens het register. Dat is geen controle of de dienst er nu werkt.
+          {o.zonderOmgeving > 0 && ` ${o.zonderOmgeving} ${o.zonderOmgeving === 1 ? "uitrol heeft" : "uitrollen hebben"} geen omgeving en ${o.zonderOmgeving === 1 ? "staat" : "staan"} hier niet in.`}
+        </p>
+      </WidgetFrame>
+    );
+  } catch (err) {
+    return <WidgetFrame title={config.title}><Note>{registerProblem(err)}</Note></WidgetFrame>;
+  }
+}
+
 export const omniumViewers: WidgetViewers = {
+  "omnium-dienstoverzicht": OmniumDienstoverzicht as WidgetViewers[string],
   "omnium-formulier": OmniumFormulier as WidgetViewers[string],
   "omnium-beslistabel": OmniumBeslistabel as WidgetViewers[string],
   "omnium-tekening": OmniumTekening as WidgetViewers[string],

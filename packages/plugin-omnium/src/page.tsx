@@ -14,6 +14,9 @@ import { isWizardStap, WIZARD_STAPPEN } from "./omgeving-wizard";
 import { OmgevingWizardView } from "./omgeving-wizard-view";
 import type { KoppelingHandeling } from "./koppeling-register";
 import type { KoppelingResultaat } from "./koppeling-opslaan";
+import { paspoort } from "./dienst-overzicht";
+import { PaspoortView } from "./paspoort-view";
+import { ge } from "./register";
 
 /**
  * A register record as a page: `/inrichting/<key path>` → the record, rendered
@@ -46,6 +49,7 @@ export async function omniumPage({
   ns,
   koppelingOpslaan,
   componentOpslaan,
+  componentAfvoeren,
 }: {
   path: string[];
   viewers: WidgetViewers;
@@ -76,6 +80,8 @@ export async function omniumPage({
   koppelingOpslaan?: (h: KoppelingHandeling) => Promise<KoppelingResultaat>;
   /** Likewise for step 3: take an unrecognised workload into the register as a Component (`slaComponentOp`). */
   componentOpslaan?: (o: Opname) => Promise<KoppelingResultaat>;
+  /** Withdraw a Component nothing points at again (step 3); same account and rules. */
+  componentAfvoeren?: (id: number) => Promise<KoppelingResultaat>;
 }): Promise<OmniumPage | null> {
   const i = inrichtingFor(prefix, peiltijdstip, geldigOp);
   if (!i) return problem("Deze site heeft geen register ingesteld (OMNIUM_REGISTER_URL).");
@@ -96,10 +102,43 @@ export async function omniumPage({
             <p className="mt-3 text-xs uppercase tracking-wide text-muted">Wizard</p>
             <h1 className="text-3xl font-semibold tracking-tight">Omgeving inrichten</h1>
           </header>
-          <OmgevingWizardView i={i} stap={stap} ns={gekozen} prefix={prefix} opslaan={koppelingOpslaan} componentOpslaan={componentOpslaan} />
+          <OmgevingWizardView i={i} stap={stap} ns={gekozen} prefix={prefix} opslaan={koppelingOpslaan} componentOpslaan={componentOpslaan} componentAfvoeren={componentAfvoeren} />
         </article>
       ),
     };
+  }
+  // The inrichtingspaspoort (inrichtingsatlas §9): /ediensten/<sleutel>/omgevingen/<naam>.
+  if (path.length === 4 && path[0] === "ediensten" && path[2] === "omgevingen") {
+    try {
+      const dienst = await i.locate(path.slice(0, 2));
+      const omgeving = (await i.list("omgevingen")).find((o) => ge(o, "omgeving_namen")?.naam === path[3]);
+      if (!dienst || !omgeving) return null;
+      const p = await paspoort(i, dienst.record, omgeving);
+      return {
+        title: `${p.edienst.naam} op ${p.omgeving.naam}`,
+        render: (
+          <article>
+            <header className="mb-6">
+              <nav className="text-sm text-muted" aria-label="Kruimelpad">
+                <Link href={prefix} className="hover:underline">Inrichting</Link>
+                {" › "}
+                <Link href={dienst.href} className="hover:underline">{dienst.title}</Link>
+              </nav>
+              <p className="mt-3 text-xs uppercase tracking-wide text-muted">Inrichtingspaspoort</p>
+              <h1 className="text-3xl font-semibold tracking-tight">{p.edienst.naam}</h1>
+              <p className="mt-1 text-sm text-muted">
+                Omgeving <strong className="font-semibold text-foreground">{p.omgeving.naam}</strong>
+                {p.omgeving.soort && ` · ${p.omgeving.soort}`}
+              </p>
+            </header>
+            <PaspoortView p={p} />
+          </article>
+        ),
+      };
+    } catch (err) {
+      if (err instanceof AmbiguousKey) return problem(`Meer dan één record (${err.count}) hoort bij dit adres; de sleutel is in het register niet uniek.`);
+      return problem(registerProblem(err));
+    }
   }
   let located;
   try {

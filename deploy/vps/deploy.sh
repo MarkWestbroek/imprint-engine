@@ -5,7 +5,8 @@
 #   ./deploy.sh                      alle sites, huidige branch (git pull)
 #   ./deploy.sh v0.11.0              alle sites, op die tag
 #   SITES=imprint ./deploy.sh        alleen de genoemde site(s)
-#   ./deploy.sh migrate imprint      alleen het schema bijwerken (eerste keer, vóór de seed)
+#   ./deploy.sh migrate imprint      alleen het schema bijwerken, ook de tabellen van plugins
+#                                    (eerste keer, vóór de seed)
 #   ./deploy.sh seed imprint --only=site,page,user
 #                                    eenmalig: content/ + eerste admin → database
 #                                    (de Imprint-site heeft geen catalogus/planning:
@@ -62,6 +63,7 @@ case "${1:-}" in
     site="${2:?gebruik: deploy.sh migrate <site>}"
     dc up -d --wait postgres
     tools "$site" npm run db:migrate:pg
+    tools "$site" npm run db:migrate:plugins -- --site="$site"
     exit 0 ;;
   seed)
     site="${2:?gebruik: deploy.sh seed <site> [--only=…]}"; shift 2
@@ -153,11 +155,18 @@ dc build tools
 for site in $SITES; do
   echo "── $site: migreren"
   tools "$site" npm run db:migrate:pg
+  tools "$site" npm run db:migrate:plugins -- --site="$site"   # eigen tabellen van plugins (design/plugin-opslag.md)
   echo "── $site: bouwen"
   BUILD_ID="$(date +%s)" BUILD_DATABASE_URL="$(db_url "$site" "127.0.0.1:${PG_PORT:-5434}")" dc build "$site"
   echo "── $site: herstarten"
   dc up -d --wait "$site"
 done
 
-docker image prune -f >/dev/null
+# Opruimen, zodat de schijf niet volloopt (30-11-2026: 90% vol, ~7 GB bouwcache):
+# losgeraakte images weg, en de bouwcache terug tot BUILD_CACHE_MAX (standaard
+# 3 GB). Het recentste deel blijft, zodat de volgende build snel is. Mislukt
+# opruimen, dan is de deploy toch geslaagd.
+docker image prune -f >/dev/null || true
+docker builder prune -f --max-used-space "${BUILD_CACHE_MAX:-3gb}" >/dev/null || true
 dc ps
+echo "── schijf: $(df -h / | awk 'NR==2 {print $3 " van " $2 " in gebruik (" $5 "), " $4 " vrij"}')"

@@ -2,14 +2,17 @@ import Link from "next/link";
 import { store } from "@/lib/content";
 import { readOpts } from "@/lib/preview";
 import { StatusBadge } from "@/components/status-badge";
+import { ProductIcon } from "@/components/product-icon";
+import { widgetContext } from "@/lib/widget-context";
 import { displayVersion } from "@/lib/format";
 
 export default async function Home() {
   const opts = await readOpts();
-  const [site, products, releases] = await Promise.all([
+  const [site, products, releases, ctx] = await Promise.all([
     store.getSiteConfig(opts),
     store.listProducts(opts),
     store.listReleases(opts),
+    widgetContext(),
   ]);
   const latest = releases[0];
 
@@ -72,6 +75,7 @@ export default async function Home() {
               href={`/products/${product.slug}`}
               className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent"
             >
+              <ProductIcon product={product} ctx={ctx} className="mb-1 h-auto w-14" />
               <h3 className="text-lg font-bold tracking-tight">
                 {product.audience && (
                   <span className="mb-1 block font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-muted">

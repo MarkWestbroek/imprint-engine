@@ -5,7 +5,7 @@ import { widgetContext } from "@/lib/widget-context";
 import { widgetComponents } from "@/widgets/components";
 import { auth } from "@/lib/admin";
 import { slaWerkplaatsOp } from "../werkplaats-actions";
-import { slaComponentOpActie, slaKoppelingOpActie } from "../koppeling-actions";
+import { slaComponentOpActie, slaKoppelingOpActie, voerComponentAfActie } from "../koppeling-actions";
 import { kanKoppelingenSchrijven } from "@imprint/plugin-omnium/koppeling-opslaan";
 
 /**
@@ -43,6 +43,7 @@ async function load({ params, searchParams }: Props) {
     // Laying down lines in the omgevingswizard: an editor, and only once the site has the register's writing account.
     koppelingOpslaan: schrijven ? slaKoppelingOpActie : undefined,
     componentOpslaan: schrijven ? slaComponentOpActie : undefined,
+    componentAfvoeren: schrijven ? voerComponentAfActie : undefined,
   });
 }
 

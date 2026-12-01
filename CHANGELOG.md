@@ -10,6 +10,121 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   www wijst naar de VPS, het testadres nieuw.paratmos.nl stuurt door; de mail
   blijft bij Exsilia. De site staat nog op `noindex` tot de teksten zijn
   nagelopen.
+- **Widgets: nieuw tabblad als keuze per link**: Hero, Callout, Media + tekst,
+  Cards, Logos, People en Pricing hebben nu net als Buttons een vinkje om een
+  link in een nieuw tabblad te openen; een schermlezer meldt het. Standaard
+  uit, dus bestaande pagina's veranderen niet.
+- **Widgets: Callout met achtergrondafbeelding**: optioneel `image`, gedimd
+  achter de tekst, rechts uitgelijnd of vullend, met instelbare sterkte.
+- **Mail: nette aanmelding bij de mailserver** (fix): een site meldt zich aan
+  met het domein van haar afzender in plaats van met `[127.0.0.1]`. Geldt
+  voor alle sites die mail versturen.
+- **Contactformulier: uitslag in het serverlog**: per inzending één regel
+  (`[contact] sent`, `failed`, `no-mail`, `rate-limited` of `honeypot`),
+  zonder naam, adres of tekst. Zo is na te gaan of een bericht is verstuurd.
+- **Inrichting: paspoort toont de generatie**: bij elk artefact van de
+  laatste uitrol staat het generatielabel dat het nu in het register draagt,
+  zodat een gewijzigde inhoud onder hetzelfde versienummer zichtbaar is.
+
+## [0.16.0] - 2026-12-01
+- **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact
+  meldde staat als lijst in plaats van als één lange regel; bij meer dan drie
+  stappen ingeklapt achter het aantal.
+- **Inrichting: inrichtingspaspoort**: één e-dienst op één omgeving, te
+  openen vanuit het dienstoverzicht. Gewenst, laatst uitgerold, waargenomen
+  en beschikbaar staan uit elkaar; daarbij de vereiste componenten tegenover
+  wat er draait, wat de laatste uitrol per artefact deed, en de historie.
+- **Agendaas: invullen vanuit het adres van je agenda**: naast een bestand
+  kan een deelnemer het gepubliceerde adres van de agenda plakken (Outlook op
+  het web en de nieuwe Outlook, Google, webcal://). De server haalt het één
+  keer op en geeft alleen de bezette tijden rond de momenten terug, zonder
+  onderwerpen; niets wordt bewaard. Alleen https en geen interne adressen.
+  Desgewenst onthoudt de browser het adres.
+- **Agendaas: exportperiode van Outlook** (fix): Outlook exporteert standaard
+  alleen vandaag. Momenten buiten die periode (`X-CLIPSTART`/`X-CLIPEND`)
+  krijgen nu geen "ja" meer maar blijven open met "buiten de periode van je
+  export"; vallen ze er allemaal buiten, dan zegt de pagina dat. De uitleg
+  noemt het *Datumbereik*.
+- **Agendaas: "nee" gekozen is rood** (baksteenrood, token `--color-no` in
+  de site; doorstrepen vervalt). Het × en het woord blijven, dus kleur is
+  nooit het enige kenmerk. Sites zonder dat token houden de voorgrondkleur.
+- **Inrichting: dienstoverzicht** (widget *Omnium: dienstoverzicht*): de
+  e-diensten tegenover de omgevingen uit het register, met per cel de laatst
+  uitgerolde versie, de uitslag en de datum. Eerste stap van de
+  inrichtingsatlas; alleen lezen.
+- **Agendaas: vul in vanuit mijn agenda**: een deelnemer kiest een export
+  van de eigen agenda (`.ics`) en krijgt per moment ja/misschien/nee klaar
+  gezet, met eronder wat de agenda zei. De browser leest het bestand; het
+  wordt niet verstuurd of bewaard. Terugkerende afspraken, verplaatste en
+  geschrapte keren, tijdzones (ook de Windows-namen van Outlook) en
+  vrij/bezet-exports worden gelezen (`ical.js`).
+- **Deploy ruimt zelf op** (VPS): `deploy.sh` brengt na elke deploy de
+  Docker-bouwcache terug tot `BUILD_CACHE_MAX` (standaard 3 GB) en meldt de
+  vrije schijfruimte, zodat de schijf niet meer ongemerkt volloopt.
+- **Agendaas: eerlijker "Beste"** (fix): momenten worden gerangschikt op
+  meeste ja, dan meeste misschien, dan minste nee (een zeker ja weegt zwaarder
+  dan twee keer misschien). Gelijke momenten krijgen allemaal het label
+  *Beste* en hetzelfde plaatsnummer, met "de keuze is aan jou"; eerder won bij
+  gelijke stand stilletjes het eerst ingevoerde moment.
+- **Agendaas live** (docs): agendaas.nl draait op de VPS (nog `noindex`), met
+  mail via Scaleway Transactional Email; de runbook in `docs/deploy-vps.md`
+  beschrijft de uitrol zoals hij ging, met de valkuilen en de
+  Spamhaus-vermelding van de VPS-range.
+- **Inrichting: juiste menu-item onderstreept en uitleg bijgewerkt** (fix):
+  in de wizard is "Omgeving inrichten" actief in plaats van "Inrichting" (het
+  meest specifieke pad wint; de wizardlink doet nu mee in die keuze), en de uitleg noemt nu ook componenten opnemen en
+  afvoeren in stap 3.
+- **Agendaas: het woord "prikking" heet nu "agendaas"** (meervoud "agendazen"),
+  in de prikker (`words.ts`) en de teksten van agendaas.nl.
+- **Agendaas: adressen onder `/a`** in plaats van `/prik` (`/a`, `/a/meedoen`, `/a/beheer`,
+  `/a/privacy`; `sites/agendaas/src/lib/paths.ts`), vóór de livegang.
+- **Prikker: dichter bij het ontwerp** - antwoordknoppen per moment recht onder elkaar (mobiel over de volle breedte), tabelkoppen zonder jaar en zonder afbreken, kop met iconen (waar, duur, deelnemers), privacytekst en beheerlink-uitleg in een notice-blok, kopieerknop met icoon.
+- **Inrichting: component weer uit het register halen** (stap 3): onder de
+  kaarten staan de componenten waar nog niets naar verwijst en die alleen
+  naam, laag en herkenning hebben, met *Uit het register halen…* (eerst een
+  vraag, dan één registratie, vers gecontroleerd). De bevestiging blijft
+  staan, ook na het afvoeren van de laatste kandidaat.
+- **Inrichting: doel verleggen op de dag van aanmaken** is herstel: het oude
+  doel wordt afgevoerd en er komt een nieuw, zodat er geen voorkomen meer
+  ontstaat met een einde vóór het begin.
+- **Inrichting: componentversies weer gelezen** (fix): het register serveert
+  ze op `/full/componentversies`; de site vroeg `/full/component_versies` en
+  kreeg een 404, waardoor "wat draait waar" leeg bleef.
+- **Inrichting: vastgelegde lijnen weer zichtbaar en goed te wissen** (fix,
+  stap 5): het register zet de sleutel van een relatie (`component_id`,
+  `koppeling_id`) op de relatie zelf, niet in de versie. De site las alleen
+  de versie, zag een opgeslagen lijn daardoor zonder doel en e-dienstversie
+  en toonde hem niet; wissen zou de relatie op de e-dienstversie hebben
+  laten hangen. Gevonden bij de eerste echte schrijfproef.
+- **Nieuwe site `sites/agendaas`** (agendaas.nl, poort 3950): alleen de
+  prikker aan, pagina's en menu uit de store, Postgres of `content/`. Huisstijl
+  uit het ontwerp van AGENDAAS-DESIGN: bosgroen op warm papier met een gele
+  "open plek", licht en donker, logo met de spiraal die een stip wordt.
+  Invoervelden en omlijnde knoppen van de prikker hebben nu een rand die
+  3:1 haalt (`border-muted`, WCAG 1.4.11).
+- **Prikker volgens het ontwerp van Agendaas**: maakformulier in genummerde
+  stappen met een voorbeeldkaart, tijden als chips, de verzendknop nooit
+  uitgeschakeld (wat ontbreekt staat erbij na verzenden); deelnemen eerst, dan
+  de tabel met de beste kolom; antwoorden als segmentknoppen en cirkeltekens;
+  ranglijst met balkjes. Het woord "prikking" staat in alle vormen op één plek
+  (`plugin-prikker/src/words.ts`, export `W`).
+- **Plugin-opslag: plugins met eigen tabellen** (design/plugin-opslag.md).
+  Een plugin kan naast zijn contenttypen een eigen drizzle-schema met eigen
+  migraties meebrengen (`storage` in het plugincontract), voor gegevens die
+  geen content zijn en echt weg moeten kunnen. `npm run db:migrate:plugins --
+  --site=<naam>` draait ze; `deploy.sh` doet dat in de migratiestap. De plugin
+  bereikt zijn tabellen via `imprint.pluginDatabase(naam)`.
+- **Nieuwe plugin `plugin-prikker`** (fase 1 van Agendaas,
+  design/prikker-en-agenda-delen.md): samen een moment prikken onder `/prik`.
+  Aanmaken met bevestigd mailadres of account, deelnemen zonder account via
+  de link, ja/misschien/nee, de beste momenten bovenaan, kiezen, sluiten en
+  hard verwijderen. Tijden in de zone van de kijker, de codes in links achter
+  de `#`, bewaartermijn van dertig dagen. Nog op geen enkele site aan.
+- **Licentie: van MIT naar EUPL-1.2.** De code van Imprint valt vanaf deze
+  release onder de European Union Public Licence v. 1.2 (copyleft, ook bij
+  aanbieden als online dienst); `"license": "EUPL-1.2"` in alle
+  `package.json`'s. Releases tot en met v0.15.0 blijven MIT. Site-inhoud en
+  bestanden van derden vallen er niet onder (README, § Licentie).
 - **Inrichting: component in het register opnemen** (stap 3): een
   niet-herkend onderdeel wordt met één registratie een Component met naam,
   laag en herkenningsregel, met hetzelfde schrijfaccount als de lijnen. Een
@@ -47,6 +162,15 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   de doelen, de modelversie, en zie in een gesplitst scherm het model naast de
   doelen met de koppelingen die er al zijn. Tot de scan van de plugin is
   aangesloten, een opgenomen scan of een voorbeeld uit het register.
+- **Producticonen**: een product heeft een optioneel veld `icon` (SVG uit de
+  bibliotheek, een pad of een URL). MusicBrain toont het boven de drie
+  productkaarten op de home, boven de kop van de productpagina en in de
+  products-widget; de lijniconen van Cortex (patchpaneel), Reflex (drie
+  pedalen) en Relay (versterker op speakerkast) komen van het nieuwe
+  visitekaartje en staan in `public/icons/products/`. Met `iconLight` een
+  tweede tekening voor een lichte ondergrond; welke er staat, beslist de
+  achtergrondkleur van het thema (op MusicBrain krijgt alleen *light* de
+  lichte variant).
 - **paratmos.nl: de drie-eenheid in de indeling van de rolbanner.** Processen
   boven, gegevens linksonder, regels rechtsonder, als gelijkzijdige driehoek;
   in de ring bovenaan diensten tussen doelen en visie, onderaan de externe

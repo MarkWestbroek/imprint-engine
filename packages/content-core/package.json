@@ -1,6 +1,7 @@
 {
   "name": "@imprint/content-core",
-  "version": "0.15.0",
+  "version": "0.16.0",
+  "license": "EUPL-1.2",
   "private": true,
   "description": "Content schemas (zod) and the ContentStore interface. Storage-agnostic: file-backed, MariaDB or Postgres (bitemporal-light).",
   "type": "module",
@@ -16,6 +17,7 @@
     "./db-store.pg": "./src/db-store.pg.ts",
     "./db-schema.pg": "./src/db-schema.pg.ts",
     "./db": "./src/db.ts",
+    "./plugin-storage": "./src/plugin-storage.ts",
     "./memory-store": "./src/memory-store.ts",
     "./asset-store.s3": "./src/asset-store.s3.ts",
     "./passwords": "./src/passwords.ts",

@@ -34,6 +34,7 @@ COPY packages/plugin-blog/package.json packages/plugin-blog/
 COPY packages/plugin-events/package.json packages/plugin-events/
 COPY packages/plugin-annotations/package.json packages/plugin-annotations/
 COPY packages/plugin-taal/package.json packages/plugin-taal/
+COPY packages/plugin-prikker/package.json packages/plugin-prikker/
 COPY sites/musicbrain/package.json sites/musicbrain/
 COPY sites/imprint/package.json sites/imprint/
 COPY sites/commonground/package.json sites/commonground/
@@ -42,6 +43,7 @@ COPY sites/inrichting/package.json sites/inrichting/
 COPY sites/taal/package.json sites/taal/
 COPY sites/markwestbroek/package.json sites/markwestbroek/
 COPY sites/paratmos/package.json sites/paratmos/
+COPY sites/agendaas/package.json sites/agendaas/
 RUN --mount=type=cache,target=/root/.npm npm ci --include=dev --no-audit --no-fund
 COPY . .
 

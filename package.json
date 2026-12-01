@@ -1,6 +1,7 @@
 {
   "name": "imprint",
-  "version": "0.15.0",
+  "version": "0.16.0",
+  "license": "EUPL-1.2",
   "private": true,
   "description": "Imprint — one publishing engine, many brand sites (imprints). Reusable content core + per-site front-ends. First imprint: MusicBrain.",
   "workspaces": [
@@ -34,6 +35,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:generate:pg": "drizzle-kit generate --config drizzle.config.pg.ts",
     "db:migrate:pg": "drizzle-kit migrate --config drizzle.config.pg.ts",
+    "db:migrate:plugins": "tsx scripts/migrate-plugins.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:relabel-lang": "tsx scripts/relabel-lang.ts",
     "db:copy-to-pg": "tsx scripts/copy-mariadb-to-pg.ts",

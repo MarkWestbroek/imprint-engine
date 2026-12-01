@@ -58,6 +58,11 @@ export const OmniumTekeningConfig = z.object({
 });
 export type OmniumTekeningConfig = z.infer<typeof OmniumTekeningConfig>;
 
+export const OmniumDienstoverzichtConfig = z.object({
+  title: z.string().optional(),
+});
+export type OmniumDienstoverzichtConfig = z.infer<typeof OmniumDienstoverzichtConfig>;
+
 /** For the site's catalogue (`src/widgets/registry.ts`). */
 export const omniumWidgets = [
   {
@@ -94,5 +99,12 @@ export const omniumWidgets = [
     version: "1.0.0",
     help: "The drawings (SVG from the render service) of the page's artefact: a drawing itself, or every drawing of a source (logical model, BPMN, DMN).",
     configSchema: OmniumTekeningConfig,
+  },
+  {
+    name: "omnium-dienstoverzicht",
+    label: "Omnium: dienstoverzicht",
+    version: "1.0.0",
+    help: "E-diensten against omgevingen: per cell the version that was rolled out there last, with its outcome and date. What the register holds, not a check that it works now.",
+    configSchema: OmniumDienstoverzichtConfig,
   },
 ] as const;

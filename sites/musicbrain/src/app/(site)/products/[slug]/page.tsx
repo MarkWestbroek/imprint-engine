@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: Props) {
 
   const fallback = (
     <article className="space-y-10">
-      <ProductHeader product={product} />
+      <ProductHeader product={product} ctx={ctx} />
 
       {product.media.length > 0 && (
         <section className="max-w-3xl">

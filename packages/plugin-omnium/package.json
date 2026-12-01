@@ -1,8 +1,9 @@
 {
   "name": "@imprint/plugin-omnium",
-  "version": "0.15.0",
+  "version": "0.16.0",
+  "license": "EUPL-1.2",
   "private": true,
-  "description": "Plugin: the Omnium register (inrichting van e-diensten) read-only \u2014 a client for /full with time travel, stable keys instead of ids in URLs, and widgets omnium-lijst and omnium-detail for _view/omnium-<pad> templates.",
+  "description": "Plugin: the Omnium register (inrichting van e-diensten) read-only — a client for /full with time travel, stable keys instead of ids in URLs, and widgets omnium-lijst and omnium-detail for _view/omnium-<pad> templates.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

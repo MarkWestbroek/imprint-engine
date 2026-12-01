@@ -7,19 +7,21 @@ import {
   kaartenPerLaag,
   modelBoom,
   modelVersies,
+  afvoerKandidaten,
   opnameGegevens,
   transformatieOverzicht,
   vastgelegdAlsKoppeling,
   WIZARD_STAPPEN,
   type WizardStap,
 } from "./omgeving-wizard";
-import { DoelVinkje, KoppelingenScherm, OpnemenKaart } from "./omgeving-wizard-client";
+import { AfvoerLijst, DoelVinkje, KoppelingenScherm, OpnemenKaart } from "./omgeving-wizard-client";
 import { voorstelVoor, type Opname } from "./component-opname";
 import { componentIds, edienstversieKeuzes, vastgelegdeKoppelingen, type KoppelingHandeling } from "./koppeling-register";
 import type { KoppelingResultaat } from "./koppeling-opslaan";
 
 type Opslaan = (h: KoppelingHandeling) => Promise<KoppelingResultaat>;
 type ComponentOpslaan = (o: Opname) => Promise<KoppelingResultaat>;
+type ComponentAfvoeren = (id: number) => Promise<KoppelingResultaat>;
 
 /** The omgevingswizard's pages (server). `ns` = the chosen namespaces, carried in the URL from step to step. */
 export async function OmgevingWizardView({
@@ -29,6 +31,7 @@ export async function OmgevingWizardView({
   prefix,
   opslaan,
   componentOpslaan,
+  componentAfvoeren,
 }: {
   i: Inrichting;
   stap: WizardStap;
@@ -36,6 +39,7 @@ export async function OmgevingWizardView({
   prefix: string;
   opslaan?: Opslaan;
   componentOpslaan?: ComponentOpslaan;
+  componentAfvoeren?: ComponentAfvoeren;
 }) {
   const basis = `${prefix}/omgevingswizard`;
   const q = ns.length ? `?${ns.map((n) => `ns=${encodeURIComponent(n)}`).join("&")}` : "";
@@ -58,7 +62,7 @@ export async function OmgevingWizardView({
       </nav>
       <p role="note" className="rounded-xl border border-line bg-surface p-3 text-sm text-muted">
         {opslaan
-          ? "De wizard schrijft alleen koppelingen naar het register (stap 5); de rest is bekijken. Het cluster raakt hij niet aan."
+          ? "De wizard schrijft naar het register: componenten opnemen of weer afvoeren (stap 3) en koppelingen (stap 5); de rest is bekijken. Het cluster raakt hij niet aan."
           : "Alleen bekijken: de wizard schrijft niets naar het register of het cluster."}{" "}
         Installeren zelf gebeurt buiten deze site, via de plugin; stap 1 laat zien wat zij vond en koos.
       </p>
@@ -69,7 +73,7 @@ export async function OmgevingWizardView({
           Nog geen omgeving gekozen. <Link href={`${basis}/omgeving`} className="text-accent hover:underline">Kies er eerst een →</Link>
         </p>
       )}
-      {stap === "componenten" && ns.length > 0 && <StapComponenten i={i} ns={ns} opslaan={componentOpslaan} />}
+      {stap === "componenten" && ns.length > 0 && <StapComponenten i={i} ns={ns} opslaan={componentOpslaan} afvoeren={componentAfvoeren} />}
       {stap === "model" && ns.length > 0 && <StapModel i={i} />}
       {stap === "koppelingen" && ns.length > 0 && <StapKoppelingen i={i} ns={ns} opslaan={opslaan} />}
       {stap === "transformaties" && ns.length > 0 && <StapTransformaties i={i} ns={ns} />}
@@ -128,9 +132,9 @@ function Voorbeeld({ opgenomen }: { opgenomen?: string }) {
   );
 }
 
-async function StapComponenten({ i, ns, opslaan }: { i: Inrichting; ns: string[]; opslaan?: ComponentOpslaan }) {
+async function StapComponenten({ i, ns, opslaan, afvoeren }: { i: Inrichting; ns: string[]; opslaan?: ComponentOpslaan; afvoeren?: ComponentAfvoeren }) {
   const s = await scan(i, ns);
-  const [lagen, gegevens] = await Promise.all([kaartenPerLaag(i, s), opnameGegevens(i)]);
+  const [lagen, gegevens, kandidaten] = await Promise.all([kaartenPerLaag(i, s), opnameGegevens(i), afvoeren ? afvoerKandidaten(i).catch(() => []) : []]);
   const aantal = lagen.reduce((n, l) => n + l.kaarten.length, 0);
   return (
     <section className="space-y-5">
@@ -200,6 +204,7 @@ async function StapComponenten({ i, ns, opslaan }: { i: Inrichting; ns: string[]
           </ul>
         </div>
       ))}
+      {afvoeren && <AfvoerLijst kandidaten={kandidaten} afvoeren={afvoeren} />}
       {aantal > 0 && (
         <p className="text-xs text-muted">
           De vinkjes "doel voor uitrol" bewaart deze browser, net als de keuzes bij niet-herkende onderdelen

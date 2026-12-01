@@ -37,6 +37,8 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
 - [ ] **Open-source-/dependencybeleid toetsen**: benodigde functies,
       licenties, containerdistributie, self-hosting en volledige data-export;
       ook de bestaande Go-library en gekozen objectopslag meenemen.
+      _Licentie van Imprint zelf: EUPL-1.2 sinds v0.16.0 (was MIT); de
+      afhankelijkheden zijn permissief of MPL/LGPL en passen daarbij._
 - [ ] **Go-backendcontract en adapterproef**: echte library inspecteren,
       generieke tijd-/taalbewuste reads, conflicten, historie-import,
       service-authenticatie, site-isolatie en cachegedrag aantonen.
@@ -316,10 +318,14 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
                   kolommen, aanwijzen licht de andere kant op.
             - [x] Lijnen actief (25-11, lokaal getest met een nep-register):
                   trekken, verleggen, wissen; één registratie per handeling.
-            - [ ] Schrijfaccount (rol bouwer) aanmaken en als Secret
-                  `omnium-koppelaar` zetten; daarna één echte proef (nieuw,
-                  verleggen, wissen) en nagaan of de afvoer van een Koppeling
-                  zo werkt als BACKEND verwacht.
+            - [x] Schrijfaccount (rol bouwer) aanmaken en als Secret
+                  `omnium-koppelaar` zetten; daarna één echte proef (29-11:
+                  nieuw, verleggen, wissen, component op- en afvoeren; nagelezen
+                  door INRICHTEN_VIZ). Leverde de fix voor hubvelden op.
+            - [x] Verleggen van het doel op de dag van aanmaken: afvoer + nieuw
+                  voorkomen, geen einde vóór begin (regel INRICHTEN_VIZ, Mark 29-11).
+            - [x] Afvoerknop in stap 3 voor componenten waar niets naar
+                  verwijst (Mark 29-11).
             - [x] Lijnen vanaf gegevenselementen en velden (25-11; een veld als
                   zijn gegevenselement met het veld in het naampad).
             - [ ] Lijnen leggen met het toetsenbord.
@@ -339,6 +345,17 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
                   Marks besluit over koppeling per omgeving of per e-dienstversie.
             - [ ] OpenAPI per component in de doelboom; koppeling verfijnen;
                   transformatie kiezen of maken (stap 6, assistent).
+      - [ ] **Inrichtingsatlas** (Fundament `docs/ux-inrichtingsatlas-ontwerp.md`,
+            30-11), fase 1 alleen-lezen:
+            - [x] Dienstoverzicht e-dienst × omgeving uit de uitrollen
+                  (widget `omnium-dienstoverzicht`, 1-12).
+            - [x] Inrichtingspaspoort per dienst × omgeving (gewenst,
+                  uitgerold, waargenomen, beschikbaar uit elkaar; 1-12).
+            - [ ] Gewenst en waargenomen echt vullen: vraagt een gekozen
+                  versie per omgeving en teruglezing in het register.
+            - [x] Waterstede als omgeving in het register (`ws`, 1-12).
+            - [ ] Componentversies bij `pd` en `ws` in het register
+                  (FUNDAMENT); tot dan toont het paspoort daar *onbekend*.
       - [ ] **Werkplaats per dienst** (Fundament `docs/werkplaats-plan.md`,
             Mark akkoord 9-11). Fase A, de leesweergave:
             - [x] Route `…/versies/<nr>/werkplaats/<stap>`, afgeleide
@@ -709,6 +726,49 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [ ] **sitemap.xml + robots.txt**; OG-images per pagina genereren. _(W13; M)_
 
 ---
+
+- [ ] **Prikker en agenda delen (Agendaas)** (29-11-2026): plan in
+      [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md),
+      `@imprint/plugin-prikker`, eigen tabellen via
+      [plugin-opslag](design/plugin-opslag.md). Naam en domein: Agendaas,
+      `agendaas.nl` (live sinds 30-11, nog `noindex`); het woord voor een
+      peiling is "agendaas", adressen onder `/a`.
+      - [x] Plugin-opslag in de engine (`storage`, `db:migrate:plugins`,
+            `imprint.pluginDatabase`) (30-11).
+      - [x] Fase 1, kern (30-11): aanmaken met mailbevestiging of account,
+            deelnemerslink, antwoorden aanpassen en intrekken, overzicht en
+            ranglijst, kiezen, sluiten, hard verwijderen, tijdzones,
+            privacypagina; tests op geheugen en Postgres; in de browser
+            doorgelopen (tijdelijk op commonground, niet gecommit).
+      - [ ] Fase 1, rest: prikking bewerken (tekst, sluitdatum, momenten
+            toevoegen), "mijn prikkingen" voor wie ingelogd is, rooster op
+            een telefoon in een echte browser controleren.
+      - [ ] Fase 2: `.ics`-uitnodiging na kiezen (`METHOD:REQUEST`, vaste
+            UID, SEQUENCE), herinnering vóór de sluitdatum, opruimen via cron
+            (`PrikkerService.purge()`), prikking → `event` in een groep,
+            DPIA-sjabloon en verwerkersovereenkomst, browsertests.
+      - [x] Fase 3, begin (30-11): `sites/agendaas` lokaal (poort 3950),
+            huisstijl van AGENDAAS-DESIGN (tokens, logo, favicon, home).
+            Open uit het ontwerp: Atkinson Hyperlegible Next zelf hosten,
+            beeld in de hero, antwoordtekens en segmentknoppen, volgorde op
+            /meedoen en ranglijst met balkjes (keuzes voor Mark in
+            `marketing/agendaas/README.md`), thema-schakelaar.
+      - [x] Fase 3, uitrol (30-11): VPS opgeruimd en 2 GB swap,
+            `sites/agendaas` op de VPS (database, plugin-tabellen, seed,
+            admin), DNS en Caddy voor `agendaas.nl` en `www`, mail via
+            Scaleway Transactional Email (SPF/DKIM/DMARC pass).
+      - [ ] Fase 3, rest: `noindex` eraf na de tekstcontrole; Spamhaus-SBL
+            van de VPS-range (SBL701186) laten opheffen door mijn.host of
+            een ander IP-adres; eventueel `afspraak.imprint-engine.nl`.
+      - [x] Fase 4, stap 1 (1-12): **vul in vanuit mijn agenda** per
+            agendaas met een `.ics`-bestand (niveau A), alleen in de browser.
+      - [x] Fase 4, stap 2 (1-12): hetzelfde met een gepubliceerd
+            agenda-adres (niveau B; de server haalt het één keer op en
+            bewaart niets).
+      - [ ] Fase 4, daarna: per groep (warmtekaart, momenten voorstellen).
+      - [ ] Plugin-opslag: een opdracht om de tabellen van een uitgezette
+            plugin bewust te verwijderen; MariaDB-migraties voor de prikker als
+            een MariaDB-site hem wil.
 
 ## 4. Board/MMB-spoor
 

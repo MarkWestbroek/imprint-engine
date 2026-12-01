@@ -6,6 +6,7 @@ import type { ReactElement } from "react";
 import { createMemoryDb, MemoryContentStore } from "@imprint/content-core/memory-store";
 import type { WidgetContext } from "@imprint/runtime-admin";
 import { omniumPage } from "../src/page";
+import { PaspoortView } from "../src/paspoort-view";
 import { omniumViewers } from "../src/widgets";
 
 /**
@@ -195,4 +196,50 @@ test("unknown key: null (the site answers 404); refused token: a visible message
   const page = await omniumPage({ path: ["ediensten", "Aanvraag (voorbeeld)"], viewers: omniumViewers, ctx: ctx() });
   token = "omt_ok";
   assert.match(await html(page!.render as ReactElement), /weigert het leestoken/);
+});
+
+test("dienstoverzicht: e-diensten against omgevingen; nothing rolled out there reads as such, an uitrol without omgeving is mentioned", async () => {
+  const { OmniumDienstoverzicht } = await import("../src/widgets");
+  const out = await html((await OmniumDienstoverzicht({ config: { title: "Diensten per omgeving" }, ctx: ctx() })) as ReactElement);
+  assert.match(out, /Diensten per omgeving/);
+  assert.match(out, /cg-test/);
+  assert.match(out, /Gehandicaptenparkeerkaart aanvragen/);
+  assert.match(out, /Niet uitgerold/);
+  assert.match(out, /1 uitrol heeft geen omgeving/);
+  assert.match(out, /geen controle of de dienst er nu werkt/);
+});
+
+test("paspoort: the four states apart; the fixture's uitrol has no omgeving, so nothing is rolled out on cg-test", async () => {
+  const page = await omniumPage({ path: ["ediensten", "Gehandicaptenparkeerkaart aanvragen", "omgevingen", "cg-test"], viewers: omniumViewers, ctx: ctx() });
+  assert.ok(page);
+  assert.equal(page.title, "Gehandicaptenparkeerkaart aanvragen op cg-test");
+  const out = await html(page.render as ReactElement);
+  assert.match(out, /Inrichtingspaspoort/);
+  for (const label of ["Gewenst", "Laatst uitgerold", "Werkelijk waargenomen", "Beschikbaar"]) assert.match(out, new RegExp(label));
+  assert.match(out, /Niet uitgerold\. Het register kent geen uitrol/);
+  assert.match(out, /Niet onafhankelijk gecontroleerd/);
+  assert.match(out, /href="\/inrichting\/ediensten\/gehandicaptenparkeerkaart-aanvragen\/versies\/0.1.0"/);
+  assert.equal(await omniumPage({ path: ["ediensten", "Gehandicaptenparkeerkaart aanvragen", "omgevingen", "bestaat-niet"], viewers: omniumViewers, ctx: ctx() }), null);
+});
+
+test("paspoort: a melding of several steps is a list; more than three fold behind their count", async () => {
+  const resultaat = (naam: string, melding: string) => ({ naam, actie: "aangemaakt", melding });
+  const out = await html(
+    <PaspoortView
+      p={{
+        edienst: { naam: "E" },
+        omgeving: { naam: "ws" },
+        uitgerold: { resultaten: [{ ...resultaat("een", "alleen dit"), generatie: "2026-12-01c-zac" }, resultaat("drie", "a; b; c"), resultaat("vijf", "a; b; c; d; e")] },
+        beschikbaar: [],
+        componenten: [],
+        historie: [],
+      }}
+    />
+  );
+  assert.match(out, /<span[^>]*>alleen dit<\/span>/);
+  assert.match(out, /generatie 2026-12-01c-zac/);
+  assert.match(out, /label dat het artefact nu in het register draagt/);
+  assert.equal(out.match(/<details/g)?.length, 1);
+  assert.match(out, /<summary[^>]*>5 stappen<\/summary>/);
+  assert.equal(out.match(/<li>/g)?.length, 8);
 });

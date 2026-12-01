@@ -368,7 +368,11 @@ flowchart LR
     `gallery`, `carousel`, `album`, `map`, `kanban`, `hero`, `video`,
     `accordion`, `divider`, `specs`, `posts`, `template`, `list`, `callout`,
     `embed`, `treeview`, `api`. Ze kennen alleen generieke contracten
-    (pagina's, content-items).
+    (pagina's, content-items). Elke link in een standaardwidget heeft een
+    optioneel `newTab`/`buttonNewTab` (helper `newTab()` in `schemas.ts`;
+    in de viewers `tabProps` + `NewTabNote` voor `target`, `rel="noopener"`
+    en de sr-only-melding). `callout` kan een `image` achter de tekst tonen
+    (`imagePosition`, `imageOpacity`); zonder `image` is de markup ongewijzigd.
   - *domein*, in de site: `planning`, `itinerary`, `downloads`, `board`,
     `boardspec`, `releases`, `products`, `subjectheader`, `spectable`,
     `components`. Ze kennen producten, componenten, releases, board-specs of
@@ -472,7 +476,7 @@ via de write-API; het landt in dezelfde bitemporal-store als alle content.
 
 ```mermaid
 classDiagram
-    class Product { slug, name, status, components[] }
+    class Product { slug, name, status, icon?, components[] }
     class Component { slug, name, children[], versions[] }
     class ComponentVersion { number, date, notes, spec? }
     class BoardSpec { slug, component, version, connectors[], assets, sections[] }
@@ -507,6 +511,22 @@ Modelleerkeuzes (naar het UML van Mark):
 - **Documentatie** hangt (voorlopig simpel) als optioneel `docs`-veld aan
   product/component: een pagina-slug of inline markdown. Differentiëren kan
   later.
+- **Icoon**: optioneel `icon` (`assetSrc(["svg", "image"])`: een
+  bibliotheek-asset, een pad onder public/ of een URL), dus het
+  schemaformulier geeft er vanzelf de bibliotheekkiezer bij. MusicBrain toont
+  het via één server-component (`components/product-icon.tsx`, `resolveMedia`
+  via de `WidgetContext`) op de homekaarten, in `ProductHeader` (de
+  productpagina én de subjectheader-widget, zodat een studio-view gelijk
+  blijft aan de fallback) en in de products-widget. Decoratief: `alt=""`,
+  want de naam staat ernaast. De drie MusicBrain-iconen staan in
+  `sites/musicbrain/public/icons/products/`, getekend voor het standaard
+  donkere amber-thema. Optioneel `iconLight` is dezelfde tekening voor een
+  lichte ondergrond: `ProductIcon` rendert dan beide (`.icon-for-dark` /
+  `.icon-for-light` in globals.css) en `ThemeStyles` zet per thema twee
+  CSS-variabelen om als `isLight(background)` (WCAG-luminantie van een
+  hex-kleur > 0,5; een andere notatie telt als donker, de standaard). Zo
+  beslist de kleur van het thema en niet zijn naam, werkt een nieuw thema
+  vanzelf mee, en wisselt het zonder script of flits.
 
 **board-spec** (hardware-documentatie, D1–D10) is de eerste gedifferentieerde
 documentatievorm: een eigen contenttype voor de machinaal gegenereerde
@@ -1258,6 +1278,67 @@ niet van elkaar afwijken.
   (puntkomma's, BOM, formule-tekens onschadelijk gemaakt), beide alleen
   met een redactiesessie; afdrukken is de browser, met `print:`-klassen in
   de admin-shell.
+- **Plugin-opslag** ([design/plugin-opslag.md](design/plugin-opslag.md)):
+  een optionele haak voor gegevens die geen content zijn en echt weg moeten
+  kunnen. Een plugin declareert `storage: { migrations: { postgres: "<map>" } }`
+  en levert een eigen drizzle-schema en eigen migraties in zijn package.
+  `npm run db:migrate:plugins -- --site=<naam>`
+  ([scripts/migrate-plugins.ts](../scripts/migrate-plugins.ts)) draait ze na
+  het kernschema, elk met een eigen journal (`plugin_<naam>_migrations`,
+  `migratePluginStorage` in
+  [plugin-storage.ts](../packages/content-core/src/plugin-storage.ts)). De
+  plugin bereikt zijn tabellen via `imprint.pluginDatabase(naam)`: die geeft de
+  verbinding alleen terug aan een aangezette plugin met `storage` voor dit
+  dialect. Contenttypen van plugins blijven gewoon in de bitemporele store.
+- **Prikker** ([plugin-prikker](../packages/plugin-prikker/src/index.ts), plan
+  [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)): de
+  eerste plugin met eigen opslag en zonder contenttypen. Vier tabellen
+  (`prikker_polls`, `_options`, `_participants`, `_answers`, met cascade),
+  regels in `PrikkerService` boven een `PrikkerStore` (geheugen voor tests en
+  proeven zonder database, Postgres in bedrijf). Er worden geen geheimen
+  bewaard, alleen hun SHA-256: de beheerlink, de deelnemerslink (afgeleid van
+  de beheerlink) en per deelnemer een wijziglink. Die staan achter de `#`.
+  *Vul in vanuit mijn agenda* (`busy.ts`, `from-calendar.tsx`) draait alleen
+  in de browser: `ical.js` (pas geladen bij de klik) leest een `.ics`-export
+  binnen het venster rond de momenten (RRULE/EXDATE/RECURRENCE-ID, VTIMEZONE
+  ook met Windows-namen, VFREEBUSY; tijden zonder bekende zone in de zone van
+  de deelnemer) en `suggest()` zet per moment ja/misschien/nee klaar. Er gaat
+  niets naar de server tot de deelnemer verstuurt; er is geen action voor.
+  Met een gepubliceerd agenda-adres (niveau B) haalt de action
+  `calendarFromUrl` de agenda één keer op (`fetch-calendar.ts`: alleen https,
+  geen interne adressen, gecontroleerd in de DNS-lookup van de verbinding zelf
+  en bij elke omleiding, max. 10 MB en 15 s, per IP begrensd), leest hem met
+  dezelfde `busyFromIcs` binnen het venster van de agendaas en geeft alleen
+  bezet-blokken zonder onderwerp terug. Adres en agenda worden niet bewaard of
+  gelogd. Tijdzones uit een bestand leven alleen tijdens die ene parse (de
+  registry van `ical.js` is globaal, op de server gedeeld door iedereen).
+  De rangschikking van de momenten is puur en gedeeld door service en
+  browser (`rank.ts`): meeste ja, dan meeste misschien, dan minste nee;
+  `best` bevat alle momenten die gelijk zijn aan de beste (geen schijnwinnaar
+  op invoervolgorde).
+  De vier pagina's onder `/prik` zijn daardoor statisch en gelijk voor
+  iedereen. De eilanden lezen de code in de browser en geven hem als argument
+  aan de dispatcher, zodat hij niet in logbestanden of de paginacache komt.
+  Zonder geverifieerd account wacht een prikking (`pending`) tot de gemailde
+  beheerlink geopend wordt. Elke prikking heeft een `delete_after` (dertig
+  dagen na het laatste moment) en wordt daarna hard verwijderd.
+
+```mermaid
+sequenceDiagram
+  participant O as Organisator
+  participant B as Browser (eiland)
+  participant D as pluginAction (dispatcher)
+  participant S as PrikkerService
+  O->>B: formulier /prik
+  B->>D: create(input)
+  D->>S: create → pending
+  D-->>O: mail met /prik/beheer#<beheercode>
+  O->>B: opent beheerlink
+  B->>D: manage(code uit #)
+  D->>S: manage → open (bevestigd)
+  Note over B: deelnemerslink /prik/meedoen#<code>
+  B->>D: respond(code, antwoorden) → wijzigcode
+```
 - **Patch-pool** ([plugin-patches](../packages/plugin-patches/src/index.ts),
   MusicBrain `doc/plans/patch-pool.md`): type `patch` met `file`/`syx` als
   `asset:`-verwijzingen (de library bewaart de bestanden, de gc ziet de
@@ -1855,8 +1936,12 @@ flowchart LR
     full/koppelingen staat. `planKoppeling()` maakt van één handeling één
     registratie: nieuw = opvoer van de Koppeling met haar GE's genest plus
     `edienstversiekoppeling`; verleggen = afvoer + opvoer van de bron, of een
-    opvolger van het doel met `aanvang` (correctie alleen als het doel vandaag
-    al begon); wissen = afvoer van de Koppeling plus, in dezelfde registratie,
+    opvolger van het doel met `aanvang` (het register geeft het oude voorkomen
+    einde gisteren). Begon het oude doel vandaag (eigen aanvang, anders die van
+    de Koppeling), dan in één gewone registratie afvoer van het oude voorkomen
+    plus een nieuw, zonder einde vóór begin; geen correctie, want die slaat de
+    opvoer van een nieuwe hub over en de doel-id staat op de hub. `rijen()` neemt
+    de velden van de hub mee (daar staan `component_id` en `koppeling_id`); wissen = afvoer van de Koppeling plus, in dezelfde registratie,
     van elk relatievoorkomen op een e-dienstversie. Dubbelen weigert de site op
     de sleutel e-dienstversie + bronelement + doelcomponent.
   - `slaKoppelingOp()` (`koppeling-opslaan.ts`, alleen server) leest vlak
@@ -1920,7 +2005,14 @@ flowchart LR
     `COMPONENT_TOEGESTAAN`; het register filtert het account zelf ook
     (schrijffilter: koppeling*, component*, omgeving*, edienstversiekoppeling;
     alleen `POST /registratie/`). Na een time-out: opnieuw lezen en de naam
-    zoeken. `leesWeigering()` maakt van een 403 (schrijffilter, beide vormen)
+    zoeken. Weer afvoeren: `afvoerKandidaten()` (`omgeving-wizard.ts`) geeft
+    de componenten waar niets naar verwijst (koppelingdoel, artefactdoel,
+    componentversie) en met geen levende hub buiten naam, laag en herkenning
+    (`isAfvoerbaar()`); kan één lijst niet gelezen worden, dan geen enkele.
+    `voerComponentAf()` controleert dat vers en stuurt `{afvoer:{component}}`.
+    ComponentVersie staat in het register op `/full/componentversies`
+    (`REGISTER_PAD` in `inrichting.ts`; de sleutel `component_versies` blijft
+    voor de routes). `leesWeigering()` maakt van een 403 (schrijffilter, beide vormen)
     of 422 (de `reason`s; de naam is uniek in het register) één leesbare zin,
     ook bij de lijnen.
   - Stap 5 slaat een kale Component (`{id, opvoer}`, nog zonder naam) over
@@ -1960,6 +2052,20 @@ Een vijfde site, `sites/inrichting`, is de **werkplek** op dit register
 - `app/(site)/inrichting/[...path]` roept `omniumPage()` aan, met de viewers
   van de site.
 - Het overzicht is de pagina `home`, met de widgets `omnium-lijst`.
+- `omnium-dienstoverzicht` (`dienstOverzicht()` in `dienst-overzicht.ts`,
+  React-vrij) leest e-diensten, versies, uitrollen en omgevingen en neemt per
+  e-dienst en omgeving de uitrol met de laatste `gestartOp`
+  (`uitrol_omgevingen` × `uitrol_edienstversies`). Uitrollen zonder omgeving
+  worden geteld en onder de tabel genoemd. Eerste stap van de
+  inrichtingsatlas (Fundament `docs/ux-inrichtingsatlas-ontwerp.md`, fase 1).
+- Het inrichtingspaspoort is een eigen route in `omniumPage()`, vóór
+  `locate()`: `/ediensten/<sleutel>/omgevingen/<naam>` (de e-dienst via zijn
+  sleutel, de omgeving op `omgeving_namen.naam`). `paspoort()` (zelfde
+  bestand, React-vrij) geeft de laatste uitrol met haar `uitrol_resultaten`,
+  alle versies van de e-dienst, de historie naar die omgeving, en
+  `edienstversie_componentvereisten` van de referentieversie (de uitgerolde,
+  anders de nieuwste) tegenover `omgeving_componentversies`. Gewenst en
+  waargenomen bestaan niet in het register; `PaspoortView` zegt dat in tekst.
 - De site draait op Fundament: [deploy-fundament.md](deploy-fundament.md).
 
 Een zesde site, `sites/taal`, is de **taaltraining** (poort 3700; ontwerp in
@@ -2079,7 +2185,11 @@ flowchart LR
   meegeeft (`CONTACT_TO` uit de omgeving), met het adres van de afzender als
   Reply-To; niets wordt opgeslagen. Honeypot en limiet per IP delen de code
   met `members.ts` (`rateLimited`). Zonder mailer of ontvanger: in
-  ontwikkeling in het log, in productie een foutcode (`no-mail`).
+  ontwikkeling in het log, in productie een foutcode (`no-mail`). Elke
+  inzending die de validatie haalt geeft één logregel met alleen de uitslag
+  (`[contact] sent|failed|no-mail|rate-limited|honeypot`). De mailer
+  (`extension-api/src/mail.ts`) meldt zich bij de relay aan met het domein
+  van de afzender (`greetingName`), niet met het adres van de container.
 - **Vormen per leerling** (`tekst.ts`, `vorm.tsx`): een tekst in de steuntaal
   mag `{mannelijk|vrouwelijk}` bevatten (`Pracował{em|am}`). `vormen(tekst,
   keuze)` kiest er één, of toont zonder keuze beide ("Pracowałem/am"). De
@@ -2239,6 +2349,16 @@ flowchart LR
   `sites/taal`) is een ander patroon.
 - De woonwagen is een sectie (`/woonwagen`) van dezelfde instantie;
   `woonwagen.markwestbroek.nl` is alleen een doorverwijzing in Caddy.
+
+Een negende site, `sites/agendaas`, is **Agendaas** (poort 3950, agendaas.nl;
+nog niet live): de zelfstandige prikker. Eén plugin aan (`prikkerPlugin()`, onder
+`/prik`), pagina's en menu uit de store, en de huisstijl van AGENDAAS-DESIGN
+(bron in `marketing/agendaas/`, niet gecommit): tokens licht en donker via
+`prefers-color-scheme`, `--color-accent-2` als de gele "open plek" (beste of
+gekozen moment), het woordmerk als SVG in `public/brand`. De prikker gebruikt
+`accent-2` met terugval op `accent`, dus op een site zonder dat token werkt hij
+ook. De catch-all geeft `call: pluginAction` mee en zet de vier prikkerpagina's in
+`generateStaticParams`, zodat ze statisch zijn.
 
 Een achtste site, `sites/paratmos`, is de **zakelijke site van Paratmos**
 (poort 3900, paratmos.nl; nog niet live). Het is de eerste kleine site die

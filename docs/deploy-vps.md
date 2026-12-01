@@ -382,8 +382,20 @@ achter; op 24 september 2026 stond hij op 15 GB (schijf 61% vol) na een week
 met veel builds op de VPS. `ssh vps1 'docker builder prune -f'` gaf 11,5 GB
 terug en bracht de schijf naar 32%; de cache die nog actief in gebruik is,
 blijft staan, dus de volgende deploy is niet merkbaar langzamer. Loopt de
-schijf boven ~70%, dan is dit het eerste dat je doet. Dangling images ruimt
-`deploy.sh` zelf al op (`docker image prune -f`).
+schijf boven ~70%, dan is dit het eerste dat je doet. Sinds 30 november 2026
+ruimt `deploy.sh` na elke deploy zelf op: losgeraakte images
+(`docker image prune -f`) en de bouwcache terug tot `BUILD_CACHE_MAX`
+(standaard 3 GB, `docker builder prune --max-used-space`); aan het eind meldt
+hij hoeveel schijf er vrij is. Toen stond de schijf op 90% (7 GB cache,
+1,8 GB oude images); na opruimen 67%. Ongebruikte images met een tag (van een
+uitgezette site) ruimt hij niet op: dat blijft `docker image prune -a -f`
+met de hand.
+
+**Geheugen.** 7,7 GB werkgeheugen, sinds 30-11 4 GB swap (`/swapfile` en
+`/swapfile2`, beide in `/etc/fstab`). De sites samen gebruiken ~3,5 GB; een
+`next build` vraagt er tijdelijk een paar GB bij, daarom bouwt `deploy.sh` de
+sites na elkaar. Breekt een build af met `Killed` (exit 137), of komen er nog
+meer sites bij, dan is 16 GB de volgende stap.
 
 Op de NAS: in **Data Protection** moeten de twee Rsync-taken op SUCCESS staan en
 de snapshot-taak (`Pool1/backup/vps1`, 07:00, 2 weken) moet snapshots maken.
@@ -534,6 +546,85 @@ Het contactformulier mailt pas als `PARATMOS_SMTP_*`, `PARATMOS_MAIL_FROM` en
 later bijwerken: dezelfde `put:content`-regel; ongewijzigde items en items die
 in de admin zijn bewerkt, slaat hij over (tenzij `--force`). Daarna
 `SITES=paratmos ./deploy.sh` voor de SSG-pagina's.
+
+**agendaas.nl** (`agendaas`, poort 3950; **live sinds 30 november 2026**, nog
+met `noindex`, zo uitgerold): de prikker (`plugin-prikker`, plan in
+[design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)). De
+adressen van de prikker staan onder `/a` (`/a/meedoen`, `/a/beheer`,
+`/a/privacy`; `sites/agendaas/src/lib/paths.ts`).
+De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
+`db:migrate:pg` ook `db:migrate:plugins -- --site=agendaas`
+([design/plugin-opslag.md](design/plugin-opslag.md)).
+
+0. **Eerst ruimte maken** (gemeten 29-11: 5,8 GB vrij, geen swap; gedaan
+   op 29-11, sindsdien 2 GB swap). Vraagt akkoord van Mark:
+
+   ```bash
+   docker builder prune -f      # ~7,6 GB bouwcache
+   docker image prune -a -f     # ~4,3 GB ongebruikte images (draaiende blijven)
+   sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile
+   sudo mkswap /swapfile && sudo swapon /swapfile
+   echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+   ```
+
+1. Database, geheimen en eerste deploy:
+
+   ```bash
+   cd /srv/imprint/deploy/vps
+   printf 'AGENDAAS_DB_PASSWORD=%s\nAGENDAAS_SESSION_SECRET=%s\n' \
+     "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" >> .env
+   # met de hand in .env: SITES aanvullen met agendaas
+   set -a; . ./.env; set +a
+   docker compose exec -T postgres psql -U postgres -c "CREATE ROLE agendaas LOGIN PASSWORD '$AGENDAAS_DB_PASSWORD'" -c "CREATE DATABASE agendaas OWNER agendaas"
+   docker compose build tools           # het tools-image moet de nieuwe site en plugin kennen
+   ./deploy.sh migrate agendaas         # kernschema én de tabellen van de prikker
+   ./deploy.sh seed agendaas --only=site,page,menu --lang=nl
+   ./deploy.sh user agendaas add <naam> admin
+   SITES=agendaas ./deploy.sh
+   curl -sI http://127.0.0.1:3950/a | head -1   # 200
+   ```
+
+   Valkuil: `docker compose run` (dus ook `migrate`, `seed` en `user`) leest
+   stdin leeg. In een script via `ssh … bash -s` draait daarna niets meer;
+   zet zo'n script met `scp` op de VPS en start het met `bash script.sh`.
+   Na de build stond de swap op 1,8 van de 2 GB: een zwaardere build past er
+   niet meer naast.
+
+2. **DNS** (bij mijn.host, waar agendaas.nl staat): A-records `agendaas.nl` en
+   `www.agendaas.nl` naar het VPS-adres (hetzelfde als `imprint-engine.nl`),
+   **geen AAAA**; de wildcard-records van mijn.host zijn weg. De MX-records
+   van mijn.host blijven (ontvangen loopt daar). Daarna de blokken `agendaas.nl`, `www.agendaas.nl` (en,
+   als dat A-record er ook komt, `afspraak.imprint-engine.nl`) uit
+   [Caddyfile.snippet](../deploy/vps/Caddyfile.snippet) erbij en
+   `sudo systemctl reload caddy` (zie de valkuil over `caddy validate`).
+   Op 30-11 alleen `agendaas.nl` en `www`; `afspraak.imprint-engine.nl` heeft
+   nog geen A-record.
+3. **Mail** (beheerlink, wijziglink). Zonder `AGENDAAS_SMTP_*` kan in
+   productie alleen een ingelogd account met bevestigd adres een agendaas
+   maken, en registreren lukt dan ook niet: zonder mail is de site voor
+   bezoekers dus niet bruikbaar. De relay is **Scaleway Transactional Email**
+   (EU, Parijs; zie [design/mail.md](design/mail.md)): organisatie "Paratmos",
+   project "Imprint", domein `agendaas.nl` geverifieerd.
+   - DNS bij mijn.host: SPF
+     `v=spf1 a mx include:spf.mijn.host include:_spf.tem.scaleway.com ~all`,
+     de DKIM-TXT op `<project-id>._domainkey` (waarde uit de Scaleway-console),
+     DMARC `p=reject` stond er al.
+   - `.env`: `AGENDAAS_SMTP_HOST=smtp.tem.scaleway.com`, `AGENDAAS_SMTP_PORT=465`,
+     `AGENDAAS_SMTP_USER=<project-id>`, `AGENDAAS_MAIL_FROM="Agendaas <noreply@agendaas.nl>"`
+     en `AGENDAAS_SMTP_PASS` = de secret key van een eigen IAM-application
+     (`agendaas-smtp`, alleen `TransactionalEmailEmailFullAccess` op het
+     project). Daarna `docker compose up -d agendaas`.
+   - Getest op 30-11: DKIM, SPF en DMARC pass.
+   - Let op: het VPS-adres valt in een Spamhaus-SBL-vermelding van de hele
+     range van mijn.host (SBL701186, 30-11, spam van andere klanten). De
+     mail zelf gaat via Scaleway, maar links naar agendaas.nl scoren daardoor
+     iets slechter (`URIBL_SBL_A`). Delisting via mijn.host aangevraagd;
+     anders een ander IP-adres.
+4. Bij livegang: `noindex` eraf (`sites/agendaas/src/app/layout.tsx`), na
+   de tekstcontrole van Mark.
+
+Opruimen van verlopen agendazen gebeurt nu bij elke nieuwe agendaas; een
+dagelijkse taak (`PrikkerService.purge()`) volgt in fase 2.
 
 **De taaltraining** (`taal`, poort 3700, `taal.imprint-engine.nl`; live sinds
 12 november 2026, zo uitgerold).

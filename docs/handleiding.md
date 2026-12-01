@@ -143,7 +143,7 @@ merken hier niets van.
 | type | wat het is |
 |---|---|
 | **Pages** | vrije pagina's — bewerk je in de studio (zie onder) |
-| **Products** | producten met specs, status, foto's en componenten |
+| **Products** | producten met specs, status, foto's en componenten. Het veld **icon** is het lijnicoontje boven de productkaart op de home en boven de kop van de productpagina: kies een SVG uit de bibliotheek of vul een pad in (MusicBrain: `/icons/products/cortex.svg`). Leeg = geen icoon. Met **iconLight** geef je dezelfde tekening voor een lichte achtergrond; de site kiest per thema zelf, op de achtergrondkleur van het thema (niet op de naam). Zonder iconLight staat het gewone icoon op elk thema |
 | **Components** | herbruikbare bouwblokken (één component kan in meerdere producten zitten); kunnen nesten. Het veld **kind** (board, software, …) bepaalt de versiekop op de site |
 | **Board specs** | machinaal gegenereerde borddocumentatie (komt binnen via de hardware-toolkit). Met een 3D-model erbij krijgt het bord een **3D**-knop: vrij draaien en zoomen; het model laadt pas als een bezoeker erop klikt |
 | **Releases** | uitgaves van een product, met per component de meegeleverde versie |
@@ -309,6 +309,20 @@ accentkleur, en kies variant "open" voor een kop zónder paneel eromheen),
 **Divider** (lijn, stipjes, ruimte — of "scope": een oscilloscoop-achtige
 puls-lijn in de tweede accentkleur), **Specs strip** (rij kerncijfers in
 monospace: grote waarde + klein bijschrift, zoals "≤ 5 ms · note-on → CV").
+
+**Links in een nieuw tabblad.** Bij elke knop of link van een widget (Hero,
+Callout, Media + tekst, Buttons, Cards, Logos, People, Pricing) staat een
+vinkje *newTab* of *buttonNewTab*. Aangevinkt opent de link in een nieuw
+tabblad, en een schermlezer zegt dat erbij. Niet aangevinkt blijft de bezoeker
+in hetzelfde tabblad; dat is de standaard, ook voor links naar andere sites.
+Links die je zelf in de tekst (markdown) zet, hebben deze keuze niet.
+
+**Callout met een afbeelding erachter.** Vul bij een Callout *image* in (een
+asset uit de bibliotheek, een URL of een pad) en de afbeelding staat gedimd
+achter de tekst. *imagePosition*: "right" (standaard) zet de hele afbeelding
+tegen de rechterrand, "cover" laat haar het blok vullen. *imageOpacity* is de
+sterkte in procenten (standaard 25); kies haar zo laag dat de tekst leesbaar
+blijft. Zonder afbeelding verandert er niets.
 
 Beeld & media: **Image**, **Photo gallery** (raster + lightbox), **Photo
 carousel**, **External album** (bijv. een Lightroom-share-link — plak de URL
@@ -783,6 +797,9 @@ voor een nieuwe bezoeker is dat "Zacznij od lekcji 1". Bestaat de pagina
 contactformulier komt per mail bij het adres dat op de server is ingesteld;
 naam en e-mailadres zijn niet verplicht. Wie een adres invult, kun je met
 *Beantwoorden* direct terugschrijven. Berichten worden niet op de site bewaard.
+Komt een bericht niet aan, kijk dan eerst in de spammap van de mailbox die het
+ontvangt. De server houdt per inzending alleen bij wat ermee gebeurde
+(verstuurd, mislukt, tegengehouden), niet wie schreef of wat.
 
 **Grammatica.** Naast de lessen staat een naslagwerk: *Gramatyka* in het
 menu, `/pl/nederlands/grammatica`. Elk onderwerp geeft de vormen op een rij:
@@ -998,6 +1015,36 @@ toont wat het register nu weet.
     (`gegenereerd`) of de **bronnen** (`bron`, elk met links naar zijn
     tekeningen). Met *groepeer: component* staan de resultaten per component,
     in de volgorde van de keten.
+  - *Omnium: dienstoverzicht* zet de e-diensten tegenover de omgevingen uit
+    het register. In elke cel staat de versie die daar het laatst is
+    uitgerold, met de uitslag en de datum van die uitrol. De versie (of
+    *Niet uitgerold*) opent het paspoort; de uitslag opent de uitrol.
+    *Niet uitgerold* betekent alleen dat het register
+    geen uitrol naar die omgeving kent. De tabel zegt wat er is uitgerold,
+    niet of de dienst er nu werkt. Een nieuwe omgeving of e-dienst in het
+    register verschijnt vanzelf als kolom of rij.
+- **Inrichtingspaspoort**: één e-dienst op één omgeving
+  (`/inrichting/ediensten/<e-dienst>/omgevingen/<omgeving>`, te openen vanuit
+  het dienstoverzicht). Het houdt vier dingen uit elkaar:
+  - *Gewenst*: nog niet vastgelegd; het register kent geen gekozen versie per
+    omgeving.
+  - *Laatst uitgerold*: de versie, de uitslag en het tijdstip van de laatste
+    uitrol, en wie haar uitvoerde.
+  - *Werkelijk waargenomen*: niet gecontroleerd; niets leest terug wat er in
+    de componenten staat.
+  - *Beschikbaar*: alle versies van de e-dienst. Een nieuwere versie dan de
+    uitgerolde is een aanbod, geen fout.
+
+  Daarnaast staan de componenten die de versie vraagt tegenover wat er volgens
+  het register op die omgeving draait (*onbekend* = het register weet het
+  niet), wat de laatste uitrol per artefact deed en waar het terechtkwam, en
+  alle uitrollen naar die omgeving. Meldde de uitrol bij een artefact meer
+  stappen, dan staan die als lijst; bij meer dan drie ingeklapt achter het
+  aantal (*19 stappen*), te openen met een klik. Onder de naam van een
+  artefact staat de *generatie*: het label dat het artefact nu in het
+  register draagt. Zo zie je dat de inhoud is vernieuwd terwijl het
+  versienummer van de e-dienst gelijk bleef. Het is het label van nu: is het
+  artefact na de uitrol opnieuw gemaakt, dan staat de nieuwe er.
 - **Live**: bij een formulier staat een link naar het formulier zoals
   inwoners het zien, in Open Formulieren.
 - **Beslistabel**: op de pagina van een DMN (de bron en het resultaat voor
@@ -1113,6 +1160,13 @@ een schrijfaccount voor het register heeft; de rest is bekijken.
    het onderdeel dan zelf. Weigert het register, dan staat de reden bij de
    kaart, bijvoorbeeld dat de naam al bestaat of dat het schrijfaccount dit
    niet mag.
+   Onder de kaarten staat **Opgenomen, nog nergens aan gekoppeld**: componenten
+   waar in het register nog niets naar verwijst (geen koppeling, geen artefact,
+   geen componentversie) en die alleen een naam, laag en herkenningsregel hebben,
+   zoals de wizard ze opneemt. Een verkeerd of proefonderdeel haal je daar weg
+   met *Uit het register halen…*; de wizard vraagt eerst of het zeker is, en
+   meldt daarna dat hij weg is (ook als het blok daarmee leeg is en verdwijnt).
+   Componenten die iemand verder heeft uitgewerkt, staan er nooit tussen.
    Bovenaan staat of de plugin herkende volgens het register of volgens
    haar eigen tabel.
 4. **Model koppelen**: nu kan alleen de actuele modelversie.
@@ -1132,7 +1186,10 @@ een schrijfaccount voor het register heeft; de rest is bekijken.
    gegevenselement, met het veld in het naampad): de wijziging komt onder *Wijzigingen*, waar je de naam aanpast en op
    *Opslaan* klikt. Een vastgelegde lijn verleg je door een van haar
    eindpunten naar een ander modelelement of een ander doel te slepen; wissen doe
-   je met *Lijn wissen…* bij de gekozen koppeling. Elke wijziging is één
+   je met *Lijn wissen…* bij de gekozen koppeling. Verleg je het doel van een
+   lijn die je vandaag hebt gelegd, dan telt dat als herstel van een vergissing:
+   het oude doel verdwijnt helemaal. Bij een oudere lijn blijft zichtbaar dat
+   het doel tot gisteren het oude was. Elke wijziging is één
    registratie in het register; pas *Opslaan* schrijft, *Weg* laat haar vallen.
    Een koppeling die er al is (zelfde e-dienstversie, entiteit en doel) legt de
    wizard niet nog eens.
@@ -1177,6 +1234,78 @@ iedereen het ziet of alleen de leden. Tijden zijn Nederlandse tijd. De
 andere leden krijgen een mededeling. Op de pagina van het evenement zelf
 kun je het bewerken of verwijderen; beheerders van de community kunnen elk
 evenement verwijderen.
+
+## Een moment prikken (prikker)
+
+Op een site met de prikker staat onder **/prik** een formulier om samen een
+moment te kiezen, zonder advertenties en zonder dat deelnemers een account
+nodig hebben (een site kan dat adres anders noemen; op agendaas.nl is het **/a**). Op agendaas.nl heet zo'n peiling een *agendaas* (meervoud
+*agendazen*); hieronder staat het algemene woord *prikking*.
+
+**Een prikking maken.** Geef een titel, eventueel een toelichting en een
+plaats. Kies *Dagen met tijden* (met een duur) of *Hele dagen*. Voeg dagen
+toe; een nieuwe dag neemt de tijden van de vorige over, dus "dezelfde tijden
+op een andere dag" is één klik. Onder *Instellingen* kies je ja/nee of
+ja/misschien/nee, of deelnemers elkaars antwoorden zien, of ze een
+e-mailadres moeten geven, tot wanneer antwoorden kan en hoeveel mensen er
+per moment maximaal 'ja' kunnen zeggen (voor inschrijven op een tijdslot).
+Tijden voer je in je eigen tijdzone in.
+
+**Bevestigen.** Zonder account krijg je een mail met je **beheerlink**.
+Door die te openen bevestig je de prikking; pas daarna kunnen anderen
+antwoorden. Een prikking die niet binnen twee dagen bevestigd wordt,
+verdwijnt vanzelf. Ben je ingelogd met een bevestigd e-mailadres, dan staat
+de prikking meteen klaar en zie je beide links direct.
+
+**Rondsturen en antwoorden.** Op de beheerpagina staat de **link voor de
+deelnemers**. Wie die opent, ziet de momenten in de eigen tijdzone, vult een
+naam in en kiest per moment ja, misschien of nee. Een e-mailadres is
+optioneel, tenzij je erom vroeg. De browser onthoudt het antwoord, zodat
+de deelnemer het later kan aanpassen of intrekken. Wie een adres gaf, krijgt
+ook een eigen wijziglink per mail.
+
+**Invullen vanuit je agenda.** Een deelnemer kan op de pagina om mee te
+doen kiezen voor *Vul in vanuit mijn agenda* en een export van de eigen
+agenda kiezen (een `.ics`-bestand uit Outlook, Google Agenda of Apple
+Agenda; uitleg staat erbij). Bij elk moment staat dan een antwoord klaar:
+**nee** als er een afspraak overlapt, **misschien** bij een afspraak onder
+voorbehoud (bij een agendaas zonder "misschien": nee), anders **ja**. Bij een
+moment van een hele dag: nee bij een afspraak die de hele dag beslaat,
+misschien als er overdag iets staat. Vrij gemarkeerde en geannuleerde
+afspraken tellen niet mee. Onder elk moment staat wat de agenda zei; dat ziet
+alleen de deelnemer. Het bestand wordt niet verstuurd: de browser leest het,
+en pas als de deelnemer op *Versturen* drukt, gaan de antwoorden weg. Een
+volle plek krijgt geen automatisch "ja". Outlook exporteert standaard alleen
+vandaag: momenten buiten de periode van de export krijgen geen antwoord en
+"buiten de periode van je export", en vallen ze er allemaal buiten, dan zegt
+de pagina dat (met de periode) in plaats van overal "ja" te zetten. Bij
+Outlook dus het *Datumbereik* opgeven.
+
+**Of met het adres van je agenda.** In hetzelfde blok kiest de deelnemer
+*Agenda-adres* en plakt het gepubliceerde adres van de agenda (Outlook op
+het web en de nieuwe Outlook: *Een agenda publiceren* met *Kan zien wanneer
+ik bezet ben*; Google: *Geheim adres in iCal-indeling*; uitleg staat erbij).
+De server haalt de agenda één keer op en geeft alleen de bezette tijden rond
+de momenten terug, zonder onderwerpen; adres en agenda worden niet bewaard.
+Met *Onthoud dit adres op dit apparaat* staat het adres in de eigen browser,
+zodat de volgende keer één klik genoeg is. Een organisatie kan publiceren
+hebben uitgezet; dan blijft het bestand over.
+
+**Kiezen.** De beheerpagina toont de beste momenten bovenaan en het hele
+overzicht als tabel. Het beste moment is het moment met de meeste "ja"; bij
+gelijke stand telt het aantal "misschien", daarna het minste aantal "nee".
+Eén zeker ja weegt dus zwaarder dan twee keer misschien. Zijn er meer
+momenten even goed, dan krijgen ze allemaal het label *Beste* en hetzelfde
+plaatsnummer, met de melding dat de keuze aan jou is. *Dit moment
+kiezen* sluit de prikking voor nieuwe antwoorden; je kunt de keuze
+ongedaan maken en de prikking weer openzetten. *Definitief verwijderen*
+haalt alles meteen weg.
+
+**Privacy.** Uitleg voor deelnemers staat op **/prik/privacy**. Kort: geen
+advertenties of trackers, e-mailadressen van deelnemers ziet niemand op het
+scherm, en dertig dagen na het laatste moment is alles echt weg. Er is
+geen archief. Bewaar je beheerlink goed: wie hem heeft, beheert de
+prikking.
 
 ## Mededelingen
 
