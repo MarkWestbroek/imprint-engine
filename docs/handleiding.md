@@ -310,6 +310,20 @@ accentkleur, en kies variant "open" voor een kop zónder paneel eromheen),
 puls-lijn in de tweede accentkleur), **Specs strip** (rij kerncijfers in
 monospace: grote waarde + klein bijschrift, zoals "≤ 5 ms · note-on → CV").
 
+**Links in een nieuw tabblad.** Bij elke knop of link van een widget (Hero,
+Callout, Media + tekst, Buttons, Cards, Logos, People, Pricing) staat een
+vinkje *newTab* of *buttonNewTab*. Aangevinkt opent de link in een nieuw
+tabblad, en een schermlezer zegt dat erbij. Niet aangevinkt blijft de bezoeker
+in hetzelfde tabblad; dat is de standaard, ook voor links naar andere sites.
+Links die je zelf in de tekst (markdown) zet, hebben deze keuze niet.
+
+**Callout met een afbeelding erachter.** Vul bij een Callout *image* in (een
+asset uit de bibliotheek, een URL of een pad) en de afbeelding staat gedimd
+achter de tekst. *imagePosition*: "right" (standaard) zet de hele afbeelding
+tegen de rechterrand, "cover" laat haar het blok vullen. *imageOpacity* is de
+sterkte in procenten (standaard 25); kies haar zo laag dat de tekst leesbaar
+blijft. Zonder afbeelding verandert er niets.
+
 Beeld & media: **Image**, **Photo gallery** (raster + lightbox), **Photo
 carousel**, **External album** (bijv. een Lightroom-share-link — plak de URL
 en de foto's verschijnen), **Video** (YouTube/Vimeo of bestand), **Map**
