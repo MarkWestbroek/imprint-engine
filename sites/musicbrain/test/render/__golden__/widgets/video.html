@@ -17,7 +17,15 @@
 <section class="rounded-xl border border-line bg-surface p-5">
 <h2 class="eyebrow mb-3">Clip</h2>
 <figure>
-<video src="https://example.test/clip.mp4" controls="" class="aspect-video w-full rounded-lg border border-line bg-black">
+<video src="https://example.test/clip.mp4" controls="" playsInline="" preload="metadata" class="aspect-video w-full rounded-lg border border-line bg-black">
 </video>
+</figure>
+</section>
+<!-- case: file-local-poster -->
+<section class="rounded-xl border border-line bg-surface p-5">
+<figure>
+<video src="/media/clip.mp4" poster="/media/clip.jpg" controls="" playsInline="" preload="metadata" class="aspect-video w-full rounded-lg border border-line bg-black">
+</video>
+<figcaption class="mt-2 text-sm text-muted">Local file</figcaption>
 </figure>
 </section>

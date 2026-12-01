@@ -528,6 +528,7 @@ function videoEmbedUrl(url: string): string | null {
 
 async function VideoWidget({ config, ctx }: { config: VideoConfig; ctx: WidgetContext }) {
   const embed = videoEmbedUrl(config.url);
+  const poster = embed ? null : await resolveMedia(ctx, config.poster);
   return (
     <WidgetFrame title={config.title}>
       <figure>
@@ -540,7 +541,14 @@ async function VideoWidget({ config, ctx }: { config: VideoConfig; ctx: WidgetCo
             title={config.title ?? messagesFor(messages, ctx.locale).video}
           />
         ) : (
-          <video src={config.url} controls className="aspect-video w-full rounded-lg border border-line bg-black" />
+          <video
+            src={config.url}
+            poster={poster?.src}
+            controls
+            playsInline
+            preload="metadata"
+            className="aspect-video w-full rounded-lg border border-line bg-black"
+          />
         )}
         {config.caption && (
           <figcaption className="mt-2 text-sm text-muted">{config.caption}</figcaption>

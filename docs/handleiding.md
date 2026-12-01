@@ -312,7 +312,9 @@ monospace: grote waarde + klein bijschrift, zoals "≤ 5 ms · note-on → CV").
 
 Beeld & media: **Image**, **Photo gallery** (raster + lightbox), **Photo
 carousel**, **External album** (bijv. een Lightroom-share-link — plak de URL
-en de foto's verschijnen), **Video** (YouTube/Vimeo of bestand), **Map**
+en de foto's verschijnen), **Video** (YouTube/Vimeo, of een bestand: een URL of een pad in de
+site, bv. `/media/film.mp4`, met desgewenst een posterbeeld dat staat
+tot je op afspelen drukt), **Map**
 (interactieve kaart met markers).
 
 Data-gedreven (vullen zichzelf): **Products**, **Releases**, **Downloads**,

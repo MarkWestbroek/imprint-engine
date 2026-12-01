@@ -6,6 +6,13 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **MusicBrain: studiofilm op `/cortex`**: de bewegende studioversie van de
+  Cortex-montage (assemblage, daarna kabels inprikken, met MusicBrain-muziek)
+  staat bovenaan de hardwarepagina, boven de interactieve animatie.
+- **Video-widget: bestand uit de site en posterbeeld** (widget 1.1.0): de
+  URL mag ook een pad in `public/` zijn (`/media/film.mp4`), en een
+  optioneel `poster` toont een stilstaand beeld tot iemand afspeelt.
+  Het bestand laadt alleen de metadata vooraf.
 - **Agendaas: invullen vanuit het adres van je agenda**: naast een bestand
   kan een deelnemer het gepubliceerde adres van de agenda plakken (Outlook op
   het web en de nieuwe Outlook, Google, webcal://). De server haalt het één

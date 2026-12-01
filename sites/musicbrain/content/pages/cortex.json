@@ -14,6 +14,24 @@
             "span": 1,
             "widgets": [
               {
+                "type": "video",
+                "config": {
+                  "title": "Cortex in the studio",
+                  "url": "/media/cortex-studio.mp4",
+                  "poster": "/media/cortex-studio-poster.jpg",
+                  "caption": "The Cortex unit assembles from busboard, function cards and front panel, then gets patched into the rack and the keyboard; the MusicBrain editor runs on the screen. A rendered design visualisation from the boards' own KiCad models, not footage of working hardware. Music made with MusicBrain's own engines."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
                 "type": "assembly",
                 "config": {
                   "title": "The hardware unit, assembling",

@@ -391,6 +391,7 @@ export const WIDGET_CASES: Record<string, WidgetCase[]> = {
     { name: "youtube", config: { url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", caption: "Demo" } },
     { name: "vimeo", config: { url: "https://vimeo.com/123456" } },
     { name: "file", config: { title: "Clip", url: "https://example.test/clip.mp4" } },
+    { name: "file-local-poster", config: { url: "/media/clip.mp4", poster: "/media/clip.jpg", caption: "Local file" } },
   ],
   accordion: [{ name: "items", config: { title: "FAQ", items: [{ title: "Is it open?", markdown: "Yes, **fully**." }, { title: "Price?" }] } }],
   divider: [
