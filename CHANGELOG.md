@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: paspoort toont de generatie**: bij elk artefact van de
+  laatste uitrol staat het generatielabel dat het nu in het register draagt,
+  zodat een gewijzigde inhoud onder hetzelfde versienummer zichtbaar is.
 
 ## [0.16.0] - 2026-12-01
 - **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact

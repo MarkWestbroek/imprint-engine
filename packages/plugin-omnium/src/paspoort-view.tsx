@@ -153,7 +153,10 @@ export function PaspoortView({ p }: { p: Paspoort }) {
                 <tbody>
                   {u.resultaten.map((r, n) => (
                     <tr key={n} className="border-b border-line/60 align-top">
-                      <th scope="row" className="py-1.5 pr-4 text-left font-normal"><A href={r.href}>{r.naam}</A></th>
+                      <th scope="row" className="py-1.5 pr-4 text-left font-normal">
+                        <A href={r.href}>{r.naam}</A>
+                        {r.generatie && <span className="block text-xs text-muted">{`generatie ${r.generatie}`}</span>}
+                      </th>
                       <td className="py-1.5 pr-4">{r.soort ?? "—"}</td>
                       <td className="py-1.5 pr-4">{r.component ?? "—"}</td>
                       <td className="py-1.5 pr-4">
@@ -165,6 +168,11 @@ export function PaspoortView({ p }: { p: Paspoort }) {
                   ))}
                 </tbody>
               </table>
+              {u.resultaten.some((r) => r.generatie) && (
+                <p className="mt-3 text-xs text-muted">
+                  De generatie is het label dat het artefact nu in het register draagt. Is het artefact na deze uitrol opnieuw gemaakt, dan staat hier de nieuwe.
+                </p>
+              )}
             </div>
           ) : (
             <p className="text-muted">Deze uitrol heeft geen resultaten per artefact vastgelegd.</p>
