@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { busyFromIcs, readWindow, suggest, wallToMs, type Moment } from "../src/busy";
+import { busyFromIcs, exportRange, readWindow, suggest, wallToMs, type Moment } from "../src/busy";
 
 const ZONE = "Europe/Amsterdam";
 const ams = (d: string, hm: string) => {
@@ -122,6 +122,26 @@ describe("vul in vanuit mijn agenda", () => {
     );
     const busy = busyFromIcs(ics, FROM, TO, ZONE);
     assert.deepEqual(busy.map((b) => b.summary), ["Teamoverleg"]);
+  });
+
+  it("Outlook exports only today by default: moments outside X-CLIPSTART/X-CLIPEND get no answer", () => {
+    // Shaped like a real "Agenda opslaan" with the default range (today, 1 December), availability only.
+    const ics = cal(
+      "X-CLIPSTART:20261130T230000Z",
+      "X-CLIPEND:20261201T230000Z",
+      ...ev("UID:a", "DTSTART:20261201T090000Z", "DTEND:20261201T100000Z", "SUMMARY;LANGUAGE=en-nl:Bezet", "TRANSP:OPAQUE", "X-MICROSOFT-CDO-BUSYSTATUS:BUSY")
+    );
+    const covered = exportRange(ics);
+    assert.deepEqual(covered, [Date.UTC(2026, 10, 30, 23), Date.UTC(2026, 11, 1, 23)]);
+    const s = suggest(moments, busyFromIcs(ics, FROM, TO, ZONE), { durationMinutes: 90, zone: ZONE, maybe: true, covered });
+    assert.deepEqual(Object.values(s).map((x) => x.answer), [null, null, null, null]);
+  });
+
+  it("a range that covers some moments fills those and leaves the rest open", () => {
+    const ics = cal("X-CLIPSTART:20261201T230000Z", "X-CLIPEND:20261202T230000Z", ...ev("UID:a", "DTSTART:20261202T093000Z", "DTEND:20261202T100000Z"));
+    const s = suggest(moments, busyFromIcs(ics, FROM, TO, ZONE), { durationMinutes: 90, zone: ZONE, maybe: true, covered: exportRange(ics) });
+    assert.deepEqual(Object.values(s).map((x) => x.answer), ["no", "yes", null, null]);
+    assert.equal(exportRange(cal()), null);
   });
 
   it("not a calendar: an error, not an empty result", () => {

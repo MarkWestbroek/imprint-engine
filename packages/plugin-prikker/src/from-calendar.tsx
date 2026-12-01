@@ -39,16 +39,27 @@ export function FromCalendar({
     if (file.size > MAX_BYTES) return setError("Dit bestand is te groot (meer dan 20 MB). Exporteer alleen de komende maanden.");
     setReading(true);
     try {
-      const { busyFromIcs, readWindow, suggest } = await import("./busy");
+      const { busyFromIcs, exportRange, readWindow, suggest } = await import("./busy");
+      const ics = await file.text();
       const [from, to] = readWindow(moments, durationMinutes, zone);
-      const busy = busyFromIcs(await file.text(), from, to, zone);
-      const s = suggest(moments, busy, { durationMinutes, zone, maybe });
+      const busy = busyFromIcs(ics, from, to, zone);
+      const covered = exportRange(ics);
+      const s = suggest(moments, busy, { durationMinutes, zone, maybe, covered });
+      const outside = Object.values(s).filter((x) => x.answer === null).length;
+      if (outside === moments.length) {
+        // Nothing to fill in: say why instead of a page full of "yes".
+        setError(`Je export loopt van ${period(covered!, zone)}; de momenten vallen daarbuiten. Exporteer opnieuw en kies een periode met de momenten erin (zie hieronder).`);
+        setReading(false);
+        return;
+      }
       onSuggest(s);
       const n = Object.values(s).filter((x) => x.busy.length).length;
+      const filled = moments.length - outside;
       setDone(
-        busy.length === 0
-          ? "Je agenda is leeg rond deze momenten: overal ja ingevuld. Klopt dat? Controleer het en verstuur."
-          : `Ingevuld: bij ${n} van de ${moments.length} momenten staat iets in je agenda. Controleer het en verstuur.`
+        (busy.length === 0
+          ? `Je agenda is leeg rond ${outside ? `${filled} van de ${moments.length} momenten` : "deze momenten"}: daar staat ja. Klopt dat? Controleer het en verstuur.`
+          : `Ingevuld: bij ${n} van de ${filled} momenten staat iets in je agenda. Controleer het en verstuur.`) +
+          (outside ? ` ${outside} ${outside === 1 ? "moment valt" : "momenten vallen"} buiten de periode van je export (${period(covered!, zone)}); die vul je zelf in.` : "")
       );
     } catch {
       setError("Dit bestand kon niet worden gelezen als agenda. Kies een .ics-bestand (iCalendar).");
@@ -95,7 +106,7 @@ export function FromCalendar({
         <summary className="cursor-pointer underline">Hoe exporteer ik mijn agenda?</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>
-            <b>Outlook (klassiek, Windows):</b> ga naar de agenda, kies <i>Bestand › Agenda opslaan</i>, bij <i>Meer opties</i> de komende weken en <i>Alleen beschikbaarheid</i>. In de nieuwe Outlook en Outlook op het web kan exporteren (nog) niet.
+            <b>Outlook (klassiek, Windows):</b> ga naar de agenda, kies <i>Bestand › Agenda opslaan</i> en dan <i>Meer opties</i>. Zet het <i>Datumbereik</i> op <i>Datums opgeven</i> met de momenten erin (standaard is het alleen vandaag) en <i>Details</i> op <i>Alleen beschikbaarheid</i>. In de nieuwe Outlook en Outlook op het web kan exporteren (nog) niet.
           </li>
           <li>
             <b>Google Agenda:</b> <i>Instellingen › Importeren en exporteren › Exporteren</i>. Je krijgt een zip; pak die uit en kies het .ics-bestand van je agenda.
@@ -110,11 +121,16 @@ export function FromCalendar({
   );
 }
 
+const dayFmt = (ms: number, zone: string) => new Intl.DateTimeFormat("nl-NL", { timeZone: zone, day: "numeric", month: "short" }).format(new Date(ms));
+/** "1 dec t/m 1 dec": the end is exclusive (midnight), so the last day shown is the day before. */
+const period = ([s, e]: [number, number], zone: string) => `${dayFmt(s, zone)} t/m ${dayFmt(e - 1, zone)}`;
+
 const hm = (ms: number, zone: string) => new Intl.DateTimeFormat("nl-NL", { timeZone: zone, hour: "2-digit", minute: "2-digit" }).format(new Date(ms));
 
 /** What the calendar said about one moment, for the participant only (never sent). */
 export function CalendarNote({ suggestion, zone }: { suggestion: Suggestion | undefined; zone: string }) {
   if (!suggestion) return null;
+  if (suggestion.answer === null) return <span className="block text-xs text-muted">Je agenda: buiten de periode van je export</span>;
   if (suggestion.busy.length === 0) return <span className="block text-xs text-muted">Je agenda: vrij</span>;
   const label = (b: Busy) => `${b.allDay ? "hele dag" : `${hm(b.start, zone)}–${hm(b.end, zone)}`}${b.kind === "tentative" ? " (onder voorbehoud)" : ""}${b.summary ? ` ${b.summary}` : ""}`;
   const shown = suggestion.busy.slice(0, 2).map(label).join("; ");

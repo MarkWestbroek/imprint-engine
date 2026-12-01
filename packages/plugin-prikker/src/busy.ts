@@ -16,7 +16,8 @@ import type { Answer } from "./store";
 export type BusyKind = "busy" | "tentative";
 export type Busy = { start: number; end: number; kind: BusyKind; summary: string; allDay: boolean };
 export type Moment = { id: number; startsAt: string | null; endsAt: string | null; day: string | null };
-export type Suggestion = { answer: Answer; busy: Busy[] };
+/** `answer` null: the moment falls outside the period the export covers, so the file can't say. */
+export type Suggestion = { answer: Answer | null; busy: Busy[] };
 
 const DAY_MS = 86_400_000;
 /** Enough for a daily appointment over decades; guards against endless rules. */
@@ -147,6 +148,21 @@ export function busyFromIcs(ics: string, from: number, to: number, zone: string)
   return out.sort((a, b) => a.start - b.start);
 }
 
+/**
+ * The period an Outlook export covers (X-CLIPSTART/X-CLIPEND). Outlook
+ * exports "today" unless asked otherwise: a moment outside this period isn't
+ * free, the file just doesn't say. null when the file doesn't tell.
+ */
+export function exportRange(ics: string): [number, number] | null {
+  const at = (name: string) => {
+    const m = new RegExp(String.raw`^${name}:(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z`, "m").exec(ics);
+    return m ? Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!, +m[4]!, +m[5]!, +m[6]!) : null;
+  };
+  const start = at("X-CLIPSTART");
+  const end = at("X-CLIPEND");
+  return start !== null && end !== null && end > start ? [start, end] : null;
+}
+
 /** The time a moment covers: a timed one by its end or the poll's duration (else an hour); a whole day in the participant's zone. */
 export function momentSpan(m: Moment, durationMinutes: number | null, zone: string): [number, number] {
   if (m.day) {
@@ -171,10 +187,18 @@ export function readWindow(moments: Moment[], durationMinutes: number | null, zo
  * appointment → no; something during the day → maybe (yes where maybe isn't
  * offered: the day itself is possible); free → yes.
  */
-export function suggest(moments: Moment[], busy: Busy[], opts: { durationMinutes: number | null; zone: string; maybe: boolean }): Record<string, Suggestion> {
+export function suggest(
+  moments: Moment[],
+  busy: Busy[],
+  opts: { durationMinutes: number | null; zone: string; maybe: boolean; covered?: [number, number] | null }
+): Record<string, Suggestion> {
   const out: Record<string, Suggestion> = {};
   for (const m of moments) {
     const [s, e] = momentSpan(m, opts.durationMinutes, opts.zone);
+    if (opts.covered && (s < opts.covered[0] || e > opts.covered[1])) {
+      out[String(m.id)] = { answer: null, busy: [] };
+      continue;
+    }
     const hits = busy.filter((b) => b.start < e && b.end > s);
     const hard = hits.filter((b) => b.kind === "busy");
     let answer: Answer;

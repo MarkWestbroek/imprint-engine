@@ -21,13 +21,13 @@ const remember = (token: string, edit: string | null) => {
   else localStorage.removeItem(`prikker:${token}`);
 };
 
-/** One answer as a segment of a button group: the word always visible; chosen = filled (ja), dashed (misschien) or struck through (nee). */
+/** One answer as a segment of a button group: the word always visible; chosen = filled green (ja), dashed (misschien) or filled red (nee; `--color-no`, the site's foreground where a site has none). */
 const SEGMENT_BASE =
   "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 px-2 font-semibold sm:px-4 peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-4 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-40";
 const SEGMENT: Record<Answer, string> = {
   yes: `${SEGMENT_BASE} peer-checked:bg-accent-strong peer-checked:text-background`,
   maybe: `${SEGMENT_BASE} peer-checked:bg-surface peer-checked:outline-2 peer-checked:outline-dashed peer-checked:-outline-offset-4 peer-checked:outline-accent`,
-  no: `${SEGMENT_BASE} peer-checked:bg-surface peer-checked:line-through`,
+  no: `${SEGMENT_BASE} peer-checked:bg-[var(--color-no,var(--color-foreground))] peer-checked:text-[var(--color-on-no,var(--color-background))]`,
 };
 const SEGMENT_SIGN: Record<Answer, string> = { yes: "✓", maybe: "?", no: "×" };
 
@@ -224,7 +224,7 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
     for (const o of poll.options) {
       const k = String(o.id);
       const a = s[k]?.answer;
-      if (!a) continue;
+      if (!a) continue; // outside the export's period: the participant answers this one
       // A full moment can't take a new yes; leave that one to the participant.
       if (a === "yes" && o.full && poll.mine?.answers[k] !== "yes") continue;
       next[k] = a;
