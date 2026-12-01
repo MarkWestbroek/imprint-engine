@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **paratmos.nl live op de VPS** (26 november 2026): de DNS van paratmos.nl en
+  www wijst naar de VPS, het testadres nieuw.paratmos.nl stuurt door; de mail
+  blijft bij Exsilia. De site staat nog op `noindex` tot de teksten zijn
+  nagelopen.
 - **Widgets: nieuw tabblad als keuze per link**: Hero, Callout, Media + tekst,
   Cards, Logos, People en Pricing hebben nu net als Buttons een vinkje om een
   link in een nieuw tabblad te openen; een schermlezer meldt het. Standaard
