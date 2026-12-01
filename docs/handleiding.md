@@ -783,6 +783,9 @@ voor een nieuwe bezoeker is dat "Zacznij od lekcji 1". Bestaat de pagina
 contactformulier komt per mail bij het adres dat op de server is ingesteld;
 naam en e-mailadres zijn niet verplicht. Wie een adres invult, kun je met
 *Beantwoorden* direct terugschrijven. Berichten worden niet op de site bewaard.
+Komt een bericht niet aan, kijk dan eerst in de spammap van de mailbox die het
+ontvangt. De server houdt per inzending alleen bij wat ermee gebeurde
+(verstuurd, mislukt, tegengehouden), niet wie schreef of wat.
 
 **Grammatica.** Naast de lessen staat een naslagwerk: *Gramatyka* in het
 menu, `/pl/nederlands/grammatica`. Elk onderwerp geeft de vormen op een rij:
