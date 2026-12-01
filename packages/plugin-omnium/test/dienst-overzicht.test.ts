@@ -27,13 +27,19 @@ const eigen: Record<string, unknown[]> = {
   omgevingen: [omgeving(2, "pd"), omgeving(1, "cg-test"), omgeving(3, "ws")],
   uitrollen: [
     uitrol(1, 2, 1, "geslaagd", "2026-11-05T10:00:00Z"),
-    uitrol(2, 2, 1, "deels", "2026-11-23T18:00:00Z"),
+    { ...uitrol(2, 2, 1, "deels", "2026-11-23T18:00:00Z"), uitrol_resultaten: [hub("uitrol_id", 2, 1, { artefact_id: 5 }, { actie: "aangemaakt" })] },
     uitrol(3, 2, 2, "geslaagd", "2026-11-23T17:00:00Z"),
     uitrol(4, 3, 1, "mislukt", "2026-11-06T09:00:00Z"),
     uitrol(5, 1, 1, "geslaagd", "2026-11-07T09:00:00Z"),
     uitrol(6, 2, undefined, "geslaagd", "2026-11-01T09:00:00Z"),
   ],
 };
+// Artefact 5 of the fixture, with a generatie label on its herkomst.
+const GENERATIE = "2026-12-01c-zac";
+type Art = { id: number; artefact_herkomsten?: { data: object[] }[] };
+eigen.artefacten = (JSON.parse(readFileSync(path.join(dir, "artefacten.json"), "utf8")) as Art[]).map((x) =>
+  x.id === 5 ? { ...x, artefact_herkomsten: x.artefact_herkomsten?.map((h) => ({ ...h, data: h.data.map((d) => ({ ...d, generatie: GENERATIE })) })) } : x
+);
 const registerFetch = (async (input: string | URL | Request) => {
   const pad = new URL(String(input)).pathname.split("/")[2]!;
   return new Response(JSON.stringify({ [pad]: eigen[pad] ?? JSON.parse(readFileSync(path.join(dir, `${pad}.json`), "utf8")), has_more: false }));
@@ -80,6 +86,9 @@ test("paspoort: the latest uitrol with what it did, every version on offer, the 
   const a = await paspoort(i, await dienst("Aanvraag (voorbeeld)"), await omg(1));
   assert.deepEqual(a.beschikbaar.map((v) => [v.versienummer, v.hier]), [["0.2.0", true], ["0.1.0", false]]);
   assert.deepEqual(a.historie.map((h) => h.versienummer), ["0.2.0", "0.1.0"]);
+
+  // A result carries the generatie its artefact has now.
+  assert.deepEqual(p.uitgerold?.resultaten.map((r) => [r.actie, r.generatie]), [["aangemaakt", GENERATIE]]);
 
   const leeg = await paspoort(i, await dienst("Aanvraag (voorbeeld)"), await omg(3));
   assert.equal(leeg.uitgerold, undefined);

@@ -90,7 +90,8 @@ export type Paspoort = {
   uitgerold?: PaspoortUitrol & {
     versieHref?: string;
     door?: string;
-    resultaten: { naam: string; href?: string; soort?: string; component?: string; actie?: string; melding?: string; doelUrl?: string }[];
+    /** `generatie`: the label the artefact carries now (ArtefactHerkomst), not a record of what this uitrol sent. */
+    resultaten: { naam: string; href?: string; soort?: string; generatie?: string; component?: string; actie?: string; melding?: string; doelUrl?: string }[];
   };
   beschikbaar: { versienummer: string; href?: string; status?: string; hier: boolean }[];
   /** The version the components are held against: the one rolled out here, else the newest. */
@@ -131,6 +132,7 @@ export async function paspoort(i: Inrichting, edienst: FullRecord, omgeving: Ful
           naam: a ? await i.title("artefacten", a) : (l.weergavenaam ?? `Artefact ${l.id}`),
           href: a && (await i.href("artefacten", a)),
           soort: a && (await i.soortcode(a)),
+          generatie: a && str(ge(a, "artefact_herkomsten")?.generatie),
           component: c ? await i.title("componenten", c) : undefined,
           actie: str(l.velden.actie),
           melding: str(l.velden.melding),

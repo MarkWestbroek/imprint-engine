@@ -1023,7 +1023,11 @@ toont wat het register nu weet.
   niet), wat de laatste uitrol per artefact deed en waar het terechtkwam, en
   alle uitrollen naar die omgeving. Meldde de uitrol bij een artefact meer
   stappen, dan staan die als lijst; bij meer dan drie ingeklapt achter het
-  aantal (*19 stappen*), te openen met een klik.
+  aantal (*19 stappen*), te openen met een klik. Onder de naam van een
+  artefact staat de *generatie*: het label dat het artefact nu in het
+  register draagt. Zo zie je dat de inhoud is vernieuwd terwijl het
+  versienummer van de e-dienst gelijk bleef. Het is het label van nu: is het
+  artefact na de uitrol opnieuw gemaakt, dan staat de nieuwe er.
 - **Live**: bij een formulier staat een link naar het formulier zoals
   inwoners het zien, in Open Formulieren.
 - **Beslistabel**: op de pagina van een DMN (de bron en het resultaat voor
