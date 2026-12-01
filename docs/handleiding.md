@@ -1000,11 +1000,28 @@ toont wat het register nu weet.
     in de volgorde van de keten.
   - *Omnium: dienstoverzicht* zet de e-diensten tegenover de omgevingen uit
     het register. In elke cel staat de versie die daar het laatst is
-    uitgerold, met de uitslag en de datum van die uitrol; klik door naar de
-    versie of de uitrol. *Niet uitgerold* betekent alleen dat het register
+    uitgerold, met de uitslag en de datum van die uitrol. De versie (of
+    *Niet uitgerold*) opent het paspoort; de uitslag opent de uitrol.
+    *Niet uitgerold* betekent alleen dat het register
     geen uitrol naar die omgeving kent. De tabel zegt wat er is uitgerold,
     niet of de dienst er nu werkt. Een nieuwe omgeving of e-dienst in het
     register verschijnt vanzelf als kolom of rij.
+- **Inrichtingspaspoort**: één e-dienst op één omgeving
+  (`/inrichting/ediensten/<e-dienst>/omgevingen/<omgeving>`, te openen vanuit
+  het dienstoverzicht). Het houdt vier dingen uit elkaar:
+  - *Gewenst*: nog niet vastgelegd; het register kent geen gekozen versie per
+    omgeving.
+  - *Laatst uitgerold*: de versie, de uitslag en het tijdstip van de laatste
+    uitrol, en wie haar uitvoerde.
+  - *Werkelijk waargenomen*: niet gecontroleerd; niets leest terug wat er in
+    de componenten staat.
+  - *Beschikbaar*: alle versies van de e-dienst. Een nieuwere versie dan de
+    uitgerolde is een aanbod, geen fout.
+
+  Daarnaast staan de componenten die de versie vraagt tegenover wat er volgens
+  het register op die omgeving draait (*onbekend* = het register weet het
+  niet), wat de laatste uitrol per artefact deed en waar het terechtkwam, en
+  alle uitrollen naar die omgeving.
 - **Live**: bij een formulier staat een link naar het formulier zoals
   inwoners het zien, in Open Formulieren.
 - **Beslistabel**: op de pagina van een DMN (de bron en het resultaat voor

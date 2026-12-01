@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { OmniumRegister } from "../src/client";
-import { dienstOverzicht } from "../src/dienst-overzicht";
+import { dienstOverzicht, paspoort } from "../src/dienst-overzicht";
 import { Inrichting } from "../src/inrichting";
 
 /**
@@ -59,4 +59,30 @@ test("per e-dienst and omgeving the latest uitrol: its version, outcome and how 
   assert.equal(aanvraag!.cellen[2], undefined);
 
   assert.equal(o.zonderOmgeving, 1, "an uitrol without omgeving is counted, not shown");
+  assert.equal(gpk!.paspoorten[1], "/inrichting/ediensten/gehandicaptenparkeerkaart-aanvragen/omgevingen/cg-test");
+  assert.ok(gpk!.paspoorten[3], "a paspoort also where nothing was rolled out");
+});
+
+test("paspoort: the latest uitrol with what it did, every version on offer, the history newest first; nothing rolled out is said so", async () => {
+  const i = new Inrichting(new OmniumRegister({ baseUrl: "http://register.test", fetch: registerFetch }));
+  const dienst = async (naam: string) => (await i.list("ediensten")).find((e) => i.edienstNaam(e) === naam)!;
+  const omg = async (id: number) => (await i.list("omgevingen")).find((o) => o.id === id)!;
+
+  const p = await paspoort(i, await dienst("Gehandicaptenparkeerkaart aanvragen"), await omg(1));
+  assert.equal(p.omgeving.naam, "cg-test");
+  assert.equal(p.uitgerold?.versienummer, "0.1.0");
+  assert.equal(p.uitgerold?.status, "deels");
+  assert.deepEqual(p.historie.map((h) => [h.gestartOp, h.status]), [["2026-11-23T18:00:00Z", "deels"], ["2026-11-05T10:00:00Z", "geslaagd"]]);
+  assert.deepEqual(p.beschikbaar.map((v) => [v.versienummer, v.hier]), [["0.1.0", true]]);
+  assert.equal(p.referentie, "0.1.0");
+
+  // Aanvraag has 0.2.0 and 0.1.0 on cg-test; 0.2.0 started later, so it is the one rolled out here.
+  const a = await paspoort(i, await dienst("Aanvraag (voorbeeld)"), await omg(1));
+  assert.deepEqual(a.beschikbaar.map((v) => [v.versienummer, v.hier]), [["0.2.0", true], ["0.1.0", false]]);
+  assert.deepEqual(a.historie.map((h) => h.versienummer), ["0.2.0", "0.1.0"]);
+
+  const leeg = await paspoort(i, await dienst("Aanvraag (voorbeeld)"), await omg(3));
+  assert.equal(leeg.uitgerold, undefined);
+  assert.deepEqual(leeg.historie, []);
+  assert.equal(leeg.referentie, "0.2.0", "without an uitrol the newest version is the reference");
 });

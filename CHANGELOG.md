@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: inrichtingspaspoort**: één e-dienst op één omgeving, te
+  openen vanuit het dienstoverzicht. Gewenst, laatst uitgerold, waargenomen
+  en beschikbaar staan uit elkaar; daarbij de vereiste componenten tegenover
+  wat er draait, wat de laatste uitrol per artefact deed, en de historie.
 - **Agendaas: exportperiode van Outlook** (fix): Outlook exporteert standaard
   alleen vandaag. Momenten buiten die periode (`X-CLIPSTART`/`X-CLIPEND`)
   krijgen nu geen "ja" meer maar blijven open met "buiten de periode van je
