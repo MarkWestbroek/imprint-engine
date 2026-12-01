@@ -9,12 +9,25 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 - **markwestbroek.nl: kaartje voor Agendaas** onder de woonwagen op de voorpagina
   met de kringels van agendaas.nl als achtergrond en de knop in een nieuw
   tabblad (eenmalig script `agendaas-kaart`, werkt op de inhoud in de database).
+- **paratmos.nl live op de VPS** (26 november 2026): de DNS van paratmos.nl en
+  www wijst naar de VPS, het testadres nieuw.paratmos.nl stuurt door; de mail
+  blijft bij Exsilia. De site staat nog op `noindex` tot de teksten zijn
+  nagelopen.
 - **Widgets: nieuw tabblad als keuze per link**: Hero, Callout, Media + tekst,
   Cards, Logos, People en Pricing hebben nu net als Buttons een vinkje om een
   link in een nieuw tabblad te openen; een schermlezer meldt het. Standaard
   uit, dus bestaande pagina's veranderen niet.
 - **Widgets: Callout met achtergrondafbeelding**: optioneel `image`, gedimd
   achter de tekst, rechts uitgelijnd of vullend, met instelbare sterkte.
+- **Mail: nette aanmelding bij de mailserver** (fix): een site meldt zich aan
+  met het domein van haar afzender in plaats van met `[127.0.0.1]`. Geldt
+  voor alle sites die mail versturen.
+- **Contactformulier: uitslag in het serverlog**: per inzending één regel
+  (`[contact] sent`, `failed`, `no-mail`, `rate-limited` of `honeypot`),
+  zonder naam, adres of tekst. Zo is na te gaan of een bericht is verstuurd.
+- **Inrichting: paspoort toont de generatie**: bij elk artefact van de
+  laatste uitrol staat het generatielabel dat het nu in het register draagt,
+  zodat een gewijzigde inhoud onder hetzelfde versienummer zichtbaar is.
 
 ## [0.16.0] - 2026-12-01
 - **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact

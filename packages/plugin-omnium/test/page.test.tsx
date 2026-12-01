@@ -229,7 +229,7 @@ test("paspoort: a melding of several steps is a list; more than three fold behin
       p={{
         edienst: { naam: "E" },
         omgeving: { naam: "ws" },
-        uitgerold: { resultaten: [resultaat("een", "alleen dit"), resultaat("drie", "a; b; c"), resultaat("vijf", "a; b; c; d; e")] },
+        uitgerold: { resultaten: [{ ...resultaat("een", "alleen dit"), generatie: "2026-12-01c-zac" }, resultaat("drie", "a; b; c"), resultaat("vijf", "a; b; c; d; e")] },
         beschikbaar: [],
         componenten: [],
         historie: [],
@@ -237,6 +237,8 @@ test("paspoort: a melding of several steps is a list; more than three fold behin
     />
   );
   assert.match(out, /<span[^>]*>alleen dit<\/span>/);
+  assert.match(out, /generatie 2026-12-01c-zac/);
+  assert.match(out, /label dat het artefact nu in het register draagt/);
   assert.equal(out.match(/<details/g)?.length, 1);
   assert.match(out, /<summary[^>]*>5 stappen<\/summary>/);
   assert.equal(out.match(/<li>/g)?.length, 8);

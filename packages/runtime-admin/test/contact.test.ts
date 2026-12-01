@@ -18,6 +18,15 @@ function fake(mailer = true) {
 }
 
 describe("the contact form", () => {
+  it("logs what happened to a submission, and nothing of its content", async (t) => {
+    const lines: string[] = [];
+    t.mock.method(console, "info", (line: string) => void lines.push(line));
+    const { admin } = fake();
+    await sendContactMessage(admin, { name: "Ewa", email: "ewa@example.test", message: "Geheim bericht" }, { to: "owner@example.test" });
+    await sendContactMessage(admin, { message: "Koop nu", website: "http://spam.test" }, { to: "owner@example.test" });
+    assert.deepEqual(lines, ["[contact] sent", "[contact] honeypot"]);
+  });
+
   it("mails the message to the owner, with the sender as Reply-To", async () => {
     const { admin, sent } = fake();
     const r = await sendContactMessage(admin, { name: "Ewa", email: "ewa@example.test", message: "  Les 3 heeft een fout.  ", page: "/pl/kontakt" }, { to: "owner@example.test" });
