@@ -155,7 +155,7 @@ export function PaspoortView({ p }: { p: Paspoort }) {
                     <tr key={n} className="border-b border-line/60 align-top">
                       <th scope="row" className="py-1.5 pr-4 text-left font-normal">
                         <A href={r.href}>{r.naam}</A>
-                        {r.generatie && <span className="block text-xs text-muted">generatie {r.generatie}</span>}
+                        {r.generatie && <span className="block text-xs text-muted">{`generatie ${r.generatie}`}</span>}
                       </th>
                       <td className="py-1.5 pr-4">{r.soort ?? "—"}</td>
                       <td className="py-1.5 pr-4">{r.component ?? "—"}</td>
