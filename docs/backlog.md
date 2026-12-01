@@ -349,8 +349,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             30-11), fase 1 alleen-lezen:
             - [x] Dienstoverzicht e-dienst × omgeving uit de uitrollen
                   (widget `omnium-dienstoverzicht`, 1-12).
-            - [ ] Inrichtingspaspoort per dienst × omgeving (gewenst,
-                  uitgerold, waargenomen, beschikbaar uit elkaar).
+            - [x] Inrichtingspaspoort per dienst × omgeving (gewenst,
+                  uitgerold, waargenomen, beschikbaar uit elkaar; 1-12).
+            - [ ] Gewenst en waargenomen echt vullen: vraagt een gekozen
+                  versie per omgeving en teruglezing in het register.
             - [ ] Waterstede als omgeving in het register; componentversies
                   bij `pd` (FUNDAMENT).
       - [ ] **Werkplaats per dienst** (Fundament `docs/werkplaats-plan.md`,

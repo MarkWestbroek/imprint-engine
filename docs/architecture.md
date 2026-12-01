@@ -2054,6 +2054,14 @@ Een vijfde site, `sites/inrichting`, is de **werkplek** op dit register
   (`uitrol_omgevingen` × `uitrol_edienstversies`). Uitrollen zonder omgeving
   worden geteld en onder de tabel genoemd. Eerste stap van de
   inrichtingsatlas (Fundament `docs/ux-inrichtingsatlas-ontwerp.md`, fase 1).
+- Het inrichtingspaspoort is een eigen route in `omniumPage()`, vóór
+  `locate()`: `/ediensten/<sleutel>/omgevingen/<naam>` (de e-dienst via zijn
+  sleutel, de omgeving op `omgeving_namen.naam`). `paspoort()` (zelfde
+  bestand, React-vrij) geeft de laatste uitrol met haar `uitrol_resultaten`,
+  alle versies van de e-dienst, de historie naar die omgeving, en
+  `edienstversie_componentvereisten` van de referentieversie (de uitgerolde,
+  anders de nieuwste) tegenover `omgeving_componentversies`. Gewenst en
+  waargenomen bestaan niet in het register; `PaspoortView` zegt dat in tekst.
 - De site draait op Fundament: [deploy-fundament.md](deploy-fundament.md).
 
 Een zesde site, `sites/taal`, is de **taaltraining** (poort 3700; ontwerp in

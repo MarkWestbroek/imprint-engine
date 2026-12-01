@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Inrichting: inrichtingspaspoort**: één e-dienst op één omgeving, te
+  openen vanuit het dienstoverzicht. Gewenst, laatst uitgerold, waargenomen
+  en beschikbaar staan uit elkaar; daarbij de vereiste componenten tegenover
+  wat er draait, wat de laatste uitrol per artefact deed, en de historie.
 - **Agendaas: invullen vanuit het adres van je agenda**: naast een bestand
   kan een deelnemer het gepubliceerde adres van de agenda plakken (Outlook op
   het web en de nieuwe Outlook, Google, webcal://). De server haalt het één

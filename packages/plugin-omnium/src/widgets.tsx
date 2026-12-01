@@ -662,12 +662,15 @@ export async function OmniumDienstoverzicht({ config: raw, subject }: { config: 
                   </th>
                   {o.omgevingen.map((om) => {
                     const c = r.cellen[om.id];
-                    if (!c) return <td key={om.id} className="py-2 pr-4 text-muted">Niet uitgerold</td>;
+                    // The cell opens the paspoort of this e-dienst on this omgeving, also where nothing was rolled out.
+                    const pas = r.paspoorten[om.id];
+                    const naar = `Paspoort van ${r.naam} op ${om.naam}`;
+                    if (!c) return <td key={om.id} className="py-2 pr-4 text-muted">{pas ? <Link href={pas} aria-label={`Niet uitgerold. ${naar}`} className="underline-offset-2 hover:underline">Niet uitgerold</Link> : "Niet uitgerold"}</td>;
                     const versie = c.versienummer ?? "versie onbekend";
                     const uitslag = `${c.status ?? "status onbekend"}${dag(c.gestartOp) ? ` · ${dag(c.gestartOp)}` : ""}`;
                     return (
                       <td key={om.id} className="py-2 pr-4">
-                        <div className="font-medium">{c.versieHref ? <Link href={c.versieHref} className="underline-offset-2 hover:underline">{versie}</Link> : versie}</div>
+                        <div className="font-medium">{pas ? <Link href={pas} aria-label={`${versie}. ${naar}`} className="underline-offset-2 hover:underline">{versie}</Link> : versie}</div>
                         <div className="text-xs text-muted">
                           Laatste uitrol: {c.uitrolHref ? <Link href={c.uitrolHref} className="underline-offset-2 hover:underline">{uitslag}</Link> : uitslag}
                           {c.aantal > 1 && ` · ${c.aantal} uitrollen`}

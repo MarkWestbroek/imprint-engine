@@ -207,3 +207,16 @@ test("dienstoverzicht: e-diensten against omgevingen; nothing rolled out there r
   assert.match(out, /1 uitrol heeft geen omgeving/);
   assert.match(out, /geen controle of de dienst er nu werkt/);
 });
+
+test("paspoort: the four states apart; the fixture's uitrol has no omgeving, so nothing is rolled out on cg-test", async () => {
+  const page = await omniumPage({ path: ["ediensten", "Gehandicaptenparkeerkaart aanvragen", "omgevingen", "cg-test"], viewers: omniumViewers, ctx: ctx() });
+  assert.ok(page);
+  assert.equal(page.title, "Gehandicaptenparkeerkaart aanvragen op cg-test");
+  const out = await html(page.render as ReactElement);
+  assert.match(out, /Inrichtingspaspoort/);
+  for (const label of ["Gewenst", "Laatst uitgerold", "Werkelijk waargenomen", "Beschikbaar"]) assert.match(out, new RegExp(label));
+  assert.match(out, /Niet uitgerold\. Het register kent geen uitrol/);
+  assert.match(out, /Niet onafhankelijk gecontroleerd/);
+  assert.match(out, /href="\/inrichting\/ediensten\/gehandicaptenparkeerkaart-aanvragen\/versies\/0.1.0"/);
+  assert.equal(await omniumPage({ path: ["ediensten", "Gehandicaptenparkeerkaart aanvragen", "omgevingen", "bestaat-niet"], viewers: omniumViewers, ctx: ctx() }), null);
+});
