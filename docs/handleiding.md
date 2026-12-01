@@ -1256,8 +1256,17 @@ volle plek krijgt geen automatisch "ja". Outlook exporteert standaard alleen
 vandaag: momenten buiten de periode van de export krijgen geen antwoord en
 "buiten de periode van je export", en vallen ze er allemaal buiten, dan zegt
 de pagina dat (met de periode) in plaats van overal "ja" te zetten. Bij
-Outlook dus het *Datumbereik* opgeven. In de nieuwe Outlook en Outlook op
-het web kan exporteren (nog) niet; daar komt een koppeling via een adres.
+Outlook dus het *Datumbereik* opgeven.
+
+**Of met het adres van je agenda.** In hetzelfde blok kiest de deelnemer
+*Agenda-adres* en plakt het gepubliceerde adres van de agenda (Outlook op
+het web en de nieuwe Outlook: *Een agenda publiceren* met *Kan zien wanneer
+ik bezet ben*; Google: *Geheim adres in iCal-indeling*; uitleg staat erbij).
+De server haalt de agenda één keer op en geeft alleen de bezette tijden rond
+de momenten terug, zonder onderwerpen; adres en agenda worden niet bewaard.
+Met *Onthoud dit adres op dit apparaat* staat het adres in de eigen browser,
+zodat de volgende keer één klik genoeg is. Een organisatie kan publiceren
+hebben uitgezet; dan blijft het bestand over.
 
 **Kiezen.** De beheerpagina toont de beste momenten bovenaan en het hele
 overzicht als tabel. Het beste moment is het moment met de meeste "ja"; bij

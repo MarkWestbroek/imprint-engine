@@ -1300,6 +1300,14 @@ niet van elkaar afwijken.
   ook met Windows-namen, VFREEBUSY; tijden zonder bekende zone in de zone van
   de deelnemer) en `suggest()` zet per moment ja/misschien/nee klaar. Er gaat
   niets naar de server tot de deelnemer verstuurt; er is geen action voor.
+  Met een gepubliceerd agenda-adres (niveau B) haalt de action
+  `calendarFromUrl` de agenda één keer op (`fetch-calendar.ts`: alleen https,
+  geen interne adressen, gecontroleerd in de DNS-lookup van de verbinding zelf
+  en bij elke omleiding, max. 10 MB en 15 s, per IP begrensd), leest hem met
+  dezelfde `busyFromIcs` binnen het venster van de agendaas en geeft alleen
+  bezet-blokken zonder onderwerp terug. Adres en agenda worden niet bewaard of
+  gelogd. Tijdzones uit een bestand leven alleen tijdens die ene parse (de
+  registry van `ical.js` is globaal, op de server gedeeld door iedereen).
   De rangschikking van de momenten is puur en gedeeld door service en
   browser (`rank.ts`): meeste ja, dan meeste misschien, dan minste nee;
   `best` bevat alle momenten die gelijk zijn aan de beste (geen schijnwinnaar

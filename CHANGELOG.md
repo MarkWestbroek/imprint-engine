@@ -10,6 +10,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   openen vanuit het dienstoverzicht. Gewenst, laatst uitgerold, waargenomen
   en beschikbaar staan uit elkaar; daarbij de vereiste componenten tegenover
   wat er draait, wat de laatste uitrol per artefact deed, en de historie.
+- **Agendaas: invullen vanuit het adres van je agenda**: naast een bestand
+  kan een deelnemer het gepubliceerde adres van de agenda plakken (Outlook op
+  het web en de nieuwe Outlook, Google, webcal://). De server haalt het één
+  keer op en geeft alleen de bezette tijden rond de momenten terug, zonder
+  onderwerpen; niets wordt bewaard. Alleen https en geen interne adressen.
+  Desgewenst onthoudt de browser het adres.
 - **Agendaas: exportperiode van Outlook** (fix): Outlook exporteert standaard
   alleen vandaag. Momenten buiten die periode (`X-CLIPSTART`/`X-CLIPEND`)
   krijgen nu geen "ja" meer maar blijven open met "buiten de periode van je
