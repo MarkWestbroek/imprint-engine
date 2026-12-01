@@ -12,6 +12,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 - **Contactformulier: uitslag in het serverlog**: per inzending één regel
   (`[contact] sent`, `failed`, `no-mail`, `rate-limited` of `honeypot`),
   zonder naam, adres of tekst. Zo is na te gaan of een bericht is verstuurd.
+- **Inrichting: paspoort toont de generatie**: bij elk artefact van de
+  laatste uitrol staat het generatielabel dat het nu in het register draagt,
+  zodat een gewijzigde inhoud onder hetzelfde versienummer zichtbaar is.
 
 ## [0.16.0] - 2026-12-01
 - **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact
