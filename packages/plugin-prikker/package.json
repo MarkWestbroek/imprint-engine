@@ -1,6 +1,6 @@
 {
   "name": "@imprint/plugin-prikker",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "license": "EUPL-1.2",
   "private": true,
   "description": "Plugin: prikker (Agendaas) — find a moment together without ads: an organiser proposes moments, participants answer without an account through a personal link, the organiser picks one. Own tables (plugin storage), no ContentStore: personal data with a retention period.",
