@@ -6,6 +6,8 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **agendaas.nl en markwestbroek.nl vindbaar**: de `noindex` is van beide
+  sites af; zoekmachines mogen ze opnemen na de eerstvolgende deploy.
 - **Imprint-site: galerij "Gemaakt met Imprint"** (`/gemaakt-met`, in het
   menu): acht sites op de motor, elk met schermafbeelding, omschrijving,
   plugins, thema en status. Eigen domeinwidget `showcase` van de site; de

@@ -477,7 +477,7 @@ maar valt onder de wildcard `*.markwestbroek.nl` (laten staan!), en
 `webmail` was een CNAME naar het hoofddomein; die wijst nu naar
 `mail.markwestbroek.nl`. `www` en `woonwagen` kregen een eigen A-record
 (zonder AAAA: een eigen record schakelt de wildcard-AAAA voor die naam uit).
-De site staat op `noindex` (`src/app/layout.tsx`) tot hij af is. Het
+De `noindex` is eraf sinds december 2026 (actief na de eerstvolgende deploy). Het
 contactformulier mailt pas als `MARKWESTBROEK_SMTP_*`, `MARKWESTBROEK_MAIL_FROM`
 en `MARKWESTBROEK_CONTACT_TO` in `.env` staan (zie `.env.example`).
 
@@ -620,8 +620,8 @@ De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
      mail zelf gaat via Scaleway, maar links naar agendaas.nl scoren daardoor
      iets slechter (`URIBL_SBL_A`). Delisting via mijn.host aangevraagd;
      anders een ander IP-adres.
-4. Bij livegang: `noindex` eraf (`sites/agendaas/src/app/layout.tsx`), na
-   de tekstcontrole van Mark.
+4. De `noindex` is eraf sinds december 2026 (akkoord van Mark op de
+   teksten); wordt actief bij de eerstvolgende deploy van de site.
 
 Opruimen van verlopen agendazen gebeurt nu bij elke nieuwe agendaas; een
 dagelijkse taak (`PrikkerService.purge()`) volgt in fase 2.

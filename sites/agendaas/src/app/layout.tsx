@@ -10,8 +10,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.baseUrl),
     title: { default: `${site.name} — ${site.tagline}`, template: `%s — ${site.name}` },
     description: site.motto || site.tagline,
-    // Not live yet: out of the search engines until launch.
-    robots: { index: false, follow: false },
   };
 }
 

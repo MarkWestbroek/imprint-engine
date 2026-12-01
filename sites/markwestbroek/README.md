@@ -15,7 +15,7 @@ Tijdelijke projecten zijn secties van deze site, geen eigen instantie. De
 woonwagen staat onder `/woonwagen`; `woonwagen.markwestbroek.nl` stuurt daarheen
 door (Caddy, `deploy/vps/Caddyfile.snippet`).
 
-Zolang de site niet af is, staat hij op `noindex` (`src/app/layout.tsx`).
+De site is vindbaar voor zoekmachines (de `noindex` is er in december 2026 af).
 
 Lokaal, zonder database (leest `content/`):
 
