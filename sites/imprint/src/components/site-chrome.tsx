@@ -13,6 +13,7 @@ export function SiteHeader({ locale }: { locale?: string } = {}) {
   const navigation = [
     { href: "/mogelijkheden", label: t.nav.features },
     { href: "/gemaakt-met", label: t.nav.made },
+    { href: "/plugins", label: t.nav.plugins },
     { href: "/praktijk", label: t.nav.practice },
     { href: "/merk", label: t.nav.brand },
     { href: "/voor-opdrachtgevers", label: t.nav.clients },

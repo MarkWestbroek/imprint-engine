@@ -298,6 +298,29 @@ a.showcase-shot:focus-visible, .showcase-link:focus-visible { outline: 2px solid
 .showcase-facts dt { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 .showcase-facts dd { margin: 0; color: var(--ink-soft); line-height: 1.5; }
 .showcase-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.showcase-tags li:has(a) { padding: 0; }
+.showcase-tags a { display: block; padding: 2px 8px; }
+.showcase-tags a:hover { background: var(--signal); }
 .showcase-tags li { padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 700; }
 .showcase-link { display: inline-flex; gap: 5px; align-items: center; align-self: flex-start; font-size: 13px; font-weight: 800; color: var(--coral-deep); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) { .showcase-grid { grid-template-columns: 1fr; } }
+
+/* Widget `plugins` (/plugins): een kaart per plugin; het anker is de pluginnaam. */
+.plugcat > .eyebrow { margin-bottom: 8px; }
+.plugcat-intro { max-width: 720px; margin: 0 0 22px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+.plugcat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.plugcat-card { display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 22px; border: 1px solid var(--line); background: color-mix(in srgb, white 35%, transparent); scroll-margin-top: 96px; }
+.plugcat-card:target { border-color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.plugcat-name { align-self: flex-start; margin: 0; padding: 2px 8px; border: 1px solid var(--ink); background: var(--signal); font: 700 12px/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.plugcat-card h3 { margin: 0; font: 550 26px/1.1 var(--font-display), serif; }
+.plugcat-tagline { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.plugcat-card .markdown { color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+.plugcat-brings { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+.plugcat-brings li { padding-left: 16px; position: relative; }
+.plugcat-brings li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--coral); }
+.plugcat-facts { display: grid; gap: 8px; margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.plugcat-facts dt { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.plugcat-facts dd { margin: 4px 0 0; color: var(--ink-soft); line-height: 1.5; }
+.plugcat-source { display: inline-flex; gap: 5px; align-items: center; align-self: flex-start; font-size: 13px; font-weight: 800; color: var(--coral-deep); text-decoration: underline; text-underline-offset: 3px; }
+.plugcat-source:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 2px; }
+@media (max-width: 760px) { .plugcat-grid { grid-template-columns: 1fr; } }

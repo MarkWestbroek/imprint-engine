@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Imprint-site: plugincatalogus** (`/plugins`, in het menu): twaalf
+  plugins in drie groepen, elk met wat hij doet, wat er meekomt, de sites
+  die hem gebruiken en een link naar de code. Eigen domeinwidget `plugins`
+  van de site; de plugins in de galerij linken naar hun kaart.
 - **agendaas.nl en markwestbroek.nl vindbaar**: de `noindex` is van beide
   sites af; zoekmachines mogen ze opnemen na de eerstvolgende deploy.
 - **Imprint-site: galerij "Gemaakt met Imprint"** (`/gemaakt-met`, in het

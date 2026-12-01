@@ -38,8 +38,9 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
       - [x] ~~Galerij "Gemaakt met Imprint"~~ (`/gemaakt-met`, widget
             `showcase`). Uitrollen: `./deploy.sh seed imprint --only=page`
             en `SITES=imprint ./deploy.sh`.
-      - [ ] Plugincatalogus: een kaart per plugin, met de sites die hem
-            gebruiken.
+      - [x] ~~Plugincatalogus~~ (`/plugins`, widget `plugins`): een kaart
+            per plugin, met de sites die hem gebruiken. Uitrollen als de
+            galerij (seed met `--new`, daarna `SITES=imprint ./deploy.sh`).
       - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,
             thema's, toegang, tijdreizen, API, bezoekcijfers).
       - [ ] "Voor opdrachtgevers": het vertrouwenspunt (open source, zelf

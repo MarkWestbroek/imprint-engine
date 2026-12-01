@@ -1,0 +1,340 @@
+{
+  "slug": "plugins",
+  "title": "Plugins",
+  "description": "Twaalf plugins voor Imprint: van wiki, blog en begrippenlijst tot datumprikker en taaltraining, met per plugin de sites die hem gebruiken.",
+  "publishedAt": "2026-12-01",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "hero",
+                "config": {
+                  "title": "Twaalf plugins, aan te zetten met *één regel*.",
+                  "subtitle": "De motor kent pagina's, widgets, thema's en historie. Alles wat verder gaat is een plugin: een pakket dat een site zelf aanzet. Zo blijft de kern klein en krijgt een site alleen wat ze gebruikt.",
+                  "variant": "open"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 2,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Wat een plugin meebrengt",
+                  "markdown": "Een plugin haakt op drie plekken in: hij brengt **contenttypen** mee, zet **schermen en menu-items** in de admin en levert **acties** en publieke pagina's. De widgets van een plugin kiest de site zelf in haar catalogus, net als de standaardwidgets.\n\nDe inhoud van een plugin is in de regel gewone content: gevalideerd, met versiehistorie en met dezelfde toegangsregels als de rest van de site. Plugins kennen elkaar niet; waar ze samenwerken, verbindt de site ze."
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "specs",
+                "config": {
+                  "title": "In cijfers",
+                  "items": [
+                    {
+                      "label": "Plugins",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Op een live site",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Regels om aan te zetten",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "code",
+                "config": {
+                  "language": "typescript",
+                  "filename": "imprint.config.ts",
+                  "code": "// De site van Paratmos zet drie plugins aan.\nexport default defineImprint({\n  plugins: [wikiPlugin(), glossaryPlugin({ indexHref: \"/begrippen\" }), blogPlugin()],\n});"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "plugins",
+                "config": {
+                  "title": "Inhoud",
+                  "intro": "Soorten inhoud die verder gaan dan een pagina.",
+                  "items": [
+                    {
+                      "name": "wiki",
+                      "title": "Wiki's",
+                      "tagline": "Documentatie als afgeronde bundel, met een eigen adres.",
+                      "markdown": "Een wiki is een bundel van mappen en pagina's in een boom, met een eigen adresruimte op de site. Redacteuren werken in een boomstudio en zetten een hele wiki in één keer live. Een wiki kan openbaar zijn of alleen voor leden.",
+                      "brings": [
+                        "Contenttypen: wiki, map en pagina, met relatieregels",
+                        "Boomstudio in de admin",
+                        "Een publiek adres per wiki",
+                        "Publiceren naar live"
+                      ],
+                      "sites": [
+                        "MusicBrain",
+                        "Paratmos"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-wiki"
+                    },
+                    {
+                      "name": "blog",
+                      "title": "Blog",
+                      "tagline": "Berichten met schrijver, datum en tags.",
+                      "markdown": "Een bericht is een blog, een nieuwsbericht of een update, en kan bij een groep horen. De site krijgt een overzicht en een pagina per bericht.",
+                      "brings": [
+                        "Contenttype: bericht",
+                        "Widget met de laatste berichten van de site, een groep of een tag",
+                        "Overzichten /blog en /news, pagina per bericht"
+                      ],
+                      "sites": [
+                        "Paratmos"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-blog"
+                    },
+                    {
+                      "name": "glossary",
+                      "title": "Begrippen",
+                      "tagline": "Een doorzoekbare begrippenlijst.",
+                      "markdown": "Elk begrip heeft een korte omschrijving, een uitleg en tags. Bezoekers zoeken in een kaartenoverzicht en openen een pagina per begrip.",
+                      "brings": [
+                        "Contenttype: begrip",
+                        "Widget: kaarten met een zoekveld, eventueel alleen één tag",
+                        "Pagina per begrip"
+                      ],
+                      "sites": [
+                        "Paratmos"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-glossary"
+                    },
+                    {
+                      "name": "presentations",
+                      "title": "Presentaties",
+                      "tagline": "Dia's als content, af te spelen op de pagina.",
+                      "markdown": "Een presentatie is een reeks dia's op een vast formaat van 1920 bij 1080. De widget schaalt ze naar de kolom en speelt ze af met knoppen, pijltjestoetsen en volledig scherm. Sprekersnotities staan apart en komen nooit op de pagina.",
+                      "brings": [
+                        "Contenttype: presentatie",
+                        "Widget: de speler",
+                        "Import uit het Slides-formaat"
+                      ],
+                      "sites": [
+                        "Omnium"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-presentations"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "plugins",
+                "config": {
+                  "title": "Samen",
+                  "intro": "Voor sites waar bezoekers meedoen. Groepen, agenda en reacties zijn gebouwd en getest voor een communityplatform en draaien nog niet op een live site.",
+                  "items": [
+                    {
+                      "name": "groups",
+                      "title": "Groepen",
+                      "tagline": "Communities met een eigen pagina, leden en inhoud.",
+                      "markdown": "Een groep heeft een pagina, een eigen wiki en eigen pagina's. Lid worden kan vrij, op aanvraag of met een uitnodigingslink. Inhoud kan alleen voor de leden van één groep zichtbaar zijn, en leden schrijven zelf updates en blogs in hun groep.",
+                      "brings": [
+                        "Contenttype: groep",
+                        "Widget: groepen als kaarten met een zoekveld",
+                        "Pagina per groep en een beheerpagina voor leden",
+                        "Toegang per groep op elk contenttype"
+                      ],
+                      "sites": [],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-groups"
+                    },
+                    {
+                      "name": "events",
+                      "title": "Agenda",
+                      "tagline": "Evenementen met aanmelden.",
+                      "markdown": "Een evenement heeft een begin, een einde, een plaats en links, en kan bij een groep horen. Leden melden zich aan met komt, misschien of komt niet; de organisator ziet de lijst.",
+                      "brings": [
+                        "Contenttype: evenement",
+                        "Widget met de eerstvolgende evenementen",
+                        "Agenda /events en een pagina per evenement",
+                        "Deelnemerslijst voor de organisator"
+                      ],
+                      "sites": [],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-events"
+                    },
+                    {
+                      "name": "annotations",
+                      "title": "Reacties",
+                      "tagline": "Reageren op een pagina of op één passage.",
+                      "markdown": "Reacties en antwoorden onder elk contenttype dat de site daarvoor openzet, of in de marge bij een geselecteerde passage. Opgezet volgens het W3C Web Annotation-model. Een reactie hoort bij een versie van de tekst: verandert de tekst daarna, dan staat dat erbij. Moderators kunnen een reactie verbergen.",
+                      "brings": [
+                        "Contenttype: annotatie",
+                        "De draad onder een pagina en de marge ernaast",
+                        "Moderatie in de admin"
+                      ],
+                      "sites": [],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-annotations"
+                    },
+                    {
+                      "name": "prikker",
+                      "title": "Prikker",
+                      "tagline": "Samen een moment vinden, zonder advertenties.",
+                      "markdown": "Een organisator stelt momenten voor, deelnemers antwoorden zonder account via een link, en de organisator kiest. Een prikker bevat persoonsgegevens en staat daarom in eigen tabellen van de plugin, niet in de contentstore; na de bewaartermijn wordt hij definitief verwijderd.",
+                      "brings": [
+                        "Eigen opslag met eigen migraties",
+                        "Pagina's voor aanmaken, invullen en beheren",
+                        "E-mail met de beheerlink voor de organisator",
+                        "Invullen vanuit het adres van je agenda"
+                      ],
+                      "sites": [
+                        "Agendaas"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-prikker"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "plugins",
+                "config": {
+                  "title": "Vakgebied",
+                  "intro": "Gemaakt voor één domein, en daarmee het bewijs dat een plugin ver van de kern mag afstaan.",
+                  "items": [
+                    {
+                      "name": "planning",
+                      "title": "Planningborden",
+                      "tagline": "Een bord per product, met fasen als kolommen.",
+                      "markdown": "Kaarten met een eigenaar, tekst en verwijzingen naar componenten. In de admin sleep je ze tussen de fasen; de widget toont het actuele bord op de pagina.",
+                      "brings": [
+                        "Contenttypen: bord en kaart, met relatieregels",
+                        "Widget: het bord",
+                        "Bordbeheer in de admin"
+                      ],
+                      "sites": [
+                        "MusicBrain"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-planning"
+                    },
+                    {
+                      "name": "patches",
+                      "title": "Patchpool",
+                      "tagline": "Bestanden uit een editor delen, beluisteren en beoordelen.",
+                      "markdown": "De editor van MusicBrain stuurt een patch in via een API. Een patch begint als voorstel dat alleen de inzender ziet; een moderator beoordeelt hem en zet hem door naar een pool. Bezoekers bladeren, luisteren en openen een patch weer in de editor.",
+                      "brings": [
+                        "Contenttype: patch, met pools en een licentie",
+                        "API voor de editor",
+                        "Pagina's om te bladeren en te luisteren",
+                        "Beoordelen in de admin"
+                      ],
+                      "sites": [
+                        "MusicBrain"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-patches"
+                    },
+                    {
+                      "name": "taal",
+                      "title": "Taaltraining",
+                      "tagline": "Lessen met dialoog, oefeningen en audio.",
+                      "markdown": "Een les heeft een dialoog met vertaling, vaste woordgroepen en oefeningen: luisteren, kiezen, typen, ordenen en uitspreken. De opnamen maakt de plugin zelf met tekst-naar-spraak; zonder sleutel leest de stem van de browser voor. De voortgang blijft in de browser of bij het account.",
+                      "brings": [
+                        "Contenttypen: les en grammatica",
+                        "Widgets: dialoog, oefeningen en verdergaan",
+                        "Pagina per les en een grammaticanaslag",
+                        "Audio maken in de admin"
+                      ],
+                      "sites": [
+                        "Langzaam maar zeker"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-taal"
+                    },
+                    {
+                      "name": "omnium",
+                      "title": "Omnium-register",
+                      "tagline": "Een extern register tonen zonder het te kopiëren.",
+                      "markdown": "De eerste plugin met een externe bron in plaats van eigen contenttypen. Hij leest het Omnium-register, alleen lezen en met tijdreizen, en Imprint bewaart alleen de pagina's en sjablonen die het tonen. Adressen gebruiken stabiele sleutels in plaats van id's.",
+                      "brings": [
+                        "Client voor het register",
+                        "Widgets: lijst en detail",
+                        "Sjablonen per soort object, te bewerken in de studio"
+                      ],
+                      "sites": [
+                        "Inrichting"
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-omnium"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Staat wat je zoekt er niet bij?",
+                  "markdown": "Een nieuwe plugin is een pakket naast de motor; de kern hoeft er niet voor te veranderen. De code van alle plugins is open source onder de EUPL-1.2.",
+                  "tone": "accent",
+                  "buttonLabel": "Website laten bouwen",
+                  "buttonUrl": "/voor-opdrachtgevers"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
