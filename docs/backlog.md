@@ -759,9 +759,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             een ander IP-adres; eventueel `afspraak.imprint-engine.nl`.
       - [x] Fase 4, stap 1 (1-12): **vul in vanuit mijn agenda** per
             agendaas met een `.ics`-bestand (niveau A), alleen in de browser.
-      - [ ] Fase 4, stap 2: hetzelfde met een gepubliceerd agenda-adres
-            (niveau B; de server haalt het één keer op, bewaart niets).
-            Daarna per groep (warmtekaart, momenten voorstellen).
+      - [x] Fase 4, stap 2 (1-12): hetzelfde met een gepubliceerd
+            agenda-adres (niveau B; de server haalt het één keer op en
+            bewaart niets).
+      - [ ] Fase 4, daarna: per groep (warmtekaart, momenten voorstellen).
       - [ ] Plugin-opslag: een opdracht om de tabellen van een uitgezette
             plugin bewust te verwijderen; MariaDB-migraties voor de prikker als
             een MariaDB-site hem wil.

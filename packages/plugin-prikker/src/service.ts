@@ -323,6 +323,16 @@ export class PrikkerService {
     return { ok: true, poll: { ...base, mine } };
   }
 
+  /** The moments of an open poll, for reading a participant's calendar against (`calendarFromUrl`). */
+  async momentsFor(publicToken: unknown): Promise<Result<{ moments: { id: number; startsAt: string | null; endsAt: string | null; day: string | null }[]; durationMinutes: number | null; timeZone: string }>> {
+    const poll = await this.byPublic(publicToken);
+    if (!poll || poll.status === "pending") return fail(`${W.This} bestaat niet (meer).`);
+    if (!this.isOpen(poll)) return fail(`${W.This} is gesloten; antwoorden kan niet meer.`);
+    const options = await this.store.optionsOf(poll.id);
+    const moments = options.map((o) => ({ id: o.id, startsAt: o.startsAt?.toISOString() ?? null, endsAt: o.endsAt?.toISOString() ?? null, day: o.day }));
+    return { ok: true, moments, durationMinutes: poll.durationMinutes, timeZone: poll.timeZone };
+  }
+
   /** Answer (or change one's answers, with the edit token). Returns the edit token: new for a new participant, the same one back otherwise. */
   async respond(publicToken: unknown, input: RespondInput, editToken?: unknown, userName?: string): Promise<Result<{ editToken: string; isNew: boolean }>> {
     const poll = await this.byPublic(publicToken);

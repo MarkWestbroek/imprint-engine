@@ -279,7 +279,7 @@ export function Participate({ call, prefix }: { call?: PluginCall; prefix: strin
       {poll.open ? (
         <form onSubmit={submit} className="space-y-6" noValidate>
           <h2 className="text-xl font-semibold">{poll.mine ? "Je antwoord aanpassen" : "Wanneer kun jij?"}</h2>
-          <FromCalendar moments={poll.options} durationMinutes={poll.durationMinutes} zone={zone} maybe={choices.includes("maybe")} onSuggest={applyCalendar} />
+          <FromCalendar moments={poll.options} durationMinutes={poll.durationMinutes} zone={zone} maybe={choices.includes("maybe")} onSuggest={applyCalendar} call={call} token={token} />
           <div className="space-y-3">
             {poll.options.map((o) => {
               const { date, time } = formatMoment(o, zone);

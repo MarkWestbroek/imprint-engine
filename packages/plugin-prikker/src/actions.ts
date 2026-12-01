@@ -1,9 +1,11 @@
 import { headers } from "next/headers";
 import type { ImprintInstance } from "@imprint/extension-api";
 import type { AdminContext } from "@imprint/runtime-admin";
+import { busyFromIcs, exportRange, readWindow, type Busy } from "./busy";
+import { CalendarFetchError, fetchCalendar } from "./fetch-calendar";
 import { managePath, participatePath } from "./href";
 import { createdMail, respondedMail } from "./mail";
-import { PrikkerService, type CreateInput, type ManageView, type PollView, type RespondInput } from "./service";
+import { PrikkerService, validTimeZone, type CreateInput, type ManageView, type PollView, type RespondInput } from "./service";
 import type { PrikkerStore } from "./store";
 import { MemoryPrikkerStore } from "./store.memory";
 import { PgPrikkerStore } from "./store.pg";
@@ -149,6 +151,39 @@ export function prikkerActions(prefix: string) {
     return { ok: true, editToken: r.editToken };
   }
 
+  /**
+   * "Vul in vanuit mijn agenda" with a published address (level B): fetch it
+   * once, read only the busy times around this poll's moments, and send
+   * those back without subjects. The address and the calendar are not
+   * stored and not logged; the participant's browser makes the suggestions.
+   */
+  async function calendarFromUrl(
+    admin: AdminContext,
+    publicToken: string,
+    url: string,
+    zone?: string
+  ): Promise<ActionResult & { busy?: Busy[]; covered?: [number, number] | null }> {
+    const svc = service(admin);
+    if (!svc) return NO_STORE;
+    if (limited(await clientIp(), "prikker-calendar", 20)) return { ok: false, error: "Te vaak een agenda opgehaald; probeer het over tien minuten nog eens." };
+    const m = await svc.momentsFor(publicToken);
+    if (!m.ok) return m;
+    const z = typeof zone === "string" && validTimeZone(zone) ? zone : m.timeZone;
+    let ics: string;
+    try {
+      ics = await fetchCalendar(url);
+    } catch (err) {
+      return { ok: false, error: err instanceof CalendarFetchError ? err.userMessage : "De agenda kon niet worden opgehaald." };
+    }
+    try {
+      const [from, to] = readWindow(m.moments, m.durationMinutes, z);
+      const busy = busyFromIcs(ics, from, to, z).map((b) => ({ ...b, summary: "" }));
+      return { ok: true, busy, covered: exportRange(ics) };
+    } catch {
+      return { ok: false, error: "Op dit adres staat geen agenda die we kunnen lezen (iCalendar)." };
+    }
+  }
+
   async function withdraw(admin: AdminContext, publicToken: string, editToken: string): Promise<ActionResult> {
     return service(admin)?.withdraw(publicToken, editToken) ?? NO_STORE;
   }
@@ -172,5 +207,5 @@ export function prikkerActions(prefix: string) {
     return service(admin)?.remove(adminToken) ?? NO_STORE;
   }
 
-  return { visitor, create, view, respond, withdraw, manage, choose, setOpen, remove };
+  return { visitor, create, view, respond, calendarFromUrl, withdraw, manage, choose, setOpen, remove };
 }
