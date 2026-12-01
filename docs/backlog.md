@@ -34,6 +34,20 @@ Zie de [bijgestelde review](review-2026-09-28.md#10-bijstelling-na-toelichting-v
 en [ontwerpopdracht](design/opdracht-review-doorontwikkeling.md). Dit zijn
 voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
 
+- [ ] **Imprint-site als showcase** (1 dec 2026):
+      - [x] ~~Galerij "Gemaakt met Imprint"~~ (`/gemaakt-met`, widget
+            `showcase`). Uitrollen: `./deploy.sh seed imprint --only=page`
+            en `SITES=imprint ./deploy.sh`.
+      - [ ] Plugincatalogus: een kaart per plugin, met de sites die hem
+            gebruiken.
+      - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,
+            thema's, toegang, tijdreizen, API, bezoekcijfers).
+      - [ ] "Voor opdrachtgevers": het vertrouwenspunt (open source, zelf
+            hosten, export met historie).
+      - [ ] Architectuurdocumentatie als wiki op de site ("voor architecten
+            en developers"), gemodelleerd in Omnium.
+      - [ ] Een pagina per site in de galerij, en schermafbeeldingen
+            verversen als een site verandert.
 - [ ] **Open-source-/dependencybeleid toetsen**: benodigde functies,
       licenties, containerdistributie, self-hosting en volledige data-export;
       ook de bestaande Go-library en gekozen objectopslag meenemen.

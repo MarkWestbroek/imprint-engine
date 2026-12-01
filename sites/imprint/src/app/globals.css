@@ -277,3 +277,27 @@ footer > a:last-child { justify-self: end; display: flex; gap: 5px; align-items:
 .assistant-note { display: grid; gap: 18px; justify-items: start; margin-bottom: 56px; padding: 24px 28px; border: 1px solid var(--ink); background: var(--paper-deep); line-height: 1.6; }
 .assistant-note p { margin: 0; max-width: 720px; }
 .assistant-downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Widget `showcase` (/gemaakt-met): een kaart per site die op Imprint draait. */
+.showcase > .eyebrow { margin-bottom: 18px; }
+.showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.showcase-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: color-mix(in srgb, white 35%, transparent); }
+.showcase-shot { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--paper-deep); }
+.showcase-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.2,.75,.25,1); }
+a.showcase-shot:hover img { transform: scale(1.03); }
+a.showcase-shot:focus-visible, .showcase-link:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 2px; }
+.showcase-noshot { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink-soft); }
+.showcase-body { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: 24px 26px 26px; }
+.showcase-body h3 { margin: 0; font: 550 28px/1.1 var(--font-display), serif; }
+.showcase-body .markdown { color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+.showcase-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.showcase-status { padding: 3px 8px; border: 1px solid var(--ink); background: var(--signal); color: var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.showcase-status.is-besloten, .showcase-status.is-in-aanbouw { background: var(--paper); }
+.showcase-facts { display: grid; gap: 8px; margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.showcase-facts > div { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: baseline; }
+.showcase-facts dt { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.showcase-facts dd { margin: 0; color: var(--ink-soft); line-height: 1.5; }
+.showcase-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.showcase-tags li { padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 700; }
+.showcase-link { display: inline-flex; gap: 5px; align-items: center; align-self: flex-start; font-size: 13px; font-weight: 800; color: var(--coral-deep); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .showcase-grid { grid-template-columns: 1fr; } }

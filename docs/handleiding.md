@@ -897,6 +897,26 @@ les.
 De Poolse teksten zijn een eerste vertaling en moeten nog worden nagelezen.
 Tot dan vraagt de site zoekmachines om haar niet op te nemen.
 
+## imprint-engine.nl: de galerij "Gemaakt met Imprint"
+
+De pagina **/gemaakt-met** toont de sites die op Imprint draaien, met één widget:
+**Gemaakt met Imprint** (`showcase`). Elke site is een item in die widget:
+
+- **naam** en **tagline** (één regel: wat voor site het is);
+- **markdown**: wat deze site over Imprint laat zien;
+- **url**: het publieke adres. Laat het leeg voor een besloten site; de kaart
+  krijgt dan geen link en een slotje in plaats van een schermafbeelding;
+- **image**: de schermafbeelding, uit de beeldbibliotheek of een pad onder
+  `/showcase/`;
+- **plugins**: de namen van de plugins die de site gebruikt. Leeg betekent
+  "alleen pagina's en widgets";
+- **theme**: het thema in een paar woorden (kleuren, lettertypen);
+- **status**: `live`, `besloten` of `in aanbouw`.
+
+Een site toevoegen of de volgorde wijzigen doe je in de studio, in de zijbalk
+van de widget. De cijfers in het blok "In cijfers" op dezelfde pagina tel je
+zelf bij.
+
 ## markwestbroek.nl: de patchbay
 
 De voorpagina van markwestbroek.nl is één widget, **Patchbay**: links de

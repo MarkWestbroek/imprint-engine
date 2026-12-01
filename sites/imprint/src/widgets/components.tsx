@@ -1,5 +1,6 @@
-import type { WidgetViewers } from "@imprint/runtime-admin";
+import type { WidgetViewer, WidgetViewers } from "@imprint/runtime-admin";
 import { standardViewers } from "@imprint/widgets-standard/viewers";
+import { ShowcaseWidget } from "./showcase";
 
 /** Widget type name → viewer, for every widget in ./registry.ts. */
 export const widgetComponents: WidgetViewers = {
@@ -29,4 +30,5 @@ export const widgetComponents: WidgetViewers = {
   people: standardViewers.people,
   testimonial: standardViewers.testimonial,
   pricing: standardViewers.pricing,
+  showcase: ShowcaseWidget as WidgetViewer,
 };
