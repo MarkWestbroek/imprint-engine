@@ -60,6 +60,19 @@
                   "buttonLabel": "Bekijk het project",
                   "buttonUrl": "/woonwagen"
                 }
+              },
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Ook ingeplugd: Agendaas",
+                  "markdown": "Samen een moment kiezen, zonder advertenties en zonder account. Een klein project van mij, gebouwd op Imprint.",
+                  "tone": "muted",
+                  "buttonLabel": "Naar agendaas.nl",
+                  "buttonUrl": "https://agendaas.nl",
+                  "buttonNewTab": true,
+                  "image": "/agendaas-kringels.svg",
+                  "imageOpacity": 30
+                }
               }
             ]
           }

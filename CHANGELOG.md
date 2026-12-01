@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **markwestbroek.nl: kaartje voor Agendaas** onder de woonwagen op de voorpagina
+  met de kringels van agendaas.nl als achtergrond en de knop in een nieuw
+  tabblad (eenmalig script `agendaas-kaart`, werkt op de inhoud in de database).
 - **Widgets: nieuw tabblad als keuze per link**: Hero, Callout, Media + tekst,
   Cards, Logos, People en Pricing hebben nu net als Buttons een vinkje om een
   link in een nieuw tabblad te openen; een schermlezer meldt het. Standaard
