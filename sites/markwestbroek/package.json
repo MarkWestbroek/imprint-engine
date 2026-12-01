@@ -7,6 +7,7 @@
     "dev": "next dev --port 3800",
     "build": "next build",
     "start": "next start --port 3800",
+    "agendaas-kaart": "tsx --tsconfig tsconfig.test.json scripts/agendaas-kaart.ts",
     "put:pages": "tsx --tsconfig tsconfig.test.json scripts/put-pages.ts",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",

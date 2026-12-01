@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **markwestbroek.nl: kaartje voor Agendaas** onder de woonwagen op de voorpagina
+  met de kringels van agendaas.nl als achtergrond en de knop in een nieuw
+  tabblad (eenmalig script `agendaas-kaart`, werkt op de inhoud in de database).
 - **paratmos.nl live op de VPS** (26 november 2026): de DNS van paratmos.nl en
   www wijst naar de VPS, het testadres nieuw.paratmos.nl stuurt door; de mail
   blijft bij Exsilia. De site staat nog op `noindex` tot de teksten zijn
