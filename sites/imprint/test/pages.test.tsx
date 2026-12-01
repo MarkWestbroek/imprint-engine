@@ -31,6 +31,8 @@ describe("Imprint site: pages through the shared renderer", () => {
       // the 0.12 batch (design/plank-widgets-en-plugins.md §2), minus audio
       "quote", "code", "mermaid", "v3model", "tabs", "cards", "buttons", "logos", "toc", "breadcrumb",
       "file", "pdf", "timeline", "mediatext", "people", "testimonial", "pricing",
+      // the site's own gallery widget (/gemaakt-met)
+      "showcase",
     ]);
     assert.deepEqual(Object.keys(widgetComponents).sort(), [...widgetRegistry.names()].sort());
     assert.throws(() => widgetRegistry.parse({ type: "planning", config: {} }), /Unknown widget type "planning"/);
@@ -51,5 +53,25 @@ describe("Imprint site: pages through the shared renderer", () => {
     assert.match(html, /<details/, "accordion widget");
     assert.match(html, /href="https:\/\/github.com\/MarkWestbroek\/imprint-engine"/, "callout button");
     assert.match(html, /--cols:2fr 1fr/, "a 2|1 row keeps its column spans");
+  });
+
+  it("renders the gallery of sites made with Imprint", async () => {
+    const store = new FileContentStore(CONTENT, { widgets: widgetRegistry });
+    const page = await store.getPage("gemaakt-met");
+    assert.ok(page?.layout, "the gallery is a composed page");
+    const ctx: WidgetContext = { store, writableStore: null, readOptions: {} };
+
+    const html = await renderHtml(
+      <PageRenderer page={{ ...page, layout: page.layout }} viewers={widgetComponents} ctx={ctx} />
+    );
+    for (const name of ["MusicBrain", "Paratmos", "Agendaas", "Inrichting"]) {
+      assert.match(html, new RegExp(`<h3[^>]*>${name}</h3>`), `card for ${name}`);
+    }
+    assert.match(html, /<a class="showcase-shot" href="https:\/\/musicbrain.nl"/, "the screenshot links to the site");
+    assert.match(html, /src="\/showcase\/musicbrain.jpg"/, "screenshot from public/");
+    assert.match(html, /<li>wiki<\/li>/, "plugins as tags");
+    assert.match(html, /geen: alleen pagina(&#x27;|')s en widgets/, "a site without plugins says so");
+    assert.doesNotMatch(html, /href="[^"]*inrichting/, "a site behind a login has no link");
+    assert.match(html, /is-besloten/, "and shows its status");
   });
 });

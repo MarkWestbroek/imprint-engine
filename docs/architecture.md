@@ -1636,6 +1636,15 @@ pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
 
+De site heeft één eigen domeinwidget: **`showcase`** (schema `ShowcaseConfig` in
+`src/widgets/registry.ts`, viewer `src/widgets/showcase.tsx`), de galerij op
+`/gemaakt-met`. De sites staan als items in de widgetconfig (naam, omschrijving,
+adres, schermafbeelding, plugins, thema, status), dus een site erbij is een
+bewerking in de studio en geen code. De schermafbeeldingen staan in
+`public/showcase/`; een item zonder adres (een besloten site) krijgt geen link.
+De pagina zelf staat in `content/pages/gemaakt-met.json` en komt met de seed in
+de database.
+
 ```mermaid
 flowchart LR
     subgraph shared["engine + bibliotheek"]
