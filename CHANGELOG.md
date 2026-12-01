@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Mail: nette aanmelding bij de mailserver** (fix): een site meldt zich aan
+  met het domein van haar afzender in plaats van met `[127.0.0.1]`. Geldt
+  voor alle sites die mail versturen.
+- **Contactformulier: uitslag in het serverlog**: per inzending één regel
+  (`[contact] sent`, `failed`, `no-mail`, `rate-limited` of `honeypot`),
+  zonder naam, adres of tekst. Zo is na te gaan of een bericht is verstuurd.
 - **Inrichting: paspoort toont de generatie**: bij elk artefact van de
   laatste uitrol staat het generatielabel dat het nu in het register draagt,
   zodat een gewijzigde inhoud onder hetzelfde versienummer zichtbaar is.
