@@ -28,6 +28,8 @@ export type WidgetMessages = {
   photo: string;
   /** Read out after a link that opens a new tab. */
   opensInNewTab: string;
+  /** Label of the switch between a video's versions (e.g. two soundtracks). */
+  chooseVersion: string;
 };
 
 export const messages = {
@@ -50,6 +52,7 @@ export const messages = {
     next: "Next",
     photo: "Photo",
     opensInNewTab: "opens in a new tab",
+    chooseVersion: "Choose a version",
   },
   nl: {
     nothingYet: "Hier staat nog niets.",
@@ -70,6 +73,7 @@ export const messages = {
     next: "Volgende",
     photo: "Foto",
     opensInNewTab: "opent in een nieuw tabblad",
+    chooseVersion: "Kies een versie",
   },
   pl: {
     nothingYet: "Tu jeszcze nic nie ma.",
@@ -90,5 +94,6 @@ export const messages = {
     next: "Następne",
     photo: "Zdjęcie",
     opensInNewTab: "otwiera się w nowej karcie",
+    chooseVersion: "Wybierz wersję",
   },
 } satisfies Catalog<WidgetMessages>;

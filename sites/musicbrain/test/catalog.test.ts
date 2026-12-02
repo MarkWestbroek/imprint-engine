@@ -41,7 +41,7 @@ const STUDIO_CATALOG: [name: string, label: string, version: string, help: strin
   ["subjectheader", "Subject header", "1.0.0", "Header of the item this view is about: eyebrow, name + status, tagline, description."],
   ["spectable", "Specs table", "1.0.0", "The subject's specs (label/value) as a table."],
   ["components", "Product components", "1.0.0", "The subject product's components, with their board-specs collapsed."],
-  ["video", "Video", "1.0.0", "YouTube/Vimeo (privacy embed) or a direct video file."],
+  ["video", "Video", "1.2.0", "YouTube/Vimeo or a direct video file, with an optional poster and selectable alternatives."],
   ["accordion", "Accordion / FAQ", "1.0.0", "Collapsible question/answer blocks (no JS needed)."],
   ["divider", "Divider", "1.1.0", "Visual rest between rows: line, dots, a scope-trace or just space."],
   ["downloads", "Downloads", "1.0.0", "Release downloads with version and checksum (W7)."],

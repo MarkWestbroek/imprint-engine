@@ -10,6 +10,7 @@ import { MermaidDiagram } from "./mermaid-island";
 import { TocList } from "./toc-island";
 import { highlightCode } from "./code-highlight";
 import { V3Diagram, type V3Model } from "./v3-diagram";
+import { VideoSwitcher, type SwitchableVideo } from "./video-island";
 import { omniumBaseUrl, renderOmniumSvg, type OmniumProblem, type OmniumSource } from "./omnium";
 import type {
   AccordionConfig,
@@ -539,6 +540,31 @@ function videoEmbedUrl(url: string): string | null {
 
 async function VideoWidget({ config, ctx }: { config: VideoConfig; ctx: WidgetContext }) {
   const embed = videoEmbedUrl(config.url);
+  const poster = embed ? null : await resolveMedia(ctx, config.poster);
+  if (!embed && config.alternatives.length > 0) {
+    const alternativePosters = await Promise.all(
+      config.alternatives.map((video) => resolveMedia(ctx, video.poster))
+    );
+    const videos: SwitchableVideo[] = [
+      {
+        label: config.label ?? "Main",
+        url: config.url,
+        poster: poster?.src,
+        caption: config.caption,
+      },
+      ...config.alternatives.map((video, index) => ({
+        label: video.label,
+        url: video.url,
+        poster: alternativePosters[index]?.src,
+        caption: video.caption,
+      })),
+    ];
+    return (
+      <WidgetFrame title={config.title}>
+        <VideoSwitcher videos={videos} label={messagesFor(messages, ctx.locale).chooseVersion} />
+      </WidgetFrame>
+    );
+  }
   return (
     <WidgetFrame title={config.title}>
       <figure>
@@ -551,7 +577,14 @@ async function VideoWidget({ config, ctx }: { config: VideoConfig; ctx: WidgetCo
             title={config.title ?? messagesFor(messages, ctx.locale).video}
           />
         ) : (
-          <video src={config.url} controls className="aspect-video w-full rounded-lg border border-line bg-black" />
+          <video
+            src={config.url}
+            poster={poster?.src}
+            controls
+            playsInline
+            preload="metadata"
+            className="aspect-video w-full rounded-lg border border-line bg-black"
+          />
         )}
         {config.caption && (
           <figcaption className="mt-2 text-sm text-muted">{config.caption}</figcaption>

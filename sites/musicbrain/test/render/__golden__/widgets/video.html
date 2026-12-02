@@ -17,7 +17,27 @@
 <section class="rounded-xl border border-line bg-surface p-5">
 <h2 class="eyebrow mb-3">Clip</h2>
 <figure>
-<video src="https://example.test/clip.mp4" controls="" class="aspect-video w-full rounded-lg border border-line bg-black">
+<video src="https://example.test/clip.mp4" controls="" playsInline="" preload="metadata" class="aspect-video w-full rounded-lg border border-line bg-black">
+</video>
+</figure>
+</section>
+<!-- case: file-local-poster -->
+<section class="rounded-xl border border-line bg-surface p-5">
+<figure>
+<video src="/media/clip.mp4" poster="/media/clip.jpg" controls="" playsInline="" preload="metadata" class="aspect-video w-full rounded-lg border border-line bg-black">
+</video>
+<figcaption class="mt-2 text-sm text-muted">Local file</figcaption>
+</figure>
+</section>
+<!-- case: file-switcher -->
+<section class="rounded-xl border border-line bg-surface p-5">
+<h2 class="eyebrow mb-3">Two scores</h2>
+<figure>
+<div class="mb-3 inline-flex flex-wrap gap-1 rounded-lg border border-line bg-background/60 p-1" role="group" aria-label="Choose a version">
+<button type="button" aria-pressed="true" class="rounded-md px-3 py-1.5 text-sm font-medium transition bg-accent text-background">Retro</button>
+<button type="button" aria-pressed="false" class="rounded-md px-3 py-1.5 text-sm font-medium transition text-muted hover:bg-surface hover:text-foreground">Orchestral</button>
+</div>
+<video src="/media/clip.mp4" controls="" playsInline="" preload="metadata" class="aspect-video w-full rounded-lg border border-line bg-black">
 </video>
 </figure>
 </section>

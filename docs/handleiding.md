@@ -325,7 +325,11 @@ blijft. Zonder afbeelding verandert er niets.
 
 Beeld & media: **Image**, **Photo gallery** (raster + lightbox), **Photo
 carousel**, **External album** (bijv. een Lightroom-share-link — plak de URL
-en de foto's verschijnen), **Video** (YouTube/Vimeo of bestand), **Map**
+en de foto's verschijnen), **Video** (YouTube/Vimeo, of een bestand: een URL of een pad in de
+site, bv. `/media/film.mp4`, met desgewenst een posterbeeld dat staat
+tot je op afspelen drukt; geef je *alternatives* op, dan kiest de bezoeker
+met knoppen boven de speler tussen versies, bv. twee soundtracks, en loopt
+de film door op hetzelfde moment), **Map**
 (interactieve kaart met markers).
 
 Data-gedreven (vullen zichzelf): **Products**, **Releases**, **Downloads**,
