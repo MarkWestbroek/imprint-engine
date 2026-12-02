@@ -22,6 +22,9 @@ reservekopie.
 
 - [Architectuur](architecture.md) - contentmodel, widgets, opslag,
 	autorisatie, admin en het toevoegen van een imprint.
+- [Architectuur als Omnium-model](architectuur/README.md) - use cases,
+	ArchiMate-views en gegevensmodel in het Omnium-project "Imprint
+	architectuur", met export en plannen.
 - [Overdracht](overdracht.md) - een ontwikkelmachine inrichten, live omgeving
 	en bekende operationele valkuilen.
 - [Deploy naar de VPS](deploy-vps.md) - productie: bouwen, bijwerken, een

@@ -1,0 +1,25 @@
+{
+  "uitleg": "De acht ArchiMate-views opnieuw opstellen (lagen, van boven naar beneden) nadat views-ops.mjs de elementen per view heeft gezet. Doelmap: 2 Architectuur. Niet opnieuw draaien als Mark de layout met de hand heeft verfijnd.",
+  "diagrammen": [
+    { "sleutel": "dH", "bestaand": "mcp_diagram_lagen_en_hoofdcomponenten" },
+    { "sleutel": "dA", "bestaand": "mcp_diagram_functioneel_publiceren_en_renderen" },
+    { "sleutel": "dB", "bestaand": "mcp_diagram_functioneel_beheren_en_bewerken_admin_en" },
+    { "sleutel": "dC", "bestaand": "mcp_diagram_functioneel_opslag_en_historie" },
+    { "sleutel": "dD", "bestaand": "mcp_diagram_functioneel_toegang_pep_en_pdp" },
+    { "sleutel": "dE", "bestaand": "mcp_diagram_functioneel_samenstellen_en_uitbreiden" },
+    { "sleutel": "dF", "bestaand": "mcp_diagram_functioneel_koppelingen_api_ingest_omniu" },
+    { "sleutel": "dP", "bestaand": "mcp_diagram_imprints_en_hun_plugins" }
+  ],
+  "elementen": [],
+  "connectoren": [],
+  "opstelling": [
+    { "diagram": "dH", "actie": "lagen-tb" },
+    { "diagram": "dA", "actie": "lagen-tb" },
+    { "diagram": "dB", "actie": "lagen-tb" },
+    { "diagram": "dC", "actie": "lagen-tb" },
+    { "diagram": "dD", "actie": "lagen-tb" },
+    { "diagram": "dE", "actie": "lagen-tb" },
+    { "diagram": "dF", "actie": "lagen-tb" },
+    { "diagram": "dP", "actie": "lagen-tb" }
+  ]
+}

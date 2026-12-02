@@ -1,0 +1,13 @@
+{
+  "uitleg": "Secundaire actoren (systemen die meedoen) rechts van het systeemkader. Doelmap: 1 Use cases.",
+  "diagrammen": [
+    { "sleutel": "u1", "bestaand": "mcp_diagram_publiek_lezen_en_meedoen" },
+    { "sleutel": "u4", "bestaand": "mcp_diagram_koppelen_systemen_rond_een_site" }
+  ],
+  "elementen": [],
+  "connectoren": [],
+  "posities": [
+    { "diagram": "u1", "element": "mcp_mailserver", "x": 580, "y": 420 },
+    { "diagram": "u4", "element": "mcp_omnium", "x": 580, "y": 520 }
+  ]
+}

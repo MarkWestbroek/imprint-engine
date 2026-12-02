@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Architectuur als Omnium-model**: use cases met uitwerkingen, ArchiMate-views
+  (vier lagen, functionele views, technologie) en het gegevensmodel staan in
+  het Omnium-project "Imprint architectuur"; export en plannen in
+  `docs/architectuur/`.
 - **Imprint-site: plugincatalogus** (`/plugins`, in het menu): twaalf
   plugins in drie groepen, elk met wat hij doet, wat er meekomt, de sites
   die hem gebruiken (met een link naar de plek op die site waar hij te zien
