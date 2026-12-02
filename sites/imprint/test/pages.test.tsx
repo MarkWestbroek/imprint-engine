@@ -8,6 +8,7 @@ import { FileContentStore } from "@imprint/content-core";
 import { PageRenderer, type WidgetContext } from "@imprint/runtime-admin";
 import { widgetComponents } from "../src/widgets/components";
 import { widgetRegistry } from "../src/widgets/registry";
+import { standardWidgets, standardWidgetsWithoutExample } from "@imprint/widgets-standard/schemas";
 
 /**
  * Exit criterion of Fase 2 (architecture.md §7): this site renders a page from
@@ -35,6 +36,8 @@ describe("Imprint site: pages through the shared renderer", () => {
       "showcase",
       // and its plugin catalogue (/plugins)
       "plugins",
+      // and the widget catalogue (/widgets)
+      "widgets",
     ]);
     assert.deepEqual(Object.keys(widgetComponents).sort(), [...widgetRegistry.names()].sort());
     assert.throws(() => widgetRegistry.parse({ type: "planning", config: {} }), /Unknown widget type "planning"/);
@@ -113,5 +116,24 @@ describe("Imprint site: pages through the shared renderer", () => {
       const users = sites.filter((site) => site.plugins?.includes(card.name)).map((site) => site.name);
       assert.deepEqual((card.sites ?? []).map((site) => site.name).sort(), users.sort(), `sites of plugin "${card.name}"`);
     }
+  });
+
+  it("renders the widget catalogue from the standard library itself", async () => {
+    const store = new FileContentStore(CONTENT, { widgets: widgetRegistry });
+    const page = await store.getPage("widgets");
+    assert.ok(page?.layout, "the catalogue is a composed page");
+    const ctx: WidgetContext = { store, writableStore: null, readOptions: {} };
+
+    const html = await renderHtml(
+      <PageRenderer page={{ ...page, layout: page.layout }} viewers={widgetComponents} ctx={ctx} />
+    );
+    const names = Object.keys(standardWidgets);
+    for (const name of names) assert.ok(html.includes(`<article class="widgetcat-item" id="w-${name}">`), `an entry for "${name}"`);
+    const previews = html.split('class="widgetcat-preview"').length - 1;
+    const without = html.split('class="widgetcat-none"').length - 1;
+    assert.equal(previews + without, names.length, "each widget shows its example or says why not");
+    assert.equal(without, Object.keys(standardWidgetsWithoutExample).length, "exactly the listed widgets have no example");
+    assert.ok(html.includes("A workshop for"), "the hero example is drawn by the real viewer");
+    assert.ok(html.includes("<code>markdown</code>"), "the fields come from the schema");
   });
 });
