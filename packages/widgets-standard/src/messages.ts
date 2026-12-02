@@ -26,6 +26,8 @@ export type WidgetMessages = {
   next: string;
   /** The word before a photo's number: "Photo 3". */
   photo: string;
+  /** Label of the switch between a video's versions (e.g. two soundtracks). */
+  chooseVersion: string;
 };
 
 export const messages = {
@@ -47,6 +49,7 @@ export const messages = {
     previous: "Previous",
     next: "Next",
     photo: "Photo",
+    chooseVersion: "Choose a version",
   },
   nl: {
     nothingYet: "Hier staat nog niets.",
@@ -66,6 +69,7 @@ export const messages = {
     previous: "Vorige",
     next: "Volgende",
     photo: "Foto",
+    chooseVersion: "Kies een versie",
   },
   pl: {
     nothingYet: "Tu jeszcze nic nie ma.",
@@ -85,5 +89,6 @@ export const messages = {
     previous: "Poprzednie",
     next: "Następne",
     photo: "Zdjęcie",
+    chooseVersion: "Wybierz wersję",
   },
 } satisfies Catalog<WidgetMessages>;

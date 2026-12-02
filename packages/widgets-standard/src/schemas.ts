@@ -198,6 +198,8 @@ export type HeroConfig = z.infer<typeof HeroConfig>;
 
 export const VideoConfig = z.object({
   title: z.string().optional(),
+  /** Label above the primary video when alternatives are available. */
+  label: z.string().optional(),
   /**
    * YouTube/Vimeo page URL, or a direct video file: an absolute URL or a
    * path in the site's public/ (e.g. `/media/film.mp4`).
@@ -209,6 +211,16 @@ export const VideoConfig = z.object({
   /** Still shown before a direct video file plays (asset, public/ path or URL). */
   poster: assetSrc(["image"]).optional(),
   caption: z.string().optional(),
+  /** Additional direct video files visitors can select in the same player. */
+  alternatives: z.array(z.object({
+    label: z.string().min(1),
+    url: z
+      .string()
+      .min(1)
+      .refine((v) => v.startsWith("/") || /^https?:\/\//.test(v), "Use an http(s) URL or a path starting with /"),
+    poster: assetSrc(["image"]).optional(),
+    caption: z.string().optional(),
+  })).default([]),
 });
 export type VideoConfig = z.infer<typeof VideoConfig>;
 
@@ -558,7 +570,7 @@ export const standardWidgets = {
   kanban: { name: "kanban", label: "Kanban board", version: "1.0.0", help: "A small board: columns with static cards.", configSchema: KanbanConfig },
   hero: { name: "hero", label: "Hero", version: "1.1.0", help: "Big heading + subtitle, optional image and CTA button. *Word* in the title gets the accent colour; variant \"open\" drops the panel.", configSchema: HeroConfig },
   specs: { name: "specs", label: "Specs strip", version: "1.0.0", help: "A row of key figures in mono: big value + small caption.", configSchema: SpecsConfig },
-  video: { name: "video", label: "Video", version: "1.1.0", help: "YouTube/Vimeo (privacy embed) or a direct video file with an optional poster.", configSchema: VideoConfig },
+  video: { name: "video", label: "Video", version: "1.2.0", help: "YouTube/Vimeo or a direct video file, with an optional poster and selectable alternatives.", configSchema: VideoConfig },
   accordion: { name: "accordion", label: "Accordion / FAQ", version: "1.0.0", help: "Collapsible question/answer blocks (no JS needed).", configSchema: AccordionConfig },
   divider: { name: "divider", label: "Divider", version: "1.1.0", help: "Visual rest between rows: line, dots, a scope-trace or just space.", configSchema: DividerConfig },
   posts: { name: "posts", label: "Posts / news feed", version: "1.0.0", help: "Latest devlog posts as linked cards (W6).", configSchema: PostsConfig },

@@ -8,11 +8,15 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 ## [Unreleased]
 - **MusicBrain: studiofilm op `/cortex`**: de bewegende studioversie van de
   Cortex-montage (assemblage, daarna kabels inprikken, met MusicBrain-muziek)
-  staat bovenaan de hardwarepagina, boven de interactieve animatie.
+  staat bovenaan de hardwarepagina, boven de interactieve animatie, in twee
+  muziekversies ("Retro pulse" en "CS-80 slow build") met per versie welke
+  MusicBrain-modules erin klinken.
 - **Video-widget: bestand uit de site en posterbeeld** (widget 1.1.0): de
   URL mag ook een pad in `public/` zijn (`/media/film.mp4`), en een
   optioneel `poster` toont een stilstaand beeld tot iemand afspeelt.
-  Het bestand laadt alleen de metadata vooraf.
+  Het bestand laadt alleen de metadata vooraf. Met `alternatives` krijgt één
+  speler meerdere versies (eigen label, bestand, poster en bijschrift) en een
+  schakelaar erboven; wisselen houdt de positie en of hij speelt.
 - **Agendaas: invullen vanuit het adres van je agenda**: naast een bestand
   kan een deelnemer het gepubliceerde adres van de agenda plakken (Outlook op
   het web en de nieuwe Outlook, Google, webcal://). De server haalt het één

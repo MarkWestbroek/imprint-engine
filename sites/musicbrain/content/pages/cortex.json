@@ -17,9 +17,18 @@
                 "type": "video",
                 "config": {
                   "title": "Cortex in the studio",
+                  "label": "Retro pulse",
                   "url": "/media/cortex-studio.mp4",
                   "poster": "/media/cortex-studio-poster.jpg",
-                  "caption": "The Cortex unit assembles from busboard, function cards and front panel, then gets patched into the rack and the keyboard; the MusicBrain editor runs on the screen. A rendered design visualisation from the boards' own KiCad models, not footage of working hardware. Music made with MusicBrain's own engines."
+                  "caption": "The Cortex unit assembles from busboard, function cards and front panel, then gets patched into the rack and the keyboard; the MusicBrain editor runs on the screen. A rendered design visualisation from the boards' own KiCad models, not footage of working hardware. Current soundtrack — retro pulse. The music is made entirely with MusicBrain modules: CR-78 drums, SID pulse bass and lead, Tape Strip strings, Stereo Tape Echo and Plate Reverb. Tape Strip uses the bundled GeneralUser GS string bank and MusicBrain's virtual tape mechanics — not original Mellotron recordings. The track is rendered offline with the same WASM engines used by the browser editor; no stock production music or external music service.",
+                  "alternatives": [
+                    {
+                      "label": "CS-80 slow build",
+                      "url": "/media/cortex-studio-experimental.mp4",
+                      "poster": "/media/cortex-studio-poster.jpg",
+                      "caption": "Alternative soundtrack — slow build. Phased Tape Strip strings and the four-voice CS-80 brass patch grow into accelerating five-against-four Plaits arpeggios. Low tom-and-strike Elements hits pass through MusicBrain's Lexicon-style Hall for a long, dark tail; a final octave string layer adds pronounced tape wow and flutter. BBD Chorus, Stereo Tape Echo and Plate Reverb widen the build. All synthesis, percussion and effects are rendered with MusicBrain modules; no stock production track or external music service."
+                    }
+                  ]
                 }
               }
             ]
