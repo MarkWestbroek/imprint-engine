@@ -3,7 +3,7 @@ import { assetSrc, WidgetTypeRegistry, type WidgetTypeDef } from "@imprint/conte
 import { standardWidgets } from "@imprint/widgets-standard/schemas";
 
 /**
- * The site's one domain widget: the gallery of sites made with Imprint
+ * The site's first domain widget: the gallery of sites made with Imprint
  * (/gemaakt-met). A card per site: screenshot, what it shows, the plugins it
  * runs and its theme, so the editor adds a site in the studio, not in code.
  */
@@ -32,13 +32,54 @@ export const ShowcaseConfig = z.object({
 });
 export type ShowcaseConfig = z.infer<typeof ShowcaseConfig>;
 
+/**
+ * The plugin catalogue (/plugins): a card per plugin. `name` is the plugin's
+ * short name ("wiki") and the card's anchor, so the gallery's plugin tags
+ * link to it; `sites` are names as in the gallery.
+ */
+export const PluginCatalogConfig = z.object({
+  title: z.string().optional(),
+  /** One line under the title, e.g. what this group of plugins is for. */
+  intro: z.string().optional(),
+  items: z
+    .array(
+      z.object({
+        /** The plugin's short name, as in `plugins:` and the package: "wiki" for @imprint/plugin-wiki. */
+        name: z.string().regex(/^[a-z][a-z0-9-]*$/),
+        /** The name a visitor reads, e.g. "Wiki's". */
+        title: z.string().min(1),
+        /** One line: what it adds to a site. */
+        tagline: z.string().default(""),
+        /** What it does (markdown). */
+        markdown: z.string().default(""),
+        /** What comes along: content types, widgets, pages, admin screens. */
+        brings: z.array(z.string()).default([]),
+        /** The plugin at work: a library asset, a URL or a public/ path. Opens full size on click. */
+        image: assetSrc().optional(),
+        /** What the picture shows, for who cannot see it. */
+        imageAlt: z.string().default(""),
+        /**
+         * The sites that run it, by their name in the gallery; empty = not on
+         * a live site yet. With a url the name links to the place on that site
+         * where the plugin is at work, without one to the gallery.
+         */
+        sites: z.array(z.object({ name: z.string().min(1), url: z.string().optional() })).default([]),
+        /** Where the code is, e.g. the package's folder on GitHub. */
+        source: z.string().optional(),
+      })
+    )
+    .default([]),
+});
+export type PluginCatalogConfig = z.infer<typeof PluginCatalogConfig>;
+
 export const siteWidgets = {
   showcase: { name: "showcase", label: "Gemaakt met Imprint", version: "1.0.0", help: "A gallery of sites: screenshot, description, plugins, theme and status per site.", configSchema: ShowcaseConfig },
+  plugins: { name: "plugins", label: "Plugincatalogus", version: "1.0.0", help: "A card per plugin: what it adds, what comes along, and the sites that run it. The gallery's plugin tags link to these cards.", configSchema: PluginCatalogConfig },
 } as const;
 
 /**
  * The widgets this site offers (architecture.md §3): a deliberate, small
- * selection from the standard library plus its own gallery widget, and none
+ * selection from the standard library plus its own gallery and plugin catalogue, and none
  * of MusicBrain's domain widgets. Schemas-only, so the ContentStore can
  * validate with it; the viewers pair up by name in ./components.tsx.
  */
@@ -70,6 +111,7 @@ export const widgetCatalog = [
   standardWidgets.testimonial,
   standardWidgets.pricing,
   siteWidgets.showcase,
+  siteWidgets.plugins,
 ] as const;
 
 export const widgetRegistry = widgetCatalog.reduce(

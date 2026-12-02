@@ -1636,7 +1636,7 @@ pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
 
-De site heeft één eigen domeinwidget: **`showcase`** (schema `ShowcaseConfig` in
+De site heeft twee eigen domeinwidgets. De eerste is **`showcase`** (schema `ShowcaseConfig` in
 `src/widgets/registry.ts`, viewer `src/widgets/showcase.tsx`), de galerij op
 `/gemaakt-met`. De sites staan als items in de widgetconfig (naam, omschrijving,
 adres, schermafbeelding, plugins, thema, status), dus een site erbij is een
@@ -1644,6 +1644,17 @@ bewerking in de studio en geen code. De schermafbeeldingen staan in
 `public/showcase/`; een item zonder adres (een besloten site) krijgt geen link.
 De pagina zelf staat in `content/pages/gemaakt-met.json` en komt met de seed in
 de database.
+
+De tweede is **`plugins`** (schema `PluginCatalogConfig`, viewer
+`src/widgets/plugin-catalog.tsx`), de plugincatalogus op `/plugins`
+(`content/pages/plugins.json`): een kaart per plugin met wat hij meebrengt en
+de sites die hem gebruiken. Het `id` van een kaart is de pluginnaam, en de
+plugintags in de galerij linken daarheen (`/plugins#<naam>`). Een kaart kan
+een beeld hebben (`public/plugins/`) en linkt per site naar de plek waar de
+plugin daar te zien is. De catalogus is
+content en leest de packages niet uit: de test van de site bewaakt dat er
+twaalf kaarten zijn, dat elke plugin die de galerij noemt een kaart heeft, en
+dat een kaart precies de sites noemt die hem in de galerij gebruiken.
 
 ```mermaid
 flowchart LR

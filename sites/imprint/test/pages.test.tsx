@@ -33,6 +33,8 @@ describe("Imprint site: pages through the shared renderer", () => {
       "file", "pdf", "timeline", "mediatext", "people", "testimonial", "pricing",
       // the site's own gallery widget (/gemaakt-met)
       "showcase",
+      // and its plugin catalogue (/plugins)
+      "plugins",
     ]);
     assert.deepEqual(Object.keys(widgetComponents).sort(), [...widgetRegistry.names()].sort());
     assert.throws(() => widgetRegistry.parse({ type: "planning", config: {} }), /Unknown widget type "planning"/);
@@ -69,9 +71,47 @@ describe("Imprint site: pages through the shared renderer", () => {
     }
     assert.match(html, /<a class="showcase-shot" href="https:\/\/musicbrain.nl"/, "the screenshot links to the site");
     assert.match(html, /src="\/showcase\/musicbrain.jpg"/, "screenshot from public/");
-    assert.match(html, /<li>wiki<\/li>/, "plugins as tags");
+    assert.match(html, /<li><a href="\/plugins#wiki">wiki<\/a><\/li>/, "plugins as tags that link to the catalogue");
     assert.match(html, /geen: alleen pagina(&#x27;|')s en widgets/, "a site without plugins says so");
     assert.doesNotMatch(html, /href="[^"]*inrichting/, "a site behind a login has no link");
     assert.match(html, /is-besloten/, "and shows its status");
+  });
+
+  it("renders the plugin catalogue, and the gallery only names plugins it has a card for", async () => {
+    const store = new FileContentStore(CONTENT, { widgets: widgetRegistry });
+    const page = await store.getPage("plugins");
+    assert.ok(page?.layout, "the catalogue is a composed page");
+    const ctx: WidgetContext = { store, writableStore: null, readOptions: {} };
+
+    const html = await renderHtml(
+      <PageRenderer page={{ ...page, layout: page.layout }} viewers={widgetComponents} ctx={ctx} />
+    );
+    assert.match(html, /<article class="plugcat-card" id="wiki">/, "the card's anchor is the plugin's name");
+    assert.match(html, /<h3[^>]*>Wiki(&#x27;|')s<\/h3>/, "with the name a visitor reads");
+    assert.match(html, /<a href="https:\/\/paratmos.nl\/kennisbank"[^>]*>Paratmos/, "a site links to where the plugin is at work");
+    assert.match(html, /<a href="\/gemaakt-met">Omnium<\/a>/, "and to the gallery when there is no such place");
+    assert.match(html, /<a class="plugcat-shot" href="\/plugins\/annotations.jpg"/, "a picture of the plugin at work, full size on click");
+    assert.match(html, /nog geen live site/, "a plugin no live site runs says so");
+    assert.match(html, /packages\/plugin-prikker"/, "link to the code");
+
+    type Item = { name: string; plugins?: string[]; sites?: { name: string }[] };
+    type Layout = { rows: { cells: { widgets: { type: string; config: { items?: Item[] } }[] }[] }[] };
+    const items = async (slug: string, type: string) =>
+      ((await store.getPage(slug))?.layout as unknown as Layout).rows
+        .flatMap((row) => row.cells.flatMap((cell) => cell.widgets))
+        .filter((widget) => widget.type === type)
+        .flatMap((widget) => widget.config.items ?? []);
+    const cards = await items("plugins", "plugins");
+    const sites = await items("gemaakt-met", "showcase");
+    assert.equal(cards.length, 12, "a card per plugin package");
+    const cardNames = new Set(cards.map((card) => card.name));
+    for (const site of sites) {
+      for (const plugin of site.plugins ?? []) assert.ok(cardNames.has(plugin), `${site.name} names plugin "${plugin}", which has a card`);
+    }
+    // Both pages tell the same story: a plugin lists exactly the sites that name it.
+    for (const card of cards) {
+      const users = sites.filter((site) => site.plugins?.includes(card.name)).map((site) => site.name);
+      assert.deepEqual((card.sites ?? []).map((site) => site.name).sort(), users.sort(), `sites of plugin "${card.name}"`);
+    }
   });
 });

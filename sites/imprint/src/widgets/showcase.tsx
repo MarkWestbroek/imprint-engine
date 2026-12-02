@@ -8,7 +8,8 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
 /**
  * Viewer of the `showcase` widget (/gemaakt-met): a card per site made with
  * Imprint. The screenshot links to the site; a site behind a login has no
- * link and says so.
+ * link and says so. A plugin tag links to its card in the catalogue
+ * (/plugins#<name>, ./plugin-catalog.tsx).
  */
 export async function ShowcaseWidget({ config, ctx }: { config: ShowcaseConfig; ctx: WidgetContext }) {
   const items = await Promise.all(
@@ -54,7 +55,9 @@ export async function ShowcaseWidget({ config, ctx }: { config: ShowcaseConfig; 
                       {item.plugins.length ? (
                         <ul className="showcase-tags">
                           {item.plugins.map((plugin) => (
-                            <li key={plugin}>{plugin}</li>
+                            <li key={plugin}>
+                              <a href={`/plugins#${plugin}`}>{plugin}</a>
+                            </li>
                           ))}
                         </ul>
                       ) : (

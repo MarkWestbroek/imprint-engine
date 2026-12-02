@@ -916,6 +916,34 @@ Een site toevoegen of de volgorde wijzigen doe je in de studio, in de zijbalk
 van de widget. De cijfers in het blok "In cijfers" op dezelfde pagina tel je
 zelf bij.
 
+## imprint-engine.nl: de plugincatalogus
+
+De pagina **/plugins** toont de plugins met de widget **Plugincatalogus**
+(`plugins`). De pagina heeft er drie, één per groep (Inhoud, Samen,
+Vakgebied); elke widget heeft een **title**, een **intro** en per plugin een
+item:
+
+- **name**: de korte naam van de plugin, zoals in `plugins:` (bijvoorbeeld
+  `wiki`). Dit is ook het anker van de kaart: de plugins in de galerij
+  linken naar `/plugins#wiki`. Gebruik in de galerij dus dezelfde naam;
+- **title** en **tagline**: de naam die een bezoeker leest en één regel
+  over wat de plugin toevoegt;
+- **markdown**: wat hij doet;
+- **brings**: wat er meekomt (contenttypen, widgets, pagina's, schermen),
+  één regel per punt;
+- **image** en **imageAlt**: een beeld van de plugin in gebruik (uit de
+  beeldbibliotheek of een pad onder `/plugins/`) en wat erop staat. Een klik
+  opent het beeld op volle grootte;
+- **sites**: de sites die hem gebruiken, met de **name** uit de galerij en
+  een **url**: het adres op die site waar de plugin te zien is (bijvoorbeeld
+  `https://paratmos.nl/begrippen`). Zonder url gaat de link naar de galerij.
+  Geen sites betekent "nog geen live site";
+- **source**: het adres van de code.
+
+Komt er een site bij die een plugin gebruikt, werk dan beide pagina's bij:
+de plugin bij de site in de galerij, en de site bij de plugin in de
+catalogus. De cijfers in "In cijfers" tel je zelf bij.
+
 ## markwestbroek.nl: de patchbay
 
 De voorpagina van markwestbroek.nl is één widget, **Patchbay**: links de
