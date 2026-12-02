@@ -257,7 +257,9 @@
 }
 
 /* Pagina's uit de contentstore (src/app/[...slug]) en de classes die de standaardwidgets verwachten. */
-.content-page { max-width: 1120px; margin: 0 auto; padding: 72px clamp(24px, 8vw, 128px) 110px; }
+/* Breed: de pagina volgt de kop (zelfde marges) tot 1480 px; lopende tekst blijft op leesbreedte. */
+.content-page { max-width: 1480px; margin: 0 auto; padding: 72px clamp(24px, 5vw, 78px) 110px; }
+.content-page .markdown > :where(p, ul, ol, blockquote, h2, h3, h4) { max-width: 76ch; }
 .content-page h1, .content-page h2 { font-family: var(--font-display), serif; font-weight: 540; letter-spacing: 0; }
 .eyebrow { text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: .18em; color: var(--ink-soft); }
 .markdown { line-height: 1.7; }
@@ -348,3 +350,13 @@ a.showcase-shot:focus-visible, .showcase-link:focus-visible { outline: 2px solid
 .widgetcat-fields li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; color: var(--ink-soft); }
 .widgetcat-fields code { color: var(--ink); font-weight: 700; }
 .widgetcat-fields em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--coral-deep); }
+
+/* Brede schermen: meer kolommen in de galerij en de plugincatalogus; in de widgetcatalogus de uitleg links en het voorbeeld rechts. */
+@media (min-width: 1280px) {
+	.showcase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.widgetcat-item { grid-template-columns: 300px minmax(0, 1fr); column-gap: 44px; align-items: start; }
+	.widgetcat-item > * { grid-column: 1; }
+	.widgetcat-item > .widgetcat-preview, .widgetcat-item > .widgetcat-none { grid-column: 2; grid-row: 1 / span 4; }
+	.widgetcat-fields ul { grid-template-columns: 1fr; }
+}
+@media (min-width: 1400px) { .plugcat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
