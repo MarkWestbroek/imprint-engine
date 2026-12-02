@@ -14,7 +14,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test \"test/**/*.test.ts\""
+    "test": "tsx --tsconfig tsconfig.test.json --test \"test/**/*.test.ts\""
   },
   "dependencies": {
     "@imprint/content-core": "*",

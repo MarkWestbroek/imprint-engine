@@ -11,6 +11,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   die hem gebruiken (met een link naar de plek op die site waar hij te zien
   is), een beeld van de plugin in gebruik en een link naar de code. Eigen domeinwidget `plugins`
   van de site; de plugins in de galerij linken naar hun kaart.
+- **README bijgewerkt naar de huidige stand**: negen sites, de vier lagen met
+  packages en plugins, `npm run verify` en `release`, Postgres en de VPS. De
+  Plesk-stappen staan nu als naslag in `docs/deploy-plesk-historie.md`, de
+  Content-API in `docs/content-api.md`; de verouderde secties over widgets en
+  content-bestanden zijn vervallen (architectuur en handleiding zijn daar de
+  bron).
 - **agendaas.nl en markwestbroek.nl vindbaar**: de `noindex` is van beide
   sites af; zoekmachines mogen ze opnemen na de eerstvolgende deploy.
 - **Imprint-site: galerij "Gemaakt met Imprint"** (`/gemaakt-met`, in het
