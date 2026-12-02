@@ -988,6 +988,20 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       dat Omnium hun lokale LLM mag gebruiken. Bij livegang: `robots` in
       `sites/omnium/src/app/layout.tsx` weg en een eigen domein kiezen.
 
+- [ ] **Flaky render-tests: "Invalid hook call"** (2-12-2026): twee keer
+      faalde de eerste `npm run verify` na een wijziging met een reeks
+      `Invalid hook call` / `Cannot read properties of null (reading
+      'useContext'|'useState')` in render-tests die er niets mee te maken
+      hadden (musicbrain: album, tabs, mermaid, toc, planning, …; imprint:
+      widgetcatalogus), via `next/link` en de client-islands. Direct opnieuw
+      draaien gaf groen, zonder codewijziging. Beide keren draaide tegelijk
+      `next dev` van musicbrain op poort 3000; eerder kwam dezelfde fout ook
+      toen de tests met de verkeerde runner (vitest) werden gestart. Te
+      onderzoeken: tsx-compilecache na een wijziging, twee React-kopieën
+      (`npm ls react react-dom`), en of het zonder draaiende dev-server
+      ook gebeurt. Doel: reproduceerbaar maken of uitsluiten, zodat een
+      rode CI te vertrouwen blijft.
+
 - [ ] **Resterende `npm audit`-meldingen** (29-09-2026, na de security-updates):
       `esbuild` ≤0.24 via `@esbuild-kit` onder `drizzle-kit` (alleen dev/migraties;
       `--force` zou drizzle-kit naar 0.18 downgraden) en `lodash-es` via `mermaid`
