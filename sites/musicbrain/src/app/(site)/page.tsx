@@ -5,16 +5,29 @@ import { StatusBadge } from "@/components/status-badge";
 import { ProductIcon } from "@/components/product-icon";
 import { widgetContext } from "@/lib/widget-context";
 import { displayVersion } from "@/lib/format";
+import { layoutRows } from "@imprint/runtime-admin/layout";
+import { VideoConfig } from "@imprint/widgets-standard/schemas";
+import { widgetComponents } from "@/widgets/components";
 
 export default async function Home() {
   const opts = await readOpts();
-  const [site, products, releases, ctx] = await Promise.all([
+  const [site, products, releases, ctx, cortexPage] = await Promise.all([
     store.getSiteConfig(opts),
     store.listProducts(opts),
     store.listReleases(opts),
     widgetContext(),
+    store.getPage("cortex", opts),
   ]);
   const latest = releases[0];
+  // The studio film is edited once, on /cortex; the home page shows the same
+  // video widget (with its soundtrack switch), so both stay in step.
+  const filmWidget = cortexPage?.layout
+    ? layoutRows(cortexPage.layout)
+        .flatMap((row) => row.cells.flatMap((cell) => cell.widgets))
+        .find((w) => w.type === "video")
+    : undefined;
+  const film = filmWidget ? VideoConfig.safeParse(filmWidget.config) : null;
+  const Video = widgetComponents.video;
 
   return (
     <div className="space-y-16">
@@ -90,6 +103,22 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {film?.success && Video && (
+        <section>
+          <p className="eyebrow">Cortex · the hardware unit</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight">See it come together</h2>
+          <div className="mt-4">
+            <Video config={{ ...film.data, title: undefined }} ctx={ctx} />
+          </div>
+          <Link
+            href="/cortex"
+            className="mt-3 inline-block text-sm text-accent underline underline-offset-4"
+          >
+            Turn the 3D model around →
+          </Link>
+        </section>
+      )}
 
       {latest && (
         <section>

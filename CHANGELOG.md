@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **MusicBrain: studiofilm op de voorpagina**, onder de productkaarten
+  ("See it come together"). De voorpagina neemt de video-widget van
+  `/cortex` over, met dezelfde soundtrackkeuze; bewerken gebeurt op één plek.
 - **MusicBrain: studiofilm op `/cortex`**: de bewegende studioversie van de
   Cortex-montage (assemblage, daarna kabels inprikken, met MusicBrain-muziek)
   staat bovenaan de hardwarepagina, boven de interactieve animatie, in twee

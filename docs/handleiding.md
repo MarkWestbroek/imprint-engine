@@ -385,6 +385,9 @@ busboard v3.1, zes kaarten, zes fronten en het **48 HP-paneel concept v3**
 de zes kolommen boven de echte busboard-slots, codec-audio rechts). De
 alternatieve 40 HP-schets met staand display staat lokaal op
 `/_sketch/40hp` (`public/boards/frontpanel-sketch-40hp-portrait.svg`).
+Boven de scène staat de studiofilm (widget *Video*, met een keuze tussen
+soundtracks). Dezelfde film verschijnt op de voorpagina van MusicBrain: die
+neemt de eerste *Video* van `/cortex` over, dus bewerk hem alleen daar.
 
 **V3 model diagram.** Imprint tekent het model niet zelf: Omnium doet dat
 (layout, kleuren, notatie horen bij het model). De sidebar gaat van boven
