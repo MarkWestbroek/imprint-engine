@@ -73,6 +73,13 @@ export interface WidgetTypeDef<TConfig = unknown> {
   version?: string;
   /** One-line manual for the site editor, shown in the studio sidebar. */
   help?: string;
+  /**
+   * A config that shows the widget at work, valid against `configSchema`:
+   * what a widget catalogue draws and a studio can show when an editor picks
+   * a widget. Self-contained (no site content, no network); absent when the
+   * widget cannot be shown that way.
+   */
+  example?: unknown;
 }
 
 /**
