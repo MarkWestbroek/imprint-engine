@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Kanttekeningen: ballon schuift mee** (`plugin-annotations`): opende je
+  "beantwoorden" in een ballon in de kantlijn, dan bleef de ballon eronder
+  staan en lag hij over het formulier. De ballonnen stapelen nu opnieuw zodra
+  er één van hoogte verandert.
 - **Imprint-site: plugincatalogus** (`/plugins`, in het menu): twaalf
   plugins in drie groepen, elk met wat hij doet, wat er meekomt, de sites
   die hem gebruiken (met een link naar de plek op die site waar hij te zien
