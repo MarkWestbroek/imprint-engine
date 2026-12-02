@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Imprint-site breder**: de inhoudspagina's gaan tot 1480 px in plaats van
+  1120 px, met dezelfde marges als de kop. Op brede schermen heeft de galerij
+  drie kolommen, de plugincatalogus vier, en staat in de widgetcatalogus de
+  uitleg links van het voorbeeld. Lopende tekst blijft op leesbreedte.
 - **Kanttekeningen: ballon schuift mee** (`plugin-annotations`): opende je
   "beantwoorden" in een ballon in de kantlijn, dan bleef de ballon eronder
   staan en lag hij over het formulier. De ballonnen stapelen nu opnieuw zodra
