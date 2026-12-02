@@ -1,0 +1,32 @@
+{
+  "uitleg": "Levensloop van een versie van een content-item: concept in de studio, vastgelegd met een geldigheidsvenster, vervangen of beëindigd; niets wordt overschreven. Doelmap: de hoofdmap.",
+  "diagrammen": [
+    { "sleutel": "sm", "taal": "statemachine05", "naam": "Levensloop van een versie van een content-item", "map": "3 Gegevens" }
+  ],
+  "elementen": [
+    { "sleutel": "t0", "type": "begin", "naam": "", "diagram": "sm" },
+    { "sleutel": "tConcept", "type": "toestand", "naam": "Concept in de studio (draft, nog geen versie)", "diagram": "sm" },
+    { "sleutel": "tGepland", "type": "toestand", "naam": "Vastgelegd, nog niet geldig (validFrom in de toekomst)", "diagram": "sm" },
+    { "sleutel": "tGeldig", "type": "toestand", "naam": "Geldig (zichtbaar volgens de toegang van het item)", "diagram": "sm" },
+    { "sleutel": "tVerlopen", "type": "toestand", "naam": "Verlopen (validTo voorbij)", "diagram": "sm" },
+    { "sleutel": "tVervangen", "type": "toestand", "naam": "Vervangen (tx_to gezet; alleen nog in de historie)", "diagram": "sm" },
+    { "sleutel": "tBeeindigd", "type": "toestand", "naam": "Beëindigd (verwijderd; de historie blijft)", "diagram": "sm" },
+    { "sleutel": "t9", "type": "eind", "naam": "", "diagram": "sm" }
+  ],
+  "connectoren": [
+    { "type": "transitie", "bron": "t0", "doel": "tConcept", "eigenschappen": { "trigger": "pagina openen in de studio" } },
+    { "type": "transitie", "bron": "t0", "doel": "tGeldig", "eigenschappen": { "trigger": "opslaan via formulier, ingest of webhook", "effect": "putItem" } },
+    { "type": "transitie", "bron": "tConcept", "doel": "t9", "eigenschappen": { "trigger": "draft weggooien" } },
+    { "type": "transitie", "bron": "tConcept", "doel": "tGepland", "eigenschappen": { "trigger": "Save", "guard": "validFrom later dan nu", "effect": "putItem" } },
+    { "type": "transitie", "bron": "tConcept", "doel": "tGeldig", "eigenschappen": { "trigger": "Save", "guard": "validFrom leeg of bereikt", "effect": "putItem" } },
+    { "type": "transitie", "bron": "tGepland", "doel": "tGeldig", "eigenschappen": { "trigger": "validFrom bereikt" } },
+    { "type": "transitie", "bron": "tGeldig", "doel": "tVerlopen", "eigenschappen": { "trigger": "validTo bereikt" } },
+    { "type": "transitie", "bron": "tGeldig", "doel": "tVervangen", "eigenschappen": { "trigger": "nieuwe versie vastgelegd", "effect": "tx_to op deze rij" } },
+    { "type": "transitie", "bron": "tGepland", "doel": "tVervangen", "eigenschappen": { "trigger": "nieuwe versie vastgelegd", "effect": "tx_to op deze rij" } },
+    { "type": "transitie", "bron": "tVerlopen", "doel": "tVervangen", "eigenschappen": { "trigger": "nieuwe versie vastgelegd", "effect": "tx_to op deze rij" } },
+    { "type": "transitie", "bron": "tGeldig", "doel": "tBeeindigd", "eigenschappen": { "trigger": "verwijderen", "effect": "deleteItem: tx_to zonder opvolger" } },
+    { "type": "transitie", "bron": "tVervangen", "doel": "tGeldig", "eigenschappen": { "trigger": "terugzetten uit de historie", "effect": "dezelfde data als nieuwe versie" } },
+    { "type": "transitie", "bron": "tBeeindigd", "doel": "tGeldig", "eigenschappen": { "trigger": "terugzetten uit de historie", "effect": "dezelfde data als nieuwe versie" } }
+  ],
+  "opstelling": [ { "diagram": "sm", "actie": "leesvolgorde-tb" } ]
+}

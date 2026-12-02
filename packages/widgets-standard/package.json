@@ -1,6 +1,6 @@
 {
   "name": "@imprint/widgets-standard",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "license": "EUPL-1.2",
   "private": true,
   "description": "Library: the standard Imprint widgets (text, table, image, gallery, map, hero, list, template, api, …) — config schemas (React-free) and server viewers. A site picks the ones it wants.",
@@ -14,7 +14,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test \"test/**/*.test.ts\""
+    "test": "tsx --tsconfig tsconfig.test.json --test \"test/**/*.test.ts\""
   },
   "dependencies": {
     "@imprint/content-core": "*",

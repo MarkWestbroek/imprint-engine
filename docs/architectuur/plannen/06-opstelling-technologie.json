@@ -1,0 +1,15 @@
+{
+  "uitleg": "De drie technologieviews opstellen (lagen, van boven naar beneden). Doelmap: 2 Architectuur. Niet opnieuw draaien als Mark de layout met de hand heeft verfijnd.",
+  "diagrammen": [
+    { "sleutel": "t1", "bestaand": "mcp_diagram_technologie_gebruik_runtime_op_de_vps" },
+    { "sleutel": "t2", "bestaand": "mcp_diagram_technologie_uitrol_op_de_vps_deploy_sh" },
+    { "sleutel": "t3", "bestaand": "mcp_diagram_technologie_uitrol_op_fundament_kubernet" }
+  ],
+  "elementen": [],
+  "connectoren": [],
+  "opstelling": [
+    { "diagram": "t1", "actie": "lagen-tb" },
+    { "diagram": "t2", "actie": "lagen-tb" },
+    { "diagram": "t3", "actie": "lagen-tb" }
+  ]
+}

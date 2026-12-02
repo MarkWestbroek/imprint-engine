@@ -1,12 +1,13 @@
 {
   "name": "markwestbroek",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "license": "EUPL-1.2",
   "private": true,
   "scripts": {
     "dev": "next dev --port 3800",
     "build": "next build",
     "start": "next start --port 3800",
+    "agendaas-kaart": "tsx --tsconfig tsconfig.test.json scripts/agendaas-kaart.ts",
     "put:pages": "tsx --tsconfig tsconfig.test.json scripts/put-pages.ts",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",

@@ -1,6 +1,6 @@
 {
   "name": "@imprint/plugin-taal",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "license": "EUPL-1.2",
   "private": true,
   "description": "Plugin: language training — lessons (dialogue, chunks, exercises) as a content type, the widgets lesdialoog and oefeningen, a page per lesson under /<ui>/<package>/<lesson>, and Azure TTS audio as an admin action.",

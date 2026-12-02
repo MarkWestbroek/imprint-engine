@@ -460,6 +460,15 @@ async function KanbanWidget({ config }: { config: KanbanConfig }) {
   );
 }
 
+/**
+ * A link that opens a new tab when its config says so: `target`/`rel` for the
+ * anchor, and the words a screen reader adds ("opens in a new tab").
+ */
+const tabProps = (newTab: boolean | undefined) => (newTab ? { target: "_blank", rel: "noopener" } : {});
+function NewTabNote({ newTab, ctx }: { newTab: boolean | undefined; ctx: WidgetContext }) {
+  return newTab ? <span className="sr-only">{` (${messagesFor(messages, ctx.locale).opensInNewTab})`}</span> : null;
+}
+
 /** `*word*` in a hero title → that word in the accent colour. */
 function accentTitle(title: string): React.ReactNode {
   const parts = title.split("*");
@@ -508,9 +517,11 @@ async function HeroWidget({ config, ctx }: { config: HeroConfig; ctx: WidgetCont
         {config.buttonLabel && config.buttonUrl && (
           <a
             href={config.buttonUrl}
+            {...tabProps(config.buttonNewTab)}
             className="mt-6 inline-block rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-background hover:bg-accent-strong"
           >
             {config.buttonLabel}
+            <NewTabNote newTab={config.buttonNewTab} ctx={ctx} />
           </a>
         )}
       </div>
@@ -694,9 +705,10 @@ const CALLOUT_TONES: Record<CalloutConfig["tone"], string> = {
   muted: "border-line bg-surface",
 };
 
-async function CalloutWidget({ config }: { config: CalloutConfig }) {
-  return (
-    <section className={`rounded-xl border p-5 ${CALLOUT_TONES[config.tone]}`}>
+async function CalloutWidget({ config, ctx }: { config: CalloutConfig; ctx: WidgetContext }) {
+  const image = await resolveMedia(ctx, config.image);
+  const body = (
+    <>
       {config.title && (
         <h2 className="mb-2 text-lg font-semibold tracking-tight">{config.title}</h2>
       )}
@@ -704,11 +716,30 @@ async function CalloutWidget({ config }: { config: CalloutConfig }) {
       {config.buttonLabel && config.buttonUrl && (
         <a
           href={config.buttonUrl}
+          {...tabProps(config.buttonNewTab)}
           className="mt-4 inline-block rounded-md bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-strong"
         >
           {config.buttonLabel}
+          <NewTabNote newTab={config.buttonNewTab} ctx={ctx} />
         </a>
       )}
+    </>
+  );
+  // Without an image the block is as it always was.
+  if (!image) return <section className={`rounded-xl border p-5 ${CALLOUT_TONES[config.tone]}`}>{body}</section>;
+  const cover = config.imagePosition === "cover";
+  return (
+    <section className={`relative overflow-hidden rounded-xl border p-5 ${CALLOUT_TONES[config.tone]}`}>
+      {/* Decoration behind the text: dimmed so the text stays readable, and silent for screen readers. */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- content image */}
+      <img
+        {...imgProps(image, cover ? "100vw" : "50vw")}
+        style={{ opacity: (config.imageOpacity ?? 25) / 100, ...(cover && image.objectPosition ? { objectPosition: image.objectPosition } : {}) }}
+        alt=""
+        aria-hidden
+        className={`pointer-events-none absolute ${cover ? "inset-0 h-full w-full object-cover" : "inset-y-0 right-0 h-full w-auto max-w-[60%] object-contain object-right"}`}
+      />
+      <div className="relative">{body}</div>
     </section>
   );
 }
@@ -1045,7 +1076,7 @@ async function TabsWidget({ config }: { config: TabsConfig }) {
   );
 }
 
-async function CardsWidget({ config }: { config: CardsConfig }) {
+async function CardsWidget({ config, ctx }: { config: CardsConfig; ctx: WidgetContext }) {
   return (
     <WidgetFrame title={config.title}>
       <div className="grid gap-4" style={gridCols(config.columns)}>
@@ -1063,8 +1094,9 @@ async function CardsWidget({ config }: { config: CardsConfig }) {
           );
           const cls = "block rounded-xl border border-line bg-surface p-5";
           return item.href ? (
-            <Link key={i} href={item.href} className={`${cls} hover:border-accent`}>
+            <Link key={i} href={item.href} {...tabProps(item.newTab)} className={`${cls} hover:border-accent`}>
               {body}
+              <NewTabNote newTab={item.newTab} ctx={ctx} />
             </Link>
           ) : (
             <div key={i} className={cls}>
@@ -1084,18 +1116,18 @@ const BUTTON_STYLES: Record<ButtonsConfig["items"][number]["style"], string> = {
 };
 const ALIGN: Record<ButtonsConfig["align"], string> = { left: "justify-start", center: "justify-center", right: "justify-end" };
 
-async function ButtonsWidget({ config }: { config: ButtonsConfig }) {
+async function ButtonsWidget({ config, ctx }: { config: ButtonsConfig; ctx: WidgetContext }) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${ALIGN[config.align]}`}>
       {config.items.map((b, i) => (
         <a
           key={i}
           href={b.href}
-          target={b.newTab ? "_blank" : undefined}
-          rel={b.newTab ? "noreferrer" : undefined}
+          {...tabProps(b.newTab)}
           className={`inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold ${BUTTON_STYLES[b.style]}`}
         >
           {b.label}
+          <NewTabNote newTab={b.newTab} ctx={ctx} />
         </a>
       ))}
     </div>
@@ -1119,8 +1151,9 @@ async function LogosWidget({ config, ctx }: { config: LogosConfig; ctx: WidgetCo
             />
           );
           return logo.href ? (
-            <a key={i} href={logo.href} rel="noreferrer" title={logo.alt}>
+            <a key={i} href={logo.href} rel="noreferrer" target={logo.newTab ? "_blank" : undefined} title={logo.alt}>
               {img}
+              <NewTabNote newTab={logo.newTab} ctx={ctx} />
             </a>
           ) : (
             <div key={i}>{img}</div>
@@ -1284,9 +1317,11 @@ async function MediaTextWidget({ config, ctx }: { config: MediaTextConfig; ctx: 
           {config.buttonLabel && config.buttonUrl && (
             <a
               href={config.buttonUrl}
+              {...tabProps(config.buttonNewTab)}
               className="mt-3 inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-strong"
             >
               {config.buttonLabel}
+              <NewTabNote newTab={config.buttonNewTab} ctx={ctx} />
             </a>
           )}
         </div>
@@ -1310,8 +1345,9 @@ async function PeopleWidget({ config, ctx }: { config: PeopleConfig; ctx: Widget
             {p.links.length > 0 && (
               <p className="mt-3 flex flex-wrap gap-3 text-sm">
                 {p.links.map((l, j) => (
-                  <a key={j} href={l.href} rel="noreferrer" className="text-muted hover:text-accent">
+                  <a key={j} href={l.href} rel="noreferrer" target={l.newTab ? "_blank" : undefined} className="text-muted hover:text-accent">
                     {l.label} ↗
+                    <NewTabNote newTab={l.newTab} ctx={ctx} />
                   </a>
                 ))}
               </p>
@@ -1345,7 +1381,7 @@ async function TestimonialWidget({ config, ctx }: { config: TestimonialConfig; c
   );
 }
 
-async function PricingWidget({ config }: { config: PricingConfig }) {
+async function PricingWidget({ config, ctx }: { config: PricingConfig; ctx: WidgetContext }) {
   return (
     <WidgetFrame title={config.title}>
       <div className="grid items-stretch gap-4" style={gridCols(Math.min(4, Math.max(1, config.plans.length)), "14rem")}>
@@ -1373,11 +1409,13 @@ async function PricingWidget({ config }: { config: PricingConfig }) {
             {plan.buttonLabel && plan.buttonUrl && (
               <a
                 href={plan.buttonUrl}
+                {...tabProps(plan.buttonNewTab)}
                 className={`mt-5 inline-flex justify-center rounded-lg px-4 py-2 text-sm font-semibold ${
                   plan.highlighted ? BUTTON_STYLES.primary : BUTTON_STYLES.secondary
                 }`}
               >
                 {plan.buttonLabel}
+                <NewTabNote newTab={plan.buttonNewTab} ctx={ctx} />
               </a>
             )}
           </div>

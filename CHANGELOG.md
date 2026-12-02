@@ -11,12 +11,82 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   staat bovenaan de hardwarepagina, boven de interactieve animatie, in twee
   muziekversies ("Retro pulse" en "CS-80 slow build") met per versie welke
   MusicBrain-modules erin klinken.
-- **Video-widget: bestand uit de site en posterbeeld** (widget 1.1.0): de
+- **Video-widget: bestand uit de site en posterbeeld** (widget 1.2.0): de
   URL mag ook een pad in `public/` zijn (`/media/film.mp4`), en een
   optioneel `poster` toont een stilstaand beeld tot iemand afspeelt.
   Het bestand laadt alleen de metadata vooraf. Met `alternatives` krijgt één
   speler meerdere versies (eigen label, bestand, poster en bijschrift) en een
   schakelaar erboven; wisselen houdt de positie en of hij speelt.
+- **Imprint-site breder**: de inhoudspagina's gaan tot 1480 px in plaats van
+  1120 px, met dezelfde marges als de kop. Op brede schermen heeft de galerij
+  drie kolommen, de plugincatalogus vier, en staat in de widgetcatalogus de
+  uitleg links van het voorbeeld. Lopende tekst blijft op leesbreedte.
+- **Kanttekeningen: ballon schuift mee** (`plugin-annotations`): opende je
+  "beantwoorden" in een ballon in de kantlijn, dan bleef de ballon eronder
+  staan en lag hij over het formulier. De ballonnen stapelen nu opnieuw zodra
+  er één van hoogte verandert.
+- **Architectuur als Omnium-model**: use cases met uitwerkingen, ArchiMate-views
+  (vier lagen, functionele views, technologie) en het gegevensmodel staan in
+  het Omnium-project "Imprint architectuur"; export en plannen in
+  `docs/architectuur/`.
+- **Widgetcontract: `example`**. `WidgetTypeDef` (content-core) heeft een
+  optioneel veld `example`: een geldige config die de widget laat zien zonder
+  site-inhoud of netwerk. 24 van de 38 standaardwidgets hebben er een
+  (`widgets-standard/src/examples.ts`); de overige 14 staan met de reden in
+  `standardWidgetsWithoutExample`. Een test houdt beide lijsten sluitend.
+- **Imprint-site: widgetcatalogus** (`/widgets`, in het menu): alle
+  standaardwidgets, uitgelezen uit de bibliotheek, elk met uitleg, velden en
+  een voorbeeld dat de echte viewer tekent. Geen onderhoud: een nieuwe widget
+  staat er na de volgende uitrol. De voetregel van de site heeft een eigen
+  class, zodat de bron onder een citaat-widget niet meer donker kleurt.
+- **Imprint-site: plugincatalogus** (`/plugins`, in het menu): twaalf
+  plugins in drie groepen, elk met wat hij doet, wat er meekomt, de sites
+  die hem gebruiken (met een link naar de plek op die site waar hij te zien
+  is), een beeld van de plugin in gebruik en een link naar de code. Eigen domeinwidget `plugins`
+  van de site; de plugins in de galerij linken naar hun kaart.
+- **README bijgewerkt naar de huidige stand**: negen sites, de vier lagen met
+  packages en plugins, `npm run verify` en `release`, Postgres en de VPS. De
+  Plesk-stappen staan nu als naslag in `docs/deploy-plesk-historie.md`, de
+  Content-API in `docs/content-api.md`; de verouderde secties over widgets en
+  content-bestanden zijn vervallen (architectuur en handleiding zijn daar de
+  bron).
+- **agendaas.nl en markwestbroek.nl vindbaar**: de `noindex` is van beide
+  sites af; zoekmachines mogen ze opnemen na de eerstvolgende deploy.
+- **Imprint-site: galerij "Gemaakt met Imprint"** (`/gemaakt-met`, in het
+  menu): acht sites op de motor, elk met schermafbeelding, omschrijving,
+  plugins, thema en status. Eigen domeinwidget `showcase` van de site; de
+  sites zijn items in de widget en dus in de studio te bewerken.
+- **markwestbroek.nl: kaartje voor Agendaas** onder de woonwagen op de voorpagina
+  met de kringels van agendaas.nl als achtergrond en de knop in een nieuw
+  tabblad (eenmalig script `agendaas-kaart`, werkt op de inhoud in de database).
+- **paratmos.nl live op de VPS** (26 november 2026): de DNS van paratmos.nl en
+  www wijst naar de VPS, het testadres nieuw.paratmos.nl stuurt door; de mail
+  blijft bij Exsilia. De site staat nog op `noindex` tot de teksten zijn
+  nagelopen.
+- **Widgets: nieuw tabblad als keuze per link**: Hero, Callout, Media + tekst,
+  Cards, Logos, People en Pricing hebben nu net als Buttons een vinkje om een
+  link in een nieuw tabblad te openen; een schermlezer meldt het. Standaard
+  uit, dus bestaande pagina's veranderen niet.
+- **Widgets: Callout met achtergrondafbeelding**: optioneel `image`, gedimd
+  achter de tekst, rechts uitgelijnd of vullend, met instelbare sterkte.
+- **Mail: nette aanmelding bij de mailserver** (fix): een site meldt zich aan
+  met het domein van haar afzender in plaats van met `[127.0.0.1]`. Geldt
+  voor alle sites die mail versturen.
+- **Contactformulier: uitslag in het serverlog**: per inzending één regel
+  (`[contact] sent`, `failed`, `no-mail`, `rate-limited` of `honeypot`),
+  zonder naam, adres of tekst. Zo is na te gaan of een bericht is verstuurd.
+- **Inrichting: paspoort toont de generatie**: bij elk artefact van de
+  laatste uitrol staat het generatielabel dat het nu in het register draagt,
+  zodat een gewijzigde inhoud onder hetzelfde versienummer zichtbaar is.
+
+## [0.16.0] - 2026-12-01
+- **Inrichting: paspoort, melding per stap**: wat een uitrol bij een artefact
+  meldde staat als lijst in plaats van als één lange regel; bij meer dan drie
+  stappen ingeklapt achter het aantal.
+- **Inrichting: inrichtingspaspoort**: één e-dienst op één omgeving, te
+  openen vanuit het dienstoverzicht. Gewenst, laatst uitgerold, waargenomen
+  en beschikbaar staan uit elkaar; daarbij de vereiste componenten tegenover
+  wat er draait, wat de laatste uitrol per artefact deed, en de historie.
 - **Agendaas: invullen vanuit het adres van je agenda**: naast een bestand
   kan een deelnemer het gepubliceerde adres van de agenda plakken (Outlook op
   het web en de nieuwe Outlook, Google, webcal://). De server haalt het één

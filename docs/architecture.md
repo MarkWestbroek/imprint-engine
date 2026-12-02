@@ -368,7 +368,11 @@ flowchart LR
     `gallery`, `carousel`, `album`, `map`, `kanban`, `hero`, `video`,
     `accordion`, `divider`, `specs`, `posts`, `template`, `list`, `callout`,
     `embed`, `treeview`, `api`. Ze kennen alleen generieke contracten
-    (pagina's, content-items).
+    (pagina's, content-items). Elke link in een standaardwidget heeft een
+    optioneel `newTab`/`buttonNewTab` (helper `newTab()` in `schemas.ts`;
+    in de viewers `tabProps` + `NewTabNote` voor `target`, `rel="noopener"`
+    en de sr-only-melding). `callout` kan een `image` achter de tekst tonen
+    (`imagePosition`, `imageOpacity`); zonder `image` is de markup ongewijzigd.
   - *domein*, in de site: `planning`, `itinerary`, `downloads`, `board`,
     `boardspec`, `releases`, `products`, `subjectheader`, `spectable`,
     `components`. Ze kennen producten, componenten, releases, board-specs of
@@ -1632,6 +1636,43 @@ pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
 
+De site heeft drie eigen domeinwidgets. De eerste is **`showcase`** (schema `ShowcaseConfig` in
+`src/widgets/registry.ts`, viewer `src/widgets/showcase.tsx`), de galerij op
+`/gemaakt-met`. De sites staan als items in de widgetconfig (naam, omschrijving,
+adres, schermafbeelding, plugins, thema, status), dus een site erbij is een
+bewerking in de studio en geen code. De schermafbeeldingen staan in
+`public/showcase/`; een item zonder adres (een besloten site) krijgt geen link.
+De pagina zelf staat in `content/pages/gemaakt-met.json` en komt met de seed in
+de database.
+
+De tweede is **`plugins`** (schema `PluginCatalogConfig`, viewer
+`src/widgets/plugin-catalog.tsx`), de plugincatalogus op `/plugins`
+(`content/pages/plugins.json`): een kaart per plugin met wat hij meebrengt en
+de sites die hem gebruiken. Het `id` van een kaart is de pluginnaam, en de
+plugintags in de galerij linken daarheen (`/plugins#<naam>`). Een kaart kan
+een beeld hebben (`public/plugins/`) en linkt per site naar de plek waar de
+plugin daar te zien is. De catalogus is
+content en leest de packages niet uit: de test van de site bewaakt dat er
+twaalf kaarten zijn, dat elke plugin die de galerij noemt een kaart heeft, en
+dat een kaart precies de sites noemt die hem in de galerij gebruiken.
+
+De derde is **`widgets`** (schema `WidgetCatalogConfig`, viewer
+`src/widgets/widget-catalog.tsx`), de widgetcatalogus op `/widgets`. Die is
+niet uit content opgebouwd maar uit de bibliotheek zelf: de viewer loopt bij
+het bouwen over `standardWidgets` en toont per widget `label`, `name`,
+`version`, `help`, de velden (uit `z.toJSONSchema` van het configschema) en
+het **voorbeeld**, getekend door de echte viewer uit `standardViewers`.
+
+Daarvoor kent het widgetcontract een optioneel veld:
+`WidgetTypeDef.example` (`content-core/src/widgets.ts`), een geldige config
+die de widget laat zien zonder site-inhoud of netwerk. De voorbeelden van de
+standaardwidgets staan in `widgets-standard/src/examples.ts` (afbeeldingen
+als inline SVG, dus op elke site gelijk); een widget die zo niet te tonen is
+staat met de reden in `standardWidgetsWithoutExample`. De test
+`widgets-standard/test/examples.test.ts` eist dat elke standaardwidget in
+precies één van de twee staat, haalt elk voorbeeld door `configSchema.parse`
+en laat de viewer het tekenen. De studio gebruikt `example` nog niet.
+
 ```mermaid
 flowchart LR
     subgraph shared["engine + bibliotheek"]
@@ -2054,6 +2095,14 @@ Een vijfde site, `sites/inrichting`, is de **werkplek** op dit register
   (`uitrol_omgevingen` × `uitrol_edienstversies`). Uitrollen zonder omgeving
   worden geteld en onder de tabel genoemd. Eerste stap van de
   inrichtingsatlas (Fundament `docs/ux-inrichtingsatlas-ontwerp.md`, fase 1).
+- Het inrichtingspaspoort is een eigen route in `omniumPage()`, vóór
+  `locate()`: `/ediensten/<sleutel>/omgevingen/<naam>` (de e-dienst via zijn
+  sleutel, de omgeving op `omgeving_namen.naam`). `paspoort()` (zelfde
+  bestand, React-vrij) geeft de laatste uitrol met haar `uitrol_resultaten`,
+  alle versies van de e-dienst, de historie naar die omgeving, en
+  `edienstversie_componentvereisten` van de referentieversie (de uitgerolde,
+  anders de nieuwste) tegenover `omgeving_componentversies`. Gewenst en
+  waargenomen bestaan niet in het register; `PaspoortView` zegt dat in tekst.
 - De site draait op Fundament: [deploy-fundament.md](deploy-fundament.md).
 
 Een zesde site, `sites/taal`, is de **taaltraining** (poort 3700; ontwerp in
@@ -2173,7 +2222,11 @@ flowchart LR
   meegeeft (`CONTACT_TO` uit de omgeving), met het adres van de afzender als
   Reply-To; niets wordt opgeslagen. Honeypot en limiet per IP delen de code
   met `members.ts` (`rateLimited`). Zonder mailer of ontvanger: in
-  ontwikkeling in het log, in productie een foutcode (`no-mail`).
+  ontwikkeling in het log, in productie een foutcode (`no-mail`). Elke
+  inzending die de validatie haalt geeft één logregel met alleen de uitslag
+  (`[contact] sent|failed|no-mail|rate-limited|honeypot`). De mailer
+  (`extension-api/src/mail.ts`) meldt zich bij de relay aan met het domein
+  van de afzender (`greetingName`), niet met het adres van de container.
 - **Vormen per leerling** (`tekst.ts`, `vorm.tsx`): een tekst in de steuntaal
   mag `{mannelijk|vrouwelijk}` bevatten (`Pracował{em|am}`). `vormen(tekst,
   keuze)` kiest er één, of toont zonder keuze beide ("Pracowałem/am"). De

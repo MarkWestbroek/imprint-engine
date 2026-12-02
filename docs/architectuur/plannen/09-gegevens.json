@@ -1,0 +1,67 @@
+{
+  "uitleg": "Gegevensmodel van Imprint als UML-klassen (bron: de zod-schema's in content-core): het content-item met zijn twee tijdassen, de pagina met layout en widgets, en gebruikers met de AuthZEN-vorm van toegang. Doelmap: de hoofdmap.",
+  "diagrammen": [
+    { "sleutel": "g1", "taal": "puurUml05", "naam": "Contentmodel: item, pagina en widgets", "map": "3 Gegevens" },
+    { "sleutel": "g2", "taal": "puurUml05", "naam": "Gebruikers en toegang (AuthZEN)", "map": "3 Gegevens" }
+  ],
+  "elementen": [
+    { "sleutel": "kRecord", "type": "klasse", "naam": "ContentRecord", "diagram": "g1", "velden": [
+      { "naam": "id", "type": "number", "verplicht": true }, { "naam": "type", "type": "ContentType", "verplicht": true }, { "naam": "slug", "type": "string", "verplicht": true }, { "naam": "lang", "type": "string", "verplicht": true }, { "naam": "data", "type": "json", "verplicht": true },
+      { "naam": "validFrom", "type": "datetime", "verplicht": true }, { "naam": "validTo", "type": "datetime" }, { "naam": "txFrom", "type": "datetime", "verplicht": true }, { "naam": "txTo", "type": "datetime" }, { "naam": "createdBy", "type": "string" } ] },
+    { "sleutel": "kType", "type": "klasse", "naam": "ContentTypeDefinition", "diagram": "g1", "velden": [
+      { "naam": "name", "type": "string", "verplicht": true }, { "naam": "schema", "type": "zod-schema", "verplicht": true }, { "naam": "label", "type": "string", "verplicht": true }, { "naam": "flags", "type": "listable | editable | ingestable | overview | viewable" }, { "naam": "menu", "type": "ContentTypeMenu" }, { "naam": "domain", "type": "string" }, { "naam": "formSchema", "type": "zod-schema" }, { "naam": "search", "type": "SearchSource" } ] },
+    { "sleutel": "kRule", "type": "klasse", "naam": "RelationRule", "diagram": "g1", "velden": [
+      { "naam": "fromType", "type": "string", "verplicht": true }, { "naam": "field", "type": "string", "verplicht": true }, { "naam": "toType", "type": "string", "verplicht": true }, { "naam": "enforce", "type": "boolean", "verplicht": true }, { "naam": "label", "type": "string" } ] },
+    { "sleutel": "kPage", "type": "klasse", "naam": "Page", "diagram": "g1", "velden": [
+      { "naam": "slug", "type": "string", "verplicht": true }, { "naam": "lang", "type": "Locale", "verplicht": true }, { "naam": "access", "type": "Access", "verplicht": true }, { "naam": "title", "type": "string", "verplicht": true }, { "naam": "description", "type": "string" }, { "naam": "draft", "type": "boolean" }, { "naam": "publishedAt", "type": "date" }, { "naam": "annotations", "type": "off | members | public" }, { "naam": "body", "type": "markdown" } ] },
+    { "sleutel": "kLayout", "type": "klasse", "naam": "PageLayout", "diagram": "g1" },
+    { "sleutel": "kRow", "type": "klasse", "naam": "LayoutRow", "diagram": "g1" },
+    { "sleutel": "kCell", "type": "klasse", "naam": "LayoutCell", "diagram": "g1", "velden": [ { "naam": "span", "type": "1..4", "verplicht": true } ] },
+    { "sleutel": "kWidget", "type": "klasse", "naam": "WidgetInstance", "diagram": "g1", "velden": [ { "naam": "type", "type": "string", "verplicht": true }, { "naam": "config", "type": "json" }, { "naam": "note", "type": "string" } ] },
+    { "sleutel": "kWidgetType", "type": "klasse", "naam": "WidgetTypeDef", "diagram": "g1", "velden": [ { "naam": "name", "type": "string", "verplicht": true }, { "naam": "configSchema", "type": "zod-schema", "verplicht": true }, { "naam": "version", "type": "string" }, { "naam": "help", "type": "string" } ] },
+    { "sleutel": "kMenu", "type": "klasse", "naam": "Menu", "diagram": "g1", "velden": [ { "naam": "name", "type": "string", "verplicht": true } ] },
+    { "sleutel": "kMenuItem", "type": "klasse", "naam": "MenuItem", "diagram": "g1", "velden": [ { "naam": "label", "type": "string", "verplicht": true }, { "naam": "page", "type": "slug" }, { "naam": "url", "type": "string" }, { "naam": "children", "type": "MenuItem[]" } ] },
+    { "sleutel": "kTheme", "type": "klasse", "naam": "Theme", "diagram": "g1", "velden": [ { "naam": "name", "type": "string", "verplicht": true }, { "naam": "label", "type": "string", "verplicht": true }, { "naam": "colors", "type": "ThemeColors", "verplicht": true }, { "naam": "fonts", "type": "sans, mono" }, { "naam": "layout", "type": "width" }, { "naam": "order", "type": "number" } ] },
+    { "sleutel": "kSite", "type": "klasse", "naam": "SiteConfig", "diagram": "g1", "velden": [ { "naam": "name", "type": "string", "verplicht": true }, { "naam": "tagline", "type": "string", "verplicht": true }, { "naam": "motto", "type": "string" }, { "naam": "baseUrl", "type": "url", "verplicht": true }, { "naam": "defaultLocale", "type": "Locale" }, { "naam": "translations", "type": "per taalcode" }, { "naam": "links", "type": "naam → url" }, { "naam": "aliases", "type": "padsegment → route" }, { "naam": "releaseSources", "type": "repo → project, product" } ] },
+    { "sleutel": "eAccess", "type": "enumeratie", "naam": "Access", "diagram": "g1", "velden": [ { "naam": "public" }, { "naam": "restricted" }, { "naam": "private" }, { "naam": "group:<slug>" } ] },
+
+    { "sleutel": "kUser", "type": "klasse", "naam": "User", "diagram": "g2", "velden": [ { "naam": "name", "type": "string", "verplicht": true }, { "naam": "hashedPassword", "type": "string (scrypt)", "verplicht": true }, { "naam": "role", "type": "RoleType", "verplicht": true } ] },
+    { "sleutel": "eRole", "type": "enumeratie", "naam": "RoleType", "diagram": "g2", "velden": [ { "naam": "admin" }, { "naam": "editor" }, { "naam": "reader" } ] },
+    { "sleutel": "kSession", "type": "klasse", "naam": "AdminSession", "diagram": "g2", "velden": [ { "naam": "name", "type": "string", "verplicht": true }, { "naam": "role", "type": "RoleType", "verplicht": true } ] },
+    { "sleutel": "kSubject", "type": "klasse", "naam": "AuthzenSubject", "diagram": "g2", "velden": [ { "naam": "type", "type": "visitor | user", "verplicht": true }, { "naam": "id", "type": "string", "verplicht": true }, { "naam": "properties", "type": "role, groups, manages" } ] },
+    { "sleutel": "kResource", "type": "klasse", "naam": "AuthzenResource", "diagram": "g2", "velden": [ { "naam": "type", "type": "contenttype", "verplicht": true }, { "naam": "id", "type": "slug", "verplicht": true }, { "naam": "properties", "type": "access, author" } ] },
+    { "sleutel": "eAction", "type": "enumeratie", "naam": "ContentAction", "diagram": "g2", "velden": [ { "naam": "read" }, { "naam": "create" }, { "naam": "update" }, { "naam": "delete" } ] },
+    { "sleutel": "kRequest", "type": "klasse", "naam": "EvaluationRequest", "diagram": "g2", "velden": [ { "naam": "context", "type": "json" } ] },
+    { "sleutel": "kResponse", "type": "klasse", "naam": "EvaluationResponse", "diagram": "g2", "velden": [ { "naam": "decision", "type": "boolean", "verplicht": true }, { "naam": "context", "type": "reason" } ] },
+    { "sleutel": "iPdp", "type": "interface", "naam": "PolicyDecisionPoint", "diagram": "g2", "velden": [ { "naam": "evaluate(request)", "type": "EvaluationResponse" }, { "naam": "evaluations(requests)", "type": "EvaluationResponse[]" } ] }
+  ],
+  "connectoren": [
+    { "type": "associatie", "bron": "kRecord", "doel": "kType", "naam": "is van type", "eigenschappen": { "doelKardinaliteit": "1" } },
+    { "type": "compositie", "bron": "kType", "doel": "kRule", "eigenschappen": { "doelKardinaliteit": "0..*" } },
+    { "type": "dependency", "bron": "kPage", "doel": "kRecord", "naam": "opgeslagen als data" },
+    { "type": "dependency", "bron": "kMenu", "doel": "kRecord", "naam": "opgeslagen als data" },
+    { "type": "dependency", "bron": "kTheme", "doel": "kRecord", "naam": "opgeslagen als data" },
+    { "type": "dependency", "bron": "kSite", "doel": "kRecord", "naam": "opgeslagen als data" },
+    { "type": "associatie", "bron": "kPage", "doel": "eAccess" },
+    { "type": "compositie", "bron": "kPage", "doel": "kLayout", "eigenschappen": { "doelKardinaliteit": "0..1" } },
+    { "type": "compositie", "bron": "kLayout", "doel": "kRow", "eigenschappen": { "doelKardinaliteit": "0..*", "doelGeordend": true } },
+    { "type": "compositie", "bron": "kRow", "doel": "kCell", "eigenschappen": { "doelKardinaliteit": "1..*", "doelGeordend": true } },
+    { "type": "compositie", "bron": "kCell", "doel": "kWidget", "eigenschappen": { "doelKardinaliteit": "0..*", "doelGeordend": true } },
+    { "type": "associatie", "bron": "kWidget", "doel": "kWidgetType", "naam": "type, uit de catalogus van de site", "eigenschappen": { "doelKardinaliteit": "1" } },
+    { "type": "compositie", "bron": "kMenu", "doel": "kMenuItem", "eigenschappen": { "doelKardinaliteit": "0..*", "doelGeordend": true } },
+    { "type": "associatie", "bron": "kMenuItem", "doel": "kPage", "naam": "wijst naar (slug)", "eigenschappen": { "doelKardinaliteit": "0..1" } },
+
+    { "type": "associatie", "bron": "kUser", "doel": "eRole" },
+    { "type": "dependency", "bron": "kSession", "doel": "kUser", "naam": "na verify" },
+    { "type": "dependency", "bron": "kSubject", "doel": "kSession", "naam": "userSubject(naam, rol)" },
+    { "type": "associatie", "bron": "kRequest", "doel": "kSubject", "eigenschappen": { "doelRolNaam": "subject", "doelKardinaliteit": "1" } },
+    { "type": "associatie", "bron": "kRequest", "doel": "kResource", "eigenschappen": { "doelRolNaam": "resource", "doelKardinaliteit": "1" } },
+    { "type": "associatie", "bron": "kRequest", "doel": "eAction", "eigenschappen": { "doelRolNaam": "action", "doelKardinaliteit": "1" } },
+    { "type": "dependency", "bron": "iPdp", "doel": "kRequest" },
+    { "type": "dependency", "bron": "iPdp", "doel": "kResponse" }
+  ],
+  "opstelling": [
+    { "diagram": "g1", "actie": "automatisch" },
+    { "diagram": "g2", "actie": "automatisch" }
+  ]
+}

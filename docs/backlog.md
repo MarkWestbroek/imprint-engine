@@ -34,6 +34,31 @@ Zie de [bijgestelde review](review-2026-09-28.md#10-bijstelling-na-toelichting-v
 en [ontwerpopdracht](design/opdracht-review-doorontwikkeling.md). Dit zijn
 voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
 
+- [ ] **Imprint-site als showcase** (1 dec 2026):
+      - [x] ~~Galerij "Gemaakt met Imprint"~~ (`/gemaakt-met`, widget
+            `showcase`). Uitrollen: `./deploy.sh seed imprint --only=page`
+            en `SITES=imprint ./deploy.sh`.
+      - [x] ~~Plugincatalogus~~ (`/plugins`, widget `plugins`): een kaart
+            per plugin, met de sites die hem gebruiken. Uitrollen als de
+            galerij (seed met `--new`, daarna `SITES=imprint ./deploy.sh`).
+      - [x] ``Widgetcatalogus`` (`/widgets`, widget `widgets`): leest de
+            standaardbibliotheek uit en tekent per widget het `example`.
+            Vervolg: het voorbeeld ook in de studio tonen bij "widget
+            toevoegen"; de musicbrain-fixtures (`test/render/fixtures.ts`)
+            uit `example` laten lezen (één bron, raakt de goldens);
+            voorbeelden voor de widgets die nu een bestand of het netwerk
+            nodig hebben; uitleg en voorbeelden per taal.
+      - [ ] Demo-site (`demo.imprint-engine.nl`): plugins om zelf te
+            proberen, met name groepen, agenda en annotaties (leden,
+            demo-account, nachtelijke reset).
+      - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,
+            thema's, toegang, tijdreizen, API, bezoekcijfers).
+      - [ ] "Voor opdrachtgevers": het vertrouwenspunt (open source, zelf
+            hosten, export met historie).
+      - [ ] Architectuurdocumentatie als wiki op de site ("voor architecten
+            en developers"), gemodelleerd in Omnium.
+      - [ ] Een pagina per site in de galerij, en schermafbeeldingen
+            verversen als een site verandert.
 - [ ] **Open-source-/dependencybeleid toetsen**: benodigde functies,
       licenties, containerdistributie, self-hosting en volledige data-export;
       ook de bestaande Go-library en gekozen objectopslag meenemen.
@@ -349,10 +374,13 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             30-11), fase 1 alleen-lezen:
             - [x] Dienstoverzicht e-dienst × omgeving uit de uitrollen
                   (widget `omnium-dienstoverzicht`, 1-12).
-            - [ ] Inrichtingspaspoort per dienst × omgeving (gewenst,
-                  uitgerold, waargenomen, beschikbaar uit elkaar).
-            - [ ] Waterstede als omgeving in het register; componentversies
-                  bij `pd` (FUNDAMENT).
+            - [x] Inrichtingspaspoort per dienst × omgeving (gewenst,
+                  uitgerold, waargenomen, beschikbaar uit elkaar; 1-12).
+            - [ ] Gewenst en waargenomen echt vullen: vraagt een gekozen
+                  versie per omgeving en teruglezing in het register.
+            - [x] Waterstede als omgeving in het register (`ws`, 1-12).
+            - [ ] Componentversies bij `pd` en `ws` in het register
+                  (FUNDAMENT); tot dan toont het paspoort daar *onbekend*.
       - [ ] **Werkplaats per dienst** (Fundament `docs/werkplaats-plan.md`,
             Mark akkoord 9-11). Fase A, de leesweergave:
             - [x] Route `…/versies/<nr>/werkplaats/<stap>`, afgeleide
@@ -728,7 +756,7 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md),
       `@imprint/plugin-prikker`, eigen tabellen via
       [plugin-opslag](design/plugin-opslag.md). Naam en domein: Agendaas,
-      `agendaas.nl` (live sinds 30-11, nog `noindex`); het woord voor een
+      `agendaas.nl` (live sinds 30-11, vindbaar sinds december 2026); het woord voor een
       peiling is "agendaas", adressen onder `/a`.
       - [x] Plugin-opslag in de engine (`storage`, `db:migrate:plugins`,
             `imprint.pluginDatabase`) (30-11).
@@ -1076,9 +1104,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       privacyverklaring; de kernpagina over het bitemporele axioma in de
       kennisbank. De VPS-kant staat klaar in de repo (service, Caddy-blok met
       doorverwijzingen van de oude WordPress-adressen, runbook "paratmos.nl"
-      in deploy-vps.md): Mark kloont WordPress naar `oud.paratmos.nl`, dan
-      uitrollen, A-records omzetten (en het AAAA-record van de apex weg) en
-      `noindex` eraf. Testadres https://nieuw.paratmos.nl staat sinds 21-11. Uitgerold op de VPS
+      in deploy-vps.md). **Live op https://paratmos.nl sinds 26-11** (DNS om,
+      nieuw.paratmos.nl stuurt door); WordPress gekloond naar
+      `oud.paratmos.nl` (certificaat daar nog niet actief, ligt bij Exsilia).
+      Nog: `noindex` eraf zodra de teksten zijn nagelopen. Uitgerold op de VPS
       (loopback 3900) op 20-11; Engels onder `/en` erbij (stap D). Nog: de
       Engelse teksten zijn een concept-vertaling van de Nederlandse door
       Claude, niet de WPML-tekst van de oude Engelse pagina (die ging over de
@@ -1093,8 +1122,9 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [ ] **Posts doorzetten naar LinkedIn** — eerst handmatig delen met een
       goede voorvertoning (zie hierboven); automatisch plaatsen vraagt een
       LinkedIn-app met OAuth en loont pas bij regelmatig publiceren. _(L)_
-- [ ] **markwestbroek.nl afmaken** — `noindex` eraf als Mark de teksten heeft
-      nagelopen ("Utrecht", moduleteksten, Omnium-link); later modules
+- [ ] **markwestbroek.nl afmaken** — `noindex` is eraf (december 2026, de
+      site is goed genoeg); nog `[aanvullen]` in de tabel op `/woonwagen`
+      invullen of weghalen; later modules
       "Te koop", Antonio en muziek (SoundCloud-account onbereikbaar). De
       woonwagenpagina's komen voorlopig uit de JSON in de repo (alleen die twee
       pagina's via de store bijwerken, geen volledige seed).

@@ -84,15 +84,14 @@ beeldbibliotheek met een **API-token**. Je maakt er een onder je account
 
 ### Wachtwoord kwijt
 
-Er is bewust **geen "wachtwoord vergeten"-mail**: de site verstuurt geen mail,
-en die route zou een publiek reset-endpoint toevoegen voor een handvol
-gebruikers.
+Voor beheerders is er bewust **geen "wachtwoord vergeten"-mail**: die route
+zou een publiek reset-endpoint toevoegen voor een handvol gebruikers.
 
 - **Ben je editor of reader?** Vraag een admin om een reset.
 - **Ben je de (enige) admin?** Dan kom je er niet in via het scherm — dat
   vereist nu juist dat je ingelogd bent. De weg terug loopt over de server:
   `npm run user -- passwd <naam>` print een nieuw wachtwoord. Het hoe (ook op
-  Plesk, via SSH) staat onder **"Wachtwoord kwijt"** in de
+  de server) staat onder **"Wachtwoord kwijt"** in de
   [README](../README.md#wachtwoord-kwijt). Daarna inloggen en bij **Users →
   Change my password** zelf iets kiezen.
 
@@ -309,6 +308,20 @@ accentkleur, en kies variant "open" voor een kop zónder paneel eromheen),
 **Divider** (lijn, stipjes, ruimte — of "scope": een oscilloscoop-achtige
 puls-lijn in de tweede accentkleur), **Specs strip** (rij kerncijfers in
 monospace: grote waarde + klein bijschrift, zoals "≤ 5 ms · note-on → CV").
+
+**Links in een nieuw tabblad.** Bij elke knop of link van een widget (Hero,
+Callout, Media + tekst, Buttons, Cards, Logos, People, Pricing) staat een
+vinkje *newTab* of *buttonNewTab*. Aangevinkt opent de link in een nieuw
+tabblad, en een schermlezer zegt dat erbij. Niet aangevinkt blijft de bezoeker
+in hetzelfde tabblad; dat is de standaard, ook voor links naar andere sites.
+Links die je zelf in de tekst (markdown) zet, hebben deze keuze niet.
+
+**Callout met een afbeelding erachter.** Vul bij een Callout *image* in (een
+asset uit de bibliotheek, een URL of een pad) en de afbeelding staat gedimd
+achter de tekst. *imagePosition*: "right" (standaard) zet de hele afbeelding
+tegen de rechterrand, "cover" laat haar het blok vullen. *imageOpacity* is de
+sterkte in procenten (standaard 25); kies haar zo laag dat de tekst leesbaar
+blijft. Zonder afbeelding verandert er niets.
 
 Beeld & media: **Image**, **Photo gallery** (raster + lightbox), **Photo
 carousel**, **External album** (bijv. een Lightroom-share-link — plak de URL
@@ -787,6 +800,9 @@ voor een nieuwe bezoeker is dat "Zacznij od lekcji 1". Bestaat de pagina
 contactformulier komt per mail bij het adres dat op de server is ingesteld;
 naam en e-mailadres zijn niet verplicht. Wie een adres invult, kun je met
 *Beantwoorden* direct terugschrijven. Berichten worden niet op de site bewaard.
+Komt een bericht niet aan, kijk dan eerst in de spammap van de mailbox die het
+ontvangt. De server houdt per inzending alleen bij wat ermee gebeurde
+(verstuurd, mislukt, tegengehouden), niet wie schreef of wat.
 
 **Grammatica.** Naast de lessen staat een naslagwerk: *Gramatyka* in het
 menu, `/pl/nederlands/grammatica`. Elk onderwerp geeft de vormen op een rij:
@@ -883,6 +899,75 @@ les.
 
 De Poolse teksten zijn een eerste vertaling en moeten nog worden nagelezen.
 Tot dan vraagt de site zoekmachines om haar niet op te nemen.
+
+## imprint-engine.nl: de galerij "Gemaakt met Imprint"
+
+De pagina **/gemaakt-met** toont de sites die op Imprint draaien, met één widget:
+**Gemaakt met Imprint** (`showcase`). Elke site is een item in die widget:
+
+- **naam** en **tagline** (één regel: wat voor site het is);
+- **markdown**: wat deze site over Imprint laat zien;
+- **url**: het publieke adres. Laat het leeg voor een besloten site; de kaart
+  krijgt dan geen link en een slotje in plaats van een schermafbeelding;
+- **image**: de schermafbeelding, uit de beeldbibliotheek of een pad onder
+  `/showcase/`;
+- **plugins**: de namen van de plugins die de site gebruikt. Leeg betekent
+  "alleen pagina's en widgets";
+- **theme**: het thema in een paar woorden (kleuren, lettertypen);
+- **status**: `live`, `besloten` of `in aanbouw`.
+
+Een site toevoegen of de volgorde wijzigen doe je in de studio, in de zijbalk
+van de widget. De cijfers in het blok "In cijfers" op dezelfde pagina tel je
+zelf bij.
+
+## imprint-engine.nl: de plugincatalogus
+
+De pagina **/plugins** toont de plugins met de widget **Plugincatalogus**
+(`plugins`). De pagina heeft er drie, één per groep (Inhoud, Samen,
+Vakgebied); elke widget heeft een **title**, een **intro** en per plugin een
+item:
+
+- **name**: de korte naam van de plugin, zoals in `plugins:` (bijvoorbeeld
+  `wiki`). Dit is ook het anker van de kaart: de plugins in de galerij
+  linken naar `/plugins#wiki`. Gebruik in de galerij dus dezelfde naam;
+- **title** en **tagline**: de naam die een bezoeker leest en één regel
+  over wat de plugin toevoegt;
+- **markdown**: wat hij doet;
+- **brings**: wat er meekomt (contenttypen, widgets, pagina's, schermen),
+  één regel per punt;
+- **image** en **imageAlt**: een beeld van de plugin in gebruik (uit de
+  beeldbibliotheek of een pad onder `/plugins/`) en wat erop staat. Een klik
+  opent het beeld op volle grootte;
+- **sites**: de sites die hem gebruiken, met de **name** uit de galerij en
+  een **url**: het adres op die site waar de plugin te zien is (bijvoorbeeld
+  `https://paratmos.nl/begrippen`). Zonder url gaat de link naar de galerij.
+  Geen sites betekent "nog geen live site";
+- **source**: het adres van de code.
+
+Komt er een site bij die een plugin gebruikt, werk dan beide pagina's bij:
+de plugin bij de site in de galerij, en de site bij de plugin in de
+catalogus. De cijfers in "In cijfers" tel je zelf bij.
+
+## imprint-engine.nl: de widgetcatalogus
+
+De pagina **/widgets** toont alle standaardwidgets met één widget:
+**Widgetcatalogus** (`widgets`). Die houd je niet bij: hij leest de
+bibliotheek uit op het moment dat de site wordt gebouwd. Per widget staan er
+de naam, de versie, de regel uitleg (dezelfde als in de zijbalk van de
+studio), een voorbeeld dat door de echte viewer is getekend in het thema van
+de site, en uitklapbaar de velden.
+
+Wat je in de studio instelt:
+
+- **title** en **intro**: de kop en de regel erboven;
+- **exclude**: namen van widgets die je niet wilt tonen;
+- **fieldsLabel**, **requiredLabel**, **noExampleLabel**: de vaste teksten.
+
+De uitleg en de voorbeelden komen uit de code en zijn Engels. Een widget
+zonder voorbeeld (bijvoorbeeld de kaart of de video) zegt waarom: hij heeft
+een bestand, het netwerk of inhoud van de site nodig. Een nieuwe widget
+verschijnt na de eerstvolgende uitrol vanzelf; alleen de cijfers in "In
+cijfers" tel je zelf bij.
 
 ## markwestbroek.nl: de patchbay
 
@@ -1004,11 +1089,34 @@ toont wat het register nu weet.
     in de volgorde van de keten.
   - *Omnium: dienstoverzicht* zet de e-diensten tegenover de omgevingen uit
     het register. In elke cel staat de versie die daar het laatst is
-    uitgerold, met de uitslag en de datum van die uitrol; klik door naar de
-    versie of de uitrol. *Niet uitgerold* betekent alleen dat het register
+    uitgerold, met de uitslag en de datum van die uitrol. De versie (of
+    *Niet uitgerold*) opent het paspoort; de uitslag opent de uitrol.
+    *Niet uitgerold* betekent alleen dat het register
     geen uitrol naar die omgeving kent. De tabel zegt wat er is uitgerold,
     niet of de dienst er nu werkt. Een nieuwe omgeving of e-dienst in het
     register verschijnt vanzelf als kolom of rij.
+- **Inrichtingspaspoort**: één e-dienst op één omgeving
+  (`/inrichting/ediensten/<e-dienst>/omgevingen/<omgeving>`, te openen vanuit
+  het dienstoverzicht). Het houdt vier dingen uit elkaar:
+  - *Gewenst*: nog niet vastgelegd; het register kent geen gekozen versie per
+    omgeving.
+  - *Laatst uitgerold*: de versie, de uitslag en het tijdstip van de laatste
+    uitrol, en wie haar uitvoerde.
+  - *Werkelijk waargenomen*: niet gecontroleerd; niets leest terug wat er in
+    de componenten staat.
+  - *Beschikbaar*: alle versies van de e-dienst. Een nieuwere versie dan de
+    uitgerolde is een aanbod, geen fout.
+
+  Daarnaast staan de componenten die de versie vraagt tegenover wat er volgens
+  het register op die omgeving draait (*onbekend* = het register weet het
+  niet), wat de laatste uitrol per artefact deed en waar het terechtkwam, en
+  alle uitrollen naar die omgeving. Meldde de uitrol bij een artefact meer
+  stappen, dan staan die als lijst; bij meer dan drie ingeklapt achter het
+  aantal (*19 stappen*), te openen met een klik. Onder de naam van een
+  artefact staat de *generatie*: het label dat het artefact nu in het
+  register draagt. Zo zie je dat de inhoud is vernieuwd terwijl het
+  versienummer van de e-dienst gelijk bleef. Het is het label van nu: is het
+  artefact na de uitrol opnieuw gemaakt, dan staat de nieuwe er.
 - **Live**: bij een formulier staat een link naar het formulier zoals
   inwoners het zien, in Open Formulieren.
 - **Beslistabel**: op de pagina van een DMN (de bron en het resultaat voor

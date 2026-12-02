@@ -22,15 +22,22 @@ reservekopie.
 
 - [Architectuur](architecture.md) - contentmodel, widgets, opslag,
 	autorisatie, admin en het toevoegen van een imprint.
+- [Architectuur als Omnium-model](architectuur/README.md) - use cases,
+	ArchiMate-views en gegevensmodel in het Omnium-project "Imprint
+	architectuur", met export en plannen.
 - [Overdracht](overdracht.md) - een ontwikkelmachine inrichten, live omgeving
 	en bekende operationele valkuilen.
+- [Deploy naar de VPS](deploy-vps.md) - productie: bouwen, bijwerken, een
+	site erbij, valkuilen.
+- [Content-API](content-api.md) - content lezen en aanleveren over HTTP,
+	assets.
 - [Back-ups](backups.md) - database en assets veiligstellen en terugzetten.
 - [Releasen](releasing.md) - versies, changelog, tags en het releasescript.
 - [MMB ingest-handleiding](mmb-ingest-guide.md) - content en board-assets
 	vanuit een productproject naar Imprint publiceren.
 
-Installatiecommando's, lokale ontwikkeling, de Content-API en deployment naar
-Plesk staan voorlopig bij elkaar in de [hoofd-README](../README.md).
+Installatiecommando's en lokale ontwikkeling staan in de
+[hoofd-README](../README.md).
 
 ### Ik wil begrijpen waarom het zo is gebouwd
 
