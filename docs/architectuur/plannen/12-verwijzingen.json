@@ -1,0 +1,14 @@
+{
+  "uitleg": "Doorklikken vanaf het hoofdbeeld: elke hoofdcomponent verwijst naar de functionele view waarin hij is uitgewerkt. Doelmap: 2 Architectuur.",
+  "diagrammen": [],
+  "elementen": [
+    { "bestaand": "mcp_content_core_contracten_framework_vrij", "verwijstNaar": "mcp_diagram_functioneel_opslag_en_historie" },
+    { "bestaand": "mcp_runtime_admin_renderer_admin_studio", "verwijstNaar": "mcp_diagram_functioneel_beheren_en_bewerken_admin_en" },
+    { "bestaand": "mcp_extension_api_defineimprint_createimprin", "verwijstNaar": "mcp_diagram_functioneel_samenstellen_en_uitbreiden" },
+    { "bestaand": "mcp_site_app_next_js_een_per_imprint", "verwijstNaar": "mcp_diagram_functioneel_publiceren_en_renderen" },
+    { "bestaand": "mcp_plugins_plugin", "verwijstNaar": "mcp_diagram_imprints_en_hun_plugins" },
+    { "bestaand": "mcp_content_api_api_content", "verwijstNaar": "mcp_diagram_functioneel_koppelingen_api_ingest_omniu" },
+    { "bestaand": "mcp_pep_permit_en_guardreads", "verwijstNaar": "mcp_diagram_functioneel_toegang_pep_en_pdp" }
+  ],
+  "connectoren": []
+}

@@ -1,0 +1,10 @@
+{
+  "uitleg": "Welke elementen op welke technologieview staan (zie 02-views.json voor de werkwijze).",
+  "taal": "archimate05",
+  "plannen": ["04-technologie.json"],
+  "views": {
+    "Technologie: gebruik (runtime) op de VPS": ["aUser", "sBrowser", "net", "nVps", "sCaddy", "aCont", "sPg", "sMinio", "aVol", "mcp_site_app_next_js_een_per_imprint"],
+    "Technologie: uitrol op de VPS (deploy.sh)": ["aBeh", "tRepo", "tCi", "aDockerfile", "aCompose", "aDeploy", "aTools", "aEnv", "aBackup", "nVps", "sPg", "aCont", "aVol"],
+    "Technologie: uitrol op Fundament (Kubernetes)": ["nK8s", "tGw", "aDepl", "sCnpg", "sCeph", "nOmn", "tHub", "aKust", "aMig", "aSecret", "mcp_site_inrichting"]
+  }
+}
