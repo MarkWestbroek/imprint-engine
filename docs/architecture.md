@@ -1636,7 +1636,7 @@ pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
 
-De site heeft twee eigen domeinwidgets. De eerste is **`showcase`** (schema `ShowcaseConfig` in
+De site heeft drie eigen domeinwidgets. De eerste is **`showcase`** (schema `ShowcaseConfig` in
 `src/widgets/registry.ts`, viewer `src/widgets/showcase.tsx`), de galerij op
 `/gemaakt-met`. De sites staan als items in de widgetconfig (naam, omschrijving,
 adres, schermafbeelding, plugins, thema, status), dus een site erbij is een
@@ -1655,6 +1655,23 @@ plugin daar te zien is. De catalogus is
 content en leest de packages niet uit: de test van de site bewaakt dat er
 twaalf kaarten zijn, dat elke plugin die de galerij noemt een kaart heeft, en
 dat een kaart precies de sites noemt die hem in de galerij gebruiken.
+
+De derde is **`widgets`** (schema `WidgetCatalogConfig`, viewer
+`src/widgets/widget-catalog.tsx`), de widgetcatalogus op `/widgets`. Die is
+niet uit content opgebouwd maar uit de bibliotheek zelf: de viewer loopt bij
+het bouwen over `standardWidgets` en toont per widget `label`, `name`,
+`version`, `help`, de velden (uit `z.toJSONSchema` van het configschema) en
+het **voorbeeld**, getekend door de echte viewer uit `standardViewers`.
+
+Daarvoor kent het widgetcontract een optioneel veld:
+`WidgetTypeDef.example` (`content-core/src/widgets.ts`), een geldige config
+die de widget laat zien zonder site-inhoud of netwerk. De voorbeelden van de
+standaardwidgets staan in `widgets-standard/src/examples.ts` (afbeeldingen
+als inline SVG, dus op elke site gelijk); een widget die zo niet te tonen is
+staat met de reden in `standardWidgetsWithoutExample`. De test
+`widgets-standard/test/examples.test.ts` eist dat elke standaardwidget in
+precies één van de twee staat, haalt elk voorbeeld door `configSchema.parse`
+en laat de viewer het tekenen. De studio gebruikt `example` nog niet.
 
 ```mermaid
 flowchart LR

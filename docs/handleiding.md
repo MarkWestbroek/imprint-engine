@@ -944,6 +944,27 @@ Komt er een site bij die een plugin gebruikt, werk dan beide pagina's bij:
 de plugin bij de site in de galerij, en de site bij de plugin in de
 catalogus. De cijfers in "In cijfers" tel je zelf bij.
 
+## imprint-engine.nl: de widgetcatalogus
+
+De pagina **/widgets** toont alle standaardwidgets met één widget:
+**Widgetcatalogus** (`widgets`). Die houd je niet bij: hij leest de
+bibliotheek uit op het moment dat de site wordt gebouwd. Per widget staan er
+de naam, de versie, de regel uitleg (dezelfde als in de zijbalk van de
+studio), een voorbeeld dat door de echte viewer is getekend in het thema van
+de site, en uitklapbaar de velden.
+
+Wat je in de studio instelt:
+
+- **title** en **intro**: de kop en de regel erboven;
+- **exclude**: namen van widgets die je niet wilt tonen;
+- **fieldsLabel**, **requiredLabel**, **noExampleLabel**: de vaste teksten.
+
+De uitleg en de voorbeelden komen uit de code en zijn Engels. Een widget
+zonder voorbeeld (bijvoorbeeld de kaart of de video) zegt waarom: hij heeft
+een bestand, het netwerk of inhoud van de site nodig. Een nieuwe widget
+verschijnt na de eerstvolgende uitrol vanzelf; alleen de cijfers in "In
+cijfers" tel je zelf bij.
+
 ## markwestbroek.nl: de patchbay
 
 De voorpagina van markwestbroek.nl is één widget, **Patchbay**: links de

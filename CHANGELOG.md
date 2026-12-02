@@ -10,6 +10,16 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   (vier lagen, functionele views, technologie) en het gegevensmodel staan in
   het Omnium-project "Imprint architectuur"; export en plannen in
   `docs/architectuur/`.
+- **Widgetcontract: `example`**. `WidgetTypeDef` (content-core) heeft een
+  optioneel veld `example`: een geldige config die de widget laat zien zonder
+  site-inhoud of netwerk. 24 van de 38 standaardwidgets hebben er een
+  (`widgets-standard/src/examples.ts`); de overige 14 staan met de reden in
+  `standardWidgetsWithoutExample`. Een test houdt beide lijsten sluitend.
+- **Imprint-site: widgetcatalogus** (`/widgets`, in het menu): alle
+  standaardwidgets, uitgelezen uit de bibliotheek, elk met uitleg, velden en
+  een voorbeeld dat de echte viewer tekent. Geen onderhoud: een nieuwe widget
+  staat er na de volgende uitrol. De voetregel van de site heeft een eigen
+  class, zodat de bron onder een citaat-widget niet meer donker kleurt.
 - **Imprint-site: plugincatalogus** (`/plugins`, in het menu): twaalf
   plugins in drie groepen, elk met wat hij doet, wat er meekomt, de sites
   die hem gebruiken (met een link naar de plek op die site waar hij te zien

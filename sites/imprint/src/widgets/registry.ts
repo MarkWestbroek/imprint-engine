@@ -72,9 +72,27 @@ export const PluginCatalogConfig = z.object({
 });
 export type PluginCatalogConfig = z.infer<typeof PluginCatalogConfig>;
 
+/**
+ * The widget catalogue (/widgets): the standard library itself, read from
+ * `standardWidgets` when the page is built. Nothing to keep up per widget,
+ * so the config only holds the texts around it.
+ */
+export const WidgetCatalogConfig = z.object({
+  title: z.string().optional(),
+  intro: z.string().optional(),
+  /** Widget names to leave out, e.g. "v3model". */
+  exclude: z.array(z.string()).default([]),
+  /** The fixed texts, in the language of the page. */
+  fieldsLabel: z.string().default("Velden"),
+  requiredLabel: z.string().default("verplicht"),
+  noExampleLabel: z.string().default("Geen voorbeeld op deze pagina."),
+});
+export type WidgetCatalogConfig = z.infer<typeof WidgetCatalogConfig>;
+
 export const siteWidgets = {
   showcase: { name: "showcase", label: "Gemaakt met Imprint", version: "1.0.0", help: "A gallery of sites: screenshot, description, plugins, theme and status per site.", configSchema: ShowcaseConfig },
   plugins: { name: "plugins", label: "Plugincatalogus", version: "1.0.0", help: "A card per plugin: what it adds, what comes along, and the sites that run it. The gallery's plugin tags link to these cards.", configSchema: PluginCatalogConfig },
+  widgets: { name: "widgets", label: "Widgetcatalogus", version: "1.0.0", help: "The standard widget library, read from the code: per widget its manual, its fields and its example drawn by the real viewer.", configSchema: WidgetCatalogConfig },
 } as const;
 
 /**
@@ -112,6 +130,7 @@ export const widgetCatalog = [
   standardWidgets.pricing,
   siteWidgets.showcase,
   siteWidgets.plugins,
+  siteWidgets.widgets,
 ] as const;
 
 export const widgetRegistry = widgetCatalog.reduce(

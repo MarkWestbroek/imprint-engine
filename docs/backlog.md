@@ -41,6 +41,16 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
       - [x] ~~Plugincatalogus~~ (`/plugins`, widget `plugins`): een kaart
             per plugin, met de sites die hem gebruiken. Uitrollen als de
             galerij (seed met `--new`, daarna `SITES=imprint ./deploy.sh`).
+      - [x] ``Widgetcatalogus`` (`/widgets`, widget `widgets`): leest de
+            standaardbibliotheek uit en tekent per widget het `example`.
+            Vervolg: het voorbeeld ook in de studio tonen bij "widget
+            toevoegen"; de musicbrain-fixtures (`test/render/fixtures.ts`)
+            uit `example` laten lezen (één bron, raakt de goldens);
+            voorbeelden voor de widgets die nu een bestand of het netwerk
+            nodig hebben; uitleg en voorbeelden per taal.
+      - [ ] Demo-site (`demo.imprint-engine.nl`): plugins om zelf te
+            proberen, met name groepen, agenda en annotaties (leden,
+            demo-account, nachtelijke reset).
       - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,
             thema's, toegang, tijdreizen, API, bezoekcijfers).
       - [ ] "Voor opdrachtgevers": het vertrouwenspunt (open source, zelf

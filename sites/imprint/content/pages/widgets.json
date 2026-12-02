@@ -1,0 +1,104 @@
+{
+  "slug": "widgets",
+  "title": "Widgets",
+  "description": "De standaardwidgets van Imprint, elk met een levend voorbeeld: van tekst, tabel en hero tot tijdlijn, tabbladen en prijstabel.",
+  "publishedAt": "2026-12-02",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "hero",
+                "config": {
+                  "title": "Een pagina is een stapel *widgets*.",
+                  "subtitle": "Een redacteur bouwt een pagina uit rijen, vakken en widgets. Dit is de standaardbibliotheek: elke widget hieronder is getekend door dezelfde code die hem op een site tekent, in het thema van deze site.",
+                  "variant": "open"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 2,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Hoe deze pagina tot stand komt",
+                  "markdown": "Deze catalogus wordt niet bijgehouden; hij wordt **uitgelezen uit de code**. Elke widget brengt zijn naam, versie, een handleiding van één regel, zijn velden en een voorbeeld mee. Komt er een widget bij, dan staat hij hier na de volgende uitrol. De regels uitleg en de voorbeelden komen rechtstreeks uit de bibliotheek en zijn daarom Engels.\n\nEen site kiest zelf welke widgets ze aanbiedt, en voegt haar eigen widgets toe voor wat bij haar domein hoort. De [galerij](/gemaakt-met) en de [plugincatalogus](/plugins) van deze site zijn zulke eigen widgets, net als deze pagina zelf."
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "specs",
+                "config": {
+                  "title": "In cijfers",
+                  "items": [
+                    {
+                      "label": "Standaardwidgets",
+                      "value": "38"
+                    },
+                    {
+                      "label": "Met een levend voorbeeld",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Bij te houden",
+                      "value": "0"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "widgets",
+                "config": {
+                  "title": "De bibliotheek",
+                  "intro": "Kies een widget, of blader. Onder elk voorbeeld staan de velden die een redacteur invult."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Een widget die er niet bij staat?",
+                  "markdown": "Een nieuwe widget is één schema en één viewer. Generieke widgets komen in de bibliotheek, widgets voor één vakgebied blijven bij de site of in een plugin.",
+                  "tone": "accent",
+                  "buttonLabel": "Bekijk de plugins",
+                  "buttonUrl": "/plugins"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

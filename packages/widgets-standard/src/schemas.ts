@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { assetSrc } from "@imprint/content-core";
+import { standardExamples } from "./examples";
 
 /**
  * The standard widgets' config schemas (library layer, architecture.md §0):
@@ -554,45 +555,48 @@ export type PricingConfig = z.infer<typeof PricingConfig>;
 
 /**
  * The standard widgets, each with its own `version` (a widget is a component
- * of Imprint) and `help` (a one-line manual shown in the studio sidebar).
+ * of Imprint), `help` (a one-line manual shown in the studio sidebar) and,
+ * where it can be drawn without a site, an `example` (./examples.ts).
  */
 export const standardWidgets = {
-  text: { name: "text", label: "Text (markdown)", version: "1.0.0", help: "Rich text via markdown, with a visual editor.", configSchema: TextConfig },
-  table: { name: "table", label: "Table", version: "1.0.0", help: "A data table; edit cells, add rows/columns.", configSchema: TableConfig },
-  image: { name: "image", label: "Image", version: "1.0.0", help: "A single image with optional caption.", configSchema: ImageConfig },
-  gallery: { name: "gallery", label: "Photo gallery", version: "1.0.0", help: "A grid of photos with a lightbox; can include the subject's media.", configSchema: GalleryConfig },
-  carousel: { name: "carousel", label: "Photo carousel", version: "1.0.0", help: "One photo at a time with prev/next and optional auto-advance.", configSchema: CarouselConfig },
+  text: { name: "text", label: "Text (markdown)", version: "1.0.0", help: "Rich text via markdown, with a visual editor.", configSchema: TextConfig, example: standardExamples.text },
+  table: { name: "table", label: "Table", version: "1.0.0", help: "A data table; edit cells, add rows/columns.", configSchema: TableConfig, example: standardExamples.table },
+  image: { name: "image", label: "Image", version: "1.0.0", help: "A single image with optional caption.", configSchema: ImageConfig, example: standardExamples.image },
+  gallery: { name: "gallery", label: "Photo gallery", version: "1.0.0", help: "A grid of photos with a lightbox; can include the subject's media.", configSchema: GalleryConfig, example: standardExamples.gallery },
+  carousel: { name: "carousel", label: "Photo carousel", version: "1.0.0", help: "One photo at a time with prev/next and optional auto-advance.", configSchema: CarouselConfig, example: standardExamples.carousel },
   album: { name: "album", label: "External album", version: "1.0.0", help: "A view on an online photo repo (JSON API, or a Lightroom share as link card).", configSchema: AlbumConfig },
   map: { name: "map", label: "Map", version: "1.0.0", help: "An interactive OpenStreetMap with markers and popups.", configSchema: MapConfig },
-  kanban: { name: "kanban", label: "Kanban board", version: "1.0.0", help: "A small board: columns with static cards.", configSchema: KanbanConfig },
-  hero: { name: "hero", label: "Hero", version: "1.1.0", help: "Big heading + subtitle, optional image and CTA button. *Word* in the title gets the accent colour; variant \"open\" drops the panel.", configSchema: HeroConfig },
-  specs: { name: "specs", label: "Specs strip", version: "1.0.0", help: "A row of key figures in mono: big value + small caption.", configSchema: SpecsConfig },
+  kanban: { name: "kanban", label: "Kanban board", version: "1.0.0", help: "A small board: columns with static cards.", configSchema: KanbanConfig, example: standardExamples.kanban },
+  hero: { name: "hero", label: "Hero", version: "1.1.0", help: "Big heading + subtitle, optional image and CTA button. *Word* in the title gets the accent colour; variant \"open\" drops the panel.", configSchema: HeroConfig, example: standardExamples.hero },
+  specs: { name: "specs", label: "Specs strip", version: "1.0.0", help: "A row of key figures in mono: big value + small caption.", configSchema: SpecsConfig, example: standardExamples.specs },
   video: { name: "video", label: "Video", version: "1.0.0", help: "YouTube/Vimeo (privacy embed) or a direct video file.", configSchema: VideoConfig },
-  accordion: { name: "accordion", label: "Accordion / FAQ", version: "1.0.0", help: "Collapsible question/answer blocks (no JS needed).", configSchema: AccordionConfig },
-  divider: { name: "divider", label: "Divider", version: "1.1.0", help: "Visual rest between rows: line, dots, a scope-trace or just space.", configSchema: DividerConfig },
+  accordion: { name: "accordion", label: "Accordion / FAQ", version: "1.0.0", help: "Collapsible question/answer blocks (no JS needed).", configSchema: AccordionConfig, example: standardExamples.accordion },
+  divider: { name: "divider", label: "Divider", version: "1.1.0", help: "Visual rest between rows: line, dots, a scope-trace or just space.", configSchema: DividerConfig, example: standardExamples.divider },
   posts: { name: "posts", label: "Posts / news feed", version: "1.0.0", help: "Latest devlog posts as linked cards (W6).", configSchema: PostsConfig },
   template: { name: "template", label: "Template (merge fields)", version: "1.0.0", help: "Markdown with {{fields}} merged from a content item.", configSchema: TemplateConfig },
   list: { name: "list", label: "List (links)", version: "1.0.0", help: "A list of links following the content graph (e.g. a product's releases).", configSchema: ListConfig },
-  callout: { name: "callout", label: "Callout / CTA", version: "1.0.0", help: "A coloured box with markdown and an optional button.", configSchema: CalloutConfig },
+  callout: { name: "callout", label: "Callout / CTA", version: "1.0.0", help: "A coloured box with markdown and an optional button.", configSchema: CalloutConfig, example: standardExamples.callout },
   embed: { name: "embed", label: "Embed (iframe)", version: "1.0.0", help: "Embed an external page in a sandboxed iframe.", configSchema: EmbedConfig },
-  treeview: { name: "treeview", label: "Treeview", version: "1.0.0", help: "A nested link tree; can auto-build from page slugs.", configSchema: TreeviewConfig },
+  treeview: { name: "treeview", label: "Treeview", version: "1.0.0", help: "A nested link tree; can auto-build from page slugs.", configSchema: TreeviewConfig, example: standardExamples.treeview },
   api: { name: "api", label: "API content", version: "1.0.0", help: "Fetch a JSON endpoint and show selected fields.", configSchema: ApiConfig },
-  quote: { name: "quote", label: "Quote", version: "1.0.0", help: "A quotation with its source; \"pull\" makes it big.", configSchema: QuoteConfig },
-  code: { name: "code", label: "Code", version: "1.0.0", help: "A code block with syntax highlighting (light/dark follow the site).", configSchema: CodeConfig },
-  mermaid: { name: "mermaid", label: "Mermaid diagram", version: "1.0.0", help: "A diagram from mermaid text (flowchart, sequence, class, gantt, …), drawn in the browser.", configSchema: MermaidConfig },
+  quote: { name: "quote", label: "Quote", version: "1.0.0", help: "A quotation with its source; \"pull\" makes it big.", configSchema: QuoteConfig, example: standardExamples.quote },
+  code: { name: "code", label: "Code", version: "1.0.0", help: "A code block with syntax highlighting (light/dark follow the site).", configSchema: CodeConfig, example: standardExamples.code },
+  mermaid: { name: "mermaid", label: "Mermaid diagram", version: "1.0.0", help: "A diagram from mermaid text (flowchart, sequence, class, gantt, …), drawn in the browser.", configSchema: MermaidConfig, example: standardExamples.mermaid },
   v3model: { name: "v3model", label: "V3 model diagram", version: "1.0.0", help: "A V3 model as a diagram, drawn by Omnium: a model in Omnium (name, version) or pasted/fetched model code, as a saved diagram or one domain.", configSchema: V3ModelConfig },
-  tabs: { name: "tabs", label: "Tabs", version: "1.0.0", help: "Tabbed panels of markdown; the first is open by default.", configSchema: TabsConfig },
-  cards: { name: "cards", label: "Cards / features", version: "1.0.0", help: "A grid of cards: icon, title, text, optional link.", configSchema: CardsConfig },
-  buttons: { name: "buttons", label: "Buttons", version: "1.0.0", help: "A row of buttons (primary, secondary or ghost).", configSchema: ButtonsConfig },
-  logos: { name: "logos", label: "Logo cloud", version: "1.0.0", help: "A row of logos, grey until hovered, each optionally linked.", configSchema: LogosConfig },
+  tabs: { name: "tabs", label: "Tabs", version: "1.0.0", help: "Tabbed panels of markdown; the first is open by default.", configSchema: TabsConfig, example: standardExamples.tabs },
+  cards: { name: "cards", label: "Cards / features", version: "1.0.0", help: "A grid of cards: icon, title, text, optional link.", configSchema: CardsConfig, example: standardExamples.cards },
+  buttons: { name: "buttons", label: "Buttons", version: "1.0.0", help: "A row of buttons (primary, secondary or ghost).", configSchema: ButtonsConfig, example: standardExamples.buttons },
+  logos: { name: "logos", label: "Logo cloud", version: "1.0.0", help: "A row of logos, grey until hovered, each optionally linked.", configSchema: LogosConfig, example: standardExamples.logos },
   toc: { name: "toc", label: "Table of contents", version: "1.0.0", help: "Links to the headings on this page, whichever widget they come from.", configSchema: TocConfig },
   breadcrumb: { name: "breadcrumb", label: "Breadcrumb", version: "1.0.0", help: "Home › section › page, from the page's slug; parents that exist as pages get their title.", configSchema: BreadcrumbConfig },
   audio: { name: "audio", label: "Audio", version: "1.0.0", help: "An audio player for a file (mp3, ogg, wav, …).", configSchema: AudioConfig },
   pdf: { name: "pdf", label: "PDF", version: "1.0.0", help: "A PDF shown inline, with a download link.", configSchema: PdfConfig },
   file: { name: "file", label: "File download", version: "1.0.0", help: "One download link with a label and a note.", configSchema: FileConfig },
-  timeline: { name: "timeline", label: "Timeline", version: "1.0.0", help: "Dated steps on a vertical line.", configSchema: TimelineConfig },
-  mediatext: { name: "mediatext", label: "Media & text", version: "1.0.0", help: "An image beside text, as one block.", configSchema: MediaTextConfig },
-  people: { name: "people", label: "People / team", version: "1.0.0", help: "Cards with photo, name, role, bio and links.", configSchema: PeopleConfig },
-  testimonial: { name: "testimonial", label: "Testimonials", version: "1.0.0", help: "Quotes with the name and role of who said them.", configSchema: TestimonialConfig },
-  pricing: { name: "pricing", label: "Pricing", version: "1.0.0", help: "Plans side by side with features and a button; one can be highlighted.", configSchema: PricingConfig },
+  timeline: { name: "timeline", label: "Timeline", version: "1.0.0", help: "Dated steps on a vertical line.", configSchema: TimelineConfig, example: standardExamples.timeline },
+  mediatext: { name: "mediatext", label: "Media & text", version: "1.0.0", help: "An image beside text, as one block.", configSchema: MediaTextConfig, example: standardExamples.mediatext },
+  people: { name: "people", label: "People / team", version: "1.0.0", help: "Cards with photo, name, role, bio and links.", configSchema: PeopleConfig, example: standardExamples.people },
+  testimonial: { name: "testimonial", label: "Testimonials", version: "1.0.0", help: "Quotes with the name and role of who said them.", configSchema: TestimonialConfig, example: standardExamples.testimonial },
+  pricing: { name: "pricing", label: "Pricing", version: "1.0.0", help: "Plans side by side with features and a button; one can be highlighted.", configSchema: PricingConfig, example: standardExamples.pricing },
 } as const;
+
+export { standardExamples, standardWidgetsWithoutExample } from "./examples";
