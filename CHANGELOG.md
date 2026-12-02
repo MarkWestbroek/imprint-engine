@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **README bijgewerkt naar de huidige stand**: negen sites, de vier lagen met
+  packages en plugins, `npm run verify` en `release`, Postgres en de VPS. De
+  Plesk-stappen staan nu als naslag in `docs/deploy-plesk-historie.md`, de
+  Content-API in `docs/content-api.md`; de verouderde secties over widgets en
+  content-bestanden zijn vervallen (architectuur en handleiding zijn daar de
+  bron).
 - **agendaas.nl en markwestbroek.nl vindbaar**: de `noindex` is van beide
   sites af; zoekmachines mogen ze opnemen na de eerstvolgende deploy.
 - **Imprint-site: galerij "Gemaakt met Imprint"** (`/gemaakt-met`, in het

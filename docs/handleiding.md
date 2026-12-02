@@ -84,15 +84,14 @@ beeldbibliotheek met een **API-token**. Je maakt er een onder je account
 
 ### Wachtwoord kwijt
 
-Er is bewust **geen "wachtwoord vergeten"-mail**: de site verstuurt geen mail,
-en die route zou een publiek reset-endpoint toevoegen voor een handvol
-gebruikers.
+Voor beheerders is er bewust **geen "wachtwoord vergeten"-mail**: die route
+zou een publiek reset-endpoint toevoegen voor een handvol gebruikers.
 
 - **Ben je editor of reader?** Vraag een admin om een reset.
 - **Ben je de (enige) admin?** Dan kom je er niet in via het scherm — dat
   vereist nu juist dat je ingelogd bent. De weg terug loopt over de server:
   `npm run user -- passwd <naam>` print een nieuw wachtwoord. Het hoe (ook op
-  Plesk, via SSH) staat onder **"Wachtwoord kwijt"** in de
+  de server) staat onder **"Wachtwoord kwijt"** in de
   [README](../README.md#wachtwoord-kwijt). Daarna inloggen en bij **Users →
   Change my password** zelf iets kiezen.
 

@@ -10,6 +10,13 @@ leidend — dit is de kaart, niet het gebied.
 juli en klopt niet meer; wat daar staat is bewaard als "hoe het werkte op
 Plesk", omdat die stappen bij de verhuizing terugkomen.
 
+**Bijgewerkt 2 december 2026:** dit document is een momentopname. Wat in §0
+als plan staat is uitgevoerd: alle sites draaien sinds september 2026 op de
+VPS, op Postgres, uit de root-`Dockerfile`. De actuele werkwijze staat in
+[deploy-vps.md](deploy-vps.md); de oude Plesk-stappen in
+[deploy-plesk-historie.md](deploy-plesk-historie.md). §2 (een
+ontwikkelmachine opzetten) en de valkuilen gelden nog.
+
 ## 0. Stand op 16 september 2026 — lees dit eerst
 
 ### 0.1 MusicBrain is offline sinds 1 september
@@ -69,7 +76,7 @@ Volgorde, ongeveer een dagdeel werk:
 6. Daarna: volksgebouwzeist.nl en psycholog.pi-utrecht.nl op dezelfde manier,
    en Quickhost opzeggen.
 
-README.md §"Deploy naar Plesk" en de Plesk-stappen in §3 hieronder zijn dan
+[deploy-plesk-historie.md](deploy-plesk-historie.md) en de Plesk-stappen in §3 hieronder zijn dan
 historie; opruimen na de verhuizing.
 
 ### 0.3 Wat er in het repo is veranderd sinds juli (allemaal op `main`)
@@ -128,7 +135,7 @@ backend als eigen laag). Open vragen staan in `docs/architecture.md` §0 en
 | Wat is er af / wat komt er nog? | `docs/backlog.md` |
 | Wat kwam er per versie bij? | `CHANGELOG.md` |
 | Eisen (W*/S*-nummers) | `docs/website-requirements.md` |
-| Installeren, deployen, servercommando's | `README.md` |
+| Installeren, deployen, servercommando's | `README.md`, `deploy-vps.md` |
 | Werkafspraken voor Claude/Copilot | `CLAUDE.md` |
 | Ontwerpen die nog niet af zijn | `docs/design/*.md` (o.a. `wiki.md`) |
 
