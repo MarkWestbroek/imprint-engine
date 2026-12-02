@@ -36,6 +36,7 @@ export function Margin({ target, items, status, run, call }: { target: Target; i
   const [tick, setTick] = useState(0);
   const [tops, setTops] = useState<Record<string, number>>({});
   const balloons = useRef<Record<string, HTMLDivElement | null>>({});
+  const [sized, setSized] = useState(0);
 
   // The body to annotate and the article that positions the margin.
   useEffect(() => {
@@ -103,7 +104,15 @@ export function Margin({ target, items, status, run, call }: { target: Target; i
       floor = top + (balloons.current[e.key]?.offsetHeight ?? 80) + 8;
     }
     setTops((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
-  }, [anchored, draft, wide, items]);
+  }, [anchored, draft, wide, items, sized]);
+
+  // A balloon that grows or shrinks by itself (the reply form opens, a text unfolds) restacks the ones below it.
+  useEffect(() => {
+    if (!wide) return;
+    const ro = new ResizeObserver(() => setSized((n) => n + 1));
+    for (const el of Object.values(balloons.current)) if (el) ro.observe(el);
+    return () => ro.disconnect();
+  }, [anchored, draft, wide]);
 
   // A selection in the body offers "Annoteren"; a click on a passage focuses its balloon.
   useEffect(() => {
