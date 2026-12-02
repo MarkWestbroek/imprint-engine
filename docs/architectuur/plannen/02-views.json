@@ -1,0 +1,15 @@
+{
+  "uitleg": "Welke elementen op welke ArchiMate-view staan. Sleutels verwijzen naar de elementen van de genoemde plannen; views-ops.mjs zet per diagram precies deze lijst (model_wijzigen sleept bij een relatie tussen twee views het doel mee, en kan niets van een diagram halen).",
+  "taal": "archimate05",
+  "plannen": ["01-architectuur.json"],
+  "views": {
+    "Lagen en hoofdcomponenten": ["gEngine", "gLib", "gBackend", "gSite", "cc", "ext", "rt", "iStore", "iWrite", "ws", "pl", "bFile", "bMaria", "bPg", "bMem", "site", "root", "iWeb", "iAdmin", "iApi"],
+    "Functioneel: publiceren en renderen": ["site", "rt", "cc", "ws", "iStore", "iWeb", "fRoute", "fSsg", "cRenderer", "iWctx", "cCat", "cChrome", "fSearch", "fLang", "doPage", "doMenu", "doTheme", "doSite"],
+    "Functioneel: beheren en bewerken (admin en studio)": ["site", "rt", "iAdmin", "iWrite", "cAdmSrv", "cAdmCli", "cForms", "cStudio", "iAdmCtx", "cWrap", "cWidgetEd", "fSession", "fPreview", "fHistory", "doDraft", "fSsg", "cPep", "cSchemas"],
+    "Functioneel: opslag en historie": ["cc", "iStore", "iWrite", "bFile", "bMaria", "bPg", "bMem", "cSchemas", "cTypes", "cWidgetModel", "cRel", "cDbBase", "cDbOpen", "cUsers", "cAssets", "cPlugStore", "doRecord", "doItems", "doUsers", "doAsset", "doMig"],
+    "Functioneel: toegang (PEP en PDP)": ["cc", "site", "cPep", "cPdp", "iPdp", "fMembers", "doAccess", "doSubject", "doRole", "iStore", "cAdmSrv", "fSession", "cUsers"],
+    "Functioneel: samenstellen en uitbreiden": ["ext", "rt", "root", "pl", "fDefine", "fCreate", "fConflict", "fBoundary", "iPlugin", "iHooks", "cMail", "doInst", "cPlugStore", "cDbOpen", "iAdmCtx"],
+    "Functioneel: koppelingen (API, ingest, Omnium)": ["site", "iApi", "iIngest", "iMeta", "iMedia", "iWebhook", "iFeed", "xTool", "xGithub", "xOmnium", "xSmtp", "xClient", "doRelease", "pOmnium", "ws", "cMail"],
+    "Imprints en hun plugins": ["site", "sMusicbrain", "sImprint", "sCommonground", "sOmnium", "sInrichting", "sTaal", "sMarkwestbroek", "sParatmos", "sAgendaas", "pl", "pPlanning", "pWiki", "pGlossary", "pGroups", "pBlog", "pEvents", "pAnnotations", "pPatches", "pPresentations", "pTaal", "pPrikker", "pOmnium"]
+  }
+}

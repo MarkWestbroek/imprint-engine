@@ -10,6 +10,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   "beantwoorden" in een ballon in de kantlijn, dan bleef de ballon eronder
   staan en lag hij over het formulier. De ballonnen stapelen nu opnieuw zodra
   er één van hoogte verandert.
+- **Architectuur als Omnium-model**: use cases met uitwerkingen, ArchiMate-views
+  (vier lagen, functionele views, technologie) en het gegevensmodel staan in
+  het Omnium-project "Imprint architectuur"; export en plannen in
+  `docs/architectuur/`.
 - **Widgetcontract: `example`**. `WidgetTypeDef` (content-core) heeft een
   optioneel veld `example`: een geldige config die de widget laat zien zonder
   site-inhoud of netwerk. 24 van de 38 standaardwidgets hebben er een
