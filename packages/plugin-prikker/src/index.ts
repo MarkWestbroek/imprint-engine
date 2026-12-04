@@ -32,7 +32,9 @@ export function prikkerPlugin(opts: { prefix?: string } = {}): ImprintPlugin {
 }
 
 export { prikkerStoreOf, type ActionResult, type CreateResult, type Visitor } from "./actions";
-export { createPath, managePath, participatePath, privacyPath, DEFAULT_PREFIX } from "./href";
+export { bookingStoreOf } from "./booking-actions";
+export { BookingService, type BookingCreateInput, type BookingManageView, type BookingPageView } from "./booking-service";
+export { bookingCreatePath, bookingManagePath, bookingPath, createPath, managePath, participatePath, privacyPath, DEFAULT_PREFIX } from "./href";
 export { PrikkerService, type CreateInput, type ManageView, type PollView, type RespondInput } from "./service";
 export { prikkerStorage, pluginStorage } from "./storage";
 export type { Answer, AnswerKind, PrikkerStore } from "./store";

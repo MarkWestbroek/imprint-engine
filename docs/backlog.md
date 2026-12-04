@@ -790,6 +790,21 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [x] Fase 4, stap 2 (1-12): hetzelfde met een gepubliceerd
             agenda-adres (niveau B; de server haalt het één keer op en
             bewaart niets).
+      - [x] Fase 4, stap 3 (4-12): **afspraakpagina**: iemand plant een
+            afspraak op de vrije plekken van jouw agenda. De eigenaar geeft
+            een gepubliceerd agenda-adres (alleen bezet/vrij), werktijden en
+            duur op; de bezoeker ziet alleen vrije plekken en kiest er een;
+            de eigenaar krijgt een afspraakverzoek per mail (`METHOD:REQUEST`)
+            en accepteert het in de eigen agenda. Geen schrijfrechten nodig.
+      - [ ] Afspraakpagina, vervolg: uitrollen (plugin-migratie op de VPS)
+            en de uitnodiging in een echte Outlook-postbus proberen;
+            instellingen bewerken; adres van de aanvrager eerst per mail
+            laten bevestigen als er misbruik komt; als widget op een pagina
+            van een andere imprint (nu: link naar `/a/afspraak#…`).
+      - [ ] Fase 4, later: agenda blijvend koppelen (niveau C: OAuth met
+            Microsoft Graph en Google Calendar, alleen bezet/vrij lezen,
+            eventueel schrijven). Vraagt een app-registratie per leverancier
+            en bij overheden toestemming van de beheerder.
       - [ ] Fase 4, daarna: per groep (warmtekaart, momenten voorstellen).
       - [ ] Plugin-opslag: een opdracht om de tabellen van een uitgezette
             plugin bewust te verwijderen; MariaDB-migraties voor de prikker als

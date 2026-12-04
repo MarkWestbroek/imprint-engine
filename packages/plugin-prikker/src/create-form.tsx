@@ -18,7 +18,7 @@ const today = () => new Date().toLocaleDateString("en-CA");
 const durationLabel = (d: number) => (d < 60 ? `${d} minuten` : `${String(d / 60).replace(".", ",")} uur`);
 
 /** A numbered step of the form: a fieldset whose legend carries the number in a ring (design AGENDAAS-DESIGN). */
-function Step({ nr, title, children }: { nr: number; title: string; children: React.ReactNode }) {
+export function Step({ nr, title, children }: { nr: number; title: string; children: React.ReactNode }) {
   return (
     <fieldset className="border-0 p-0">
       <legend className="mb-5 flex items-center gap-3 p-0 text-[1.35rem] font-bold">
@@ -32,7 +32,7 @@ function Step({ nr, title, children }: { nr: number; title: string; children: Re
   );
 }
 
-const check = "flex items-center gap-2.5 [&>input]:size-5 [&>input]:accent-[var(--color-accent-strong)]";
+export const check = "flex items-center gap-2.5 [&>input]:size-5 [&>input]:accent-[var(--color-accent-strong)]";
 const segment =
   "relative cursor-pointer px-4 py-2.5 font-semibold has-[input:checked]:bg-accent-strong has-[input:checked]:text-background has-[input:focus-visible]:outline-3 has-[input:focus-visible]:-outline-offset-3 has-[input:focus-visible]:outline-accent";
 

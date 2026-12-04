@@ -44,3 +44,67 @@ export function respondedMail(o: { site: string; title: string; name: string; ed
     ].join("\n"),
   };
 }
+
+export function bookingCreatedMail(o: { site: string; title: string; ownerName: string; manageUrl: string; bookUrl: string; pending: boolean }): MailText {
+  const lines = o.pending
+    ? [
+        `Hallo ${o.ownerName},`,
+        "",
+        `Je hebt op ${o.site} een afspraakpagina gemaakt: "${o.title}".`,
+        "Open de beheerlink hieronder om hem te bevestigen. Pas daarna kunnen anderen een afspraak aanvragen.",
+        "",
+        `Beheerlink (alleen voor jou): ${o.manageUrl}`,
+        "",
+        "Op de beheerpagina vind je de link om te delen.",
+        "Heb je dit niet zelf gedaan? Dan hoef je niets te doen; de pagina verdwijnt na twee dagen vanzelf.",
+      ]
+    : [
+        `Hallo ${o.ownerName},`,
+        "",
+        `Je afspraakpagina "${o.title}" op ${o.site} staat klaar.`,
+        "",
+        `Deel deze link: ${o.bookUrl}`,
+        `Beheerlink (alleen voor jou): ${o.manageUrl}`,
+        "",
+        "Bewaar deze mail: met de beheerlink zie je de verzoeken en geef je een plek weer vrij.",
+      ];
+  return { subject: o.pending ? `Bevestig je afspraakpagina: ${o.title}` : `Je afspraakpagina: ${o.title}`, text: lines.join("\n") };
+}
+
+/** To the owner, next to the invitation itself: readable without a calendar program too. */
+export function bookingRequestMail(o: { site: string; title: string; ownerName: string; name: string; email: string; when: string; subject: string; note: string }): MailText {
+  return {
+    subject: `Afspraakverzoek van ${o.name}: ${o.subject || o.title}`,
+    text: [
+      `Hallo ${o.ownerName},`,
+      "",
+      `${o.name} (${o.email}) vraagt een afspraak via je afspraakpagina "${o.title}" op ${o.site}.`,
+      "",
+      `Wanneer: ${o.when}`,
+      ...(o.subject ? [`Onderwerp: ${o.subject}`] : []),
+      ...(o.note ? ["", o.note] : []),
+      "",
+      "Accepteer of weiger het verzoek in je agenda; je antwoord gaat dan vanzelf naar de aanvrager.",
+      "Het moment staat niet in je agenda tot je het accepteert. De afspraakpagina houdt het wel vast;",
+      "weiger je, geef de plek dan weer vrij op je beheerpagina.",
+      "",
+      "Het adres van de aanvrager is niet gecontroleerd.",
+    ].join("\n"),
+  };
+}
+
+export function bookingAskedMail(o: { site: string; title: string; ownerName: string; name: string; when: string }): MailText {
+  return {
+    subject: `Je afspraakverzoek aan ${o.ownerName}`,
+    text: [
+      `Hallo ${o.name},`,
+      "",
+      `Je hebt via ${o.site} een afspraak gevraagd met ${o.ownerName} ("${o.title}").`,
+      "",
+      `Wanneer: ${o.when}`,
+      "",
+      `Het is een verzoek: de afspraak staat pas als ${o.ownerName} hem accepteert. Dat bericht komt dan van ${o.ownerName} zelf.`,
+      "Heb je dit niet zelf gedaan? Dan hoef je niets te doen.",
+    ].join("\n"),
+  };
+}

@@ -17,7 +17,15 @@ export type MailConfig = {
   from?: string;
 };
 
-export type MailMessage = { to: string; subject: string; text: string; html?: string; replyTo?: string };
+export type MailMessage = {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+  replyTo?: string;
+  /** A calendar invitation as its own part (`text/calendar; method=…`), so mail programs show it as one. */
+  icalEvent?: { method: "REQUEST" | "CANCEL"; content: string };
+};
 
 export interface Mailer {
   from: string;

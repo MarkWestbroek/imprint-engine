@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import type { ImprintInstance } from "@imprint/extension-api";
 import type { AdminContext } from "@imprint/runtime-admin";
+import { bookingActions } from "./booking-actions";
 import { busyFromIcs, exportRange, readWindow, type Busy } from "./busy";
 import { CalendarFetchError, fetchCalendar } from "./fetch-calendar";
 import { managePath, participatePath } from "./href";
@@ -207,5 +208,5 @@ export function prikkerActions(prefix: string) {
     return service(admin)?.remove(adminToken) ?? NO_STORE;
   }
 
-  return { visitor, create, view, respond, calendarFromUrl, withdraw, manage, choose, setOpen, remove };
+  return { visitor, create, view, respond, calendarFromUrl, withdraw, manage, choose, setOpen, remove, ...bookingActions(prefix, { limited, clientIp, site, visitorOf }) };
 }
