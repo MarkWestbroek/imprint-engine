@@ -16,7 +16,7 @@ import { PREFIX } from "@/lib/paths";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
-const PRIKKER_PAGES = [[PREFIX], [PREFIX, "meedoen"], [PREFIX, "beheer"], [PREFIX, "privacy"]];
+const PRIKKER_PAGES = [[PREFIX], [PREFIX, "meedoen"], [PREFIX, "beheer"], [PREFIX, "privacy"], [PREFIX, "afspraakpagina"], [PREFIX, "afspraak"], [PREFIX, "afspraakbeheer"]];
 
 export async function generateStaticParams() {
   const pages = await store.listPages();

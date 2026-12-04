@@ -1366,6 +1366,32 @@ Met *Onthoud dit adres op dit apparaat* staat het adres in de eigen browser,
 zodat de volgende keer één klik genoeg is. Een organisatie kan publiceren
 hebben uitgezet; dan blijft het bestand over.
 
+**Afspraakpagina: anderen plannen op jouw vrije plekken.** Onder
+`/a/afspraakpagina` (link onderaan *Maak een agendaas*) maak je een pagina
+waar iemand zelf een moment in jouw agenda kiest. Je geeft op: een titel, het
+gepubliceerde adres van je agenda (Outlook: *Een agenda publiceren* met *Kan
+zien wanneer ik bezet ben*; alleen bezet/vrij is genoeg), de duur van een
+afspraak, de dagen en tijden waarop het mag, de ruimte voor en na een
+afspraak, en hoe ver vooraf en vooruit er gepland mag worden. Het adres wordt
+bij het maken één keer gelezen; klopt het niet, dan hoor je dat meteen. Net
+als bij een agendaas bevestig je de pagina door de gemailde beheerlink te
+openen; op de beheerpagina staat de link om te delen.
+
+Een bezoeker met die link ziet alleen de vrije plekken, niets uit je agenda,
+kiest er een en vult naam, e-mailadres en eventueel een onderwerp in. Jij
+krijgt het verzoek als **uitnodiging in je mail**: Outlook en andere
+mailprogramma's tonen *Accepteren / Voorlopig / Weigeren*. Accepteer je, dan
+staat de afspraak in je agenda en krijgt de aanvrager jouw antwoord. De site
+schrijft dus nooit in je agenda en heeft daar ook geen rechten voor nodig.
+
+Een gepubliceerde agenda loopt soms uren achter. Daarom houdt de
+afspraakpagina een aangevraagde plek zelf vast tot de afspraak voorbij is.
+Weiger je een verzoek, klik dan op de beheerpagina op *Plek vrijgeven*. De
+pagina blijft 90 dagen staan (*90 dagen verlengen* op de beheerpagina);
+instellingen wijzigen kan nog niet: maak een nieuwe pagina en verwijder de
+oude. Het adres van de aanvrager is niet gecontroleerd; per pagina kunnen er
+hooguit 12 verzoeken per dag binnenkomen.
+
 **Kiezen.** De beheerpagina toont de beste momenten bovenaan en het hele
 overzicht als tabel. Het beste moment is het moment met de meeste "ja"; bij
 gelijke stand telt het aantal "misschien", daarna het minste aantal "nee".

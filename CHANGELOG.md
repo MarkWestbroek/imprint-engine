@@ -6,6 +6,15 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Agendaas: afspraakpagina** (`/a/afspraakpagina`): anderen plannen een
+  afspraak op de vrije plekken van jouw agenda. Je geeft een gepubliceerd
+  agenda-adres (alleen bezet/vrij), werktijden en duur op; een bezoeker ziet
+  alleen de vrije plekken en vraagt er een aan; jij krijgt het verzoek als
+  agenda-uitnodiging per mail (`METHOD:REQUEST`) en accepteert het in je eigen
+  agenda. Geen schrijfrechten nodig. Aangevraagde plekken worden vastgehouden;
+  het agenda-adres staat versleuteld opgeslagen. Vraagt
+  `npm run db:migrate:plugins -- --site=agendaas` (nieuwe tabellen).
+  `MailMessage` kent nu `icalEvent`.
 - **MusicBrain: studiofilm op de voorpagina**, onder de productkaarten
   ("See it come together"). De voorpagina neemt de video-widget van
   `/cortex` over, met dezelfde soundtrackkeuze; bewerken gebeurt op één plek.

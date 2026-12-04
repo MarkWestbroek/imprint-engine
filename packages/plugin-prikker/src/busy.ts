@@ -12,6 +12,9 @@
  */
 import ICAL from "ical.js";
 import type { Answer } from "./store";
+import { wallToMs } from "./zone";
+
+export { wallToMs };
 
 export type BusyKind = "busy" | "tentative";
 export type Busy = { start: number; end: number; kind: BusyKind; summary: string; allDay: boolean };
@@ -22,29 +25,6 @@ export type Suggestion = { answer: Answer | null; busy: Busy[] };
 const DAY_MS = 86_400_000;
 /** Enough for a daily appointment over decades; guards against endless rules. */
 const MAX_OCCURRENCES = 20_000;
-
-/** The offset of `zone` from UTC at instant `ms`, in ms. */
-function zoneOffset(ms: number, zone: string): number {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: zone,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  }).formatToParts(new Date(ms));
-  const n = (t: string) => Number(parts.find((p) => p.type === t)!.value);
-  return Date.UTC(n("year"), n("month") - 1, n("day"), n("hour"), n("minute"), n("second")) - Math.floor(ms / 1000) * 1000;
-}
-
-/** Wall-clock time in `zone` → UTC ms (DST-safe: the offset is checked at the result). */
-export function wallToMs(y: number, mo: number, d: number, h: number, mi: number, s: number, zone: string): number {
-  const guess = Date.UTC(y, mo - 1, d, h, mi, s);
-  const first = guess - zoneOffset(guess, zone);
-  return guess - zoneOffset(first, zone);
-}
 
 function knownZone(zone: string): boolean {
   try {

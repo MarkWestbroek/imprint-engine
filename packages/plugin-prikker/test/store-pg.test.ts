@@ -4,6 +4,8 @@ import { after, before, describe, it } from "node:test";
 import { sql } from "drizzle-orm";
 import { createPgDb, type PgDb } from "@imprint/content-core/db-store.pg";
 import { migratePluginStorage } from "@imprint/content-core/plugin-storage";
+import { BookingService } from "../src/booking-service";
+import { PgBookingStore } from "../src/booking-store.pg";
 import { PrikkerService } from "../src/service";
 import { PgPrikkerStore } from "../src/store.pg";
 import { prikkerStorage } from "../src/storage";
@@ -23,7 +25,7 @@ describe("PgPrikkerStore", { skip: !url && "TEST_PG_DATABASE_URL not set" }, () 
 
   before(async () => {
     db = createPgDb(url!);
-    await db.execute(sql`drop table if exists prikker_answers, prikker_participants, prikker_options, prikker_polls cascade`);
+    await db.execute(sql`drop table if exists prikker_booking_requests, prikker_booking_pages, prikker_answers, prikker_participants, prikker_options, prikker_polls cascade`);
     await db.execute(sql`drop table if exists drizzle.plugin_prikker_migrations`);
     const folder = path.resolve(import.meta.dirname, "..", prikkerStorage.migrations.postgres!);
     await migratePluginStorage({ dialect: "postgres", db }, "prikker", folder);
@@ -80,5 +82,31 @@ describe("PgPrikkerStore", { skip: !url && "TEST_PG_DATABASE_URL not set" }, () 
     assert.ok(r.ok);
     now = new Date("2026-12-05T00:00:00Z"); // unconfirmed: two days
     assert.equal(await svc.purge(), 1);
+  });
+  it("appointment pages: a place can be asked for once, requests go with the page", async () => {
+    const bookings = new BookingService(new PgBookingStore(db), async () => [], () => now);
+    const r = await bookings.create(
+      {
+        title: "Spreekuur",
+        ownerName: "Mark",
+        ownerEmail: "mark@example.org",
+        calendarUrl: "https://example.org/agenda.ics",
+        rules: { durationMinutes: 30, days: [1, 2, 3, 4, 5, 6, 7], from: "09:00", until: "17:00", noticeHours: 0, horizonDays: 7, timeZone: "Europe/Amsterdam" },
+      },
+      { verifiedUser: "mark" }
+    );
+    assert.ok(r.ok);
+    const v = await bookings.view(r.publicToken);
+    assert.ok(v.ok && v.page.slots.length > 0);
+    const ask = { start: v.page.slots[0]!, name: "Anne", email: "anne@example.org", subject: "Vraag" };
+    const [a, b] = await Promise.all([bookings.book(r.publicToken, ask), bookings.book(r.publicToken, ask)]);
+    assert.equal([a, b].filter((x) => x.ok).length, 1, "two at once: one gets the place");
+    const m = await bookings.manage(r.adminToken);
+    assert.ok(m.ok && m.page.requests.length === 1 && m.page.requests[0]!.name === "Anne");
+    assert.ok((await bookings.release(r.adminToken, m.page.requests[0]!.id)).ok);
+    assert.ok((await bookings.book(r.publicToken, ask)).ok);
+    assert.ok((await bookings.remove(r.adminToken)).ok);
+    const left = await db.execute(sql`select count(*)::int as n from prikker_booking_requests`);
+    assert.equal((left.rows[0] as { n: number }).n, 0);
   });
 });

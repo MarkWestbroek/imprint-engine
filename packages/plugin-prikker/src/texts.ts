@@ -1,4 +1,4 @@
-import { PENDING_DAYS, RETENTION_DAYS } from "./retention";
+import { BOOKING_DAYS, PENDING_DAYS, RETENTION_DAYS } from "./retention";
 import { W } from "./words";
 
 /** Fixed texts the islands and the privacy page share (Dutch; the site's UI language). */
@@ -24,6 +24,10 @@ export const PRIVACY_POINTS: { title: string; body: string }[] = [
   {
     title: "Invullen vanuit je agenda",
     body: "Kies je een agendabestand om je antwoorden in te vullen, dan leest je eigen browser dat bestand. Het wordt niet verstuurd en nergens bewaard. Plak je in plaats daarvan het adres van je agenda, dan haalt onze server die agenda één keer op en geeft alleen terug wanneer je bezet bent rond de voorgestelde momenten, zonder onderwerpen. Het adres en je agenda worden niet bewaard en niet gelogd; alleen als je zelf kiest voor \"onthoud dit adres\", staat het in je eigen browser. Wat je agenda zegt, zie alleen jij. Alleen de antwoorden die je daarna zelf verstuurt, komen bij de organisator.",
+  },
+  {
+    title: "Afspraakpagina's",
+    body: `Maak je een afspraakpagina, dan bewaren we je naam, je e-mailadres, je instellingen en het adres van je agenda. Dat adres staat versleuteld in de database, met een sleutel uit de link van je pagina die wij niet bewaren. Bij elk bezoek leest onze server alleen wanneer je bezet bent, zonder onderwerpen, en onthoudt dat hooguit vijf minuten. Een bezoeker ziet alleen de vrije plekken. Van wie een afspraak aanvraagt bewaren we naam, e-mailadres, onderwerp en toelichting tot een dag na de afspraak; ze gaan als uitnodiging per mail naar de eigenaar van de pagina. Een afspraakpagina verdwijnt na ${BOOKING_DAYS} dagen, tenzij de eigenaar hem verlengt, of eerder als die hem verwijdert.`,
   },
   {
     title: "Geen advertenties, geen volgers",

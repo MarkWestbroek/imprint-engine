@@ -1316,6 +1316,25 @@ niet van elkaar afwijken.
   browser (`rank.ts`): meeste ja, dan meeste misschien, dan minste nee;
   `best` bevat alle momenten die gelijk zijn aan de beste (geen schijnwinnaar
   op invoervolgorde).
+  **Afspraakpagina's** (fase 4, stap 3) zitten in dezelfde plugin met eigen
+  tabellen (`prikker_booking_pages`, `_requests`; migratie `0001_booking`):
+  `BookingService` boven een `BookingStore`, acties `booking*` in
+  `booking-actions.ts`, eilanden in `booking.tsx` op `/afspraakpagina`,
+  `/afspraak#…` en `/afspraakbeheer#…`. De vrije plekken zijn puur
+  (`slots.ts`: werktijden in de zone van de eigenaar, min bezet uit de agenda,
+  min aangevraagde plekken, met buffer; `zone.ts` rekent wandkloktijd om
+  zonder `ical.js`). De server leest de agenda van de eigenaar met dezelfde
+  `fetchCalendar` + `busyFromIcs`, vijf minuten onthouden per hash van het
+  adres. Het agenda-adres staat versleuteld in de database (AES-256-GCM, de
+  sleutel komt uit de publieke link, die alleen als hash is opgeslagen): een
+  kopie van de database geeft geen agenda-adressen. Een verzoek wordt eerst
+  opgeslagen (uniek per pagina en begintijd, dus twee gelijktijdige klikken
+  krijgen niet dezelfde plek) en gaat dan als iCalendar `METHOD:REQUEST`
+  (`invite.ts`; `MailMessage.icalEvent`) naar de eigenaar: de aanvrager is
+  ORGANIZER, de eigenaar ATTENDEE met RSVP, zodat accepteren in het
+  mailprogramma de afspraak in de agenda zet en het antwoord naar de aanvrager
+  gaat. Lukt de mail niet, dan wordt het verzoek teruggenomen. Er wordt nooit
+  in een agenda geschreven.
   De vier pagina's onder `/prik` zijn daardoor statisch en gelijk voor
   iedereen. De eilanden lezen de code in de browser en geven hem als argument
   aan de dispatcher, zodat hij niet in logbestanden of de paginacache komt.
