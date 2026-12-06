@@ -53,8 +53,9 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
             demo-account, nachtelijke reset).
       - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,
             thema's, toegang, tijdreizen, API, bezoekcijfers).
-      - [ ] "Voor opdrachtgevers": het vertrouwenspunt (open source, zelf
-            hosten, export met historie).
+      - [x] ``Het vertrouwenspunt`` (open source, zelf hosten, export met
+            historie): op de nieuwe pagina `/over`, met wie erachter zit en
+            het merk. `/praktijk` en `/merk` sturen door.
       - [ ] Architectuurdocumentatie als wiki op de site ("voor architecten
             en developers"), gemodelleerd in Omnium.
       - [ ] Een pagina per site in de galerij, en schermafbeeldingen

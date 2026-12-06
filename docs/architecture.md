@@ -1650,10 +1650,15 @@ De repository bevat naast MusicBrain een tweede site onder `sites/imprint`:
 de publieke productsite van Imprint zelf. Ze draait op een eigen
 **Postgres**-database (`DATABASE_URL`, §4), zonder URL op de eigen
 `content/`-map, en deelt met MusicBrain alleen de engine-packages. De vaste
-routes (`/`, `/mogelijkheden`, `/praktijk`, `/merk`) zijn code; alle andere
+routes (`/`, `/mogelijkheden`, `/over`, `/voor-opdrachtgevers`) zijn code; alle andere
 pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
+
+Sinds december 2026 zijn `/praktijk` en `/merk` opgegaan in andere pagina's:
+`next.config.ts` stuurt `/praktijk` permanent door naar `/gemaakt-met` en `/merk`
+naar `/over#merk`. De ontwerpprincipes van de praktijkpagina staan op
+`/mogelijkheden`.
 
 De site heeft drie eigen domeinwidgets. De eerste is **`showcase`** (schema `ShowcaseConfig` in
 `src/widgets/registry.ts`, viewer `src/widgets/showcase.tsx`), de galerij op

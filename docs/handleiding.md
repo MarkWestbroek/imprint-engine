@@ -903,6 +903,19 @@ les.
 De Poolse teksten zijn een eerste vertaling en moeten nog worden nagelezen.
 Tot dan vraagt de site zoekmachines om haar niet op te nemen.
 
+## imprint-engine.nl: de vaste pagina's
+
+Het menu van imprint-engine.nl heeft zes items: Mogelijkheden, Gemaakt met
+Imprint, Plugins, Widgets, Website laten bouwen en Over. Mogelijkheden,
+Website laten bouwen en Over zijn vaste pagina's in de code; de andere drie
+bewerk je in de studio.
+
+**Over** (`/over`) vertelt wie Imprint maakt (een product van Paratmos, het
+bedrijf van Mark Westbroek), wat een opdrachtgever zeker heeft (open source,
+zelf te hosten, inhoud met historie mee te nemen) en waar het merk vandaan
+komt. De oude adressen `/praktijk` en `/merk` sturen door naar de galerij en
+naar het merk op de Over-pagina.
+
 ## imprint-engine.nl: de galerij "Gemaakt met Imprint"
 
 De pagina **/gemaakt-met** toont de sites die op Imprint draaien, met één widget:

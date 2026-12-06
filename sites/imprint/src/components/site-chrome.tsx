@@ -15,9 +15,8 @@ export function SiteHeader({ locale }: { locale?: string } = {}) {
     { href: "/gemaakt-met", label: t.nav.made },
     { href: "/plugins", label: t.nav.plugins },
     { href: "/widgets", label: t.nav.widgets },
-    { href: "/praktijk", label: t.nav.practice },
-    { href: "/merk", label: t.nav.brand },
     { href: "/voor-opdrachtgevers", label: t.nav.clients },
+    { href: "/over", label: t.nav.about },
   ];
   return (
     <header className="site-header">
