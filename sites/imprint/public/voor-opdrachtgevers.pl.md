@@ -200,7 +200,7 @@ Opis każdego modułu i strony, które z niego korzystają:
 | Nowy widżet, którego jeszcze nie ma | schemat + widok | mała do średniej |
 | Stała strona o szczególnej budowie (np. konfigurator) | kod w stronie | średnia do dużej |
 | **Sklep internetowy z płatnościami** (BLIK, Przelewy24, karty przez Mollie) | produkty, koszyk, płatność Mollie, zamówienia, e-maile | duża; budowaliśmy to już z Mollie |
-| Płatny dostęp do treści (np. zakup filmów lub zdjęć) | to samo, plus dostęp dla każdego klienta | duża |
+| Płatny dostęp do treści (np. zakup filmów lub zdjęć) | to samo, plus dostęp dla każdego klienta | średnia do dużej; budowaliśmy to już (na innej platformie) |
 | Formularz kontaktowy lub zapisów | formularz + e-mail lub zapis | mała |
 | Połączenie z innym systemem (kalendarz, CRM, newsletter) | integracja API | zależnie od przypadku |
 | Stałe teksty strony w innym języku (np. po polsku) | tłumaczenie przycisków, dat, stron logowania i wyszukiwania | mała |

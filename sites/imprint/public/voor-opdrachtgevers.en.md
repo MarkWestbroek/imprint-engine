@@ -194,7 +194,7 @@ A description of each module and the sites that use it:
 | A new widget that does not exist yet | schema + view | small to medium |
 | A fixed page with a special structure (e.g. a configurator) | code in the site | medium to large |
 | **Web shop with payments** (cards, iDEAL, BLIK, Przelewy24 via Mollie) | products, cart, Mollie checkout, orders, e-mails | large; we have built this before with Mollie |
-| Paid access to content (e.g. buying videos or photos) | the same, plus access per customer | large |
+| Paid access to content (e.g. buying videos or photos) | the same, plus access per customer | medium to large; we have built it before (on another platform) |
 | Contact form or sign-up form | form + e-mail or storage | small |
 | Connection to another system (calendar, CRM, newsletter) | API integration | case by case |
 | Fixed texts of the site in another language (e.g. Polish) | translating buttons, dates, login and search pages | small |

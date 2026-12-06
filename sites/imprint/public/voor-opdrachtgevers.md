@@ -192,7 +192,7 @@ Per module een beschrijving en de sites die hem gebruiken:
 | Een nieuwe widget die er nog niet is | schema + weergave | klein tot middel |
 | Een vaste pagina met een bijzondere opbouw (bv. een configurator) | code in de site | middel tot groot |
 | **Webshop met betalen** (iDEAL, BLIK, Przelewy24, kaart via Mollie) | producten, winkelmand, Mollie-checkout, bestellingen, mails | groot; we hebben het eerder gebouwd met Mollie |
-| Betaalde toegang tot inhoud (bv. video's of foto's kopen) | idem, plus toegang per klant | groot |
+| Betaalde toegang tot inhoud (bv. video's of foto's kopen) | idem, plus toegang per klant | middel tot groot; we hebben het eerder gebouwd (op een ander platform) |
 | Contactformulier of inschrijfformulier | formulier + mail of opslag | klein |
 | Koppeling met een ander systeem (agenda, CRM, nieuwsbrief) | API-koppeling | per geval |
 | Vaste teksten van de site in een andere taal (bv. Pools) | vertaling van knoppen, datums, inlog- en zoekpagina's | klein |
