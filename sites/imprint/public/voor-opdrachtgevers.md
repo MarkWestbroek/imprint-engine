@@ -130,6 +130,17 @@ catalogus staan.
   (kanttekening in de kantlijn), met moderatie.
 - **Presentaties**: dia's in de site, met volledig scherm.
 - **Planningborden**: kanbanborden met geschiedenis.
+- **Prikker**: samen een moment vinden. Deelnemers antwoorden zonder account
+  via een link en de organisator kiest; plannen kan ook op de vrije plekken
+  van een agenda.
+- **Taaltraining**: lessen met dialoog, oefeningen en audio.
+- **Patchpool**: bestanden uit een editor delen, beluisteren en beoordelen
+  (gemaakt voor MusicBrain).
+- **Omnium-register**: gegevens uit een extern register tonen zonder ze te
+  kopiëren.
+
+Per module een beschrijving en de sites die hem gebruiken:
+[imprint-engine.nl/plugins](https://imprint-engine.nl/plugins).
 
 ### Beheer en techniek
 

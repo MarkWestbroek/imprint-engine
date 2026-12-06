@@ -130,6 +130,17 @@ catalogue.
   (a note in the margin), with moderation.
 - **Presentations**: slides inside the site, with full screen.
 - **Planning boards**: kanban boards with history.
+- **Prikker (scheduling poll)**: finding a moment together. Participants
+  answer through a link without an account and the organiser picks; you can
+  also schedule into the free slots of a calendar.
+- **Language training**: lessons with dialogue, exercises and audio.
+- **Patch pool**: sharing, listening to and reviewing files from an editor
+  (made for MusicBrain).
+- **Omnium register**: showing data from an external register without
+  copying it.
+
+A description of each module and the sites that use it:
+[imprint-engine.nl/plugins](https://imprint-engine.nl/plugins).
 
 ### Management and technology
 

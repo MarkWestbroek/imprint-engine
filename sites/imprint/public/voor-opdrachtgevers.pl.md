@@ -134,6 +134,17 @@ katalogu.
   tekstu (notatka na marginesie), z moderacją.
 - **Prezentacje**: slajdy na stronie, z trybem pełnoekranowym.
 - **Tablice planowania**: tablice kanban z historią.
+- **Prikker (ustalanie terminu)**: wspólne szukanie terminu. Uczestnicy
+  odpowiadają przez link, bez konta, a organizator wybiera; można też
+  planować w wolnych terminach kalendarza.
+- **Nauka języka**: lekcje z dialogami, ćwiczeniami i nagraniami audio.
+- **Pula patchy**: udostępnianie, odsłuchiwanie i ocenianie plików z edytora
+  (zbudowane dla MusicBrain).
+- **Rejestr Omnium**: wyświetlanie danych z zewnętrznego rejestru bez ich
+  kopiowania.
+
+Opis każdego modułu i strony, które z niego korzystają:
+[imprint-engine.nl/plugins](https://imprint-engine.nl/plugins).
 
 ### Zarządzanie i technika
 
