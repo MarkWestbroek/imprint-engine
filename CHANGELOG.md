@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Montagevideo: frontpaneel als 3D-model via Forma (proef)**.
+  `scripts/assembly-render/panel-forma.mjs` bouwt uit de paneel-SVG van
+  `/cortex` een solide model (plaat met alle gaten, display, DIN, USB, knoppen,
+  jacks met moer, pots/encoders met as en knop) en exporteert GLB, STEP/STL
+  van de plaat en previewbeelden. Eigen `package.json` (`forma-3d`), buiten de
+  workspaces; nog niet gekoppeld aan widget of Blender-render.
 - **Agendaas: afspraakpagina** (`/a/afspraakpagina`): anderen plannen een
   afspraak op de vrije plekken van jouw agenda. Je geeft een gepubliceerd
   agenda-adres (alleen bezet/vrij), werktijden en duur op; een bezoeker ziet

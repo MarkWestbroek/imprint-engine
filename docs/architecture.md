@@ -452,7 +452,10 @@ flowchart LR
   part `assets.model3d` via `/api/content/board-specs/<spec>` en de paneel-
   SVG van de site, en past dezelfde plaatsingsregels toe (three x,y,z →
   Blender x,−z,y); de paneelplaat is een 2D-curve met gaten, geëxtrudeerd.
-  Eén bron voor web en video. Coördinaten zijn de millimeters van
+  Eén bron voor web en video. Proef (dec 2026):
+  `scripts/assembly-render/panel-forma.mjs` bouwt uit dezelfde SVG met Forma
+  (`forma-3d`, WASM) een solide paneel-GLB met knoppen; nog niet aangesloten
+  op widget of render (zie README daar). Coördinaten zijn de millimeters van
   `doc/mechanics/MusicBrainAssembly.FCMacro` in de MusicBrain-repo (x rechts,
   y diepte, z omhoog → three: x, y=z, z=−y), zodat een Blender-render dezelfde
   page-config kan lezen. `three` staat expliciet in de site (zelfde versie

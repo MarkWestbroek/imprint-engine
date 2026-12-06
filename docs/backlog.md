@@ -868,6 +868,14 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [x] ~~Mp4-render (route A), script~~ — `scripts/assembly-render/
             render_assembly.py` (Blender 5.2, Eevee; README ernaast): leest de
             page-config, haalt GLB's en SVG van de site, rendert, mengt audio.
+      - [x] ~~Proef: paneel als model via Forma~~ — 6 dec 2026:
+            `scripts/assembly-render/panel-forma.mjs` (npm `forma-3d`) bouwt
+            plaat + accessoires uit de paneel-SVG → GLB (+ STEP/STL plaat),
+            met assen en knoppen op pot/enc.
+      - [ ] Forma-paneel-GLB gebruiken in widget en `render_assembly.py`
+            (in plaats van de eigen SVG-extrusie + kale cilinders)? Eerst
+            beslissen: als statisch asset publiceren (GPL-gereedschap blijft
+            buiten de bundel) en de oriëntatie (Forma Z-up → widget) vastleggen.
       - [x] ~~Film op de site~~ — 1 dec 2026: Astra's bewegende
             studioversie (720p, 32 s, retromuziek uit de MusicBrain-engines;
             bron in de MusicBrain-repo, `tools/render-cortex-studio.py`) als

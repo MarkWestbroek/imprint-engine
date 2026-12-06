@@ -1,0 +1,12 @@
+{
+  "name": "assembly-render-tools",
+  "private": true,
+  "description": "Losse gereedschappen voor de montagevideo; geen npm-workspace. Zie README.md.",
+  "type": "module",
+  "scripts": {
+    "panel": "node panel-forma.mjs"
+  },
+  "devDependencies": {
+    "forma-3d": "0.4.5"
+  }
+}

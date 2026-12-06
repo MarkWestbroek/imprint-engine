@@ -43,3 +43,38 @@ PATH) de take eronder met een fade-in van 1 s en een fade-out over de laatste
   sitekleur. Voor filmischer werk: open de .blend en pas aan.
 - Geen terugspoelen aan het eind (dat is voor de lus op de site); de video
   eindigt op de complete unit na `hold` seconden.
+
+## Frontpaneel als model via Forma (proef, 6 dec 2026)
+
+`panel-forma.mjs` bouwt het frontpaneel als solide 3D-model met
+[Forma](https://github.com/wrong-nebula/forma) (npm `forma-3d`, pure Rust/WASM,
+een headless rewrite van het modelleerdeel van Blender). Zelfde bron en regels
+als `build_panel()` hierboven: de paneelconfig uit `cortex.json` (`panel.svg`,
+`panel.thickness`), de plaat = SVG-element `class="panel"`, gaten + accessoires
+uit de gatenklassen. Pot en encoder krijgen een as en een knop met afgeronde
+rand en een ingesneden wijzer, jacks een zeskantmoer.
+
+```bash
+cd scripts/assembly-render && npm install    # eenmalig; los van de npm-workspaces
+cd ../.. && node scripts/assembly-render/panel-forma.mjs --out out/panel-forma
+# opties: --page <page.json>  --svg <paneel.svg>  --thickness <mm>
+```
+
+Uitvoer (enkele seconden, geen GPU, geen Blender nodig):
+
+- `<out>.glb` — glTF (meters, Y-up), benoemde nodes (`panel`, `pot_knob`,
+  `jack_nut`, …) met PBR-materialen; leesbaar voor three.js en
+  `import_scene.gltf`.
+- `<out>-plate.step` / `.stl` — alleen de plaat (77 gaten, door Forma
+  gecontroleerd waterdicht), bv. voor een paneelmaker of FreeCAD.
+- `<out>-iso|front|quad.png` — Forma's eigen preview (schaduw, geen licht;
+  voor controle, niet voor de video) en `<out>-blueprint.svg` (maatschets).
+- `<out>.forma` — het gegenereerde Forma-Pipe-script.
+
+Nog **niet** aangesloten: de widget en `render_assembly.py` bouwen het paneel
+nog zelf. Animatie, licht en mp4 blijven Blender (Forma heeft daar niets voor).
+Bevindingen met forma-3d 0.4.5: `extrude2d` neemt max. 32 gaten (ronde gaten
+gaan daarom als batch-`cut`), dubbele polygoonpunten maken de plaat
+niet-manifold, en het hele script in één `eval()` liep vast (regel voor regel:
+~3 s). Licentie GPL-3.0-or-later: prima als los gereedschap, niet in de
+site-bundel opnemen zonder licentiekeuze.
