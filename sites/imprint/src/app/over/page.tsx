@@ -21,7 +21,7 @@ const PORTRAIT: string | null = "/over/mark.jpg";
 const guarantees = [
   { icon: Scale, title: "Open source", copy: "De code staat openbaar onder de EUPL-1.2, de Europese opensourcelicentie. Iedereen mag hem gebruiken, aanpassen en verder ontwikkelen." },
   { icon: Server, title: "Zelf te hosten", copy: "Een site is één container met een Postgres-database. Hij draait bij elke partij die containers host, of op een eigen server." },
-  { icon: History, title: "Je inhoud gaat mee", copy: "Een backup bevat alle inhoud met alle eerdere versies, als leesbare JSON. Wat je ooit hebt gepubliceerd, neem je mee." },
+  { icon: History, title: "Je inhoud gaat mee", copy: "Een backup bevat alle inhoud met alle eerdere versies, als JSON: voor elke computer en AI gemakkelijk te lezen en om te zetten naar een ander formaat. Wat je ooit hebt gepubliceerd, neem je mee." },
 ];
 
 /**
@@ -57,7 +57,7 @@ export default function OverPage() {
     </section>
 
     <section className="principles">
-      <div className="section-intro"><p className="kicker">Wat je zeker hebt</p><h2>Een kleine maker, geen klein risico.</h2><p>Een site op Imprint hangt niet af van één persoon. Dit staat vast:</p></div>
+      <div className="section-intro"><p className="kicker">Wat je zeker hebt</p><h2>Een kleine maker, een klein risico.</h2><p>Een site op Imprint hangt niet af van één persoon. Dit staat vast:</p></div>
       <div className="principle-grid">{guarantees.map(({ icon: Icon, title, copy }) => <article key={title}><Icon /><h3>{title}</h3><p>{copy}</p></article>)}</div>
     </section>
 
