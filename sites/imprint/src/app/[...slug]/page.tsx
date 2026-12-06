@@ -10,7 +10,7 @@ import { widgetComponents } from "@/widgets/components";
  * Pages from the content store — Postgres with DATABASE_URL, content/ without —
  * rendered by the same engine renderer as MusicBrain, through this site's own
  * widget selection (exit criterion of Fase 2). The hand-built routes
- * (/, /mogelijkheden, /praktijk, /merk) take precedence over this catch-all.
+ * (/, /mogelijkheden, /over, /voor-opdrachtgevers) take precedence over this catch-all.
  */
 
 type Props = { params: Promise<{ slug: string[] }> };

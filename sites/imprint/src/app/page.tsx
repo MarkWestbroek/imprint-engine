@@ -36,8 +36,8 @@ export default function Home() {
 
         <section className="route-cards" aria-label="Ontdek Imprint">
           <Link href="/mogelijkheden"><span>01</span><h2>Wat kan Imprint?</h2><p>Van visuele paginaopbouw tot versiehistorie en API.</p><ArrowRight /></Link>
-          <Link href="/praktijk"><span>02</span><h2>Hoe werkt het echt?</h2><p>MusicBrain als eerste draaiende imprint.</p><ArrowRight /></Link>
-          <Link href="/merk"><span>03</span><h2>Het merk</h2><p>Logo, kleuren en de twee alternatieve richtingen.</p><ArrowRight /></Link>
+          <Link href="/gemaakt-met"><span>02</span><h2>Wat is ermee gemaakt?</h2><p>Acht sites, van productsite tot taaltraining.</p><ArrowRight /></Link>
+          <Link href="/over"><span>03</span><h2>Wie zit erachter?</h2><p>De maker, wat je zeker hebt, en het merk.</p><ArrowRight /></Link>
         </section>
       </main>
       <SiteFooter />

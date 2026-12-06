@@ -53,8 +53,12 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
             demo-account, nachtelijke reset).
       - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,
             thema's, toegang, tijdreizen, API, bezoekcijfers).
-      - [ ] "Voor opdrachtgevers": het vertrouwenspunt (open source, zelf
-            hosten, export met historie).
+      - [x] ``Het vertrouwenspunt`` (open source, zelf hosten, export met
+            historie): op de nieuwe pagina `/over`, met wie erachter zit en
+            het merk. `/praktijk` en `/merk` sturen door.
+      - [ ] Exports naar gangbare formaten (CSV/Excel per contenttype,
+            Word/Markdown per pagina, WordPress-WXR), naast de JSON-backup.
+            Alleen inhoud; functies (plugins, widgets) gaan niet mee.
       - [ ] Architectuurdocumentatie als wiki op de site ("voor architecten
             en developers"), gemodelleerd in Omnium.
       - [ ] Een pagina per site in de galerij, en schermafbeeldingen

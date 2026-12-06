@@ -11,7 +11,7 @@ export type SiteMessages = {
   openMenu: string;
   viewCode: string;
   footerLine: string;
-  nav: { features: string; made: string; plugins: string; widgets: string; practice: string; brand: string; clients: string };
+  nav: { features: string; made: string; plugins: string; widgets: string; about: string; clients: string };
 };
 
 export const siteMessages = {
@@ -21,7 +21,7 @@ export const siteMessages = {
     openMenu: "Open menu",
     viewCode: "View the code",
     footerLine: "Developed from a real product site, not from an empty template.",
-    nav: { features: "Features", made: "Made with Imprint", plugins: "Plugins", widgets: "Widgets", practice: "In practice", brand: "Brand proposals", clients: "Have a website built" },
+    nav: { features: "Features", made: "Made with Imprint", plugins: "Plugins", widgets: "Widgets", clients: "Have a website built", about: "About" },
   },
   nl: {
     homeLabel: "Imprint, naar home",
@@ -29,6 +29,6 @@ export const siteMessages = {
     openMenu: "Menu openen",
     viewCode: "Bekijk de code",
     footerLine: "Ontwikkeld vanuit een echte productsite, niet vanuit een leeg template.",
-    nav: { features: "Mogelijkheden", made: "Gemaakt met Imprint", plugins: "Plugins", widgets: "Widgets", practice: "In de praktijk", brand: "Merkvoorstellen", clients: "Website laten bouwen" },
+    nav: { features: "Mogelijkheden", made: "Gemaakt met Imprint", plugins: "Plugins", widgets: "Widgets", clients: "Website laten bouwen", about: "Over" },
   },
 } satisfies Catalog<SiteMessages>;

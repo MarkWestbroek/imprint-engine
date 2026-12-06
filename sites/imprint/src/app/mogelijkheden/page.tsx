@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Blocks, GitBranch, History, LayoutDashboard, Palette, PanelsTopLeft, Sparkles, Workflow } from "lucide-react";
+import { Blocks, GitBranch, History, LayoutDashboard, Palette, PanelsTopLeft, ShieldCheck, Sparkles, Workflow } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export const metadata: Metadata = { title: "Mogelijkheden — Imprint" };
@@ -23,5 +23,6 @@ export default function MogelijkhedenPage() {
       </div>
     </section>
     <section className="capabilities"><div className="section-intro"><p className="kicker">Eén samenhangend systeem</p><h2>Meer dan pagina&apos;s vullen.</h2></div><div className="capability-list">{capabilities.map(({ icon: Icon, number, title, copy }) => <article key={number}><span className="cap-number">{number}</span><Icon className="cap-icon" size={25} strokeWidth={1.7} /><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+    <section className="principles"><p className="kicker">Ontwerpprincipes</p><div className="principle-grid"><article><ShieldCheck /><h3>Betrouwbaar</h3><p>Validatie, relaties en historie zijn onderdeel van de motor, niet van goede bedoelingen.</p></article><article><Palette /><h3>Eigenzinnig</h3><p>Iedere imprint heeft een eigen catalogus, thema en presentatie. De motor dicteert geen huisstijl.</p></article><article><GitBranch /><h3>Uitwisselbaar</h3><p>Sites en externe projecten praten via een helder contentcontract met dezelfde bron.</p></article></div></section>
   </main><SiteFooter /></>;
 }

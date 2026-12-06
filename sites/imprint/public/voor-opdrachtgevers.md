@@ -130,6 +130,17 @@ catalogus staan.
   (kanttekening in de kantlijn), met moderatie.
 - **Presentaties**: dia's in de site, met volledig scherm.
 - **Planningborden**: kanbanborden met geschiedenis.
+- **Prikker**: samen een moment vinden. Deelnemers antwoorden zonder account
+  via een link en de organisator kiest; plannen kan ook op de vrije plekken
+  van een agenda.
+- **Taaltraining**: lessen met dialoog, oefeningen en audio.
+- **Patchpool**: bestanden uit een editor delen, beluisteren en beoordelen
+  (gemaakt voor MusicBrain).
+- **Omnium-register**: gegevens uit een extern register tonen zonder ze te
+  kopiëren.
+
+Per module een beschrijving en de sites die hem gebruiken:
+[imprint-engine.nl/plugins](https://imprint-engine.nl/plugins).
 
 ### Beheer en techniek
 
@@ -181,7 +192,7 @@ catalogus staan.
 | Een nieuwe widget die er nog niet is | schema + weergave | klein tot middel |
 | Een vaste pagina met een bijzondere opbouw (bv. een configurator) | code in de site | middel tot groot |
 | **Webshop met betalen** (iDEAL, BLIK, Przelewy24, kaart via Mollie) | producten, winkelmand, Mollie-checkout, bestellingen, mails | groot; we hebben het eerder gebouwd met Mollie |
-| Betaalde toegang tot inhoud (bv. video's of foto's kopen) | idem, plus toegang per klant | groot |
+| Betaalde toegang tot inhoud (bv. video's of foto's kopen) | idem, plus toegang per klant | middel tot groot; we hebben het eerder gebouwd (op een ander platform) |
 | Contactformulier of inschrijfformulier | formulier + mail of opslag | klein |
 | Koppeling met een ander systeem (agenda, CRM, nieuwsbrief) | API-koppeling | per geval |
 | Vaste teksten van de site in een andere taal (bv. Pools) | vertaling van knoppen, datums, inlog- en zoekpagina's | klein |

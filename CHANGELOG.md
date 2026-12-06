@@ -6,6 +6,16 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Imprint-site: pagina Over** (`/over`, in het menu): Imprint als product van
+  Paratmos, wie erachter zit, wat een opdrachtgever zeker heeft (open source,
+  zelf te hosten, inhoud met historie mee te nemen) en het merk. "In de
+  praktijk" en "Merkvoorstellen" zijn uit het menu; `/praktijk` stuurt door naar
+  de galerij, `/merk` naar het merk op `/over`. De ontwerpprincipes staan nu op
+  Mogelijkheden.
+- **Imprint-site: voor opdrachtgevers compleet** (nl, en, pl): ook Prikker,
+  Taaltraining, Patchpool en Omnium-register staan bij de modules, met een
+  link naar `/plugins`. Een test bewaakt dat elke plugin uit de catalogus er
+  staat, zoals al voor elke standaardwidget.
 - **Agendaas: afspraakpagina** (`/a/afspraakpagina`): anderen plannen een
   afspraak op de vrije plekken van jouw agenda. Je geeft een gepubliceerd
   agenda-adres (alleen bezet/vrij), werktijden en duur op; een bezoeker ziet
