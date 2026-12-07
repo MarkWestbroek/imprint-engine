@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Reacties en kanttekeningen tonen Markdown**: `**vet**` wordt vet, ook
+  lijstjes, citaten, code en links. Het blijft ledeninvoer, dus geen rauwe HTML,
+  geen koppen of plaatjes, `javascript:`-links vallen weg en links krijgen
+  `rel="ugc nofollow"`. Een enkele Enter blijft een regelafbreking.
 - **Demosite** (`sites/demo`, demo.imprint-engine.nl): een verzonnen
   buurttuin om Imprint zonder account te proberen. Op `/probeer` word je
   wegwerpredacteur in de studio (pagina's, berichten, evenementen en groepen

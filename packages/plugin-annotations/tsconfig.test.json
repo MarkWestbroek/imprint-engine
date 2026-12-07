@@ -1,0 +1,5 @@
+{
+  "//": "Only for the test runner (tsx): the render test of the annotation text needs this package's JSX settings.",
+  "extends": "./tsconfig.json",
+  "include": ["src", "test"]
+}
