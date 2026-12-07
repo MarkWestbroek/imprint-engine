@@ -134,7 +134,8 @@
                           "url": "https://paratmos.nl/blog"
                         }
                       ],
-                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-blog"
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-blog",
+                      "tryUrl": "https://demo.imprint-engine.nl/blog"
                     },
                     {
                       "name": "glossary",
@@ -154,7 +155,8 @@
                           "url": "https://paratmos.nl/begrippen"
                         }
                       ],
-                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-glossary"
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-glossary",
+                      "tryUrl": "https://demo.imprint-engine.nl/termen"
                     },
                     {
                       "name": "presentations",
@@ -205,7 +207,8 @@
                       "image": "/plugins/annotations.jpg",
                       "imageAlt": "Een voorstel met drie gemarkeerde passages; in de kantlijn ernaast de kanttekeningen van twee leden, één met een antwoord.",
                       "sites": [],
-                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-annotations"
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-annotations",
+                      "tryUrl": "https://demo.imprint-engine.nl/blog/de-eerste-boerenkool"
                     },
                     {
                       "name": "groups",
@@ -219,7 +222,8 @@
                         "Toegang per groep op elk contenttype"
                       ],
                       "sites": [],
-                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-groups"
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-groups",
+                      "tryUrl": "https://demo.imprint-engine.nl/groups"
                     },
                     {
                       "name": "events",
@@ -233,7 +237,8 @@
                         "Deelnemerslijst voor de organisator"
                       ],
                       "sites": [],
-                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-events"
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-events",
+                      "tryUrl": "https://demo.imprint-engine.nl/events"
                     },
                     {
                       "name": "prikker",

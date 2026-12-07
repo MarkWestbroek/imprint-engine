@@ -2474,6 +2474,46 @@ flowchart LR
   de schema's van de plugins en controleert dat elke interne link in pagina's,
   wiki, begrippen en posts naar een bestaand adres wijst.
 
+Een tiende site, `sites/demo`, is de **demo** (poort 3850,
+demo.imprint-engine.nl; ontwerp in [design/editor-demo.md](design/editor-demo.md)):
+een verzonnen buurttuin om de studio en de plugins voor leden te proberen. De
+opbouw komt van `sites/commonground` (dezelfde zes plugins), de inhoud uit
+`scripts/demo-content.ts`.
+
+```mermaid
+flowchart LR
+  B[Bezoeker] -->|/probeer| T{Kies}
+  T -->|Naar de studio| V["wegwerpredacteur<br/>bezoeker-xxxxxx, rol editor"]
+  T -->|Sanne / Joris| M["demo-lid, rol reader<br/>nieuw willekeurig wachtwoord"]
+  V --> S["studio /admin/page/edit/speeltuin"]
+  V -.->|menu, thema, site, gebruikers, bestanden| G["demo-guard: Niet in de demo"]
+  M --> C["groepen, agenda, kantlijn"]
+  R["cron 04:30<br/>deploy.sh reset demo"] -->|schema's weg, migreren,<br/>seed-demo, herstart| DB[(Postgres demo)]
+  S --> DB
+  C --> DB
+```
+
+- **Inloggen zonder wachtwoord, zonder engine-wijziging.** `/probeer` maakt
+  met `users.create` een wegwerpaccount en logt in met `auth.signIn`; voor een
+  demo-lid zet hij eerst `users.setPassword` op een nieuw willekeurig
+  wachtwoord. De sessie duurt twee uur (`session.hours`). Een test bewaakt dat
+  deze actions in geen andere site voorkomen.
+- **De smallere regel staat in de site.** De admin van de engine vraagt bij
+  opslaan alleen `canEdit` (update op `*`). Wat een wegwerpredacteur niet mag
+  (menu, thema, site, relaties, gebruikers, tokens, bestanden) weigeren de
+  admin-routes en `"use server"`-wrappers van de site (`src/lib/demo-guard.tsx`);
+  uploads weigert daarnaast een PDP die `inProcessPdp` omwikkelt
+  (`imprint.config.ts`).
+- **Geen SSRF.** De catalogus is de hele standaardset, behalve `album`, `api`
+  en `v3model`: die halen serverzijdig een adres op dat de redacteur intypt.
+  `posts` komt van plugin-blog, niet uit de standaardset (dezelfde naam).
+- **Per verzoek gerenderd** (`dynamic = "force-dynamic"` in de root-layout):
+  na de nachtelijke reset is er geen build nodig, alleen een herstart (die ook
+  de drafts in het geheugen van de studio leegt). `robots.txt` sluit alles af.
+- **Reset:** `deploy.sh reset demo` gooit de schema's `drizzle` en `public` weg,
+  migreert, draait `seed-demo` (via de store, nooit SQL) en herstart. De
+  datums in de seed tellen vanaf vandaag. De demo gaat niet mee in `backup.sh`.
+
 ## 8. Tests: contractsuite en karakterisatie
 
 `npm test` draait in elke workspace diens eigen `test`-script (`npm run test

@@ -25,6 +25,9 @@
 #   ./deploy.sh import-lessen taal [--dry-run]
 #                                    de lesbestanden (sites/taal/lessen) → database,
 #                                    via de store; daarna bouwen (SITES=taal ./deploy.sh)
+#   ./deploy.sh reset demo           de demo leeg en opnieuw gevuld (cron, elke nacht;
+#                                    docs/design/editor-demo.md): schema weg, migreren,
+#                                    seed-demo, herstarten. Alleen voor de demo.
 #   ./deploy.sh digest commonground  de dagelijkse mededelingen-mail versturen (cron;
 #                                    POST /api/digest met <SITE>_INGEST_TOKEN; --dry telt alleen)
 #   ./deploy.sh s3-setup musicbrain  bucket + gebruiker in de eigen MinIO (eenmalig;
@@ -95,6 +98,19 @@ case "${1:-}" in
     site="${2:?gebruik: deploy.sh import-lessen <site> [--dry-run]}"; shift 2
     tools "$site" npm run import:lessen --workspace="$site" -- "$@"
     echo "Geïmporteerd. Bouw nu (SITES=$site ./deploy.sh)."
+    exit 0 ;;
+  reset)
+    site="${2:?gebruik: deploy.sh reset demo}"
+    [ "$site" = demo ] || { echo "reset wist een database: alleen voor de demo" >&2; exit 2; }
+    dc up -d --wait postgres
+    # Leeg: de tabellen (public) en de boekhouding van de migraties (drizzle) weg,
+    # public terug met de demo als eigenaar. Daarna gewoon migreren en vullen.
+    dc exec -T postgres psql -U postgres -d demo -v ON_ERROR_STOP=1       -c "DROP SCHEMA IF EXISTS drizzle CASCADE" -c "DROP SCHEMA public CASCADE" -c "CREATE SCHEMA public AUTHORIZATION demo"
+    tools demo npm run db:migrate:pg
+    tools demo npm run db:migrate:plugins -- --site=demo
+    dc run --rm -e DATABASE_URL="$(db_url demo)" -e DEMO_ADMIN_PASSWORD="${DEMO_ADMIN_PASSWORD:-}"       -e SITE_BASE_URL=https://demo.imprint-engine.nl tools npm run seed:demo --workspace=demo
+    # Weg met de drafts in het geheugen van de studio.
+    dc restart demo
     exit 0 ;;
   digest)
     site="${2:?gebruik: deploy.sh digest <site> [--dry]}"

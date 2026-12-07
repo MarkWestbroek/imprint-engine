@@ -330,6 +330,7 @@ a.showcase-shot:focus-visible, .showcase-link:focus-visible { outline: 2px solid
 .plugcat-facts dt { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 .plugcat-facts dd { margin: 4px 0 0; color: var(--ink-soft); line-height: 1.5; }
 .plugcat-source { display: inline-flex; gap: 5px; align-items: center; align-self: flex-start; font-size: 13px; font-weight: 800; color: var(--coral-deep); text-decoration: underline; text-underline-offset: 3px; }
+.plugcat-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; align-self: flex-start; }
 .plugcat-source:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 2px; }
 @media (max-width: 760px) { .plugcat-grid { grid-template-columns: 1fr; } }
 

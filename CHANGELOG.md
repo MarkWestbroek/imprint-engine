@@ -6,6 +6,14 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Demosite** (`sites/demo`, demo.imprint-engine.nl): een verzonnen
+  buurttuin om Imprint zonder account te proberen. Op `/probeer` word je
+  wegwerpredacteur in de studio (pagina's, berichten, evenementen en groepen
+  wel; menu, thema, instellingen, gebruikers en bestanden niet) of log je in
+  als een van twee demo-leden voor groepen, agenda en kanttekeningen. Elke
+  nacht leeg en opnieuw gevuld (`deploy.sh reset demo`); niet in de backup.
+  imprint-engine.nl linkt erheen vanuit het menu ("Probeer") en vanuit vijf
+  plugins in de catalogus (veld `tryUrl`).
 - **Imprint-site: pagina Over** (`/over`, in het menu): Imprint als product van
   Paratmos, wie erachter zit, wat een opdrachtgever zeker heeft (open source,
   zelf te hosten, inhoud met historie mee te nemen) en het merk. "In de

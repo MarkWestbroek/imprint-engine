@@ -26,6 +26,8 @@ dest="$BACKUP_DIR/$stamp"
 mkdir -p "$dest"
 
 for site in $SITES; do
+  # De demo wordt elke nacht gewist en opnieuw gevuld (deploy.sh reset demo): niets te bewaren.
+  [ "$site" = demo ] && continue
   echo "[$stamp] $site: database → $dest/$site.dump"
   docker compose exec -T postgres pg_dump -U postgres -d "$site" -Fc > "$dest/$site.dump"
   echo "[$stamp] $site: assets → $dest/$site-assets.tgz"

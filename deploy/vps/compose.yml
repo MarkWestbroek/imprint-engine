@@ -9,6 +9,7 @@
 #   commonground → 127.0.0.1:3400    (showcase; 3200/3300: volksgebouw/psycholog)
 #   omnium     → 127.0.0.1:3500      (informatiesite over Omnium)
 #   taal       → 127.0.0.1:3700      (taaltraining; 3600 is de werkplek op Fundament)
+#   demo       → 127.0.0.1:3850      (demo.imprint-engine.nl; elke nacht leeg, deploy.sh reset demo)
 #   postgres   → 127.0.0.1:5434      (Omnium gebruikt 5433)
 #   minio      → alleen imprint_net (API :9000); console 127.0.0.1:9011
 #
@@ -48,6 +49,7 @@ services:
       MARKWESTBROEK_DB_PASSWORD: ${MARKWESTBROEK_DB_PASSWORD:-}
       PARATMOS_DB_PASSWORD: ${PARATMOS_DB_PASSWORD:-}
       AGENDAAS_DB_PASSWORD: ${AGENDAAS_DB_PASSWORD:-}
+      DEMO_DB_PASSWORD: ${DEMO_DB_PASSWORD:-}
     ports:
       - "127.0.0.1:${PG_PORT:-5434}:5432"
     volumes:
@@ -316,6 +318,27 @@ services:
     volumes:
       - agendaas_assets:/data/assets
       - /srv/imprint-stats/agendaas:/data/stats:ro
+
+  # demo.imprint-engine.nl (docs/design/editor-demo.md): een verzonnen buurttuin
+  # om de studio en de plugins voor leden te proberen. Elke nacht leeg en opnieuw
+  # gevuld (`./deploy.sh reset demo`, cron 04:30); niet in de backup. Geen
+  # uploads (de bestanden gaan naar /tmp en weg met de container). Een eigen
+  # geheugengrens, zodat een drukke demo de echte sites niet raakt.
+  demo:
+    <<: *site
+    image: imprint/demo:${DEMO_TAG:-latest}
+    build:
+      context: ../..
+      args: { SITE: demo, BUILD_ID: "${BUILD_ID:-dev}", OMNIUM_URL: *omnium_url }
+      network: host
+      secrets: [database_url]
+    mem_limit: 768m
+    environment:
+      DATABASE_URL: postgres://demo:${DEMO_DB_PASSWORD}@postgres:5432/demo
+      SESSION_SECRET: ${DEMO_SESSION_SECRET:-}
+      ASSET_ROOT: /tmp/assets
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-3850}:3000"
 
   # Werkboom + devDependencies: migraties, seed en gebruikersbeheer tegen de
   # productiedatabase. Draait alleen op verzoek:

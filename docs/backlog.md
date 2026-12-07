@@ -48,10 +48,13 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
             uit `example` laten lezen (één bron, raakt de goldens);
             voorbeelden voor de widgets die nu een bestand of het netwerk
             nodig hebben; uitleg en voorbeelden per taal.
-      - [ ] Demo-site (`demo.imprint-engine.nl`): plugins om zelf te
-            proberen, met name groepen, agenda en annotaties (leden,
-            demo-account, nachtelijke reset), plus de studio. **Ontwerp
-            herzien (6 dec 2026)**: [design/editor-demo.md](design/editor-demo.md).
+      - [x] Demo-site (`demo.imprint-engine.nl`): gebouwd 7 dec 2026
+            (`sites/demo`, buurttuin De Wilg; [design/editor-demo.md](design/editor-demo.md)).
+            - [ ] Live zetten: DNS-record, `.env`, database, Caddy, cronregel
+                  (docs/deploy-vps.md, "De demo").
+            - [ ] Knop "Probeer de studio" op /widgets en /mogelijkheden.
+            - [ ] Als het nodig blijkt: limiet op opslaan en kanttekeningen
+                  per sessie, `rel="nofollow ugc"` op links van bezoekers.
       - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,
             thema's, toegang, tijdreizen, API, bezoekcijfers).
       - [x] ``Het vertrouwenspunt`` (open source, zelf hosten, export met
@@ -988,10 +991,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [ ] **W8** Press kit als downloadbare zip. _(should; S)_
 - [ ] **W11** Community: links + GitHub Discussions embed. _(should; S)_
 - [ ] **W12** Privacy-vriendelijke analytics (Plausible/Umami). _(should; S)_
-- [ ] **W9** Demo van de studio en de samen-plugins. **Gekozen**: aparte site
-      `demo.imprint-engine.nl` met nachtelijke reset, wegwerpredacteur en
-      twee demo-leden; drie open vragen voor Mark:
-      [design/editor-demo.md](design/editor-demo.md). _(should; M, een dag of twee)_
+- [x] **W9** Demo van de studio en de samen-plugins: `sites/demo` op
+      `demo.imprint-engine.nl`, met nachtelijke reset, wegwerpredacteur en
+      twee demo-leden ([design/editor-demo.md](design/editor-demo.md)). Live
+      zetten staat hierboven bij imprint-engine.nl.
 - [ ] **W10** Dealer-portal achter login. _(later; L)_
 - [ ] **Placeholder-content vervangen** — productteksten, links, domein zijn nog
       door mij verzonnen. _(README; M — jouw tekst)_

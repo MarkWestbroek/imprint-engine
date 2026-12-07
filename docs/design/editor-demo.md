@@ -1,6 +1,7 @@
 # Ontwerp — demosite `demo.imprint-engine.nl` (W9)
 
-Status: **ontwerp, herzien 6 december 2026**; nog niet gebouwd. Het eerste
+Status: **gebouwd 7 december 2026** (`sites/demo`); live zodra DNS en VPS
+staan (docs/deploy-vps.md, "De demo"). Ontwerp herzien 6 december. Het eerste
 denkstuk (juli 2026) ging alleen over de studio en dacht nog in MariaDB,
 Plesk en een MusicBrain-subdomein. Mark heeft gekozen: **een aparte site**
 op `demo.imprint-engine.nl`, geen demo-hoek op de productsite.
@@ -75,10 +76,12 @@ De sessie is de bestaande HMAC-cookie, met een korte looptijd (twee uur).
 Registreren, wachtwoord vergeten en mail staan uit (geen `SMTP_*` in de
 omgeving).
 
-Dit is de enige nieuwe code met een risico: een route die zonder wachtwoord
-inlogt. Hij bestaat alleen in `sites/demo` en alleen als de omgeving
-`DEMO_LOGIN=1` zet; in geen enkele andere site komt hij voor. Een test
-bewaakt dat.
+Dit is de enige nieuwe code met een risico: inloggen zonder wachtwoord. Het
+zijn twee server actions in `sites/demo` (`memberLoginAction`,
+`visitorLoginAction`), en een test bewaakt dat ze in geen andere site
+voorkomen. Er is geen engine-wijziging voor nodig: `users.create` of
+`users.setPassword` met een willekeurig wachtwoord, en daarmee
+`auth.signIn`.
 
 ### 3. Elke nacht terug naar de seed
 
@@ -102,22 +105,31 @@ elke nacht gewist."
 ### 4. Vangrails
 
 - `noindex` op alles, en geen sitemap.
-- Uploads uit (de beeldbibliotheek kiest alleen uit de geseede beelden);
-  geen `INGEST_TOKEN`, dus geen machine-writes.
-- Een limiet per sessie op opslaan, kanttekeningen en wegwerpaccounts per
-  IP-adres per uur, tegen scripts.
-- De wegwerpredacteur mag alleen pagina's bewerken, geen gebruikers, menu,
-  thema of relaties.
-- Links in teksten van bezoekers krijgen `rel="nofollow ugc"`; met de reset
-  per nacht en `noindex` is spam weinig waard.
-- Eigen container met een geheugenlimiet, zodat een drukke demo de echte
-  sites niet raakt.
+- Uploads uit voor de wegwerpredacteur (upload-route, asset-actions én de
+  PDP); geen `INGEST_TOKEN`, dus geen machine-writes; tokens en een eigen
+  wachtwoord alleen voor de admin `beheer`.
+- De wegwerpredacteur bewerkt inhoud (pagina's, berichten, evenementen,
+  groepen, begrippen, wiki's), niet de inrichting: menu, thema,
+  site-instellingen, relaties, gebruikers en bestanden geven "Niet in de
+  demo" (`src/lib/demo-guard.tsx`, in de routes én in de server actions).
+- Geen widgets die de server een ingetypt adres laten ophalen (`album`, `api`,
+  `v3model`): dat zou SSRF zijn.
+- Ten hoogste tien wegwerpaccounts per IP-adres per uur en vijfhonderd per
+  nacht.
+- Eigen container met een geheugengrens (768 MB), zodat een drukke demo de
+  echte sites niet raakt.
+- **Nog niet** (backlog): een limiet op opslaan en kanttekeningen per
+  sessie, en `rel="nofollow ugc"` op links in teksten van bezoekers. Met
+  `noindex` en de reset per nacht is spam weinig waard; eerst kijken of het
+  nodig is.
 
 ### 5. Aansluiten op imprint-engine.nl
 
-- De plugincatalogus (`/plugins`) linkt bij Groepen, Agenda en Annotaties
-  diep naar de demo ("Probeer het"), naast de sites die ze gebruiken.
-- Op de Widgets-pagina en op Mogelijkheden een knop "Probeer de studio".
+- De plugincatalogus (`/plugins`) linkt bij Blog, Begrippen, Annotaties,
+  Groepen en Agenda diep naar de demo ("Probeer het in de demo", veld
+  `tryUrl`), naast de sites die ze gebruiken.
+- Het menu van imprint-engine.nl heeft "Probeer" (naar `/probeer` op de
+  demo). Een knop op de Widgets-pagina en op Mogelijkheden: later.
 - De demo staat niet in de galerij "Gemaakt met Imprint": het is geen site
   van iemand.
 - Prikker heeft geen demo nodig: op agendaas.nl kun je hem zonder account al
@@ -129,23 +141,21 @@ elke nacht gewist."
 |---|---|
 | `sites/demo`: opzet uit commonground, eigen chrome en thema | M |
 | Seed: buurttuin-inhoud, groepen, evenementen met relatieve datums, demo-leden | M |
-| `/probeer` met wegwerpredacteur en demo-leden (achter `DEMO_LOGIN`) + test | S |
-| Rechten van de wegwerpredacteur beperken tot pagina's | S |
-| Limieten per sessie en per IP | S |
+| `/probeer` met wegwerpredacteur en demo-leden + test | S |
+| Rechten van de wegwerpredacteur beperken tot inhoud | S |
+| Limiet op wegwerpaccounts per IP | S |
 | `deploy.sh reset demo`, cronregel, uitsluiten van de backup | S |
 | VPS: database en rol, compose-service, Caddy, DNS, Dockerfile-regel | S |
 | Links vanaf `/plugins`, `/widgets` en Mogelijkheden | S |
 
-Samen een dag of twee. Er is geen nieuwe code in de engine nodig, behalve
-misschien een rol "alleen pagina's" als de bestaande rollen te ruim zijn.
+Er bleek geen nieuwe code in de engine nodig: de smallere rechten staan in de
+site zelf.
 
-## Open vragen voor Mark
+## Besluiten van Mark (7 december 2026)
 
-1. De verzonnen inhoud: is een buurttuin goed, of liever iets dat dichter
-   bij de doelgroep staat (een kleine organisatie, een netwerk van
-   gemeenten)?
-2. Mag een bezoeker de speelpagina ook publiceren (zichtbaar voor andere
-   bezoekers tot de reset), of blijft het bij een draft en een voorbeeld?
-   Publiceren laat meer zien, maar ook wat anderen ervan maken.
-3. Komt de demo in het menu van imprint-engine.nl, of alleen via de knoppen
-   op de pagina's?
+1. De verzonnen inhoud is een **buurttuin** ("De Wilg").
+2. Een bezoeker mag de speelpagina **publiceren**; andere bezoekers zien het
+   tot de reset.
+3. De demo komt **in het menu** van imprint-engine.nl. De wegwerpredacteur
+   bewerkt in de demo eerst alleen inhoud, niet gebruikers en de rest van de
+   inrichting.

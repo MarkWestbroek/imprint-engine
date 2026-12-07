@@ -15,6 +15,8 @@ export function SiteHeader({ locale }: { locale?: string } = {}) {
     { href: "/gemaakt-met", label: t.nav.made },
     { href: "/plugins", label: t.nav.plugins },
     { href: "/widgets", label: t.nav.widgets },
+    // The demo site (docs/design/editor-demo.md): the studio and the plugins for members, to try.
+    { href: "https://demo.imprint-engine.nl/probeer", label: t.nav.demo },
     { href: "/voor-opdrachtgevers", label: t.nav.clients },
     { href: "/over", label: t.nav.about },
   ];

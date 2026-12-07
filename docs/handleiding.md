@@ -958,7 +958,10 @@ item:
   een **url**: het adres op die site waar de plugin te zien is (bijvoorbeeld
   `https://paratmos.nl/begrippen`). Zonder url gaat de link naar de galerij.
   Geen sites betekent "nog geen live site";
-- **source**: het adres van de code.
+- **source**: het adres van de code;
+- **tryUrl**: waar je de plugin zelf kunt proberen, een adres op de demo
+  (bijvoorbeeld `https://demo.imprint-engine.nl/groups`). De kaart toont dan
+  "Probeer het in de demo".
 
 Komt er een site bij die een plugin gebruikt, werk dan beide pagina's bij:
 de plugin bij de site in de galerij, en de site bij de plugin in de
@@ -984,6 +987,34 @@ zonder voorbeeld (bijvoorbeeld de kaart of de video) zegt waarom: hij heeft
 een bestand, het netwerk of inhoud van de site nodig. Een nieuwe widget
 verschijnt na de eerstvolgende uitrol vanzelf; alleen de cijfers in "In
 cijfers" tel je zelf bij.
+
+## demo.imprint-engine.nl: de demo
+
+De demo is een verzonnen buurttuin, **De Wilg**, waar iedereen Imprint kan
+proberen zonder account. Alles wat bezoekers maken, verdwijnt elke nacht; de
+volgende ochtend staat de tuin er weer zoals hij begon.
+
+Op **/probeer** kies je:
+
+- **Naar de studio**: je wordt redacteur en komt op de pagina *Speeltuin*.
+  Bouw een pagina, sla op, en andere bezoekers zien hem tot de volgende
+  nacht. Je kunt ook berichten, evenementen, groepen en begrippen
+  bewerken. Menu, thema, instellingen, gebruikers en bestanden niet: daar
+  zie je "Niet in de demo".
+- **Inloggen als Sanne** of **als Joris**: twee leden. Sanne beheert de
+  Moestuinploeg en heeft een aanvraag van Joris klaarstaan; Joris beheert de
+  Bijenwerkgroep. Meld je aan voor een evenement, zet een kanttekening bij een
+  zin in een bericht, of keur als Sanne de aanvraag goed. Open de ander in een
+  privévenster om te zien wat die ziet.
+
+Drie widgets ontbreken in de demo (extern album, API-inhoud en het
+modeldiagram via een adres), omdat ze de server iets laten ophalen wat de
+redacteur intypt.
+
+Voor de beheerder van de demo is er het account `beheer` (wachtwoord alleen
+in `.env` op de VPS). De inhoud waarmee de tuin elke nacht begint, staat in
+`sites/demo/scripts/demo-content.ts`: wil je iets blijvend veranderen, dan
+daar, niet in de admin.
 
 ## markwestbroek.nl: de patchbay
 

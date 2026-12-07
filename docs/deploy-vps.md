@@ -683,6 +683,36 @@ studio heeft aangepast.
 Opnieuw importeren (Pleio gewijzigd): `./deploy.sh import-pleio commonground`
 en daarna `SITES=commonground ./deploy.sh`, want de build leest de database.
 
+**De demo** (`demo`, poort 3850, demo.imprint-engine.nl; ontwerp in
+[design/editor-demo.md](design/editor-demo.md)). Eenmalig:
+
+```bash
+cd /srv/imprint/deploy/vps
+# geheimen in .env, zonder ze te tonen; DEMO_ADMIN_PASSWORD is voor het account `beheer`
+printf 'DEMO_DB_PASSWORD=%s
+DEMO_SESSION_SECRET=%s
+DEMO_ADMIN_PASSWORD=%s
+'   "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" "$(openssl rand -hex 12)" >> .env
+# SITES in .env aanvullen met demo
+set -a; . ./.env; set +a
+docker compose exec -T postgres psql -U postgres -c "CREATE ROLE demo LOGIN PASSWORD '$DEMO_DB_PASSWORD'" -c "CREATE DATABASE demo OWNER demo"
+docker compose build tools
+./deploy.sh reset demo || true      # de eerste keer bestaat de container nog niet: herstarten faalt
+SITES=demo ./deploy.sh
+```
+
+Daarna het A-record `demo.imprint-engine.nl` naar de VPS, het Caddy-blok uit
+de snippet en `sudo systemctl reload caddy`. En de cronregel voor de
+nachtelijke reset, na de backup van 03:15:
+
+```
+30 4 * * *  /srv/imprint/deploy/vps/deploy.sh reset demo >> /srv/imprint-backups/demo-reset.log 2>&1
+```
+
+`reset` weigert elke andere site. `backup.sh` slaat de demo over. Na een
+gewone uitrol (`SITES=demo ./deploy.sh`) blijft de inhoud van die dag staan;
+de seed draait alleen bij een reset.
+
 ## Valkuilen
 
 - **`.env`-wachtwoorden in hex**: ze komen in een `postgres://`-URL.
