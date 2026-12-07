@@ -65,10 +65,19 @@ export async function PluginCatalogWidget({ config, ctx }: { config: PluginCatal
                 </dd>
               </div>
             </dl>
-            {item.source && (
-              <a className="plugcat-source" href={item.source}>
-                Bekijk de code <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+            {(item.tryUrl || item.source) && (
+              <p className="plugcat-links">
+                {item.tryUrl && (
+                  <a className="plugcat-source" href={item.tryUrl}>
+                    Probeer het in de demo <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+                {item.source && (
+                  <a className="plugcat-source" href={item.source}>
+                    Bekijk de code <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+              </p>
             )}
           </article>
         ))}

@@ -1,0 +1,273 @@
+@import "tailwindcss";
+/*
+ * Engine-packages leveren de renderer en de standaardwidgets, met classes
+ * die buiten deze site-map staan; Tailwind moet ze dus expliciet scannen.
+ */
+@source "../../../../packages/runtime-admin/src";
+@source "../../../../packages/widgets-standard/src";
+@source "../../../../packages/plugin-wiki/src";
+@source "../../../../packages/plugin-glossary/src";
+@source "../../../../packages/plugin-groups/src";
+@source "../../../../packages/plugin-blog/src";
+@source "../../../../packages/plugin-events/src";
+@source "../../../../packages/plugin-annotations/src";
+
+/*
+ * De demosite (docs/design/editor-demo.md): een verzonnen buurttuin, groen
+ * met een zachte lichte ondergrond. De opbouw (classes cg-*) komt van de
+ * Common Ground-showcase; de kleuren en het logo zijn van de demo zelf.
+ */
+/*
+ * Het thema levert de kleurtokens (--background … --accent-2) en de breedte
+ * (--content-width); de :root-waarden hieronder zijn het buurttuin-thema
+ * zonder keuze. Een thema wisselen = andere waarden op <html data-theme>
+ * (src/components/theme.tsx); de --cg-namen zijn daarvan afgeleid.
+ */
+:root {
+	--background: #fdfcf7;
+	--surface: #f1f4ea;
+	--border: #d8dfcc;
+	--foreground: #1f2a1c;
+	--muted: #586152;
+	--accent: #2f5d33;
+	--accent-strong: #1f4223;
+	--accent-2: #8bb04f;
+	--content-width: 1100px;
+
+	--cg-navy: var(--accent);
+	--cg-navy-deep: var(--accent-strong);
+	--cg-ink: var(--foreground);
+	--cg-ink-soft: var(--muted);
+	--cg-blue: var(--accent-2);
+	--cg-line: var(--border);
+	--cg-surface: var(--surface);
+	/* De lichtblauwe footer: een vleugje accent 2 door de achtergrond (#ebf8fd op wit). */
+	--cg-sky: color-mix(in srgb, var(--accent-2) 8%, var(--background));
+	/* Tekst op een knop in accentkleur: de achtergrond (wit op navy, donker op lichtblauw). */
+	--cg-on-accent: var(--background);
+	--cg-logo-text: var(--accent);
+	--cg-yellow: #ffc200;
+	--cg-alert: #d52b1e;
+	--cg-online: #39870c;
+	--cg-width: var(--content-width);
+	/* Markering van geannoteerde passages (plugin-annotations): licht = een
+	   vleugje navy; donker (hieronder) = een band van het heldere blauw, zodat
+	   lichte tekst erop leesbaar blijft. */
+	--annotation-mark: color-mix(in srgb, var(--accent) 18%, transparent);
+	--annotation-mark-active: color-mix(in srgb, var(--accent) 38%, transparent);
+	--annotation-mark-draft: color-mix(in srgb, var(--cg-yellow) 45%, transparent);
+	color-scheme: light;
+}
+[data-theme="donker"] {
+	color-scheme: dark;
+	--annotation-mark: color-mix(in srgb, var(--accent-2) 45%, transparent);
+	--annotation-mark-active: color-mix(in srgb, var(--accent-2) 65%, transparent);
+	--annotation-mark-draft: color-mix(in srgb, var(--cg-yellow) 35%, transparent);
+}
+
+/* Tokencontract van de standaardwidgets (architecture.md §3), uit het thema. */
+@theme inline {
+	--color-background: var(--background);
+	--color-surface: var(--surface);
+	--color-line: var(--border);
+	--color-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-accent-strong: var(--accent-strong);
+	--color-accent-2: var(--accent-2);
+}
+
+@layer base {
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		background: var(--background);
+		color: var(--cg-ink);
+		font-family: var(--font-sans), system-ui, sans-serif;
+		font-size: 16px;
+		line-height: 1.65;
+	}
+	a { color: inherit; }
+	h1, h2, h3, h4 { color: var(--cg-navy); line-height: 1.25; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cg-container { width: 100%; max-width: var(--cg-width); margin: 0 auto; padding: 0 16px; }
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+.cg-header { background: var(--background); position: relative; z-index: 20; }
+.cg-header-row { display: flex; align-items: flex-start; gap: 24px; padding-top: 6px; padding-bottom: 6px; }
+.cg-logo { flex: none; display: block; padding: 2px 0; }
+
+.cg-nav { flex: 1; min-width: 0; }
+.cg-nav > ul { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; margin: 0; padding: 0; list-style: none; }
+.cg-nav li { position: relative; list-style: none; }
+.cg-nav a, .cg-nav button, .cg-nav span {
+	display: inline-flex; align-items: center; gap: 4px;
+	padding: 10px 14px; border: 0; background: none;
+	color: var(--cg-ink); font: inherit; font-weight: 700; font-size: 16px; line-height: 1.4;
+	text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.cg-nav a:hover, .cg-nav button:hover { color: var(--cg-navy); text-decoration: underline; text-underline-offset: 4px; }
+.cg-nav li ul {
+	display: none; position: absolute; left: 0; top: 100%; min-width: 220px;
+	margin: 0; padding: 6px 0; background: var(--background); border: 1px solid var(--cg-line);
+	border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / .1); list-style: none;
+}
+.cg-nav li:hover > ul, .cg-nav li:focus-within > ul { display: block; }
+.cg-nav li ul a, .cg-nav li ul span { display: flex; padding: 8px 16px; font-weight: 600; }
+.cg-tools { flex: none; display: flex; align-items: center; gap: 12px; padding-top: 8px; }
+.cg-icon-button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--cg-ink); }
+.cg-icon-button:hover { background: var(--cg-surface); }
+.cg-avatar {
+	position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+	background: var(--cg-navy); color: var(--cg-on-accent); font-weight: 700; font-size: 14px; text-decoration: none;
+	box-shadow: 0 0 0 2px var(--background), 0 0 0 3px var(--cg-line);
+}
+.cg-avatar.is-pending { background: var(--cg-surface); box-shadow: none; }
+.cg-online { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: var(--cg-online); border: 2px solid var(--background); }
+.cg-login { padding: 8px 16px; border-radius: 4px; background: var(--cg-navy); color: var(--cg-on-accent); font-weight: 700; text-decoration: none; }
+.cg-login:hover { background: var(--cg-navy-deep); }
+.cg-edit {
+	position: fixed; right: 24px; bottom: 24px; z-index: 30;
+	display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+	background: var(--background); color: var(--cg-navy); border: 1px solid var(--cg-line);
+	box-shadow: 0 4px 16px rgb(0 0 0 / .15);
+}
+.cg-edit:hover { background: var(--cg-sky); }
+
+/* ── Inhoud ─────────────────────────────────────────────────────────── */
+.cg-main { flex: 1; padding: 48px 0 96px; }
+.cg-page { max-width: var(--cg-width); }
+.cg-page > h1 { margin: 0 0 24px; font-size: 32px; }
+.cg-muted { color: var(--cg-ink-soft); }
+.eyebrow { text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--cg-ink-soft); }
+.markdown { line-height: 1.65; }
+.markdown > * + * { margin-top: 1em; }
+.markdown h2 { font-size: 24px; margin-top: 1.6em; }
+.markdown h3 { font-size: 20px; margin-top: 1.4em; }
+.markdown a { color: var(--cg-navy); text-decoration: underline; text-underline-offset: 3px; }
+.markdown ul { list-style: disc; padding-left: 1.3em; }
+.markdown ol { list-style: decimal; padding-left: 1.3em; }
+.markdown img { max-width: 100%; height: auto; }
+.markdown blockquote { border-left: 4px solid var(--cg-blue); padding-left: 16px; color: var(--cg-ink-soft); }
+.markdown code { font-size: .9em; padding: .1em .35em; background: var(--cg-surface); }
+.markdown table { border-collapse: collapse; }
+.markdown th, .markdown td { border: 1px solid var(--cg-line); padding: 6px 10px; }
+
+/* Zoeken */
+.cg-search { display: flex; gap: 8px; max-width: 640px; margin-bottom: 24px; }
+.cg-search input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid #8a94a3; border-radius: 4px; font: inherit; }
+.cg-search button { padding: 10px 20px; border: 0; border-radius: 4px; background: var(--cg-navy); color: var(--cg-on-accent); font: inherit; font-weight: 700; cursor: pointer; }
+.cg-results { list-style: none; padding: 0; }
+.cg-results li { padding: 16px 0; border-bottom: 1px solid var(--cg-line); }
+.cg-results a { color: var(--cg-navy); font-weight: 700; font-size: 18px; }
+.cg-results p { margin: 4px 0 0; color: var(--cg-ink-soft); }
+
+/* ── Footer: lichtblauw, met witte kaarten (de cards-widget op de pagina _footer) ── */
+.cg-footer { background: var(--cg-sky); padding: 44px 0 56px; }
+.cg-footer .markdown a { color: var(--cg-navy); }
+
+/* De teller op de bel (mededelingen). */
+.cg-badge-dot { position: absolute; top: -2px; right: -2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--cg-alert); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }
+
+/* Annotaties in de kantlijn (plugin-annotations): de gemarkeerde passages via de
+   CSS Custom Highlight API; de ballonnen zelf zijn Tailwind. */
+::highlight(imprint-annotation) { background: var(--annotation-mark); }
+::highlight(imprint-annotation-active) { background: var(--annotation-mark-active); }
+::highlight(imprint-annotation-draft) { background: var(--annotation-mark-draft); }
+
+@media (max-width: 900px) {
+	.cg-header-row { flex-wrap: wrap; }
+	.cg-nav { order: 3; flex-basis: 100%; }
+	.cg-nav > ul { overflow-x: auto; flex-wrap: nowrap; }
+	.cg-tools { margin-left: auto; }
+	.cg-nav li ul { position: static; box-shadow: none; }
+}
+
+/* ── Widgets in de stijl van de demo (data-widget: src/widgets/components.tsx) ── */
+/* Tekst en knoppen zonder kaartkader. */
+[data-widget="text"] > section,
+[data-widget="buttons"] > section { border: 0; background: none; padding: 0; border-radius: 0; }
+[data-widget="text"] > section > h2.eyebrow { text-transform: none; letter-spacing: 0; font-size: 22px; color: var(--cg-navy); }
+/* Knoppen: accentkleur, afgerond, vet. */
+[data-widget] a.bg-accent, [data-widget="buttons"] a { border-radius: 4px; font-weight: 700; }
+/* Footer: witte kaarten, knop over de volle breedte. */
+.cg-footer [data-widget="callout"] > section { background: var(--background); border-color: var(--cg-line); border-radius: 6px; box-shadow: 0 1px 8px rgb(0 0 0 / .02); }
+.cg-footer [data-widget="callout"] > section > h2 { color: var(--cg-navy); font-size: 20px; }
+.cg-footer [data-widget="callout"] > section > a:last-child { display: block; text-align: center; padding-top: 10px; padding-bottom: 10px; font-size: 16px; }
+[data-widget="image"] > section, [data-widget="image"] > figure { border: 0; background: none; padding: 0; }
+/* Footerkaarten even hoog, de knop onderaan. */
+.cg-footer .grid { align-items: stretch; }
+.cg-footer .grid > div > [data-widget="callout"]:only-child,
+.cg-footer .grid > div > [data-widget="callout"]:only-child > section { height: 100%; }
+.cg-footer [data-widget="callout"] > section { display: flex; flex-direction: column; }
+.cg-footer [data-widget="callout"] > section > a:last-child { margin-top: auto; }
+.cg-footer [data-widget="callout"] > section > :nth-last-child(2) { margin-bottom: 16px; }
+
+/* De wiki gaat mee met de breedte van het thema (plugin-wiki: standaard 48rem). */
+:root { --wiki-article-width: none; }
+
+/* Themakiezer in de header: een palet-knop met een paneeltje van tegels. */
+.cg-theme { position: relative; display: inline-flex; }
+.cg-theme-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; min-width: 280px; padding: 12px; border: 1px solid var(--cg-line); border-radius: 8px; background: var(--background); box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
+.cg-theme-title { margin: 0 0 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--cg-ink-soft); }
+.cg-theme-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cg-theme-tile { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--cg-line); border-radius: 6px; background: var(--surface); color: var(--cg-ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.cg-theme-tile:hover { border-color: var(--cg-navy); }
+.cg-theme-tile.is-current { border-color: var(--cg-navy); box-shadow: 0 0 0 1px var(--cg-navy); }
+.cg-swatch { position: relative; display: block; height: 44px; border: 1px solid rgb(0 0 0 / .12); border-radius: 4px; overflow: hidden; }
+.cg-swatch span { position: absolute; bottom: 6px; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgb(0 0 0 / .15); }
+.cg-swatch span:first-child { left: 8px; }
+.cg-swatch span:last-child { left: 30px; }
+.cg-theme-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 700; }
+.cg-logo svg { display: block; height: 40px; width: auto; }
+
+/* ── Account: registreren, inloggen, profiel ─────────────────────────── */
+.cg-narrow { max-width: 640px; }
+.cg-form { display: grid; gap: 16px; margin-top: 24px; }
+.cg-form label { display: grid; gap: 6px; font-weight: 700; }
+.cg-form label small { font-weight: 400; color: var(--cg-ink-soft); }
+.cg-form label > span { display: contents; }
+.cg-form input { padding: 10px 12px; border: 1px solid #8a94a3; border-radius: 4px; background: var(--background); color: var(--cg-ink); font: inherit; font-weight: 400; }
+.cg-form button[type="submit"] { justify-self: start; padding: 10px 20px; border: 0; border-radius: 4px; background: var(--cg-navy); color: var(--cg-on-accent); font: inherit; font-weight: 700; cursor: pointer; }
+.cg-form button[type="submit"]:disabled { opacity: .6; }
+.cg-form-inline { grid-auto-flow: column; justify-content: start; align-items: center; gap: 20px; }
+.cg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cg-error { color: var(--cg-alert); }
+.cg-notice { padding: 12px 16px; border-radius: 4px; background: var(--cg-sky); }
+.cg-inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 16px; }
+.cg-button-small { padding: 4px 12px; border: 1px solid var(--cg-line); border-radius: 4px; background: var(--cg-surface); font-size: 14px; }
+.cg-button-small:hover { border-color: var(--cg-navy); }
+.cg-link { padding: 0; border: 0; background: none; color: var(--cg-navy); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cg-inline { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.cg-badge { padding: 1px 8px; border-radius: 999px; background: var(--cg-yellow); color: #2b2112; font-size: 13px; font-weight: 700; }
+.cg-dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 24px 0; }
+.cg-dl dt { font-weight: 700; }
+.cg-dl dd { margin: 0; }
+/* Zoeken: soort-badge voor een resultaat, en de tip met voorvoegsels. */
+.cg-badge-soft { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--cg-surface); color: var(--cg-ink-soft); font-size: 12px; font-weight: 700; vertical-align: 2px; }
+.cg-search-hint { margin: -8px 0 16px; font-size: 14px; }
+.cg-search-hint code { font-size: 13px; padding: .1em .35em; background: var(--cg-surface); }
+
+/* ── De demo: de balk bovenaan, /probeer ── */
+.demo-banner {
+	margin: 0; padding: 8px 16px; text-align: center; font-size: 14px;
+	background: var(--accent-strong); color: var(--cg-on-accent);
+}
+.demo-banner a { color: inherit; font-weight: 700; }
+.demo-choices { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 28px 0; }
+.demo-choice {
+	display: flex; flex-direction: column; gap: 10px; padding: 24px;
+	border: 1px solid var(--cg-line); border-radius: 8px; background: var(--cg-surface);
+}
+.demo-choice h2 { margin: 0; font-size: 22px; }
+.demo-choice p { margin: 0; color: var(--cg-ink-soft); }
+.demo-choice form { margin-top: auto; }
+.demo-choice button {
+	padding: 10px 18px; border: 0; border-radius: 4px; cursor: pointer;
+	background: var(--cg-navy); color: var(--cg-on-accent); font: inherit; font-weight: 700;
+}

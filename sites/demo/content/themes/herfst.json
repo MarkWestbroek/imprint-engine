@@ -1,0 +1,17 @@
+{
+  "name": "herfst",
+  "label": "Herfst",
+  "colors": {
+    "background": "#faf5ee",
+    "surface": "#f0e4d4",
+    "border": "#dcc7ab",
+    "foreground": "#2a1d14",
+    "muted": "#65513f",
+    "accent": "#8a3b12",
+    "accentStrong": "#65290a",
+    "accent2": "#c98a2b"
+  },
+  "fonts": { "sans": "Georgia, 'Iowan Old Style', 'Palatino Linotype', serif", "mono": "" },
+  "layout": { "width": "1100px" },
+  "order": 2
+}
