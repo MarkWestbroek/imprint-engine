@@ -42,7 +42,7 @@ export function demoContent(today: Date) {
   };
 
   const site = { ...json("site.json"), baseUrl: process.env.SITE_BASE_URL || (json("site.json").baseUrl as string) };
-  const themes = [json("themes/buurttuin.json"), json("themes/donker.json")] as ({ name: string } & Record<string, unknown>)[];
+  const themes = ["buurttuin", "zomer", "herfst", "donker", "contrast"].map((name) => json(`themes/${name}.json`)) as ({ name: string } & Record<string, unknown>)[];
 
   const menu = {
     name: "main",

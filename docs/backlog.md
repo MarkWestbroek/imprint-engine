@@ -690,6 +690,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       `SchemaForm`, widgethulp uit het widget-contract (§1 "`help` als
       markdown"), de Help-wiki als referentie. Eén ontwerp voor beide tools
       maken. _(ontwerp eerst; M)_
+- [ ] **help.imprint-engine.nl: één generieke help** (Mark, 7 december
+      2026) — een eigen site (imprint) met de redacteurshandleiding als
+      Help-wiki, voor alle imprints; vervangt de losse /help-wiki en lost
+      het punt hieronder op (de wiki wordt de bron). De admin-hulp van het
+      punt hierboven linkt er met "Meer…" naartoe. _(M)_
 - [ ] **Handleiding: één bron kiezen** — de redacteurshandleiding leeft nu
       twee keer: `docs/handleiding.md` (git, reservekopie) en de Help-wiki
       (live, bewerkbaar). Dubbel onderhoud loopt uit de pas. Opties: de

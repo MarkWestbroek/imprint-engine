@@ -61,8 +61,14 @@ async function main() {
   for (const term of content.terms) await put("term", term.slug, term);
 
   // The people: two members (a random password; /probeer sets a fresh one) and, if asked, the admin.
+  // Members comment, join and attend only with a verified address: give them one on the
+  // reserved example.org domain and verify it the way a mail link would (the demo sends no mail).
   for (const m of DEMO_MEMBERS) {
     if (!(await users.get(m.name))) await users.create(m.name, randomBytes(24).toString("base64url"), "reader");
+    if (!(await users.get(m.name))?.emailVerified) {
+      await users.setEmail(m.name, `${m.name}@example.org`);
+      await users.consumeEmailToken(await users.createEmailToken(m.name, "verify"), "verify");
+    }
   }
   const adminPassword = process.env.DEMO_ADMIN_PASSWORD;
   if (adminPassword && !(await users.get(DEMO_ADMIN))) await users.create(DEMO_ADMIN, adminPassword, "admin");

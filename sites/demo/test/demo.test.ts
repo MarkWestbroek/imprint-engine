@@ -45,6 +45,7 @@ test("the seed is valid content, with an agenda that lies ahead", () => {
     const parsed = registry.validate("page", page) as { layout: Parameters<typeof widgetRegistry.parseLayout>[0] };
     widgetRegistry.parseLayout(parsed.layout);
   }
+  for (const t of c.themes) registry.validate("theme", t);
   for (const g of c.groups) registry.validate("group", g);
   for (const p of c.posts) registry.validate("post", p);
   for (const t of c.terms) registry.validate("term", t);

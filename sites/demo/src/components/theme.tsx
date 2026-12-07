@@ -16,8 +16,9 @@ export function ThemeStyles({ themes }: { themes: Theme[] }) {
         `--foreground:${c.foreground};--muted:${c.muted};--accent:${c.accent};` +
         `--accent-strong:${c.accentStrong};--accent-2:${c.accent2 || c.accent};` +
         (t.layout.width ? `--content-width:${t.layout.width};` : "") +
-        (t.fonts.sans ? `--font-sans:${t.fonts.sans};` : "") +
-        "}"
+        "}" +
+        // next/font puts its --font-sans on <body>; a theme font must win there.
+        (t.fonts.sans ? `[data-theme="${t.name}"] body{--font-sans:${t.fonts.sans};}` : "")
       );
     })
     .join("\n");

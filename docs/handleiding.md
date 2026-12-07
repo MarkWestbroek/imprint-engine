@@ -1007,6 +1007,15 @@ Op **/probeer** kies je:
   zin in een bericht, of keur als Sanne de aanvraag goed. Open de ander in een
   privévenster om te zien wat die ziet.
 
+Met het palet rechtsboven kies je een van vijf thema's: Buurttuin, Zomer
+(warmer en breder), Herfst (met een schreefletter), Avond (donker) en Hoog
+contrast. Zo zie je dat een thema kleuren, lettertype en paginabreedte
+bepaalt.
+
+Sanne en Joris hebben een bevestigd voorbeeldadres (`@example.org`): zonder
+bevestigd adres mag een lid geen kanttekening plaatsen, zich niet aanmelden en
+geen lid worden. De demo verstuurt geen mail.
+
 Drie widgets ontbreken in de demo (extern album, API-inhoud en het
 modeldiagram via een adres), omdat ze de server iets laten ophalen wat de
 redacteur intypt.
