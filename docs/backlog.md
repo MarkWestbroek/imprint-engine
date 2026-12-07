@@ -36,7 +36,7 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
 
 - [ ] **Imprint-site als showcase** (1 dec 2026):
       - [x] ~~Galerij "Gemaakt met Imprint"~~ (`/gemaakt-met`, widget
-            `showcase`). Uitrollen: `./deploy.sh seed imprint --only=page`
+            `showcase`). Uitrollen: `./deploy.sh seed imprint --only=page --lang=nl`
             en `SITES=imprint ./deploy.sh`.
       - [x] ~~Plugincatalogus~~ (`/plugins`, widget `plugins`): een kaart
             per plugin, met de sites die hem gebruiken. Uitrollen als de
@@ -50,9 +50,9 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
             nodig hebben; uitleg en voorbeelden per taal.
       - [x] Demo-site (`demo.imprint-engine.nl`): gebouwd 7 dec 2026
             (`sites/demo`, buurttuin De Wilg; [design/editor-demo.md](design/editor-demo.md)).
-            - [ ] Live zetten: DNS-record, `.env`, database, Caddy, cronregel
-                  (docs/deploy-vps.md, "De demo").
-            - [ ] Knop "Probeer de studio" op /widgets en /mogelijkheden.
+            - [x] Live gezet 7 dec 2026 (DNS, `.env`, database, Caddy, cron 04:30).
+            - [x] "Probeer"-links op imprint-engine.nl: menu, voorpagina,
+                  /mogelijkheden, /widgets en vijf plugins op /plugins.
             - [ ] Als het nodig blijkt: limiet op opslaan en kanttekeningen
                   per sessie, `rel="nofollow ugc"` op links van bezoekers.
       - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,

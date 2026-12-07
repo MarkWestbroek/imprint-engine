@@ -102,7 +102,7 @@ cp .env.example .env && chmod 600 .env     # invullen: openssl rand -hex 24 per 
 # De Imprint-site eerst: draait al op Postgres, niets te migreren.
 docker compose build tools
 ./deploy.sh migrate imprint                        # start postgres, maakt het schema
-./deploy.sh seed imprint --only=site,page,user     # content/ + eerste admin
+./deploy.sh seed imprint --only=site,page,user --lang=nl   # content/ + eerste admin; zonder --lang wordt het "en"
 SITES=imprint ./deploy.sh                          # bouwt (SSG leest de database) en start
 curl -I http://127.0.0.1:3100/
 ```

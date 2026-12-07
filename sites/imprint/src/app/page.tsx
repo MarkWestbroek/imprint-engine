@@ -23,8 +23,8 @@ export default function Home() {
             <Link className="button button-primary" href="/mogelijkheden">
               Ontdek Imprint <ArrowRight size={17} />
             </Link>
-            <a className="text-link" href="https://musicbrain.nl">
-              Bekijk eerste imprint <ArrowUpRight size={16} />
+            <a className="text-link" href="https://demo.imprint-engine.nl/probeer">
+              Probeer het zelf <ArrowUpRight size={16} />
             </a>
           </div>
           <div className="hero-proof reveal reveal-delay-3">

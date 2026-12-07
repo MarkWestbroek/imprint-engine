@@ -994,6 +994,10 @@ De demo is een verzonnen buurttuin, **De Wilg**, waar iedereen Imprint kan
 proberen zonder account. Alles wat bezoekers maken, verdwijnt elke nacht; de
 volgende ochtend staat de tuin er weer zoals hij begon.
 
+imprint-engine.nl verwijst naar **/probeer** vanuit het menu ("Probeer"), de
+voorpagina, /mogelijkheden en /widgets (vaste tekst of de pagina `widgets` in
+`sites/imprint/content/pages`) en vanuit plugins met een `tryUrl`.
+
 Op **/probeer** kies je:
 
 - **Naar de studio**: je wordt redacteur en komt op de pagina *Speeltuin*.

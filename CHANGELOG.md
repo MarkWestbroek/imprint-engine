@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Imprint-site: verwijzingen naar de demo**: op de voorpagina ("Probeer het
+  zelf", in plaats van de link naar MusicBrain), op /mogelijkheden ("Probeer
+  de studio zelf") en op /widgets.
 - **Demosite** (`sites/demo`, demo.imprint-engine.nl): een verzonnen
   buurttuin om Imprint zonder account te proberen. Op `/probeer` word je
   wegwerpredacteur in de studio (pagina's, berichten, evenementen en groepen
