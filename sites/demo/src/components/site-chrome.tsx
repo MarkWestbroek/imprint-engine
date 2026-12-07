@@ -65,7 +65,7 @@ export function SiteHeader({
     <>
     {!inert && (
       <p className="demo-banner">
-        Dit is een speeltuin: alles wordt elke nacht gewist. <Link href="/probeer">Probeer het zelf</Link> ·{" "}
+        Dit is een speeltuin: alles wordt af en toe gewist. <Link href="/probeer">Probeer het zelf</Link> ·{" "}
         <a href="https://imprint-engine.nl">Over Imprint</a>
       </p>
     )}

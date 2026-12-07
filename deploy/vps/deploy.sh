@@ -25,7 +25,7 @@
 #   ./deploy.sh import-lessen taal [--dry-run]
 #                                    de lesbestanden (sites/taal/lessen) → database,
 #                                    via de store; daarna bouwen (SITES=taal ./deploy.sh)
-#   ./deploy.sh reset demo           de demo leeg en opnieuw gevuld (cron, elke nacht;
+#   ./deploy.sh reset demo           de demo leeg en opnieuw gevuld (met de hand, als hij vol is;
 #                                    docs/design/editor-demo.md): schema weg, migreren,
 #                                    seed-demo, herstarten. Alleen voor de demo.
 #   ./deploy.sh digest commonground  de dagelijkse mededelingen-mail versturen (cron;

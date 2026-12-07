@@ -991,8 +991,9 @@ cijfers" tel je zelf bij.
 ## demo.imprint-engine.nl: de demo
 
 De demo is een verzonnen buurttuin, **De Wilg**, waar iedereen Imprint kan
-proberen zonder account. Alles wat bezoekers maken, verdwijnt elke nacht; de
-volgende ochtend staat de tuin er weer zoals hij begon.
+proberen zonder account. Alles wat bezoekers maken, verdwijnt om de zoveel
+tijd: dan staat de tuin er weer zoals hij begon. De beheerder maakt de demo leeg
+als hij te vol raakt.
 
 imprint-engine.nl verwijst naar **/probeer** vanuit het menu ("Probeer"), de
 voorpagina, /mogelijkheden en /widgets (vaste tekst of de pagina `widgets` in
@@ -1001,8 +1002,8 @@ voorpagina, /mogelijkheden en /widgets (vaste tekst of de pagina `widgets` in
 Op **/probeer** kies je:
 
 - **Naar de studio**: je wordt redacteur en komt op de pagina *Speeltuin*.
-  Bouw een pagina, sla op, en andere bezoekers zien hem tot de volgende
-  nacht. Je kunt ook berichten, evenementen, groepen en begrippen
+  Bouw een pagina, sla op, en andere bezoekers zien hem tot de demo weer
+  wordt leeggemaakt. Je kunt ook berichten, evenementen, groepen en begrippen
   bewerken. Menu, thema, instellingen, gebruikers en bestanden niet: daar
   zie je "Niet in de demo".
 - **Inloggen als Sanne** of **als Joris**: twee leden. Sanne beheert de
@@ -1025,7 +1026,7 @@ modeldiagram via een adres), omdat ze de server iets laten ophalen wat de
 redacteur intypt.
 
 Voor de beheerder van de demo is er het account `beheer` (wachtwoord alleen
-in `.env` op de VPS). De inhoud waarmee de tuin elke nacht begint, staat in
+in `.env` op de VPS). De inhoud waarmee de tuin na het leegmaken begint, staat in
 `sites/demo/scripts/demo-content.ts`: wil je iets blijvend veranderen, dan
 daar, niet in de admin.
 

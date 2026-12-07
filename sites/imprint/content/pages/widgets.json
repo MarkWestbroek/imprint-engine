@@ -32,7 +32,7 @@
                 "type": "text",
                 "config": {
                   "title": "Hoe deze pagina tot stand komt",
-                  "markdown": "Deze catalogus wordt niet bijgehouden; hij wordt **uitgelezen uit de code**. Elke widget brengt zijn naam, versie, een handleiding van één regel, zijn velden en een voorbeeld mee. Komt er een widget bij, dan staat hij hier na de volgende uitrol. De regels uitleg en de voorbeelden komen rechtstreeks uit de bibliotheek en zijn daarom Engels.\n\nEen site kiest zelf welke widgets ze aanbiedt, en voegt haar eigen widgets toe voor wat bij haar domein hoort. De [galerij](/gemaakt-met) en de [plugincatalogus](/plugins) van deze site zijn zulke eigen widgets, net als deze pagina zelf.\n\nZelf een pagina in elkaar zetten? [Probeer de studio](https://demo.imprint-engine.nl/probeer) in de demo: een verzonnen buurttuin die elke nacht opnieuw begint."
+                  "markdown": "Deze catalogus wordt niet bijgehouden; hij wordt **uitgelezen uit de code**. Elke widget brengt zijn naam, versie, een handleiding van één regel, zijn velden en een voorbeeld mee. Komt er een widget bij, dan staat hij hier na de volgende uitrol. De regels uitleg en de voorbeelden komen rechtstreeks uit de bibliotheek en zijn daarom Engels.\n\nEen site kiest zelf welke widgets ze aanbiedt, en voegt haar eigen widgets toe voor wat bij haar domein hoort. De [galerij](/gemaakt-met) en de [plugincatalogus](/plugins) van deze site zijn zulke eigen widgets, net als deze pagina zelf.\n\nZelf een pagina in elkaar zetten? [Probeer de studio](https://demo.imprint-engine.nl/probeer) in de demo: een verzonnen buurttuin die af en toe opnieuw begint."
                 }
               }
             ]

@@ -4,8 +4,9 @@ import { PLAYGROUND } from "../src/lib/demo";
 
 /**
  * The made-up community garden "De Wilg" (docs/design/editor-demo.md §1):
- * everything the nightly seed writes, as plain data. Dates count from `today`,
- * so the agenda always has something coming. Vegetable beds, bees, compost:
+ * everything the seed writes when the demo is emptied (now and then, by hand), as
+ * plain data. Dates count from `today` and reach about three months ahead, so the
+ * agenda keeps something coming between resets. Vegetable beds, bees, compost:
  * nothing with meat or fish.
  */
 
@@ -75,7 +76,7 @@ export function demoContent(today: Date) {
             w("callout", {
               title: "Dit is een demo",
               markdown:
-                "De Wilg bestaat niet. Deze site laat zien wat [Imprint](https://imprint-engine.nl) kan: bouw een pagina in de studio, word lid van een groep, meld je aan voor een evenement of zet een kanttekening bij een zin. Elke nacht begint alles opnieuw.",
+                "De Wilg bestaat niet. Deze site laat zien wat [Imprint](https://imprint-engine.nl) kan: bouw een pagina in de studio, word lid van een groep, meld je aan voor een evenement of zet een kanttekening bij een zin. Af en toe begint alles opnieuw.",
               tone: "info",
             })
           ),
@@ -115,7 +116,7 @@ export function demoContent(today: Date) {
             w("text", {
               title: "Deze pagina is van jou",
               markdown:
-                "Klik rechtsboven op **Probeer** en daarna op *Naar de studio*: je komt in de studio, op deze pagina. Voeg een rij toe, zet er een widget in, sleep hem naar een ander vak en kijk hoe het eruitziet. Met **Save new version** publiceer je; andere bezoekers zien het tot de volgende nacht.",
+                "Klik rechtsboven op **Probeer** en daarna op *Naar de studio*: je komt in de studio, op deze pagina. Voeg een rij toe, zet er een widget in, sleep hem naar een ander vak en kijk hoe het eruitziet. Met **Save new version** publiceer je; andere bezoekers zien het tot de demo weer wordt leeggemaakt.",
             })
           ),
           row(
@@ -166,7 +167,7 @@ export function demoContent(today: Date) {
         rows: [
           row(
             w("text", { title: "Buurttuin De Wilg", markdown: "Een verzonnen tuin, om [Imprint](https://imprint-engine.nl) mee te proberen." }),
-            w("text", { title: "Elke nacht schoon", markdown: "Alles wat bezoekers maken, verdwijnt 's nachts. De volgende ochtend begint de tuin opnieuw." }),
+            w("text", { title: "Af en toe schoon", markdown: "Alles wat bezoekers maken, verdwijnt om de zoveel tijd. Dan begint de tuin opnieuw." }),
             w("text", { title: "Zelf proberen", markdown: "[Probeer het](/probeer): bouw een pagina of doe mee als lid." })
           ),
         ],
@@ -218,8 +219,8 @@ export function demoContent(today: Date) {
       title: "Zaaiplan maken voor het voorjaar",
       summary: "Wat zaaien we waar, en wie neemt welk bed?",
       body: "We maken samen het zaaiplan voor het voorjaar: welke groente in welk bed, en wat we wisselen ten opzichte van vorig jaar.",
-      start: at(saturday(9) - 2, "19:30"),
-      end: at(saturday(9) - 2, "21:00"),
+      start: at(saturday(23) - 2, "19:30"),
+      end: at(saturday(23) - 2, "21:00"),
       location: "Buurthuis, zaal 2",
       online: true,
       organizer: "Moestuinploeg",
@@ -233,8 +234,8 @@ export function demoContent(today: Date) {
       title: "Open dag bij de bijen",
       summary: "Kijk in een kast, met een imkerpak aan.",
       body: "De Bijenwerkgroep opent de kasten. Er zijn pakken in alle maten. Kinderen vanaf acht jaar zijn welkom, samen met een volwassene.",
-      start: at(saturday(16), "11:00"),
-      end: at(saturday(16), "15:00"),
+      start: at(saturday(51), "11:00"),
+      end: at(saturday(51), "15:00"),
       location: "Buurttuin De Wilg, bij de kasten",
       organizer: "Bijenwerkgroep",
       rsvp: true,
@@ -247,8 +248,8 @@ export function demoContent(today: Date) {
       title: "Cursus composteren",
       summary: "Van groenafval naar goede grond, in één avond.",
       body: "Wat mag erin, hoe vaak omzetten, en wanneer is het klaar? Met de compostbak van de tuin als voorbeeld.",
-      start: at(saturday(23) - 4, "19:30"),
-      end: at(saturday(23) - 4, "21:30"),
+      start: at(saturday(86) - 4, "19:30"),
+      end: at(saturday(86) - 4, "21:30"),
       location: "Buurthuis, zaal 1",
       organizer: "Buurttuin De Wilg",
       rsvp: true,

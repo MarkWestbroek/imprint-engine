@@ -13,8 +13,8 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   buurttuin om Imprint zonder account te proberen. Op `/probeer` word je
   wegwerpredacteur in de studio (pagina's, berichten, evenementen en groepen
   wel; menu, thema, instellingen, gebruikers en bestanden niet) of log je in
-  als een van twee demo-leden voor groepen, agenda en kanttekeningen. Elke
-  nacht leeg en opnieuw gevuld (`deploy.sh reset demo`); niet in de backup.
+  als een van twee demo-leden voor groepen, agenda en kanttekeningen. Af en
+  toe leeg en opnieuw gevuld, met de hand (`deploy.sh reset demo`); niet in de backup.
   imprint-engine.nl linkt erheen vanuit het menu ("Probeer") en vanuit vijf
   plugins in de catalogus (veld `tryUrl`). Vijf thema's (Buurttuin, Zomer,
   Herfst met schreefletter, Avond, Hoog contrast); de demo-leden hebben een

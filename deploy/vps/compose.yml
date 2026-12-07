@@ -9,7 +9,7 @@
 #   commonground → 127.0.0.1:3400    (showcase; 3200/3300: volksgebouw/psycholog)
 #   omnium     → 127.0.0.1:3500      (informatiesite over Omnium)
 #   taal       → 127.0.0.1:3700      (taaltraining; 3600 is de werkplek op Fundament)
-#   demo       → 127.0.0.1:3850      (demo.imprint-engine.nl; elke nacht leeg, deploy.sh reset demo)
+#   demo       → 127.0.0.1:3850      (demo.imprint-engine.nl; af en toe leeg, deploy.sh reset demo)
 #   postgres   → 127.0.0.1:5434      (Omnium gebruikt 5433)
 #   minio      → alleen imprint_net (API :9000); console 127.0.0.1:9011
 #
@@ -320,8 +320,8 @@ services:
       - /srv/imprint-stats/agendaas:/data/stats:ro
 
   # demo.imprint-engine.nl (docs/design/editor-demo.md): een verzonnen buurttuin
-  # om de studio en de plugins voor leden te proberen. Elke nacht leeg en opnieuw
-  # gevuld (`./deploy.sh reset demo`, cron 04:30); niet in de backup. Geen
+  # om de studio en de plugins voor leden te proberen. Af en toe leeg en opnieuw
+  # gevuld (`./deploy.sh reset demo`, met de hand); niet in de backup. Geen
   # uploads (de bestanden gaan naar /tmp en weg met de container). Een eigen
   # geheugengrens, zodat een drukke demo de echte sites niet raakt.
   demo:

@@ -4,7 +4,7 @@
  *
  * Nobody here has a password they know. /probeer signs a visitor in as one of
  * the two demo members, or makes a throwaway editor `bezoeker-<random>` for the
- * studio. Everything is wiped every night (deploy.sh reset demo).
+ * studio. Everything is wiped now and then (deploy.sh reset demo, by hand).
  */
 
 /** The two fixed members, so a second window shows what the other one does. */

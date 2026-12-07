@@ -15,13 +15,13 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.baseUrl),
     title: { default: site.name, template: `%s — ${site.name}` },
     description: site.tagline,
-    // A playground that is wiped every night: stay out of the search engines.
+    // A playground that is wiped now and then: stay out of the search engines.
     robots: { index: false, follow: false },
   };
 }
 
-// Every page per request: the nightly reset (deploy.sh reset demo) empties the database, and a
-// prerendered page would show yesterday's playground until the next build.
+// Every page per request: a reset (deploy.sh reset demo) empties the database, and a
+// prerendered page would show the old playground until the next build.
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

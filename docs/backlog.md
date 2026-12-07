@@ -50,7 +50,8 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
             nodig hebben; uitleg en voorbeelden per taal.
       - [x] Demo-site (`demo.imprint-engine.nl`): gebouwd 7 dec 2026
             (`sites/demo`, buurttuin De Wilg; [design/editor-demo.md](design/editor-demo.md)).
-            - [x] Live gezet 7 dec 2026 (DNS, `.env`, database, Caddy, cron 04:30).
+            - [x] Live gezet 7 dec 2026 (DNS, `.env`, database, Caddy). Leegmaken
+                  met de hand (Mark), geen cron.
             - [x] "Probeer"-links op imprint-engine.nl: menu, voorpagina,
                   /mogelijkheden, /widgets en vijf plugins op /plugins.
             - [ ] Als het nodig blijkt: limiet op opslaan en kanttekeningen
@@ -997,7 +998,7 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [ ] **W11** Community: links + GitHub Discussions embed. _(should; S)_
 - [ ] **W12** Privacy-vriendelijke analytics (Plausible/Umami). _(should; S)_
 - [x] **W9** Demo van de studio en de samen-plugins: `sites/demo` op
-      `demo.imprint-engine.nl`, met nachtelijke reset, wegwerpredacteur en
+      `demo.imprint-engine.nl`, met reset op afroep, wegwerpredacteur en
       twee demo-leden ([design/editor-demo.md](design/editor-demo.md)). Live
       zetten staat hierboven bij imprint-engine.nl.
 - [ ] **W10** Dealer-portal achter login. _(later; L)_
@@ -1358,7 +1359,9 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             zonder account en QR-toegang (Pleio-opties), de organisatie als
             account i.p.v. tekst.
       - [ ] Agenda: dagelijkse herbouw (of ISR met tijd) zodat "komend" op
-            statische pagina's niet veroudert; herhalingen uitrollen.
+            statische pagina's niet veroudert; herhalingen uitrollen (nu is
+            `repeat` tekst: na de eerste keer staat een reeks bij "Eerder";
+            de demo-Tuindag heeft hetzelfde).
       - [x] ~~Statusupdates~~ — als `post` met `kind: update`, 135 publieke per
             groep geïmporteerd (01-10). Mark's export (172) is deels anders
             dan de API; de 6 groepsgebonden wachten op de besloten test.

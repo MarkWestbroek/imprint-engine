@@ -17,10 +17,11 @@ reacties in de kantlijn). Ontwerp: [docs/design/editor-demo.md](../../docs/desig
 - **Geen widgets die de server laten ophalen** wat een redacteur intypt
   (album, api, v3model): op een site waar elke bezoeker redacteur is, zou dat
   iedereen de server laten aanroepen wat hij wil (SSRF). Zie `src/widgets/registry.ts`.
-- **Elke nacht schoon.** `./deploy.sh reset demo` (cron op de VPS) gooit de
+- **Af en toe schoon.** `./deploy.sh reset demo` (op de VPS, met de hand als
+  de demo te vol raakt) gooit de
   database leeg, migreert, vult hem met `scripts/seed-demo.ts` en herstart de
   container. De inhoud staat in `scripts/demo-content.ts`; datums tellen vanaf
-  vandaag, zodat de agenda nooit leeg is. De site rendert per verzoek
+  vandaag en reiken zo'n drie maanden vooruit. De site rendert per verzoek
   (`dynamic = "force-dynamic"`), dus na een reset is geen build nodig.
 - Opbouw (chrome, accountpagina's, groepen, agenda) komt van de Common
   Ground-showcase; kleuren, logo en inhoud zijn van de demo zelf.
