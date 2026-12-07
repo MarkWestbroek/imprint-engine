@@ -102,7 +102,7 @@ cp .env.example .env && chmod 600 .env     # invullen: openssl rand -hex 24 per 
 # De Imprint-site eerst: draait al op Postgres, niets te migreren.
 docker compose build tools
 ./deploy.sh migrate imprint                        # start postgres, maakt het schema
-./deploy.sh seed imprint --only=site,page,user     # content/ + eerste admin
+./deploy.sh seed imprint --only=site,page,user --lang=nl   # content/ + eerste admin; zonder --lang wordt het "en"
 SITES=imprint ./deploy.sh                          # bouwt (SSG leest de database) en start
 curl -I http://127.0.0.1:3100/
 ```
@@ -702,12 +702,10 @@ SITES=demo ./deploy.sh
 ```
 
 Daarna het A-record `demo.imprint-engine.nl` naar de VPS, het Caddy-blok uit
-de snippet en `sudo systemctl reload caddy`. En de cronregel voor de
-nachtelijke reset, na de backup van 03:15:
+de snippet en `sudo systemctl reload caddy`.
 
-```
-30 4 * * *  /srv/imprint/deploy/vps/deploy.sh reset demo >> /srv/imprint-backups/demo-reset.log 2>&1
-```
+Leegmaken gaat met de hand, als de demo te vol raakt (geen cron):
+`./deploy.sh reset demo`. De agenda in de seed reikt zo'n drie maanden vooruit.
 
 `reset` weigert elke andere site. `backup.sh` slaat de demo over. Na een
 gewone uitrol (`SITES=demo ./deploy.sh`) blijft de inhoud van die dag staan;

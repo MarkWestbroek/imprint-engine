@@ -13,7 +13,7 @@ import { rateLimiter, visitorMayEdit, isVisitor } from "../src/lib/demo";
 import { widgetCatalog, widgetRegistry } from "../src/widgets/registry";
 import { demoContent } from "../scripts/demo-content";
 
-/** The demo's own rules (docs/design/editor-demo.md): who may change what, and what the nightly seed writes. */
+/** The demo's own rules (docs/design/editor-demo.md): who may change what, and what the seed writes. */
 
 test("a throwaway editor changes content, not the set-up of the site", () => {
   for (const type of ["page", "post", "event", "group", "term", "wiki-page"]) assert.ok(visitorMayEdit(type), type);

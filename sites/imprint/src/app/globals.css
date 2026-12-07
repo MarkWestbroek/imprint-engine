@@ -121,6 +121,7 @@
 .section-intro h2, .about-copy h2, .closing h2 { margin: 0; font: 500 clamp(34px, 3.8vw, 52px)/1.08 var(--font-display), serif; letter-spacing: 0; }
 .section-intro > p:last-child { max-width: 610px; margin: 24px 0 0; color: var(--ink-soft); line-height: 1.7; }
 .section-intro.light > p:last-child { color: #b8c0ba; }
+.studio-try { margin: -22px 0 48px clamp(0px, 8vw, 130px); color: var(--ink); }
 .studio-scene { min-height: 620px; display: grid; grid-template-columns: 58px 260px 1fr; border: 1px solid #536057; border-bottom: 0; background: #f7f4ed; color: var(--ink); box-shadow: 0 -24px 90px #0b110e; }
 .studio-rail { padding-top: 19px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: #101914; color: #849088; }
 .rail-dot { width: 40px; height: 40px; display: grid; place-items: center; }

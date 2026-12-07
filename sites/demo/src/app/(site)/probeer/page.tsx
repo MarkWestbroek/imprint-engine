@@ -18,7 +18,7 @@ export default async function TryPage({ searchParams }: Props) {
       <h1>Probeer het zelf</h1>
       <p>
         Buurttuin De Wilg is verzonnen: een speeltuin om <a href="https://imprint-engine.nl">Imprint</a> uit te proberen. Je hebt
-        geen account nodig. Alles wat je hier maakt, wordt elke nacht gewist.
+        geen account nodig. Alles wat je hier maakt, wordt af en toe gewist.
       </p>
       {fout === "druk" && <p className="cg-error">Er zijn net veel bezoekers. Probeer het over een uur nog eens.</p>}
       {fout === "1" && <p className="cg-error">Inloggen lukte niet. Probeer het nog eens.</p>}

@@ -16,8 +16,8 @@ import { demoContent } from "./demo-content";
 /**
  * Fill an empty demo database (docs/design/editor-demo.md §3): the made-up
  * community garden, its two members with their groups, a sign-up and a few
- * notes in the margin. Dates count from today, so the agenda is never empty
- * or over. Run every night after the database is emptied:
+ * notes in the margin. Dates count from today, so the agenda has something
+ * coming for months. Run after the database is emptied (now and then, by hand):
  *
  *   npm run seed:demo --workspace=demo            (DATABASE_URL from .env.local / .env)
  *   ./deploy.sh reset demo                         (on the VPS: empty + migrate + this + restart)
