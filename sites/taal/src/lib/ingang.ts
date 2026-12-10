@@ -9,6 +9,11 @@ import { pakketNaam, pakketTaal } from "@imprint/plugin-taal/href";
  *   pl → nl   /     page `home`,    menu `main`      Dutch for Polish speakers (the default)
  *   en → nl   /en   page `home-en`, menu `main-en`   Dutch for English speakers
  *   nl → pl   /nl   page `home-nl`, menu `main-nl`   Polish for Dutch speakers (jezyk.imprint-engine.nl opens here)
+ *   nl → hi   /hindi  page `home-hi`, menu `main-hi`  Hindi for Dutch speakers (bhasha.imprint-engine.nl opens here)
+ *
+ * A start is one segment. The Hindi entrance shares its reader with the
+ * Polish one, so its start cannot be `/nl`: it is a name of its own, and its
+ * lessons are at `/nl/hindi/…` like every package.
  *
  * `talen` are the interface languages the header offers in this entrance.
  * `naam` and `tagline` replace those of the site config.
@@ -23,6 +28,7 @@ export const INGANGEN: Ingang[] = [
   { ui: "pl", pakket: "nl", start: "/", home: "home", menu: "main", talen: NEDERLANDS },
   { ui: "en", pakket: "nl", start: "/en", home: "home-en", menu: "main-en", tagline: "slowly but surely", talen: NEDERLANDS },
   { ui: "nl", pakket: "pl", start: "/nl", home: "home-nl", menu: "main-nl", naam: "Powoli, ale do przodu", tagline: "langzaam maar zeker", talen: [] },
+  { ui: "nl", pakket: "hi", start: "/hindi", home: "home-hi", menu: "main-hi", naam: "Dhīre-dhīre", tagline: "langzaam maar zeker", talen: [] },
 ];
 
 const standaard = INGANGEN.find((i) => i.ui === STANDAARD_UI)!;
@@ -44,6 +50,8 @@ export type NavItem = { href: string; label: string };
  * `lezer` is the language of the texts around the page.
  */
 export function ingangVoor(path: string, ui: string[], menus: Record<string, NavItem[]>): { ingang: Ingang; current: string | null; lezer: string } {
+  const eigenStart = INGANGEN.find((i) => i.start !== "/" && i.start === path && !ui.includes(path.slice(1)));
+  if (eigenStart) return { ingang: eigenStart, current: null, lezer: eigenStart.ui };
   const [, first, second] = path.split("/");
   const current = first && ui.includes(first) ? first : null;
   if (current) {

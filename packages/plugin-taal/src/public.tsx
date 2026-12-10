@@ -5,6 +5,7 @@ import type { Stemmen } from "./audio";
 import { grammaticaId, leesbaar, listGrammatica } from "./grammatica";
 import { GRAMMATICA, grammaticaHref, lesHref, lesSlug, pakketHref, pakketNaam, pakketTaal, WOORDEN, woordenHref } from "./href";
 import { kentVormen, teksten, UI_TALEN } from "./i18n";
+import { Latijn } from "./latijn";
 import { Leerling } from "./leerling";
 import { Lesdialoog, LesOefeningen } from "./les-view";
 import { listLessen, oefeningenVoor, perFase, tekstVoor } from "./lessen";
@@ -76,6 +77,7 @@ function Overzicht({ ui, taal, lessen, metGrammatica, call }: { ui: string; taal
                     <span className="text-lg font-semibold" lang={les.taal}>
                       {les.titel}
                     </span>
+                    <Latijn tekst={les.titel} taal={les.taal} uitspraak={les.uitspraak} inline />
                   </span>
                   <LesScore id={les.id} label={t.score} />
                 </Link>
@@ -104,6 +106,7 @@ function LesView({ ui, les, vorige, volgende, topics, stemmen, call }: { ui: str
       <h1 className="text-3xl font-semibold tracking-tight" lang={les.taal}>
         {les.titel}
       </h1>
+      <Latijn tekst={les.titel} taal={les.taal} uitspraak={les.uitspraak} />
 
       {situatie && (
         <p className="mt-3 text-lg text-muted">

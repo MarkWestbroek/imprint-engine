@@ -20,6 +20,9 @@ import beeldenJson from "../woorden/beelden.json";
 import { existsSync } from "node:fs";
 import { Beelden } from "@imprint/plugin-taal/woorden";
 import aanvullingen from "../woorden/nl-aanvullingen.json";
+import { klinktAls, latijn } from "@imprint/plugin-taal/schrift";
+import { controleer } from "../scripts/lessen-regels";
+import { INGANGEN, ingangVoor } from "../src/lib/ingang";
 
 /** The lesson files of this site are valid, and render through the plugin's route and the two widgets. */
 
@@ -34,6 +37,9 @@ const grammatica = alleGrammatica.filter((g) => g.taal === "nl");
 /** … and the package Polish (for Dutch readers). */
 const pools = alleLessen.filter((l) => l.taal === "pl");
 const poolseGrammatica = alleGrammatica.filter((g) => g.taal === "pl");
+/** … and the package Hindi (for Dutch readers), in a script of its own. */
+const hindi = alleLessen.filter((l) => l.taal === "hi");
+const hindiGrammatica = alleGrammatica.filter((g) => g.taal === "hi");
 const fase0 = lessen.filter((l) => l.fase === 0);
 
 /** The lessons as the store would hand them out. */
@@ -140,7 +146,12 @@ describe("taal: the addresses", () => {
     const nederlands = TAAL.ui.length * (1 + lessen.length + 1 + 1) + topics;
     // The Polish package: its lessons and its word list in every language, its grammar for the Dutch reader only.
     const polski = TAAL.ui.length * (1 + pools.length + 1) + 1 + poolseGrammatica.length;
-    assert.equal(paths.length, nederlands + polski);
+    // Hindi: its lessons in every language (no word list yet), its grammar for the Dutch reader only.
+    const hindiPaden = TAAL.ui.length * (1 + hindi.length) + 1 + hindiGrammatica.length;
+    assert.equal(paths.length, nederlands + polski + hindiPaden);
+    assert.ok(paths.includes("nl/hindi/namaste"));
+    assert.ok(paths.includes("nl/hindi/grammatica/schrift"));
+    assert.ok(!paths.includes("nl/hindi/woorden"));
     assert.ok(paths.includes("nl/polski/co-to-jest"));
     assert.ok(paths.includes("nl/polski/grammatica/naamvallen-overzicht"));
     assert.ok(!paths.includes("pl/polski/grammatica"));
@@ -273,6 +284,72 @@ describe("taal: Polish for Dutch readers", () => {
     const topic = await visit("nl/polski/grammatica/accusatief");
     assert.ok(topic && "render" in topic);
     assert.match(await renderHtml(topic.render as ReactElement), /aria-label="Luister: /);
+  });
+});
+
+describe("taal: Hindi for Dutch readers", () => {
+  it("has a first phase: ten lessons in Devanagari, each linked to the grammar", () => {
+    assert.deepEqual(hindi.map((l) => l.id), Array.from({ length: 10 }, (_, i) => `hi-0-${String(i + 1).padStart(2, "0")}`));
+    for (const l of hindi) {
+      assert.equal(l.steuntaal, "nl", l.id);
+      assert.equal(oefeningenVoor(l, "nl").length, l.oefeningen.length, l.id);
+      assert.ok(l.situatie.nl && l.patroon.nl, l.id);
+      assert.ok(l.grammatica.length > 0, `${l.id}: no link to the grammar`);
+      // Every line has a romanisation, and a hand one fits its script.
+      for (const r of l.dialoog) assert.ok(latijn(l.uitspraak, r.hi ?? ""), `${l.id}: ${r.hi}`);
+      for (const [dev, rom] of Object.entries(l.uitspraak)) assert.ok(klinktAls(dev, rom), `${l.id}: ${dev} ${rom}`);
+    }
+    assert.equal(hindiGrammatica.length, 11);
+    assert.equal(hindiGrammatica.filter((g) => g.groep === "schrift").length, 2);
+    for (const g of hindiGrammatica) {
+      assert.ok(leesbaar(g, "nl") && !leesbaar(g, "pl"), g.id);
+      assert.ok(hindi.some((l) => l.grammatica.includes(g.id)), `no lesson links to ${g.id}`);
+    }
+  });
+
+  it("refuses a lesson in Latin letters, and a hand romanisation that does not fit", () => {
+    const les = hindi[0]!;
+    const fouten = controleer("hi/fase-0/01-namaste.md", { ...les, brokken: [...les.brokken, "namaste"], uitspraak: { ...les.uitspraak, "राहुल": "Rohan", "पानी": "pānī" } });
+    assert.ok(fouten.some((f) => f.includes("not in the script of hi: namaste")), fouten.join("; "));
+    assert.ok(fouten.some((f) => f.includes("Rohan does not fit")), fouten.join("; "));
+    assert.ok(fouten.some((f) => f.includes("पानी is not a text or word")), fouten.join("; "));
+  });
+
+  it("shows a lesson with its romanisation under every line, and exercises that take Latin letters", async () => {
+    const hit = await visit("nl/hindi/namaste");
+    assert.ok(hit && "render" in hit);
+    assert.deepEqual(hit.item, { type: "les", slug: "hi-0-01" });
+    const html = await renderHtml(hit.render as ReactElement);
+    assert.match(html, /नमस्ते! मेरा नाम राहुल है।/);
+    assert.match(html, /lang="hi-Latn"[^>]*>namaste! merā nām Rāhul hai\./);
+    assert.match(html, /lang="hi-Latn"[^>]*>maiṁ ṭhīk hūṁ<\/span>/, "a chunk with its romanisation");
+    assert.match(html, /Zag je dat\?/);
+    assert.match(html, new RegExp(`1 \/ ${hindi[0]!.oefeningen.length}`));
+    const overzicht = await visit("nl/hindi");
+    assert.ok(overzicht && "render" in overzicht);
+    const lijst = await renderHtml(overzicht.render as ReactElement);
+    assert.match(lijst, /Hindi/);
+    for (const l of hindi) assert.ok(lijst.includes(`href="/nl/hindi/${l.slug}"`), l.slug);
+  });
+
+  it("has a grammar that starts with the script", async () => {
+    const hit = await visit("nl/hindi/grammatica");
+    assert.ok(hit && "render" in hit);
+    const html = await renderHtml(hit.render as ReactElement);
+    assert.match(html, /Schrift en uitspraak/);
+    assert.ok(html.indexOf("Schrift en uitspraak") < html.indexOf("Werkwoorden"), "the script first");
+    assert.match(html, /href="\/nl\/hindi\/grammatica\/schrift"/);
+    assert.equal(await visit("pl/hindi/grammatica"), null, "written for the Dutch reader only");
+  });
+
+  it("opens at /hindi, its own entrance beside the Polish one for the same reader", () => {
+    const hi = INGANGEN.find((i) => i.pakket === "hi")!;
+    assert.equal(hi.start, "/hindi");
+    const menus = { "main-hi": [{ href: "/nl/hindi", label: "Lessen" }] };
+    assert.equal(ingangVoor("/hindi", TAAL.ui, menus).ingang, hi);
+    assert.equal(ingangVoor("/nl/hindi/namaste", TAAL.ui, menus).ingang, hi);
+    assert.equal(ingangVoor("/nl/polski", TAAL.ui, menus).ingang.pakket, "pl");
+    assert.equal(ingangVoor("/nl", TAAL.ui, menus).ingang.pakket, "pl");
   });
 });
 

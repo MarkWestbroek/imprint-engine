@@ -702,9 +702,10 @@ importscript; de beelden moeten dan als bestand in de site staan.
 
 De site `taal` (taal.imprint-engine.nl) is een site waarop je Nederlands
 leert, vanuit het Pools of vanuit het Engels. Dezelfde site heeft een tweede
-pakket: Pools voor Nederlandstaligen (`/nl/polski`, straks ook
+pakket: Pools voor Nederlandstaligen (`/nl/polski`, ook
 jezyk.imprint-engine.nl), een eigen cursus van 45 lessen met een eigen
-grammatica. Het adres zegt wat je ziet:
+grammatica, en een derde: Hindi voor Nederlandstaligen (`/nl/hindi`, straks
+ook bhasha.imprint-engine.nl), nog in opbouw. Het adres zegt wat je ziet:
 `/pl/nederlands/dit-en-dat` is de les *Dit en dat* uit het pakket Nederlands,
 met de site in het Pools; `/en/nederlands/dit-en-dat` is dezelfde les met
 Engelse vertaling, uitleg en oefenvragen. Rechtsboven wissel je de taal van de
@@ -718,13 +719,15 @@ een eigen menu, allebei gewoon te bewerken in de admin:
 | Pools | `/` | `home` | `main` |
 | Engels | `/en` | `home-en` | `main-en` |
 | Nederlands (leert Pools) | `/nl` | `home-nl` | `main-nl` |
+| Nederlands (leert Hindi) | `/hindi` | `home-hi` | `main-hi` |
 
 Een losse pagina (zoals *The method*, `/about-the-method`) hoort bij de ingang
 waarvan het menu ernaar linkt: daar krijgt hij dat menu en die voettekst.
 Nederlands leren in het Nederlands, zonder vertaling (`/nl/nederlands`), heeft
 geen eigen ingang en gebruikt die van het Pools. De Poolse cursus heet in de
 kop *Powoli, ale do przodu* en heeft geen taalkeuze: hij is er alleen voor de
-Nederlandse lezer.
+Nederlandse lezer. De Hindi-cursus heet *Dhīre-dhīre* en heeft ook geen
+taalkeuze.
 
 **De Poolse cursus.** De lessen staan in de admin tussen de Nederlandse, met
 een id dat met `pl-` begint (`pl-0-01`), `taal: pl` en `steuntaal: nl`. Alles
@@ -732,6 +735,21 @@ werkt hetzelfde, met de talen omgekeerd: de dialoog en de antwoorden zijn
 Pools, de vertaling, de uitleg en de vragen Nederlands. Wie een antwoord typt
 hoeft geen Poolse tekens te gebruiken: *l* telt als *ł*, *a* als *ą*. De
 grammatica heeft een eigen groep *Naamvallen*.
+
+**De Hindi-cursus.** Ook deze lessen staan tussen de andere, met een id dat
+met `hi-` begint (`hi-0-01`) en `taal: hi`. Het Hindi staat in het eigen
+schrift, het Devanagari. De leerling kan dat in het begin nog niet lezen, dus
+onder elke Hindi-zin, bij elk brokje en bij de oefeningen staat hoe je het
+uitspreekt, in Latijnse letters: नमस्ते met *namaste* eronder. Die
+romanisering maakt de site zelf; je hoeft haar niet te schrijven. Waar de
+machine het mis heeft (meestal een naam: *Rāhul* met een hoofdletter), zet je
+het goede onder *Uitspraak* in de les: het Hindi-woord of de hele zin, met
+daarnaast hoe het moet. De controle meldt een uitspraak die niet bij het
+schrift past. Bij een typoefening telt het antwoord in het Devanagari, maar
+ook gewoon in Latijnse letters, zonder streepjes en puntjes: *mujhe chai
+chahiye* is goed. De grammatica begint met de groep *Schrift en uitspraak*.
+Het menu heeft daarom *Het schrift* als derde punt. Een woordenlijst
+(*Woorden*) heeft het Hindi nog niet.
 
 **Wat de leerling ziet.** Het pakket Nederlands heeft 45 lessen in zes
 fasen, van losse brokken (fase 0) tot beleefd vragen en bijzinnen (fase 5).

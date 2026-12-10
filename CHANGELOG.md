@@ -6,6 +6,14 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Taaltraining: Hindi voor Nederlandstaligen** (`/nl/hindi`, ingang
+  `/hindi`, straks bhasha.imprint-engine.nl): een eerste fase van tien lessen
+  en elf grammatica-onderwerpen, te beginnen met het schrift. Onder elke
+  Hindi-tekst staat hoe je hem uitspreekt; de site maakt die romanisering
+  zelf uit het Devanagari, een les vult alleen de uitzonderingen aan
+  (`uitspraak`). Een getypt antwoord mag ook in gewone Latijnse letters
+  (*mujhe chai chahiye*). Nieuw in `@imprint/plugin-taal`: `schrift.ts`, de
+  grammaticagroep `schrift` en een Hindi-stem voor de opnamen.
 - **Afdrukken en PDF**: elke site drukt alleen de inhoud af. Menu, voettekst,
   reacties en knoppen vallen weg, het thema wordt zwart op wit en externe links
   krijgen hun adres erachter (`runtime-admin/src/print.css`, markering

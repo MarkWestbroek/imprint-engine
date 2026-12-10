@@ -4,6 +4,7 @@ import { GRAMMATICA, WOORDEN } from "@imprint/plugin-taal/href";
 import { parseGrammatica, parseLes } from "@imprint/plugin-taal/import";
 import { zinnen } from "@imprint/plugin-taal/audio";
 import type { Grammatica, Les } from "@imprint/plugin-taal/schemas";
+import { heeftSchrift, klinktAls, metSchrift, transliteratie } from "@imprint/plugin-taal/schrift";
 import { vormenKloppen } from "@imprint/plugin-taal/tekst";
 
 /**
@@ -28,6 +29,7 @@ export const GRAMMATICA_DIR = path.resolve(import.meta.dirname, "../grammatica")
 const PAKKET: Record<string, { lezers: string[]; ookVoor: string[]; vanaf: number }> = {
   nl: { lezers: ["pl", "en", "nl"], ookVoor: ["en"], vanaf: 1 },
   pl: { lezers: ["nl"], ookVoor: [], vanaf: 0 },
+  hi: { lezers: ["nl"], ookVoor: [], vanaf: 0 },
 };
 const pakketVan = (taal: string) => PAKKET[taal] ?? { lezers: [], ookVoor: [], vanaf: 0 };
 
@@ -65,6 +67,7 @@ export function controleer(file: string, les: Les): string[] {
   for (const zin of gesproken) if (/[{}]/.test(zin)) fout(`a form in ${les.taal}: ${zin}`);
   const steunteksten = [les.situatie[steun], les.patroon[steun], ...les.dialoog.map((r) => r[steun]), ...les.oefeningen.flatMap((o) => ("vraag" in o ? [o.vraag] : "opties" in o ? o.opties : []))];
   for (const tekst of steunteksten) if (tekst && !vormenKloppen(tekst)) fout(`a form that is not {a|b}: ${tekst}`);
+  if (metSchrift(les.taal)) fouten.push(...controleerSchrift(les));
   const types = new Set(les.oefeningen.map((o) => o.type));
   les.oefeningen.forEach((o, i) => {
     const waar = `oefening ${i + 1} (${o.type})`;
@@ -102,6 +105,28 @@ export function controleer(file: string, les: Les): string[] {
   if (les.brokken.length < 6 || les.brokken.length > 10) fout(`brokken: ${les.brokken.length}, 6 to 10 expected`);
   if (les.oefeningen.length < 6 || les.oefeningen.length > 8) fout(`oefeningen: ${les.oefeningen.length}, 6 to 8 expected`);
   for (const type of ["luister", "kies", "typ", "orden", "zeg"]) if (!types.has(type as never)) fout(`no exercise of type ${type}`);
+  return fouten;
+}
+
+/**
+ * A language in a script of its own (Hindi): what is said is in that script,
+ * and a hand romanisation under `uitspraak` belongs to a text or word of the
+ * lesson and fits its script (schrift.ts: `klinktAls`).
+ */
+function controleerSchrift(les: Les): string[] {
+  const fouten: string[] = [];
+  const gezegd = [
+    ...les.dialoog.map((r) => r[les.taal] ?? ""),
+    ...les.brokken,
+    ...les.oefeningen.flatMap((o) => (o.type === "orden" ? [o.zin] : o.type === "luister" ? [o.tekst] : "antwoorden" in o ? o.antwoorden : [])),
+  ];
+  for (const tekst of gezegd) if (tekst && !heeftSchrift(tekst)) fouten.push(`not in the script of ${les.taal}: ${tekst}`);
+  const teksten = [...gezegd, les.titel, ...les.oefeningen.flatMap((o) => ("opties" in o ? o.opties : []))].filter(heeftSchrift).map((t) => t.trim());
+  const woorden = new Set(teksten.flatMap((t) => t.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, ""))));
+  for (const [tekst, rom] of Object.entries(les.uitspraak)) {
+    if (!teksten.includes(tekst) && !woorden.has(tekst)) fouten.push(`uitspraak: ${tekst} is not a text or word of the lesson`);
+    else if (!klinktAls(tekst, rom)) fouten.push(`uitspraak: ${rom} does not fit ${tekst} (by letter: ${transliteratie(tekst)})`);
+  }
   return fouten;
 }
 

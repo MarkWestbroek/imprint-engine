@@ -1230,6 +1230,20 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             ma* zonder *ich*, *do czwartej* voor een kantoor.
       - [x] ~~Pools: *Zoek een woord*~~ — geslacht en naamvallen, aspect met
             partner en vormen, uit Wiktionary (20-11).
+      - [x] ~~Hindi voor Nederlandstaligen, fase 0~~ — `/nl/hindi`, ingang
+            `/hindi`: 10 lessen en 11 grammatica-onderwerpen, romanisering
+            onder elke Hindi-tekst, typen in Latijnse letters (10-12).
+      - [ ] bhasha.imprint-engine.nl: A-record (bij de DNS-beheerder), het
+            Caddy-blok uit de snippet, en de Hindi-opnamen maken in de admin
+            (Taal → Audio, stem `hi-IN-SwaraNeural`). **S**
+      - [ ] Hindi: de lessen laten nalezen door iemand die Hindi spreekt,
+            vóór de cursus openbaar wordt. Geschreven door Claude; de
+            romanisering is machinaal en op 190 teksten met de hand
+            nagelopen. Bewuste keuzes: overal *āp*; Engelse leenwoorden waar
+            ze gewoon zijn (*frī*, *plīz*, *sṭeśan*); *dāyeṁ/bāyeṁ* met *y*.
+      - [ ] Hindi: fase 1 en verder (werkwoorden in de tegenwoordige tijd,
+            *ko* en *ne*, de verleden tijd), een woordenlijst (*Woorden*) en
+            plaatjes. **M**
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de
             Engelse van Wiktionary; bijvoeglijke naamwoorden erbij; de lijst
             laten nalopen (staartje met namen en straattaal uit de
