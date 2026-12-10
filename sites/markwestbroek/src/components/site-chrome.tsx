@@ -24,7 +24,7 @@ export function menuToNav(menu: Menu | null): NavItem[] {
 
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
   return (
-    <header className="mw-mono">
+    <header data-print="hide" className="mw-mono">
       <div className="mw-container mw-header-row">
         <Link href="/" aria-label="Mark Westbroek, naar home">
           markwestbroek.nl
@@ -39,7 +39,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
 
 export function SiteFooter() {
   return (
-    <footer className="mw-footer mw-mono">
+    <footer data-print="hide" className="mw-footer mw-mono">
       <div className="mw-container mw-footer-row">
         <span>Mark Westbroek</span>
         <span>

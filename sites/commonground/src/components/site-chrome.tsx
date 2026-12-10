@@ -62,7 +62,7 @@ export function SiteHeader({
   inert?: boolean;
 }) {
   return (
-    <header className={`cg-header${inert ? " is-inert" : ""}`}>
+    <header data-print="hide" className={`cg-header${inert ? " is-inert" : ""}`}>
       <div className="cg-container cg-header-row">
         <Link className="cg-logo" href="/" aria-label="Common Ground, naar home">
           <Logo />
@@ -91,7 +91,7 @@ export function SiteHeader({
 
 export function SiteFooter({ children }: { children: ReactNode }) {
   return (
-    <footer className="cg-footer">
+    <footer data-print="hide" className="cg-footer">
       <div className="cg-container">{children}</div>
     </footer>
   );

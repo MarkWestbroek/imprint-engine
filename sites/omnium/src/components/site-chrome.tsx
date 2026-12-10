@@ -26,7 +26,7 @@ export function menuToNav(menu: Menu | null): NavItem[] {
 
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
   return (
-    <header className="om-header">
+    <header data-print="hide" className="om-header">
       <div className="om-container om-header-row">
         <Link className="om-brand" href="/" aria-label="Omnium, naar home">
           <OmniumMark className="om-mark" />
@@ -50,7 +50,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
 
 export function SiteFooter() {
   return (
-    <footer className="om-footer">
+    <footer data-print="hide" className="om-footer">
       <div className="om-container om-footer-row">
         <Link className="om-brand" href="/">
           <OmniumMark className="om-mark" />

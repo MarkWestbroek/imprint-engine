@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Afdrukken en PDF**: elke site drukt alleen de inhoud af. Menu, voettekst,
+  reacties en knoppen vallen weg, het thema wordt zwart op wit en externe links
+  krijgen hun adres erachter (`runtime-admin/src/print.css`, markering
+  `data-print="hide"`). Een wikipagina heeft de knop "Deze pagina afdrukken /
+  PDF", en `/<wiki>/print` zet de hele wiki met inhoudsopgave in één document;
+  "Opslaan als PDF" in de browser maakt het bestand.
 - **Imprint-site: verwijzingen naar de demo**: op de voorpagina ("Probeer het
   zelf", in plaats van de link naar MusicBrain), op /mogelijkheden ("Probeer
   de studio zelf") en op /widgets.

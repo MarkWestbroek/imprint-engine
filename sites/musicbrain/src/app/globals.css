@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../../../../packages/runtime-admin/src/print.css";
 /*
  * Tailwind v4 scant zelf alle bestanden onder de app-map op class-namen — ook
  * de binaire .glb-3D-modellen en honderden SVG's in public/ en .assets/. Dat

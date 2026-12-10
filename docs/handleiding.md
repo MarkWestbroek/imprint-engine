@@ -536,6 +536,20 @@ beschrijving, toegang).
 - **Verwijderen** kan per pagina of lege folder en is herstelbaar via
   History.
 
+### Afdrukken en PDF
+
+Boven elke wikipagina staan twee links. **Deze pagina afdrukken / PDF** opent
+het afdrukvenster van de browser; kies daar "Opslaan als PDF" voor een
+bestand. **Hele wiki afdrukken / PDF** opent de hele wiki als één document
+(`/<wiki>/print`): titel, inhoudsopgave en alle pagina's in de volgorde van
+de boom, elk hoofdstuk op een nieuwe bladzijde. Je ziet en drukt alleen af wat
+je mag lezen: een beperkte pagina komt er alleen in als je ingelogd bent.
+
+Op papier vallen menu, voettekst, de wikiboom, reacties en knoppen weg, en het
+thema wijkt voor zwart op wit. Een link naar buiten krijgt zijn adres erachter.
+Dat geldt voor elke pagina van elke site: ook zonder knop geeft Ctrl+P (of
+Cmd+P) een nette afdruk.
+
 ## Thema's
 
 Onder **Themes** beheer je kleurenschema's (met kleurpickers en een live

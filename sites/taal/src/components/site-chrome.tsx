@@ -29,7 +29,7 @@ export async function menus(opts?: Parameters<typeof store.getMenu>[1]): Promise
 
 export function SiteHeader({ menus, name, tagline }: { menus: Record<string, NavItem[]>; name: string; tagline: string }) {
   return (
-    <header className="tl-header">
+    <header data-print="hide" className="tl-header">
       <div className="tl-container tl-header-row">
         <HeaderRow menus={menus} name={name} tagline={tagline} ui={TAAL.ui} />
       </div>
@@ -39,7 +39,7 @@ export function SiteHeader({ menus, name, tagline }: { menus: Record<string, Nav
 
 export function SiteFooter({ menus, name, tagline }: { menus: Record<string, NavItem[]>; name: string; tagline: string }) {
   return (
-    <footer className="tl-footer">
+    <footer data-print="hide" className="tl-footer">
       <div className="tl-container">
         <FooterLinks name={name} tagline={tagline} menus={menus} talen={TAAL.ui} />
       </div>

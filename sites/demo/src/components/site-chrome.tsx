@@ -69,7 +69,7 @@ export function SiteHeader({
         <a href="https://imprint-engine.nl">Over Imprint</a>
       </p>
     )}
-    <header className={`cg-header${inert ? " is-inert" : ""}`}>
+    <header data-print="hide" className={`cg-header${inert ? " is-inert" : ""}`}>
       <div className="cg-container cg-header-row">
         <Link className="cg-logo" href="/" aria-label="Buurttuin De Wilg, naar home">
           <Logo />
@@ -99,7 +99,7 @@ export function SiteHeader({
 
 export function SiteFooter({ children }: { children: ReactNode }) {
   return (
-    <footer className="cg-footer">
+    <footer data-print="hide" className="cg-footer">
       <div className="cg-container">{children}</div>
     </footer>
   );

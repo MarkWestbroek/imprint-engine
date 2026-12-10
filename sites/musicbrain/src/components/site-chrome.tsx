@@ -56,7 +56,7 @@ export function SiteChrome({
   const chromeCls = inert ? "pointer-events-none select-none" : "";
   return (
     <>
-      <header className={`border-b border-line ${chromeCls}`}>
+      <header data-print="hide" className={`border-b border-line ${chromeCls}`}>
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-6">
           <Link href="/" className="flex items-center gap-4">
             <BrainMark className="h-12 w-14" />
@@ -88,7 +88,7 @@ export function SiteChrome({
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
 
-      <footer className={`border-t border-line ${chromeCls}`}>
+      <footer data-print="hide" className={`border-t border-line ${chromeCls}`}>
         <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-2 px-4 py-6 text-sm text-muted">
           <p className="flex flex-wrap gap-x-4 font-mono text-xs">
             {footerLinks(site.links).map(([label, href]) => (
