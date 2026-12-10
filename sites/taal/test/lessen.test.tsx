@@ -12,10 +12,12 @@ import { widgetComponents } from "../src/widgets/components";
 import { widgetRegistry } from "../src/widgets/registry";
 import { TAAL } from "../imprint.config";
 import { controleerLinks, leesGrammatica, leesLessen } from "../scripts/lessen-regels";
-import { lidwoord, metBeelden, NederlandseWoordenlijst, PoolseWoordenlijst, zoek } from "@imprint/plugin-taal";
+import { HindiWoordenlijst, lidwoord, metBeelden, NederlandseWoordenlijst, PoolseWoordenlijst, zoek } from "@imprint/plugin-taal";
 import woordenJson from "../woorden/nl.json";
 import poolsJson from "../woorden/pl.json";
 import poolseAanvullingen from "../woorden/pl-aanvullingen.json";
+import hindiJson from "../woorden/hi.json";
+import hindiAanvullingen from "../woorden/hi-aanvullingen.json";
 import beeldenJson from "../woorden/beelden.json";
 import { existsSync } from "node:fs";
 import { Beelden } from "@imprint/plugin-taal/woorden";
@@ -146,12 +148,12 @@ describe("taal: the addresses", () => {
     const nederlands = TAAL.ui.length * (1 + lessen.length + 1 + 1) + topics;
     // The Polish package: its lessons and its word list in every language, its grammar for the Dutch reader only.
     const polski = TAAL.ui.length * (1 + pools.length + 1) + 1 + poolseGrammatica.length;
-    // Hindi: its lessons in every language (no word list yet), its grammar for the Dutch reader only.
-    const hindiPaden = TAAL.ui.length * (1 + hindi.length) + 1 + hindiGrammatica.length;
+    // Hindi: its lessons and its word list in every language, its grammar for the Dutch reader only.
+    const hindiPaden = TAAL.ui.length * (1 + hindi.length + 1) + 1 + hindiGrammatica.length;
     assert.equal(paths.length, nederlands + polski + hindiPaden);
     assert.ok(paths.includes("nl/hindi/namaste"));
     assert.ok(paths.includes("nl/hindi/grammatica/schrift"));
-    assert.ok(!paths.includes("nl/hindi/woorden"));
+    assert.ok(paths.includes("nl/hindi/woorden"));
     assert.ok(paths.includes("nl/polski/co-to-jest"));
     assert.ok(paths.includes("nl/polski/grammatica/naamvallen-overzicht"));
     assert.ok(!paths.includes("pl/polski/grammatica"));
@@ -288,8 +290,9 @@ describe("taal: Polish for Dutch readers", () => {
 });
 
 describe("taal: Hindi for Dutch readers", () => {
-  it("has a first phase: ten lessons in Devanagari, each linked to the grammar", () => {
-    assert.deepEqual(hindi.map((l) => l.id), Array.from({ length: 10 }, (_, i) => `hi-0-${String(i + 1).padStart(2, "0")}`));
+  it("has two phases: twenty lessons in Devanagari, each linked to the grammar", () => {
+    const nummer = (i: number) => `hi-${i < 10 ? 0 : 1}-${String(i + 1).padStart(2, "0")}`;
+    assert.deepEqual(hindi.map((l) => l.id), Array.from({ length: 20 }, (_, i) => nummer(i)));
     for (const l of hindi) {
       assert.equal(l.steuntaal, "nl", l.id);
       assert.equal(oefeningenVoor(l, "nl").length, l.oefeningen.length, l.id);
@@ -299,7 +302,7 @@ describe("taal: Hindi for Dutch readers", () => {
       for (const r of l.dialoog) assert.ok(latijn(l.uitspraak, r.hi ?? ""), `${l.id}: ${r.hi}`);
       for (const [dev, rom] of Object.entries(l.uitspraak)) assert.ok(klinktAls(dev, rom), `${l.id}: ${dev} ${rom}`);
     }
-    assert.equal(hindiGrammatica.length, 11);
+    assert.ok(hindiGrammatica.length >= 20, `${hindiGrammatica.length} topics`);
     assert.equal(hindiGrammatica.filter((g) => g.groep === "schrift").length, 2);
     for (const g of hindiGrammatica) {
       assert.ok(leesbaar(g, "nl") && !leesbaar(g, "pl"), g.id);
@@ -522,6 +525,58 @@ describe("taal: check a Polish word", () => {
     const overzicht = await visit("nl/polski/grammatica");
     assert.ok(overzicht && "render" in overzicht);
     assert.match(await renderHtml(overzicht.render as ReactElement), /href="\/nl\/polski\/woorden"/);
+  });
+});
+
+describe("taal: check a Hindi word", () => {
+  const lijst = HindiWoordenlijst.parse(hindiJson);
+  const nw = (w: string) => lijst.naamwoorden.find((n) => n.w === w);
+  const ww = (w: string) => lijst.werkwoorden.find((v) => v.w === w);
+  const vind = (q: string) => zoek(lijst, q).map((t) => t.woord.w);
+
+  it("has a basic list: about 1500 nouns and 300 verbs, each once", () => {
+    assert.ok(lijst.naamwoorden.length >= 1400 && lijst.naamwoorden.length < 1700, `${lijst.naamwoorden.length} nouns`);
+    assert.ok(lijst.werkwoorden.length >= 280 && lijst.werkwoorden.length < 400, `${lijst.werkwoorden.length} verbs`);
+    assert.equal(new Set(lijst.naamwoorden.map((n) => n.w)).size, lijst.naamwoorden.length);
+    assert.equal(new Set(lijst.werkwoorden.map((v) => v.w)).size, lijst.werkwoorden.length);
+  });
+
+  it("knows the basics right", () => {
+    assert.deepEqual([nw("लड़का")!.g, nw("लड़का")!.ev, nw("लड़का")!.mv], ["m", ["लड़का", "लड़के", "लड़के"], ["लड़के", "लड़कों", "लड़को"]]);
+    assert.deepEqual([nw("किताब")!.g, nw("किताब")!.mv[0]], ["f", "किताबें"]);
+    assert.deepEqual([nw("कार")!.g, nw("कार")!.b], ["f", "car"], "the entry chosen by hand");
+    const karna = ww("करना")!;
+    assert.deepEqual([karna.stam, karna.gewoon[0], karna.vt, karna.gb], ["कर", "करता", ["किया", "किए", "की", "कीं"], ["करो", "कीजिए"]], "the current spelling: किए, कीजिए");
+    assert.deepEqual(ww("जाना")!.vt.slice(0, 3), ["गया", "गए", "गई"]);
+    assert.deepEqual(ww("लेना")!.tk[1], ["लूँगी", "लेगी", "लोगी", "लेंगी"]);
+  });
+
+  it("finds a word by any form, in Devanagari or in Latin letters", () => {
+    assert.equal(vind("घरों")[0], "घर");
+    assert.equal(vind("ghar")[0], "घर");
+    assert.equal(vind("kitab")[0], "किताब");
+    assert.equal(vind("kiya")[0], "करना");
+    assert.equal(vind("गयी")[0], "जाना", "the older spelling too");
+    assert.equal(vind("karenge")[0], "करना");
+    assert.equal(vind("ladka")[0], "लड़का", "without the dot");
+  });
+
+  it("has the words of the lessons, and keeps out what the corrections leave out", () => {
+    for (const w of ["चाय", "दाल", "बाज़ार", "परिवार", "सिरदर्द"]) assert.ok(nw(w), w);
+    for (const w of ["खाना", "पीना", "बोलना", "पढ़ना", "सकना"]) assert.ok(ww(w), w);
+    const alle = new Set([...lijst.naamwoorden.map((n) => n.w), ...lijst.werkwoorden.map((v) => v.w)]);
+    for (const w of hindiAanvullingen.weg) assert.ok(!alle.has(w), w);
+    // A verb form is not a noun: कर (do) is not "hand", दिया (gave) not "lamp".
+    assert.ok(!vind("kar").includes("कर"));
+    assert.equal(vind("दिया")[0], "देना");
+  });
+
+  it("shows the page in Dutch, from the Hindi menu", async () => {
+    const hit = await visit("nl/hindi/woorden");
+    assert.ok(hit && "render" in hit);
+    const html = await renderHtml(hit.render as ReactElement);
+    assert.match(html, /Typ een Hindi zelfstandig naamwoord/);
+    assert.match(html, /placeholder="bijv\. ghar/);
   });
 });
 

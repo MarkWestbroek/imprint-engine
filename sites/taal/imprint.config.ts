@@ -19,10 +19,11 @@ export const TAAL = {
   ui: ["pl", "en", "nl"],
   standaardUi: "pl",
   pakket: "nl",
-  // "Check a word" (/pl/nederlands/woorden, /nl/polski/woorden): the word list of the package, made by scripts/woorden-maken*.ts.
+  // "Check a word" (/pl/nederlands/woorden, /nl/polski/woorden, /nl/hindi/woorden): the word list of the package, made by scripts/woorden-maken*.ts.
   // With a picture beside the concrete words (woorden/beelden.json, made by scripts/beelden-maken.ts).
   woorden: async (taal: string) => {
-    const lijst = taal === "nl" ? (await import("./woorden/nl.json")).default : taal === "pl" ? (await import("./woorden/pl.json")).default : null;
+    const lijst =
+      taal === "nl" ? (await import("./woorden/nl.json")).default : taal === "pl" ? (await import("./woorden/pl.json")).default : taal === "hi" ? (await import("./woorden/hi.json")).default : null;
     return lijst ? metBeelden(lijst, (await import("./woorden/beelden.json")).default) : null;
   },
 };

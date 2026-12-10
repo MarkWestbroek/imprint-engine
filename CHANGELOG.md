@@ -6,6 +6,15 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Taaltraining: Hindi fase 1 en *Zoek een woord***: tien lessen erbij
+  (11–20: prijzen, een gewone dag, nu bezig, plannen, van wie, kleren, kunnen,
+  bij de dokter, gisteren, wat heb je gegeten) met negen nieuwe
+  grammatica-onderwerpen, van de tegenwoordige tijd tot **ने**. Op
+  `/nl/hindi/woorden` zoek je een Hindi-woord in het Devanagari of in Latijnse
+  letters (*kiya* vindt करना) en zie je geslacht en vormen of de tijden voor
+  een man en een vrouw (`woorden-maken-hi.ts`, `HindiWoordenlijst`). De
+  romanisering onder een lestitel laat de Nederlandse uitleg tussen haakjes
+  weg. `seed` kent `--slug=` om één pagina of menu opnieuw te zetten.
 - **Taaltraining: Hindi voor Nederlandstaligen** (`/nl/hindi`, ingang
   `/hindi`, straks bhasha.imprint-engine.nl): een eerste fase van tien lessen
   en elf grammatica-onderwerpen, te beginnen met het schrift. Onder elke

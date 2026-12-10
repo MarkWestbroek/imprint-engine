@@ -43,7 +43,7 @@ export function WoordenView({ ui, lijst, topics }: { ui: string; lijst: Woordenl
       <p className="eyebrow mt-4">{t.pakket[lijst.taal] ?? lijst.taal}</p>
       <h1 className="text-3xl font-semibold tracking-tight">{w.naam}</h1>
       <div className="mt-3 text-lg text-muted">
-        <Markdown>{vul(lijst.taal === "pl" ? w.pools.intro : w.intro, { aantal })}</Markdown>
+        <Markdown>{vul(lijst.taal === "hi" ? w.hindi.intro : lijst.taal === "pl" ? w.pools.intro : w.intro, { aantal })}</Markdown>
       </div>
       <div className="mt-6">
         <Woordzoeker lijst={lijst} labels={{ ...w, uitspreken: t.grammatica.uitspreken }} meer={meer} />

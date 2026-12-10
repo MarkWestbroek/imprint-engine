@@ -33,6 +33,10 @@ import { wikiContentTypes } from "@imprint/plugin-wiki/content-types";
  * `--new` leaves the pages and menus that already exist alone: for adding a
  * new page or menu from the files to a live site whose pages are edited in
  * the admin (`--only=page,menu --new`).
+ *
+ * `--slug=<slugs>` (comma-separated) seeds only the pages and menus with those
+ * slugs: one menu from its file again, the others left as edited
+ * (`--only=menu --slug=main-hi`).
  */
 
 const siteArg = process.argv.find((a) => a.startsWith("--site="))?.slice(7) ?? "musicbrain";
@@ -52,6 +56,8 @@ const only = onlyArg
 const want = (type: string) => !only || only.has(type.replace(/s$/, ""));
 
 const onlyNew = process.argv.includes("--new");
+const slugArg = process.argv.find((a) => a.startsWith("--slug="))?.slice(7);
+const slugs = slugArg ? new Set(slugArg.split(",").map((s) => s.trim())) : null;
 
 async function json(file: string): Promise<unknown> {
   return JSON.parse(await fs.readFile(file, "utf8"));
@@ -81,6 +87,7 @@ async function main() {
   const by = "seed";
   /** With `--new`: whether this page or menu is not in the store yet (an existing one is skipped, and said so). */
   const mag = async (type: "page" | "menu", slug: string, lang?: string): Promise<boolean> => {
+    if (slugs && !slugs.has(slug)) return false;
     if (!onlyNew || !(await store.getItem(type, slug, lang))) return true;
     console.log(`${type.padEnd(9)} = ${slug} already exists, skipped`);
     return false;

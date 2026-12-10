@@ -67,6 +67,12 @@ werkt, met haar collega Rahul en haar buurvrouw.
   ("(tegen een man)").
 - Geen vlees, vis of ei: in India is vegetarisch eten heel gewoon (dal, roti,
   paneer, samosa's).
+- Fase 1 (lessen 11–20) introduceert per les één tijd of constructie, in deze
+  volgorde: getallen tot 100, gewoonlijk, nu bezig, toekomst, *kā/kī/ke*,
+  verbogen vorm, *kunnen*, **को**, verleden tijd zonder voorwerp, met **ने**.
+  Gebruik een constructie niet vóór de les die haar uitlegt (geen **ने** vóór
+  les 20). De werkwoordsvormen in de spelling van nu: **किए**, **गई**,
+  **कीजिए**, niet **किये**.
 
 ## Methode
 

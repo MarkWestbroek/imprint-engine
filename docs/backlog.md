@@ -1233,17 +1233,27 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [x] ~~Hindi voor Nederlandstaligen, fase 0~~ — `/nl/hindi`, ingang
             `/hindi`: 10 lessen en 11 grammatica-onderwerpen, romanisering
             onder elke Hindi-tekst, typen in Latijnse letters (10-12).
-      - [ ] bhasha.imprint-engine.nl: A-record (bij de DNS-beheerder), het
-            Caddy-blok uit de snippet, en de Hindi-opnamen maken in de admin
-            (Taal → Audio, stem `hi-IN-SwaraNeural`). **S**
+      - [x] ~~bhasha.imprint-engine.nl: A-record en Caddy-blok~~ (live 10-12).
+      - [ ] Hindi-opnamen maken in de admin (Taal → Audio, stem
+            `hi-IN-SwaraNeural`); kost Azure-tegoed, Marks keuze. **S**
+      - [x] ~~Hindi: fase 1 en *Zoek een woord*~~ — lessen 11–20 met negen
+            nieuwe grammatica-onderwerpen (tijden, *kā/kī/ke*, verbogen vorm,
+            *kunnen*, **को**, **ने**); woordenlijst van ≈1500 zelfstandige
+            naamwoorden en 300 werkwoorden uit Wiktionary, te zoeken in
+            Devanagari en Latijnse letters (10-12).
       - [ ] Hindi: de lessen laten nalezen door iemand die Hindi spreekt,
             vóór de cursus openbaar wordt. Geschreven door Claude; de
             romanisering is machinaal en op 190 teksten met de hand
             nagelopen. Bewuste keuzes: overal *āp*; Engelse leenwoorden waar
             ze gewoon zijn (*frī*, *plīz*, *sṭeśan*); *dāyeṁ/bāyeṁ* met *y*.
-      - [ ] Hindi: fase 1 en verder (werkwoorden in de tegenwoordige tijd,
-            *ko* en *ne*, de verleden tijd), een woordenlijst (*Woorden*) en
-            plaatjes. **M**
+            Twijfels uit fase 1: vrouwen in het meervoud met **हम … घूमे /
+            बैठे** (spreektaal) tegenover **हम करती हैं** in de grammatica;
+            **बैग** mannelijk; **हेलो**; afdingen met **… में दीजिए न**;
+            **खाना बनाना आता है**; **मैं कल नहीं आ पाया**.
+      - [ ] Hindi: fase 2 en verder (gebiedende wijs uitgebreid, *chāhie*
+            met infinitief, samengestelde werkwoorden, *-kar*), plaatjes bij
+            de woorden (CLDR-namen in het Hindi), bijvoeglijke naamwoorden in
+            de woordenlijst. **M**
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de
             Engelse van Wiktionary; bijvoeglijke naamwoorden erbij; de lijst
             laten nalopen (staartje met namen en straattaal uit de

@@ -76,6 +76,28 @@ export type Teksten = {
       vt: string;
       betekenis: string;
     };
+    /** The Hindi list: its own introduction, and the forms of a Hindi noun and verb. */
+    hindi: {
+      intro: string;
+      voorbeeld: string;
+      geslacht: Record<"m" | "f", string>;
+      vorm: string;
+      /** Direct, oblique (before a postposition), vocative: the order of the forms. */
+      vormen: string[];
+      enkelvoud: string;
+      meervoud: string;
+      man: string;
+      vrouw: string;
+      gewoon: string;
+      bezig: string;
+      vt: string;
+      /** Under the past: with an object the subject takes ने and the verb follows the object. */
+      ne: string;
+      tk: string;
+      gb: string;
+      /** Before the imperative to तुम, and to आप. */
+      tegen: Record<"tum" | "aap", string>;
+    };
   };
   speel: string;
   langzaam: string;
@@ -186,6 +208,24 @@ const nl: Teksten = {
       vt: "Verleden tijd",
       betekenis: "Engels:",
     },
+    hindi: {
+      intro: "Typ een Hindi zelfstandig naamwoord of werkwoord, in het Devanagari of gewoon in Latijnse letters, in welke vorm ook: *ghar* vindt **घर**, *kiya* vindt **करना**. Accenten hoeven niet. Bij een zelfstandig naamwoord zie je het geslacht en de vormen, bij een werkwoord de tijden. De lijst heeft zo'n {aantal} veelgebruikte woorden.",
+      voorbeeld: "bijv. ghar, kitab, karna, गया",
+      geslacht: { m: "mannelijk", f: "vrouwelijk" },
+      vorm: "vorm",
+      vormen: ["gewoon", "voor een achterzetsel", "als je iemand aanspreekt"],
+      enkelvoud: "enkelvoud",
+      meervoud: "meervoud",
+      man: "een man",
+      vrouw: "een vrouw",
+      gewoon: "Gewoonlijk",
+      bezig: "Nu bezig",
+      vt: "Verleden tijd",
+      ne: "Met een lijdend voorwerp krijgt de doener ने (मैंने, आपने) en richt het werkwoord zich naar het voorwerp.",
+      tk: "Toekomende tijd",
+      gb: "Gebiedende wijs",
+      tegen: { tum: "tegen तुम", aap: "beleefd, tegen आप" },
+    },
   },
   speel: "Speel af",
   langzaam: "Langzaam",
@@ -295,6 +335,24 @@ const pl: Teksten = {
       vt: "Czas przeszły",
       betekenis: "Po angielsku:",
     },
+    hindi: {
+      intro: "Wpisz rzeczownik lub czasownik w hindi, w dewanagari albo zwykłymi literami łacińskimi, w dowolnej formie: *ghar* znajduje **घर**, *kiya* znajduje **करना**. Znaki diakrytyczne nie są potrzebne. Przy rzeczowniku widzisz rodzaj i formy, przy czasowniku czasy. Lista ma około {aantal} częstych słów.",
+      voorbeeld: "np. ghar, kitab, karna, गया",
+      geslacht: { m: "męski", f: "żeński" },
+      vorm: "forma",
+      vormen: ["prosta", "przed poimkiem", "w wołaniu"],
+      enkelvoud: "liczba pojedyncza",
+      meervoud: "liczba mnoga",
+      man: "mężczyzna",
+      vrouw: "kobieta",
+      gewoon: "Zwykle",
+      bezig: "Teraz, w trakcie",
+      vt: "Czas przeszły",
+      ne: "Z dopełnieniem wykonawca dostaje ने (मैंने, आपने), a czasownik zgadza się z dopełnieniem.",
+      tk: "Czas przyszły",
+      gb: "Tryb rozkazujący",
+      tegen: { tum: "do तुम", aap: "grzecznie, do आप" },
+    },
   },
   speel: "Odtwórz",
   langzaam: "Powoli",
@@ -403,6 +461,24 @@ const en: Teksten = {
       toekomst: "Future tense",
       vt: "Past tense",
       betekenis: "Meaning:",
+    },
+    hindi: {
+      intro: "Type a Hindi noun or verb, in Devanagari or plain Latin letters, in any form: *ghar* finds **घर**, *kiya* finds **करना**. No accents needed. A noun shows its gender and forms, a verb its tenses. The list has some {aantal} common words.",
+      voorbeeld: "e.g. ghar, kitab, karna, गया",
+      geslacht: { m: "masculine", f: "feminine" },
+      vorm: "form",
+      vormen: ["plain", "before a postposition", "calling someone"],
+      enkelvoud: "singular",
+      meervoud: "plural",
+      man: "a man",
+      vrouw: "a woman",
+      gewoon: "Usually",
+      bezig: "Going on now",
+      vt: "Past tense",
+      ne: "With an object the doer takes ने (मैंने, आपने) and the verb agrees with the object.",
+      tk: "Future tense",
+      gb: "Imperative",
+      tegen: { tum: "to तुम", aap: "polite, to आप" },
     },
   },
   speel: "Play",

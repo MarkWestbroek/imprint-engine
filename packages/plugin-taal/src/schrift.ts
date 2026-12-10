@@ -37,11 +37,13 @@ function latijnWoord(uitspraak: Uitspraak | undefined, w: string): string {
 /**
  * The romanisation of a text in Devanagari: the lesson's own for the whole
  * text, else word by word (the lesson's own for a word, else the machine's).
- * Null for a text without Devanagari.
+ * Null for a text without Devanagari. A Dutch gloss in brackets at the end, as
+ * in a lesson title (नमस्ते! (kennismaken)), is already there to read: left out.
  */
 export function latijn(uitspraak: Uitspraak | undefined, tekst: string): string | null {
   if (!heeftSchrift(tekst)) return null;
-  return uitspraak?.[tekst.trim()] ?? tekst.trim().split(/(\s+)/).map((w) => (/\s/.test(w) ? w : latijnWoord(uitspraak, w))).join("");
+  const t = tekst.trim().replace(/\s*\([^()ऀ-ॿ]*\)$/, "");
+  return uitspraak?.[t] ?? t.split(/(\s+)/).map((w) => (/\s/.test(w) ? w : latijnWoord(uitspraak, w))).join("");
 }
 
 /** The romanisation per word of a sentence, for the tiles of the ordering exercise. */
