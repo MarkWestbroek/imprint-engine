@@ -550,6 +550,14 @@ bestand. **Hele wiki afdrukken / PDF** opent de hele wiki als één document
 de boom, elk hoofdstuk op een nieuwe bladzijde. Je ziet en drukt alleen af wat
 je mag lezen: een beperkte pagina komt er alleen in als je ingelogd bent.
 
+Is de hele wiki te groot, dan druk je **een deel** af: één map met alles wat
+eronder hangt (`/<wiki>/print/<map>`). Boven een wikipagina staat daarvoor per
+map waar de pagina in zit een link **Deel: <mapnaam>**, van de bovenste map
+tot de map van de pagina zelf. In de afdrukversie van de hele wiki staat in
+de inhoudsopgave achter elke map **alleen dit deel**. Het document van een
+deel heeft de map als titel, begint met de inleiding van die map en heeft
+een eigen inhoudsopgave.
+
 Op papier vallen menu, voettekst, de wikiboom, reacties en knoppen weg, en het
 thema wijkt voor zwart op wit. Een link naar buiten krijgt zijn adres erachter.
 Dat geldt voor elke pagina van elke site: ook zonder knop geeft Ctrl+P (of

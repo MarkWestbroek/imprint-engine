@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Wiki, WikiFolder, WikiPage } from "./schemas";
 import { Markdown, PrintButton } from "@imprint/runtime-admin";
-import { introOf } from "./book";
+import { folderPath, introOf } from "./book";
 import { wikiPageHref } from "./href";
 import { TreeToggle } from "./tree-toggle";
 
@@ -124,9 +124,11 @@ export function WikiView({
   folders: WikiFolder[];
   pages: WikiPage[];
   current: WikiPage | null;
-  /** The whole wiki as one document to print (`/<wiki>/print`); without it, no link. */
+  /** The whole wiki as one document to print (`/<wiki>/print`); without it, no link. A folder's part is `<printHref>/<folder slug>`. */
   printHref?: string;
 }) {
+  // The folders the page is in, top first: each can be printed as a part of the wiki.
+  const parts = current && printHref ? folderPath(current.folder, folders) : [];
   const hasFolders = folders.some((f) => folders.some((c) => c.parent === f.slug) || pages.some((p) => p.folder === f.slug));
   return (
     <div className="grid gap-8 md:grid-cols-[260px_1fr] print:block">
@@ -155,8 +157,18 @@ export function WikiView({
       {/* 48rem by default for readable lines; a site can widen it with --wiki-article-width. */}
       <article className="min-w-0 max-w-[var(--wiki-article-width,48rem)]">
         {(current || (printHref && pages.length > 0)) && (
-          <div data-print="hide" className="mb-3 flex justify-end gap-4">
+          <div data-print="hide" className="mb-3 flex flex-wrap items-baseline justify-end gap-x-4 gap-y-1">
             {current && <PrintButton label="Deze pagina afdrukken / PDF" />}
+            {parts.map((f) => (
+              <Link
+                key={f.slug}
+                href={`${printHref}/${f.slug}`}
+                title={`Alles onder "${f.title}" als één document`}
+                className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline"
+              >
+                Deel: {f.title}
+              </Link>
+            ))}
             {printHref && pages.length > 0 && (
               <Link href={printHref} className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline">
                 Hele wiki afdrukken / PDF
