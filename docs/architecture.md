@@ -1237,7 +1237,9 @@ niet van elkaar afwijken.
   het wortel-item en leidt daar de leesrechten van af — een annotatie slaat
   geen `access` op. De acties `status/list/add/edit/remove/hide/history`
   lopen door de plugin-dispatcher; `AnnotationThread` is een client-eiland
-  dat de site onder een item hangt. Daarvoor zegt een plugin-route in
+  dat de site onder een item hangt; de tekst van een annotatie gaat door
+  `AnnotationText` (react-markdown zonder rauwe HTML, een vaste lijst
+  elementen, links met `rel="ugc nofollow"`). Daarvoor zegt een plugin-route in
   `PublicRouteResult.item` welk item ze toonde. **Beleid**: de plugin is de
   PIP — hij lost per item (`annotations`-veld) dan wel per type (config
   `targets`) op of annoteren mag en geeft dat als `on: {access,

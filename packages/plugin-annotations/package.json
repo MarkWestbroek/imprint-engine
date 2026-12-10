@@ -13,12 +13,15 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test \"test/**/*.test.ts\""
+    "test": "tsx --tsconfig tsconfig.test.json --test \"test/**/*.test.ts\" \"test/**/*.test.tsx\""
   },
   "dependencies": {
     "@imprint/content-core": "*",
     "@imprint/extension-api": "*",
     "@imprint/runtime-admin": "*",
+    "react-markdown": "^10.1.0",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1",
     "zod": "^4.1.5"
   },
   "peerDependencies": {
