@@ -6,6 +6,16 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **De Imprint-site in het Engels**: alle pagina's van imprint-engine.nl
+  bestaan ook onder `/en` (zelfde slugs), met een taalkeuze NL/EN in de kop en
+  `hreflang` op elke pagina. De vier vaste routes hebben hun tekst per taal in
+  `src/texts/`, de vier pagina's uit de store een vertaling als eigen item
+  (`content/pages/<slug>.en.json`). De eigen widgets (galerij,
+  plugincatalogus) volgen de taal van de pagina.
+- **Seed kent de taal van de site**: zonder `--lang` neemt `db:seed` de
+  `defaultLocale` uit `site.json` in plaats van `en`, en `--new` kijkt per
+  taal of een pagina er al is, zodat een vertaling naast een bestaande pagina
+  geseed kan worden.
 - **Taaltraining: plaatjes bij de Hindi-woorden**: 217 woorden in *Zoek een
   woord* hebben een plaatje (कुत्ता 🐕, चाय 🍵), op de Unicode-naam in het
   Hindi en met de hand. `beelden-maken.ts` kan één taal opnieuw maken

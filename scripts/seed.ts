@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { promises as fs } from "node:fs";
+import { promises as fs, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
@@ -28,7 +28,9 @@ import { wikiContentTypes } from "@imprint/plugin-wiki/content-types";
  * `--only=relations` to (re)load the default relation rules.
  *
  * `--lang=nl`: the site's base language (its `defaultLocale`). A product or
- * page file that names no `lang` is seeded in it; without the flag that is "en".
+ * page file that names no `lang` is seeded in it; without the flag that is the
+ * `defaultLocale` of the site's site.json, else "en". A translation is a file
+ * of its own that names its `lang` (pages/<slug>.en.json).
  *
  * `--new` leaves the pages and menus that already exist alone: for adding a
  * new page or menu from the files to a live site whose pages are edited in
@@ -42,7 +44,17 @@ import { wikiContentTypes } from "@imprint/plugin-wiki/content-types";
 const siteArg = process.argv.find((a) => a.startsWith("--site="))?.slice(7) ?? "musicbrain";
 const CONTENT_DIR = path.join(process.cwd(), "sites", siteArg, "content");
 
-const baseLang = process.argv.find((a) => a.startsWith("--lang="))?.slice(7) ?? "en";
+/** The site's own base language, from its site.json (`defaultLocale`); undefined when it names none. */
+function siteBaseLang(): string | undefined {
+  try {
+    const site = JSON.parse(readFileSync(path.join(CONTENT_DIR, "site.json"), "utf8")) as { defaultLocale?: unknown };
+    return typeof site.defaultLocale === "string" ? site.defaultLocale : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const baseLang = process.argv.find((a) => a.startsWith("--lang="))?.slice(7) ?? siteBaseLang() ?? "en";
 /** A file without `lang` is in the site's base language. */
 const inBaseLang = (data: unknown): unknown =>
   data && typeof data === "object" && !("lang" in data) ? { ...data, lang: baseLang } : data;
@@ -124,7 +136,7 @@ async function main() {
     for (const file of await listFiles(path.join(CONTENT_DIR, "pages"), ".md")) {
       const { data, content } = matter(await fs.readFile(file, "utf8"));
       const meta = PageMetaSchema.parse(inBaseLang(data));
-      if (!(await mag("page", meta.slug))) continue;
+      if (!(await mag("page", meta.slug, meta.lang))) continue;
       await store.putItem(
         "page",
         meta.slug,
@@ -141,7 +153,7 @@ async function main() {
     // composed pages (widget layouts)
     for (const file of await listFiles(path.join(CONTENT_DIR, "pages"), ".json")) {
       const doc = PageDocSchema.parse(inBaseLang(await json(file)));
-      if (!(await mag("page", doc.slug))) continue;
+      if (!(await mag("page", doc.slug, doc.lang))) continue;
       await store.putItem("page", doc.slug, doc, { lang: doc.lang, by });
       console.log(`page      ✓ ${doc.slug} (${doc.lang}, layout)`);
     }

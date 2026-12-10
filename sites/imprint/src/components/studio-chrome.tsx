@@ -8,17 +8,17 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
  * a stacking context of its own — otherwise the header pins itself to the
  * admin window and paints over the sidebar.
  */
-export function StudioChrome({ children }: { children: ReactNode }) {
+export function StudioChrome({ children, locale }: { children: ReactNode; locale?: string }) {
   return (
     <div className="relative isolate">
       <div className="pointer-events-none select-none">
-        <SiteHeader />
+        <SiteHeader locale={locale} />
       </div>
       <main className="page-main">
         <article className="content-page">{children}</article>
       </main>
       <div className="pointer-events-none select-none">
-        <SiteFooter />
+        <SiteFooter locale={locale} />
       </div>
     </div>
   );

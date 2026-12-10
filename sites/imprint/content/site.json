@@ -4,6 +4,12 @@
   "motto": "publiceren zonder eenheidsworst",
   "baseUrl": "http://localhost:3100",
   "defaultLocale": "nl",
+  "translations": {
+    "en": {
+      "tagline": "One engine for sites with a face of their own",
+      "motto": "publishing without the sameness"
+    }
+  },
   "links": {
     "github": "https://github.com/MarkWestbroek/imprint-engine"
   },

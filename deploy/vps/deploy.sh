@@ -7,7 +7,7 @@
 #   SITES=imprint ./deploy.sh        alleen de genoemde site(s)
 #   ./deploy.sh migrate imprint      alleen het schema bijwerken, ook de tabellen van plugins
 #                                    (eerste keer, vóór de seed)
-#   ./deploy.sh seed imprint --only=site,page,user --lang=nl
+#   ./deploy.sh seed imprint --only=site,page,user
 #                                    eenmalig: content/ + eerste admin → database
 #                                    (de Imprint-site heeft geen catalogus/planning:
 #                                    altijd met --only, zie sites/imprint/README.md)
