@@ -37,7 +37,7 @@ function Logo() {
 
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
   return (
-    <header className="ag-header">
+    <header data-print="hide" className="ag-header">
       <a href="#inhoud" className="ag-skip">
         Naar de inhoud
       </a>
@@ -60,7 +60,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
 
 export function SiteFooter() {
   return (
-    <footer className="ag-footer">
+    <footer data-print="hide" className="ag-footer">
       <div className="ag-container ag-footer-row">
         <ul className="ag-promise" aria-label="Onze beloften">
           <li>{ICONS["no-ads"]} Geen advertenties</li>

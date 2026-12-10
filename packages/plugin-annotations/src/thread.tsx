@@ -51,7 +51,7 @@ export function AnnotationThread({ target, call, loginHref, title = "Reacties" }
   const inline = items.filter((i) => i.selector.length > 0);
 
   return (
-    <section className="mt-12 max-w-3xl border-t border-line pt-6" aria-label={title}>
+    <section data-print="hide" className="mt-12 max-w-3xl border-t border-line pt-6" aria-label={title}>
       <h2 className="text-xl font-semibold">
         {title} <span className="font-normal text-muted">({count(items)})</span>
       </h2>
