@@ -14,6 +14,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   (`uitspraak`). Een getypt antwoord mag ook in gewone Latijnse letters
   (*mujhe chai chahiye*). Nieuw in `@imprint/plugin-taal`: `schrift.ts`, de
   grammaticagroep `schrift` en een Hindi-stem voor de opnamen.
+- **Reacties en kanttekeningen tonen Markdown**: `**vet**` wordt vet, ook
+  lijstjes, citaten, code en links. Het blijft ledeninvoer, dus geen rauwe HTML,
+  geen koppen of plaatjes, `javascript:`-links vallen weg en links krijgen
+  `rel="ugc nofollow"`. Een enkele Enter blijft een regelafbreking.
 - **Imprint-site: verwijzingen naar de demo**: op de voorpagina ("Probeer het
   zelf", in plaats van de link naar MusicBrain), op /mogelijkheden ("Probeer
   de studio zelf") en op /widgets.

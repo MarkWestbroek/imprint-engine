@@ -1513,7 +1513,11 @@ leden); een gewone pagina doet standaard niet mee en zet het per pagina aan
 met het veld *Annotations* in de pagina-eigenschappen (`off`, `members`,
 `public`).
 
-- **Reageren** kan als ingelogd lid met bevestigd e-mailadres; Markdown mag.
+- **Reageren** kan als ingelogd lid met bevestigd e-mailadres; Markdown mag:
+  `**vet**`, `_schuin_`, `~~doorgehaald~~`, lijstjes, citaten (`>`), `code`
+  en links. Een Enter blijft een nieuwe regel. Koppen, plaatjes en HTML
+  worden niet getoond (alleen hun tekst), en links openen in een nieuw
+  tabblad. Hetzelfde geldt voor kanttekeningen.
   **Beantwoorden** maakt een antwoord onder de reactie (tot vier niveaus
   diep).
 - **Je eigen reactie** kun je bewerken en verwijderen. Een bewerking is een
