@@ -6,13 +6,15 @@ import { Beelden } from "@imprint/plugin-taal/woorden";
  * Pictures for "check a word": a Fluent Emoji (Microsoft, MIT) beside a
  * concrete word (de appel 🍎, zamek 🏰 🔒). Abstract words get none.
  *
- *   npx tsx --tsconfig tsconfig.test.json scripts/beelden-maken.ts <fluent-tree.json> <cldr-dir> <cache-dir>
+ *   npx tsx --tsconfig tsconfig.test.json scripts/beelden-maken.ts <fluent-tree.json> <cldr-dir> <cache-dir> [talen]
  *
  *   - fluent-tree.json: the file list of github.com/microsoft/fluentui-emoji
  *     (`GET /repos/microsoft/fluentui-emoji/git/trees/main?recursive=1`);
- *   - cldr-dir: `cldr-nl.json` and `cldr-pl.json`, the emoji names of Unicode
+ *   - cldr-dir: `cldr-nl.json`, `cldr-pl.json` and `cldr-hi.json`, the emoji names of Unicode
  *     (cldr-json, cldr-annotations-full/annotations/<taal>/annotations.json);
- *   - cache-dir: where the metadata and the pictures are downloaded once.
+ *   - cache-dir: where the metadata and the pictures are downloaded once;
+ *   - talen: only these lists again (`hi`); the others keep their pictures
+ *     from woorden/beelden.json, so a newer CLDR does not change them unasked.
  *
  * Unicode gives every emoji a name and keywords per language: 🍎 is "rode
  * appel" with the keyword "appel", and "czerwone jabłko" with "jabłko". A word
@@ -26,12 +28,12 @@ import { Beelden } from "@imprint/plugin-taal/woorden";
  * and copies the pictures used to public/beeld/<code>.svg.
  */
 
-const [boomFile, cldrDir, cache] = process.argv.slice(2);
+const [boomFile, cldrDir, cache, talenArg] = process.argv.slice(2);
 if (!boomFile || !cldrDir || !cache) throw new Error("usage: beelden-maken.ts <fluent-tree.json> <cldr-dir> <cache-dir>");
 const SITE = path.resolve(import.meta.dirname, "..");
 const PUBLIEK = path.join(SITE, "public", "beeld");
 const RAW = "https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/";
-const TALEN = ["nl", "pl"] as const;
+const TALEN = ["nl", "pl", "hi"] as const;
 type Taal = (typeof TALEN)[number];
 
 /** Groups of pictures that show a thing or an action; no faces, symbols or flags. */
@@ -44,7 +46,7 @@ type Emoji = { code: string; glyph: string; svg: string };
 
 const aanvullingen = JSON.parse(readFileSync(path.join(SITE, "woorden", "beelden-aanvullingen.json"), "utf8")) as Record<
   Taal,
-  { weg: string[]; keuze: Record<string, string[]> }
+  { weg: string[]; keuze: Record<string, string[]>; /** false: by name only (Hindi: its keywords are too loose, चिंता "worry" is 🫦) */ trefwoorden?: boolean }
 >;
 
 /** Download once into the cache. */
@@ -98,7 +100,7 @@ function index(taal: Taal, bekend: Map<string, Emoji>): { naam: Map<string, stri
   const naam = new Map<string, string[]>();
   const trefwoord = new Map<string, string[]>();
   const voeg = (m: Map<string, string[]>, w: string, code: string) => {
-    const k = w.toLowerCase().trim();
+    const k = w.toLowerCase().trim().normalize("NFC");
     const nu = m.get(k) ?? [];
     if (!nu.includes(code)) m.set(k, [...nu, code]);
   };
@@ -123,20 +125,27 @@ async function main(): Promise<void> {
   const perCode = new Map([...bekend.values()].map((e) => [e.code, e]));
   console.log(`${bekend.size} Fluent emoji with a flat picture in the groups used`);
 
-  const uit: Record<Taal, Record<string, string[]>> = { nl: {}, pl: {} };
+  const opnieuw = new Set(talenArg ? talenArg.split(",") : TALEN);
+  const vorige = JSON.parse(readFileSync(path.join(SITE, "woorden", "beelden.json"), "utf8")) as Partial<Record<Taal, Record<string, string[]>>>;
+  const uit: Record<Taal, Record<string, string[]>> = { nl: {}, pl: {}, hi: {} };
   for (const taal of TALEN) {
+    if (!opnieuw.has(taal)) {
+      uit[taal] = vorige[taal] ?? {};
+      continue;
+    }
     const { naam, trefwoord } = index(taal, bekend);
-    const { weg, keuze } = aanvullingen[taal];
+    const { weg, keuze, trefwoorden = true } = aanvullingen[taal];
     const regels: string[] = [];
     for (const w of woorden(taal)) {
       if (weg.includes(w)) continue;
+      const k = w.normalize("NFC");
       const codes =
         keuze[w] ??
         (() => {
-          const opNaam = naam.get(w) ?? [];
-          const opTrefwoord = (trefwoord.get(w) ?? []).filter((c) => !opNaam.includes(c));
+          const opNaam = naam.get(k) ?? [];
+          const opTrefwoord = (trefwoord.get(k) ?? []).filter((c) => !opNaam.includes(c));
           // By its name first; a keyword adds a second meaning (bank: 🏦 by name, 🛋 by keyword) only when it is a narrow keyword.
-          const ruim = opTrefwoord.length > MAX_PER_TREFWOORD;
+          const ruim = !trefwoorden || opTrefwoord.length > MAX_PER_TREFWOORD;
           return [...opNaam, ...(ruim ? [] : opTrefwoord)].slice(0, 2);
         })();
       const geldig = codes.filter((c) => perCode.has(c));
@@ -171,7 +180,7 @@ async function main(): Promise<void> {
       .join(",\n");
   writeFileSync(
     path.join(SITE, "woorden", "beelden.json"),
-    `{\n  "bron": ${JSON.stringify(beelden.bron)},\n  "pad": ${JSON.stringify(beelden.pad)},\n  "nl": {\n${blok(beelden.nl)}\n  },\n  "pl": {\n${blok(beelden.pl)}\n  }\n}\n`,
+    `{\n  "bron": ${JSON.stringify(beelden.bron)},\n  "pad": ${JSON.stringify(beelden.pad)},\n${TALEN.map((t) => `  "${t}": {\n${blok(uit[t])}\n  }`).join(",\n")}\n}\n`,
   );
 }
 

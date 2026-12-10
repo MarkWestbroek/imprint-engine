@@ -2377,9 +2377,12 @@ flowchart LR
   per taal woord → hoogstens twee Fluent Emoji (MIT), als code (`1f34e`).
   Het script koppelt via de emojinamen van Unicode (CLDR) in het Nederlands en
   het Pools: eerst op de naam (🍎 heet "rode appel"/"czerwone jabłko"), anders
-  op een trefwoord dat hoogstens twee emoji hebben. Correcties per taal in
-  `beelden-aanvullingen.json` (`weg`, `keuze`). Alleen de gebruikte plaatjes
-  gaan naar `public/beeld/` (≈540 SVG's, ≈1,7 MB in de repo; de browser haalt
+  op een trefwoord dat hoogstens twee emoji hebben. Het Hindi alleen op de naam
+  (`"trefwoorden": false`), de rest met de hand. Correcties per taal in
+  `beelden-aanvullingen.json` (`weg`, `keuze`). Een vierde argument (`hi`)
+  maakt alleen die talen opnieuw; de andere komen ongewijzigd uit
+  `beelden.json`, zodat een nieuwere CLDR ze niet ongevraagd verandert. Alleen
+  de gebruikte plaatjes gaan naar `public/beeld/` (≈560 SVG's, ≈1,8 MB in de repo; de browser haalt
   er per kaart één of twee, lazy). De site voegt ze bij het laden aan de lijst
   toe met `metBeelden(lijst, beelden)`; `LijstBeelden` is een optioneel veld
   van beide woordenlijsten, zodat de woordenlijst-scripts en het

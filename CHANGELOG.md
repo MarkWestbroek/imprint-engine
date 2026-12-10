@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Taaltraining: plaatjes bij de Hindi-woorden**: 217 woorden in *Zoek een
+  woord* hebben een plaatje (कुत्ता 🐕, चाय 🍵), op de Unicode-naam in het
+  Hindi en met de hand. `beelden-maken.ts` kan één taal opnieuw maken
+  (`… hi`) en per taal alleen op de naam koppelen (`"trefwoorden": false`).
 - **Taaltraining: Hindi fase 1 en *Zoek een woord***: tien lessen erbij
   (11–20: prijzen, een gewone dag, nu bezig, plannen, van wie, kleren, kunnen,
   bij de dokter, gisteren, wat heb je gegeten) met negen nieuwe

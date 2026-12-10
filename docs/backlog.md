@@ -1251,9 +1251,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             **बैग** mannelijk; **हेलो**; afdingen met **… में दीजिए न**;
             **खाना बनाना आता है**; **मैं कल नहीं आ पाया**.
       - [ ] Hindi: fase 2 en verder (gebiedende wijs uitgebreid, *chāhie*
-            met infinitief, samengestelde werkwoorden, *-kar*), plaatjes bij
-            de woorden (CLDR-namen in het Hindi), bijvoeglijke naamwoorden in
-            de woordenlijst. **M**
+            met infinitief, samengestelde werkwoorden, *-kar*), bijvoeglijke
+            naamwoorden in de woordenlijst. **M**
+      - [x] ~~Hindi: plaatjes bij de woorden~~ — 217 woorden, op de
+            CLDR-naam in het Hindi plus ≈150 met de hand (10-12).
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de
             Engelse van Wiktionary; bijvoeglijke naamwoorden erbij; de lijst
             laten nalopen (staartje met namen en straattaal uit de

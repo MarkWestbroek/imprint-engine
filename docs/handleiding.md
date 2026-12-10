@@ -762,7 +762,7 @@ geslacht en de vormen (gewoon, voor een achterzetsel, als je iemand aanspreekt),
 bij een werkwoord *gewoonlijk*, *nu bezig*, de verleden tijd, de toekomst en de
 gebiedende wijs, voor een man en voor een vrouw. Onder elke vorm staat de
 uitspraak; klik erop om hem te horen. De betekenis staat er in het Engels, zoals
-bij het Pools. Plaatjes heeft de Hindi-lijst nog niet.
+bij het Pools. Ruim 200 concrete woorden hebben een plaatje (कुत्ता 🐕, चाय 🍵).
 
 **Wat de leerling ziet.** Het pakket Nederlands heeft 45 lessen in zes
 fasen, van losse brokken (fase 0) tot beleefd vragen en bijzinnen (fase 5).
@@ -910,7 +910,7 @@ lessen. Een fout herstel je in `sites/taal/woorden/pl-aanvullingen.json`
 (`houd`, `weg`, en `sie` voor werkwoorden die alleen met *się* voorkomen);
 daarna maak je de lijst opnieuw met `scripts/woorden-maken-pl.ts`.
 
-**Plaatjes bij de woorden.** In beide woordzoekers staat bij een concreet
+**Plaatjes bij de woorden.** In de woordzoekers staat bij een concreet
 woord een plaatje (de appel 🍎, *rower* 🚲), ook klein in de lijst met
 suggesties. Een woord met twee gewone betekenissen krijgt er twee: *bank*
 🏦 🛋, *slot* 🔒 🏰, *zamek* 🏰 🔒. Een abstract woord (*tijd*, *probleem*)
@@ -919,7 +919,11 @@ en staan in `sites/taal/public/beeld/`. Welk woord welk plaatje krijgt, staat in
 `sites/taal/woorden/beelden.json`. Een verkeerd plaatje herstel je in
 `woorden/beelden-aanvullingen.json`, per taal: `weg` (geen plaatje) of `keuze`
 (woord → precies deze emoji, met de code uit Fluent, bijvoorbeeld `1f34e` voor
-🍎). Daarna maak je de koppeling opnieuw met `scripts/beelden-maken.ts`.
+🍎). Daarna maak je de koppeling opnieuw met `scripts/beelden-maken.ts`; met
+`hi` erachter alleen die van het Hindi, de andere talen blijven dan zoals ze
+zijn. Het Hindi koppelt alleen op de naam van een emoji (`"trefwoorden":
+false`): de trefwoorden in het Hindi zijn te ruim (*chintā*, zorg, gaf 🫦).
+Wat er verder bij hoort, staat met de hand onder `keuze`.
 
 Hoe je een goede les schrijft, staat in `sites/taal/SCHRIJFWIJZER.md`.
 

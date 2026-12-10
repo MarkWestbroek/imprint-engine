@@ -582,14 +582,15 @@ describe("taal: check a Hindi word", () => {
 
 describe("taal: pictures beside the words", () => {
   const beelden = Beelden.parse(beeldenJson);
-  const lijsten = { nl: NederlandseWoordenlijst.parse(woordenJson), pl: PoolseWoordenlijst.parse(poolsJson) };
-  const perTaal = (taal: "nl" | "pl") => beelden[taal] as Record<string, string[]>;
+  const lijsten = { nl: NederlandseWoordenlijst.parse(woordenJson), pl: PoolseWoordenlijst.parse(poolsJson), hi: HindiWoordenlijst.parse(hindiJson) };
+  const perTaal = (taal: "nl" | "pl" | "hi") => beelden[taal] as Record<string, string[]>;
 
   it("pictures only words of the lists, with a picture on disk for every code", () => {
-    for (const taal of ["nl", "pl"] as const) {
+    for (const taal of ["nl", "pl", "hi"] as const) {
       const woorden = new Set([...lijsten[taal].naamwoorden, ...lijsten[taal].werkwoorden].map((x) => x.w));
       const m = perTaal(taal);
-      assert.ok(Object.keys(m).length > 300, `${taal}: ${Object.keys(m).length} words with a picture`);
+      // Hindi by name and by hand only: fewer, but no loose keyword matches.
+      assert.ok(Object.keys(m).length > (taal === "hi" ? 200 : 300), `${taal}: ${Object.keys(m).length} words with a picture`);
       for (const [w, codes] of Object.entries(m)) {
         assert.ok(woorden.has(w), `${taal}: ${w} is not in the list`);
         for (const c of codes) assert.ok(existsSync(path.join(import.meta.dirname, "..", "public", "beeld", `${c}.svg`)), `${taal} ${w}: no ${c}.svg`);
@@ -603,9 +604,11 @@ describe("taal: pictures beside the words", () => {
     assert.equal(perTaal("nl")["bank"]?.length, 2, "bank: the bank and the sofa");
     assert.equal(perTaal("pl")["zamek"]?.length, 2, "zamek: the castle and the lock");
     assert.ok(perTaal("pl")["jabłko"]?.length);
+    assert.deepEqual([perTaal("hi")["कुत्ता"], perTaal("hi")["चाय"]], [["1f415"], ["1f375"]]);
+    assert.equal(perTaal("hi")["चिंता"], undefined, "no loose keyword match (worry is not 🫦)");
     // 🍖 🍗 🥩 🥓 🍔 🌭 🍣 🍤 🐟 🐠 🦐 🦞 🦀 🦑
     const vleesVis = ["1f356", "1f357", "1f969", "1f953", "1f354", "1f32d", "1f363", "1f364", "1f41f", "1f420", "1f990", "1f99e", "1f980", "1f991"];
-    for (const taal of ["nl", "pl"] as const) for (const [w, codes] of Object.entries(perTaal(taal))) for (const c of codes) assert.ok(!vleesVis.includes(c), `${taal} ${w}: ${c}`);
+    for (const taal of ["nl", "pl", "hi"] as const) for (const [w, codes] of Object.entries(perTaal(taal))) for (const c of codes) assert.ok(!vleesVis.includes(c), `${taal} ${w}: ${c}`);
     // The site hands the pictures to the plugin with the list.
     assert.equal(metBeelden(lijsten.pl, beelden).beelden?.woorden["zamek"]?.length, 2);
   });
