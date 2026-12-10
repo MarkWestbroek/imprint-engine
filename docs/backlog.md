@@ -952,9 +952,9 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             niets om te zetten: de vier pagina's stonden al als `nl` in de
             database. De vier dubbele `en`-rijen zijn via de store verwijderd.
       - [ ] De Imprint-site in het Engels (`/en`): gebouwd 10-12-2026. Uitrollen:
-            tools-image bouwen, de Engelse pagina's seeden
-            (`./deploy.sh seed imprint --only=page --new`), `translations` in
-            de siteconfig zetten (admin), dan bouwen. _(S)_
+            tools-image bouwen, de siteconfig en de Engelse pagina's seeden
+            (`./deploy.sh seed imprint --only=site,page --new`; de siteconfig
+            krijgt daarmee `translations` en het echte `baseUrl`), dan bouwen. _(S)_
       - [x] ~~Stap A op inrichting en omnium: `defaultLocale: "nl"` in de
             config, `<html lang>` uit de config.~~ In de code sinds 20-11-2026.
       - [ ] `relabel-lang` draaien voor omnium (VPS:
