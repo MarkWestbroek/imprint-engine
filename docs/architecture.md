@@ -2145,8 +2145,36 @@ in het adres de ingang waarvan het menu ernaar linkt. Het tweede pakket,
 **Pools voor Nederlandstaligen**, is geen tweede site: lessen met `taal: pl`
 onder `lessen/pl/`, grammatica onder `grammatica/pl/`, dezelfde routes
 (`/nl/polski/…`). jezyk.imprint-engine.nl is een extra hostnaam op dezelfde
-container; Caddy herschrijft daar `/` naar `/nl`. Alles van de lessen
-zit in `@imprint/plugin-taal`.
+container; Caddy herschrijft daar `/` naar `/nl`. Het derde pakket, **Hindi**,
+staat er op dezelfde manier (`lessen/hi/`, `grammatica/hi/`, `/nl/hindi/…`),
+met een ingang `/hindi` (`home-hi`, `main-hi`): de lezer is net als bij het
+Pools Nederlands, dus de start kan niet `/nl` zijn. `ingangVoor` kijkt eerst of
+het adres de start van een ingang is. bhasha.imprint-engine.nl herschrijft `/`
+naar `/hindi`. Alles van de lessen zit in `@imprint/plugin-taal`.
+
+**Een taal met een eigen schrift** (`schrift.ts`, puur). Bij een taal uit
+`SCHRIFTTALEN` (nu `hi`) krijgt elke tekst in dat schrift een romanisering
+eronder (`latijn.tsx`, geen hooks: server en oefeningen). `transliteratie`
+maakt die letter voor letter, met de regel voor de ingebouwde *a* die het
+Hindi laat vallen (van rechts naar links: समझना → *samajhnā*). Uitzonderingen
+staan in het lesveld `uitspraak` (tekst of woord → romanisering). De
+lescontrole eist dat elke uitzondering bij een tekst of woord van de les hoort
+en bij het schrift past (`klinktAls`: beide los gemaakt en zonder *a*
+vergeleken), en dat wat gezegd wordt in het schrift staat. `typGoed`
+vergelijkt een antwoord in Latijnse letters met de romanisering van het
+antwoord via `los()`: zonder accenten, *ee*→*i*, *chh*→*c*, een nasale *n* en
+een slot-*a* weg, zodat *main theek hoon* en *maiṁ ṭhīk hūṁ* gelijk zijn.
+
+```mermaid
+flowchart LR
+    D["Devanagari in de les<br/>नमस्ते।"] --> L{"les.uitspraak<br/>tekst of woord?"}
+    L -- ja --> E["eigen romanisering<br/>Rāhul"]
+    L -- nee --> T["transliteratie()<br/>namaste."]
+    E --> V["Latijn onder de tekst<br/>(dialoog, brokken, oefeningen)"]
+    T --> V
+    I["getypt: mujhe chai chahiye"] -- "los()" --> C{"gelijk?"}
+    V -- "los()" --> C
+```
 
 ```mermaid
 flowchart LR

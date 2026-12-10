@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import type { AudioKaart } from "./audio";
 import type { Teksten } from "./i18n";
+import { Latijn } from "./latijn";
 import { bewaarScore } from "./opslag";
 import type { Oefening } from "./schemas";
+import { latijnPerWoord, metSchrift, type Uitspraak } from "./schrift";
 import { Speak } from "./speak";
 import { localeOf, typGoed, vormen, woorden, zegGoed } from "./tekst";
 import { useVorm } from "./vorm";
@@ -27,11 +29,13 @@ type Props = {
   oefeningen: Oefening[];
   audio: AudioKaart;
   t: Teksten;
+  /** The lesson's own romanisations (schrift.ts), for a language in a script of its own. */
+  uitspraak?: Uitspraak;
 };
 
 /** `zelf`: the learner judged it (no speech recognition in this browser). */
 type Done = (goed: boolean, zelf?: boolean) => void;
-type Deel<T extends Oefening["type"]> = { o: Extract<Oefening, { type: T }>; taal: string; audio: AudioKaart; t: Teksten; onDone: Done };
+type Deel<T extends Oefening["type"]> = { o: Extract<Oefening, { type: T }>; taal: string; audio: AudioKaart; t: Teksten; uitspraak?: Uitspraak; onDone: Done };
 
 const fill = (tekst: string, waarden: Record<string, string | number>) => tekst.replace(/\{(\w+)\}/g, (_, k: string) => String(waarden[k] ?? ""));
 
@@ -55,7 +59,7 @@ function zinSpeler(taal: string, audio: AudioKaart, t: Teksten) {
   };
 }
 
-function Kies({ o, taal, audio, t, onDone }: Omit<Deel<"kies">, "o"> & { o: Extract<Oefening, { type: "kies" | "luister" }> }) {
+function Kies({ o, taal, audio, t, uitspraak, onDone }: Omit<Deel<"kies">, "o"> & { o: Extract<Oefening, { type: "kies" | "luister" }> }) {
   const [gekozen, setGekozen] = useState<number | null>(null);
   const speak = zinSpeler(taal, audio, t);
   const vorm = useVorm();
@@ -65,9 +69,19 @@ function Kies({ o, taal, audio, t, onDone }: Omit<Deel<"kies">, "o"> & { o: Extr
       {o.type === "luister" ? (
         <p>
           {t.luister}: {speak(o.tekst)}
+          {/* In a script of its own the learner sees afterwards what was said. */}
+          {klaar && metSchrift(taal) && (
+            <span className="mt-2 block" lang={taal}>
+              {o.tekst}
+              <Latijn tekst={o.tekst} taal={taal} uitspraak={uitspraak} />
+            </span>
+          )}
         </p>
       ) : (
-        <p lang={taal}>{vormen(o.vraag, vorm)}</p>
+        <p lang={taal}>
+          {vormen(o.vraag, vorm)}
+          <Latijn tekst={o.vraag} taal={taal} uitspraak={uitspraak} />
+        </p>
       )}
       <div className="flex flex-col gap-2">
         {o.opties.map((opt, i) => {
@@ -86,6 +100,7 @@ function Kies({ o, taal, audio, t, onDone }: Omit<Deel<"kies">, "o"> & { o: Extr
             >
               {vormen(opt, vorm)}
               {klaar && i === o.antwoord && <span aria-hidden> ✓</span>}
+              <Latijn tekst={opt} taal={taal} uitspraak={uitspraak} />
             </button>
           );
         })}
@@ -94,7 +109,7 @@ function Kies({ o, taal, audio, t, onDone }: Omit<Deel<"kies">, "o"> & { o: Extr
   );
 }
 
-function Typ({ o, taal, t, onDone }: Deel<"typ">) {
+function Typ({ o, taal, t, uitspraak, onDone }: Deel<"typ">) {
   const [invoer, setInvoer] = useState("");
   const [resultaat, setResultaat] = useState<boolean | null>(null);
   const vraag = vormen(o.vraag, useVorm());
@@ -104,7 +119,7 @@ function Typ({ o, taal, t, onDone }: Deel<"typ">) {
       onSubmit={(e) => {
         e.preventDefault();
         if (resultaat !== null || !invoer.trim()) return;
-        const goed = typGoed(invoer, o.antwoorden);
+        const goed = typGoed(invoer, o.antwoorden, uitspraak);
         setResultaat(goed);
         onDone(goed);
       }}
@@ -112,6 +127,7 @@ function Typ({ o, taal, t, onDone }: Deel<"typ">) {
       <p>
         {fill(t.zegIn, { taal: t.inTaal[taal] ?? taal })} <em>{vraag}</em>
       </p>
+      {metSchrift(taal) && <p className="text-sm text-muted">{t.typLatijn}</p>}
       <input
         value={invoer}
         onChange={(e) => setInvoer(e.target.value)}
@@ -132,15 +148,28 @@ function Typ({ o, taal, t, onDone }: Deel<"typ">) {
       {resultaat === false && (
         <p className={foutCls}>
           {t.bijvoorbeeld} <span lang={taal}>{o.antwoorden[0]}</span>
+          <Latijn tekst={o.antwoorden[0]!} taal={taal} uitspraak={uitspraak} />
         </p>
       )}
     </form>
   );
 }
 
-function Orden({ o, taal, audio, t, onDone }: Deel<"orden">) {
+function Orden({ o, taal, audio, t, uitspraak, onDone }: Deel<"orden">) {
   type Woord = { w: string; i: number };
   const alle = woorden(o.zin);
+  // In a script of its own each tile carries its romanisation.
+  const rom = latijnPerWoord(uitspraak, o.zin);
+  const tegel = (p: Woord) => (
+    <>
+      {p.w}
+      {rom?.[p.i] && (
+        <span lang={`${taal}-Latn`} className="block text-xs italic text-muted">
+          {rom[p.i]}
+        </span>
+      )}
+    </>
+  );
   // Shuffled once in the browser (an effect): the server and the first render show the same, empty pool.
   const [pool, setPool] = useState<Woord[] | null>(null);
   const [zin, setZin] = useState<Woord[]>([]);
@@ -173,14 +202,14 @@ function Orden({ o, taal, audio, t, onDone }: Deel<"orden">) {
       <div className="flex min-h-12 flex-wrap gap-2 rounded-md border border-dashed border-line p-2" lang={taal} aria-live="polite">
         {zin.map((p) => (
           <button key={p.i} type="button" className={optie} onClick={() => terug(p)} disabled={resultaat !== null}>
-            {p.w}
+            {tegel(p)}
           </button>
         ))}
       </div>
       <div className="flex flex-wrap gap-2" lang={taal}>
         {(pool ?? []).map((p) => (
           <button key={p.i} type="button" className={optie} onClick={() => kies(p)}>
-            {p.w}
+            {tegel(p)}
           </button>
         ))}
       </div>
@@ -188,6 +217,7 @@ function Orden({ o, taal, audio, t, onDone }: Deel<"orden">) {
         <p className={resultaat ? goedCls : foutCls}>
           {resultaat ? t.goed : `${t.juist} `}
           {!resultaat && <span lang={taal}>{o.zin}</span>} {speak(o.zin)}
+          {!resultaat && <Latijn tekst={o.zin} taal={taal} uitspraak={uitspraak} />}
         </p>
       )}
     </div>
@@ -214,7 +244,7 @@ function recognitionCtor(): RecognitionCtor | null {
 
 const MAX_POGINGEN = 3;
 
-function Zeg({ o, taal, audio, t, onDone }: Deel<"zeg">) {
+function Zeg({ o, taal, audio, t, uitspraak, onDone }: Deel<"zeg">) {
   type Status = "klaar" | "luistert" | "nog-eens" | "goed" | "fout" | "zelf";
   // null until the browser has been asked: the server cannot know.
   const [kan, setKan] = useState<boolean | null>(null);
@@ -236,6 +266,7 @@ function Zeg({ o, taal, audio, t, onDone }: Deel<"zeg">) {
   const antwoord = (
     <>
       <span lang={taal}>{o.antwoorden[0]}</span> {speak(o.antwoorden[0]!)}
+      <Latijn tekst={o.antwoorden[0]!} taal={taal} uitspraak={uitspraak} />
     </>
   );
 
@@ -333,7 +364,7 @@ function Zeg({ o, taal, audio, t, onDone }: Deel<"zeg">) {
   );
 }
 
-export function Oefeningen({ lesId, taal, oefeningen, audio, t }: Props) {
+export function Oefeningen({ lesId, taal, oefeningen, audio, t, uitspraak }: Props) {
   const [stap, setStap] = useState(0);
   const [score, setScore] = useState(0);
   const [zelf, setZelf] = useState(0);
@@ -372,7 +403,7 @@ export function Oefeningen({ lesId, taal, oefeningen, audio, t }: Props) {
     setBeantwoord(true);
     if (stap === oefeningen.length - 1) bewaarScore(lesId, nieuw, oefeningen.length);
   };
-  const deel = { taal, audio, t, onDone };
+  const deel = { taal, audio, t, uitspraak, onDone };
 
   return (
     <div className="space-y-5 rounded-md border border-line bg-surface p-5">

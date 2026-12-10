@@ -2,15 +2,22 @@
  * Comparing what a learner typed or said with the answers of an exercise.
  * Pure (no store, no React): used in the browser and in the tests.
  */
+import { heeftSchrift, latijn, los, type Uitspraak } from "./schrift";
 
-/** Lenient: case, diacritics (also the Polish ł, which is a letter of its own), punctuation and double spaces do not count. */
+/**
+ * Lenient: case, diacritics (also the Polish ł, which is a letter of its own),
+ * punctuation and double spaces do not count. In Devanagari the danda । is
+ * punctuation, the dot below (nukta: ज़ for ज) does not count, and the
+ * moon-dot ँ is the dot ं.
+ */
 export const norm = (s: string): string =>
   s
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f\u093c]/g, "")
     .replace(/ł/g, "l")
-    .replace(/[.,!?¿¡‘’'"“”„…]/g, "")
+    .replace(/\u0901/g, "\u0902")
+    .replace(/[.,!?¿¡‘’'"“”„…।॥]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -34,8 +41,17 @@ export function lijktOp(gehoord: string, goed: string): boolean {
   return a === b || 1 - afstand(a, b) / Math.max(b.length, 1) >= 0.85;
 }
 
-/** A typed answer is right when it equals one of the answers, leniently. */
-export const typGoed = (invoer: string, antwoorden: string[]): boolean => antwoorden.some((a) => norm(a) === norm(invoer));
+/**
+ * A typed answer is right when it equals one of the answers, leniently. An
+ * answer in a script of its own (Hindi) may also be typed in Latin letters:
+ * then it is compared with the answer's romanisation (schrift.ts), loosely.
+ */
+export const typGoed = (invoer: string, antwoorden: string[], uitspraak?: Uitspraak): boolean =>
+  antwoorden.some((a) => {
+    if (norm(a) === norm(invoer)) return true;
+    const rom = !heeftSchrift(invoer) ? latijn(uitspraak, a) : null;
+    return !!rom && los(rom) === los(invoer);
+  });
 
 /** What was heard is right when one of the recogniser's alternatives resembles one of the answers. */
 export const zegGoed = (alternatieven: string[], antwoorden: string[]): boolean =>
@@ -62,5 +78,5 @@ export const vormenKloppen = (tekst: string): boolean => !/[{}]/.test(tekst.repl
 /** Whether a bold piece of a grammar text is a whole word or phrase a voice can say (not `-en`, `ge-…-t` or one letter). */
 export const uitspreekbaar = (tekst: string): boolean => /\p{L}{2,}/u.test(tekst) && !/…|^[-–]|[-–]$/.test(tekst.trim());
 
-export const LOCALES: Record<string, string> = { nl: "nl-NL", pl: "pl-PL", it: "it-IT", de: "de-DE", en: "en-GB" };
+export const LOCALES: Record<string, string> = { nl: "nl-NL", pl: "pl-PL", it: "it-IT", de: "de-DE", en: "en-GB", hi: "hi-IN" };
 export const localeOf = (taal: string): string => LOCALES[taal] ?? taal;

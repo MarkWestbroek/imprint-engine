@@ -72,6 +72,13 @@ export const LesSchema = z
     ombouwen: z.string().default(""),
     /** The grammar topics this lesson touches (ids of `grammatica` items): "more about this" under "Did you see that?". */
     grammatica: z.array(z.string()).default([]),
+    /**
+     * How the language taught reads in Latin letters, for a script the learner
+     * cannot read yet (Hindi: `"नमस्ते।": "namaste."`). Keyed by the exact text
+     * of a dialogue line, chunk, option, answer or sentence; shown under it,
+     * and a typed answer in Latin letters is checked against it (tekst.ts).
+     */
+    uitspraak: z.record(z.string(), z.string()).default({}),
     /** Recorded sentences: audio key (voice, tempo, text; see audio.ts) → URL in the AssetStore. */
     audio: z.record(z.string(), z.string()).default({}),
   })
@@ -105,6 +112,7 @@ export const LesFormSchema = z.object({
   oefeningen: z.array(Oefening).default([]),
   ombouwen: z.string().default(""),
   grammatica: z.array(z.string()).default([]),
+  uitspraak: z.record(z.string(), z.string()).default({}),
 });
 
 /**
@@ -117,7 +125,7 @@ export const LesFormSchema = z.object({
  * language as a whole (no articles in Polish, no cases in Dutch); `anders` is
  * the same for one topic: a paragraph "unlike in Polish", per reader language.
  */
-export const GRAMMATICA_GROEPEN = ["werkwoorden", "naamwoorden", "naamvallen", "voornaamwoorden", "zinsbouw"] as const;
+export const GRAMMATICA_GROEPEN = ["schrift", "werkwoorden", "naamwoorden", "naamvallen", "voornaamwoorden", "zinsbouw"] as const;
 
 export const GrammaticaSchema = z.object({
   /** The key: `nl-tegenwoordige-tijd` (language taught + slug). Lessons point at it. */

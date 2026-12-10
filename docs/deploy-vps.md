@@ -669,6 +669,14 @@ en het menu `main-nl` met `./deploy.sh seed taal --only=page,menu --new`
 (`--new` laat bestaande pagina's en menu's met rust). De Poolse opnamen maak je net als de
 Nederlandse in de admin (Taal → Audio); de stem is `pl-PL-ZofiaNeural`.
 
+**Hindi voor Nederlandstaligen** (`bhasha.imprint-engine.nl`) gaat net zo:
+het pakket `/nl/hindi` met de ingang `/hindi`, in dezelfde container. Nodig:
+het A-record `bhasha.imprint-engine.nl` naar de VPS, het Caddy-blok
+`bhasha.imprint-engine.nl` uit de snippet (het herschrijft `/` naar
+`/hindi`), `./deploy.sh import-lessen taal` en
+`./deploy.sh seed taal --only=page,menu --new` (de pagina `home-hi` en het
+menu `main-hi`). De stem voor de opnamen is `hi-IN-SwaraNeural`.
+
 Accounts voor leerlingen sturen mail (bevestigen, wachtwoord vergeten): zet
 `TAAL_SMTP_HOST`, `TAAL_SMTP_USER`, `TAAL_SMTP_PASS` en `TAAL_MAIL_FROM` in
 `.env` en herstart de site (`docker compose up -d taal`). Zonder die waarden

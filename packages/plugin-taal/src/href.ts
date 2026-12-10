@@ -10,7 +10,7 @@
  */
 
 /** Language taught → the name of its package in the address. */
-export const PAKKETTEN: Record<string, string> = { nl: "nederlands", pl: "polski", it: "italiano", de: "deutsch" };
+export const PAKKETTEN: Record<string, string> = { nl: "nederlands", pl: "polski", it: "italiano", de: "deutsch", hi: "hindi" };
 
 export const pakketNaam = (taal: string): string => PAKKETTEN[taal] ?? taal;
 

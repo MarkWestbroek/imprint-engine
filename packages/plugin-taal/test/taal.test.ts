@@ -18,6 +18,7 @@ import { heeftVormen, lijktOp, norm, typGoed, uitspreekbaar, vormen, vormenKlopp
 import { kentVormen } from "../src/i18n";
 import { beste, isScore, leesVoortgang, samenvoegen, type Stand } from "../src/stand";
 import { azureTts, type Synthesize } from "../src/tts";
+import { heeftSchrift, klinktAls, latijn, latijnPerWoord, los, transliteratie } from "../src/schrift";
 import { lidwoord, zoek, zoekvorm, type Naamwoord, type Werkwoord, aanwijzend, PoolseWoordenlijst } from "../src/woorden";
 
 // One real lesson file; the site's own test parses all of them (sites/taal/test).
@@ -550,5 +551,61 @@ describe("Azure text-to-speech", () => {
   it("throws with the status when the service refuses", async () => {
     const fetcher = (async () => new Response("quota", { status: 429 })) as unknown as typeof fetch;
     await assert.rejects(azureTts({ key: "k" }, fetcher)!("x", STEMMEN.nl!, "slow"), /Azure TTS 429/);
+  });
+});
+
+describe("plugin-taal: a script of its own (Hindi)", () => {
+  it("romanises Devanagari, dropping the inherent a where Hindi does", () => {
+    const paren: [string, string][] = [
+      ["नमस्ते।", "namaste."],
+      ["आप कैसे हैं?", "āp kaise haiṁ?"],
+      ["कमरा", "kamrā"],
+      ["समझना", "samajhnā"],
+      ["अपना", "apnā"],
+      ["हिंदी", "hindī"],
+      ["पाँच", "pāṁch"],
+      ["अच्छा", "acchā"],
+      ["चाहिए", "chāhiye"],
+      ["रुपए", "rupaye"],
+      ["ज़रूर", "zarūr"],
+      ["थोड़ा", "thoṛā"],
+      ["मैं ठीक हूँ।", "maiṁ ṭhīk hūṁ."],
+    ];
+    for (const [dev, rom] of paren) assert.equal(transliteratie(dev), rom, dev);
+  });
+
+  it("takes the lesson's own romanisation of a text or a word before the machine's", () => {
+    const eigen = { "राहुल": "Rāhul", "नमस्ते।": "Namaste!" };
+    assert.equal(latijn(eigen, "मेरा नाम राहुल है।"), "merā nām Rāhul hai.");
+    assert.equal(latijn(eigen, "नमस्ते।"), "Namaste!");
+    assert.equal(latijn(eigen, "Goedendag"), null, "nothing for Latin letters");
+    assert.deepEqual(latijnPerWoord(eigen, "मेरा नाम राहुल है।"), ["merā", "nām", "Rāhul", "hai."]);
+    assert.ok(heeftSchrift("नमस्ते") && !heeftSchrift("namaste"));
+  });
+
+  it("checks a hand romanisation against its script", () => {
+    assert.ok(klinktAls("जयपुर", "Jaipur"));
+    assert.ok(klinktAls("मेरा नाम पीटर है।", "merā nām Pīṭar hai."));
+    assert.ok(!klinktAls("राहुल", "Rohan"));
+  });
+
+  it("counts a typed answer in Devanagari or in plain Latin letters", () => {
+    const antwoorden = ["मुझे एक चाय चाहिए।"];
+    assert.ok(typGoed("मुझे एक चाय चाहिए", antwoorden));
+    assert.ok(typGoed("mujhe ek chai chahiye", antwoorden));
+    assert.ok(typGoed("Mujhe ek chaay chaahie.", antwoorden));
+    assert.ok(!typGoed("mujhe do chai chahiye", antwoorden));
+    assert.ok(typGoed("main theek hoon", ["मैं ठीक हूँ।"]));
+    assert.ok(typGoed("aap kaise hain", ["आप कैसे हैं?"]));
+    assert.ok(typGoed("mera naam eva hai", ["मेरा नाम एवा है।"], { "एवा": "Evā" }));
+    assert.ok(typGoed("acha", ["अच्छा"]) && typGoed("accha", ["अच्छा"]));
+    // The dot below does not count in Devanagari either.
+    assert.ok(typGoed("माफ कीजिए", ["माफ़ कीजिए।"]));
+    assert.equal(los("hãĩ"), los("hain"));
+  });
+
+  it("has a voice and a locale for Hindi", () => {
+    assert.equal(STEMMEN.hi?.locale, "hi-IN");
+    assert.equal(pakketTaal("hindi"), "hi");
   });
 });

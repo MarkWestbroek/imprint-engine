@@ -14,6 +14,7 @@
     "./woorden": "./src/woorden.ts",
     "./audio": "./src/audio.ts",
     "./tekst": "./src/tekst.ts",
+    "./schrift": "./src/schrift.ts",
     "./stand": "./src/stand.ts",
     "./opslag": "./src/opslag.ts",
     "./tts": "./src/tts.ts",
