@@ -1189,7 +1189,8 @@ niet van elkaar afwijken.
   tests; de site componeert de widget in zijn catalogus en viewers) en
   [plugin-wiki](../packages/plugin-wiki/src/index.ts) (drie typen, boomstudio,
   acties incl. publiceren, publieke route, `WikiView`; `/<wiki>/print` is de
-  hele wiki als één afdrukdocument, `bookOrder` in `book.ts` zet de boom in
+  hele wiki als één afdrukdocument en `/<wiki>/print/<map>` één map met wat
+  eronder hangt (`bookOrder(folders, pages, from)`), `bookOrder` in `book.ts` zet de boom in
   leesvolgorde) en
   [plugin-glossary](../packages/plugin-glossary/src/index.ts) (type `term`
   met samenvatting, tekst en tags; de widget `glossary` — kaarten met een

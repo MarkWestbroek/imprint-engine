@@ -23,11 +23,15 @@ export async function wikiPublicRoute({ imprint, slug, members, session, subject
   const joined = slug.join("/");
   const wanted = slug.length > 1 ? slug[slug.length - 1] : null;
   const tree = await getWikiTree(store, wiki.slug);
-  const printing = slug.length === 2 && wanted === PRINT && !tree.pages.some((p) => p.slug === PRINT);
+  // `/<wiki>/print` is the whole wiki, `/<wiki>/print/<folder>` that folder and what is below it.
+  // A page or folder that is itself called "print" keeps its address.
+  const printFree = !tree.pages.some((p) => p.slug === PRINT) && !tree.folders.some((f) => f.slug === PRINT);
+  const part = printFree && slug.length === 3 && slug[1] === PRINT ? tree.folders.find((f) => f.slug === slug[2]) : undefined;
+  const printing = printFree && ((slug.length === 2 && wanted === PRINT) || !!part);
   const base = members ? `/members/${wiki.slug}` : `/${wiki.slug}`;
   const printView = (pages: typeof tree.pages): PublicRouteResult => ({
-    render: <WikiPrintView wiki={wiki} folders={tree.folders} pages={pages} backHref={base} />,
-    metadata: { title: `${wiki.title} — afdrukversie`, description: wiki.description },
+    render: <WikiPrintView wiki={wiki} folders={tree.folders} pages={pages} backHref={base} printHref={`${base}/${PRINT}`} part={part} />,
+    metadata: { title: `${part ? `${part.title} — ` : ""}${wiki.title} — afdrukversie`, description: wiki.description },
   });
 
   if (!members) {
