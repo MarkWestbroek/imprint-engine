@@ -704,8 +704,8 @@ De site `taal` (taal.imprint-engine.nl) is een site waarop je Nederlands
 leert, vanuit het Pools of vanuit het Engels. Dezelfde site heeft een tweede
 pakket: Pools voor Nederlandstaligen (`/nl/polski`, ook
 jezyk.imprint-engine.nl), een eigen cursus van 45 lessen met een eigen
-grammatica, en een derde: Hindi voor Nederlandstaligen (`/nl/hindi`, straks
-ook bhasha.imprint-engine.nl), nog in opbouw. Het adres zegt wat je ziet:
+grammatica, en een derde: Hindi voor Nederlandstaligen (`/nl/hindi`, ook
+bhasha.imprint-engine.nl), 20 lessen in twee fasen, nog in opbouw. Het adres zegt wat je ziet:
 `/pl/nederlands/dit-en-dat` is de les *Dit en dat* uit het pakket Nederlands,
 met de site in het Pools; `/en/nederlands/dit-en-dat` is dezelfde les met
 Engelse vertaling, uitleg en oefenvragen. Rechtsboven wissel je de taal van de
@@ -747,9 +747,22 @@ het goede onder *Uitspraak* in de les: het Hindi-woord of de hele zin, met
 daarnaast hoe het moet. De controle meldt een uitspraak die niet bij het
 schrift past. Bij een typoefening telt het antwoord in het Devanagari, maar
 ook gewoon in Latijnse letters, zonder streepjes en puntjes: *mujhe chai
-chahiye* is goed. De grammatica begint met de groep *Schrift en uitspraak*.
-Het menu heeft daarom *Het schrift* als derde punt. Een woordenlijst
-(*Woorden*) heeft het Hindi nog niet.
+chahiye* is goed. De grammatica begint met de groep *Schrift en uitspraak*;
+het menu heeft *Het schrift* als apart punt. Fase 0 (10 lessen) gaat over
+overleven: kennismaken, de markt, de weg. Fase 1 (lessen 11–20) brengt de
+tijden: gewoonlijk (*maiṁ roz uṭhtī hūṁ*), nu bezig (*kar rahī hūṁ*), de
+toekomst, de verleden tijd zonder en met **ने**, plus *kā/kī/ke*, de verbogen
+vorm, *kunnen* en **को**. Elke les linkt naar zijn grammatica.
+
+**Zoek een woord in het Hindi** (`/nl/hindi/woorden`, menu *Woorden*). Typ
+een zelfstandig naamwoord of werkwoord, in het Devanagari of gewoon in
+Latijnse letters en in welke vorm ook: *ghar* vindt घर, *kiya* en *karenge*
+vinden करना, *ladka* vindt लड़का. Bij een zelfstandig naamwoord zie je het
+geslacht en de vormen (gewoon, voor een achterzetsel, als je iemand aanspreekt),
+bij een werkwoord *gewoonlijk*, *nu bezig*, de verleden tijd, de toekomst en de
+gebiedende wijs, voor een man en voor een vrouw. Onder elke vorm staat de
+uitspraak; klik erop om hem te horen. De betekenis staat er in het Engels, zoals
+bij het Pools. Plaatjes heeft de Hindi-lijst nog niet.
 
 **Wat de leerling ziet.** Het pakket Nederlands heeft 45 lessen in zes
 fasen, van losse brokken (fase 0) tot beleefd vragen en bijzinnen (fase 5).

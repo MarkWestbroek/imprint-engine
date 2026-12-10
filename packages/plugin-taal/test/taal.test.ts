@@ -579,6 +579,7 @@ describe("plugin-taal: a script of its own (Hindi)", () => {
     assert.equal(latijn(eigen, "मेरा नाम राहुल है।"), "merā nām Rāhul hai.");
     assert.equal(latijn(eigen, "नमस्ते।"), "Namaste!");
     assert.equal(latijn(eigen, "Goedendag"), null, "nothing for Latin letters");
+    assert.equal(latijn(undefined, "नमस्ते! (kennismaken)"), "namaste!", "not the Dutch gloss of a title");
     assert.deepEqual(latijnPerWoord(eigen, "मेरा नाम राहुल है।"), ["merā", "nām", "Rāhul", "hai."]);
     assert.ok(heeftSchrift("नमस्ते") && !heeftSchrift("namaste"));
   });

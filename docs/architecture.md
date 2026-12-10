@@ -2169,6 +2169,31 @@ vergelijkt een antwoord in Latijnse letters met de romanisering van het
 antwoord via `los()`: zonder accenten, *ee*→*i*, *chh*→*c*, een nasale *n* en
 een slot-*a* weg, zodat *main theek hoon* en *maiṁ ṭhīk hūṁ* gelijk zijn.
 
+**Zoek een woord in het Hindi** (`woorden.ts`: `HindiWoordenlijst`,
+`hindiZoekvorm`). `sites/taal/scripts/woorden-maken-hi.ts` maakt
+`woorden/hi.json` uit Wiktionary (kaikki) en de ondertitelfrequenties, zoals
+het Poolse script: een zelfstandig naamwoord met geslacht en drie vormen per
+getal (recht, verbogen, vocatief), een werkwoord met stam, de gewone en de
+voltooide deelwoorden (m/v, enkel/meervoud), de toekomende tijd en de
+gebiedende wijs, in de huidige spelling (किए, गई, कीजिए; Wiktionary heeft nog
+किये). Een vorm die bij meer woorden hoort telt voor het woord dat het meest
+gebruikt wordt in zijn eigen vormen (कर is करना, geen "hand"). Correcties in
+`woorden/hi-aanvullingen.json`: `weg`, `houd`, `ingang` (welke van de
+gelijknamige woorden: कार "car", niet "tax") en `betekenis`. Zoeken
+vergelijkt met `hindiZoekvorm`: Devanagari zonder nukta, ँ als ं en de oude
+spelling met *y* als de nieuwe; Latijnse letters via `los()` tegen
+Wiktionary's romanisering en de `transliteratie` van elke vorm (ṛ ook als
+*d*: *ladka*).
+
+```mermaid
+flowchart LR
+    K["kaikki Hindi.jsonl<br/>+ hi_full.txt"] -- "woorden-maken-hi.ts<br/>(+ hi-aanvullingen.json)" --> J["woorden/hi.json"]
+    J -- "TAAL.woorden('hi')" --> P["/&lt;ui&gt;/hindi/woorden<br/>SSG"]
+    P --> Z["Woordzoeker (client)"]
+    Q["getypt: kiya / गयी / ghar"] -- "hindiZoekvorm" --> Z
+    Z --> C["kaart: geslacht + vormen,<br/>of tijden voor man en vrouw,<br/>elke vorm met romanisering"]
+```
+
 ```mermaid
 flowchart LR
     D["Devanagari in de les<br/>नमस्ते।"] --> L{"les.uitspraak<br/>tekst of woord?"}

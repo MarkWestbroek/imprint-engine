@@ -3,11 +3,16 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import type { Teksten } from "./i18n";
+import { Latijn } from "./latijn";
+import { heeftSchrift } from "./schrift";
 import { Uitspreken } from "./uitspreken";
 import {
   aanwijzend,
   lidwoord,
   zoek,
+  type HindiNaamwoord,
+  type HindiTreffer,
+  type HindiWerkwoord,
   type Naamwoord,
   type PoolseTreffer,
   type PoolsNaamwoord,
@@ -275,6 +280,181 @@ function PoolsWerkwoordKaart({ w, labels, beelden, onZoek }: { w: PoolsWerkwoord
   );
 }
 
+/** A Hindi form, said when clicked, with the site's romanisation under it. */
+function Hi({ v, label, met }: { v: string; label: string; met?: string }) {
+  return (
+    <span className="inline-block align-top">
+      <Zeg tekst={met ? `${met} ${v}` : v} toon={v} taal="hi" label={label} />
+      <Latijn tekst={v} taal="hi" />
+    </span>
+  );
+}
+
+/** A Hindi noun: its gender, and the direct, oblique and vocative forms in both numbers. */
+function HindiNaamwoordKaart({ w, labels, beelden }: { w: HindiNaamwoord; labels: Labels; beelden?: LijstBeelden }) {
+  const h = labels.hindi;
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className="text-3xl">
+            <Zeg tekst={w.w} taal="hi" label={labels.uitspreken} />
+            <span className="ml-3 text-base text-muted">{h.geslacht[w.g]}</span>
+          </p>
+          {w.rom && (
+            <p lang="hi-Latn" className="italic text-muted">
+              {w.rom}
+            </p>
+          )}
+          <Betekenis b={w.b} label={labels.pools.betekenis} />
+        </div>
+        <Beeld woord={w.w} beelden={beelden} />
+      </div>
+      <table className="mt-4 w-full text-left">
+        <thead>
+          <tr className="border-b border-line text-sm text-muted">
+            <th className="py-1 pr-4 font-normal">{h.vorm}</th>
+            <th className="py-1 pr-4 font-normal">{h.enkelvoud}</th>
+            <th className="py-1 font-normal">{h.meervoud}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {h.vormen.map((naam, i) => (
+            <tr key={naam} className="border-b border-line last:border-0">
+              <td className="py-1 pr-4 text-muted">{naam}</td>
+              <td className="py-1 pr-4" lang="hi">
+                <Hi v={w.ev[i]!} label={labels.uitspreken} />
+              </td>
+              <td className="py-1" lang="hi">
+                <Hi v={w.mv[i]!} label={labels.uitspreken} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Two columns, a man and a woman: the participles agree with who does it. */
+function ManVrouw({ rijen, labels }: { rijen: { wie: string; man: string; vrouw: string; erachter?: string }[]; labels: Labels }) {
+  const h = labels.hindi;
+  return (
+    <table className="w-full text-left" lang="hi">
+      <thead>
+        <tr className="border-b border-line text-sm text-muted">
+          <th className="py-1 pr-4 font-normal" />
+          <th className="py-1 pr-4 font-normal">
+            {h.man}
+          </th>
+          <th className="py-1 font-normal">{h.vrouw}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rijen.map((r) => (
+          <tr key={r.wie} className="border-b border-line last:border-0">
+            <td className="py-1 pr-4 text-muted">{r.wie}</td>
+            <td className="py-1 pr-4">
+              <Hi v={r.erachter ? `${r.man} ${r.erachter}` : r.man} met={heeftSchrift(r.wie) ? r.wie.split(" / ")[0] : undefined} label={labels.uitspreken} />
+            </td>
+            <td className="py-1">
+              <Hi v={r.erachter ? `${r.vrouw} ${r.erachter}` : r.vrouw} met={heeftSchrift(r.wie) ? r.wie.split(" / ")[0] : undefined} label={labels.uitspreken} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** A Hindi verb: usually, going on now, the past, the future and the imperative, for a man and a woman. */
+function HindiWerkwoordKaart({ w, labels, beelden }: { w: HindiWerkwoord; labels: Labels; beelden?: LijstBeelden }) {
+  const h = labels.hindi;
+  // A woman: करती in the plural too when हैं follows (हम करती हैं); करतीं only stands alone.
+  const [mEv, mMv, fEv] = w.gewoon;
+  const [vmEv, vmMv, vfEv, vfMv] = w.vt;
+  const [tkM, tkF] = w.tk;
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className="text-3xl">
+            <Zeg tekst={w.w} taal="hi" label={labels.uitspreken} />
+          </p>
+          {w.rom && (
+            <p lang="hi-Latn" className="italic text-muted">
+              {w.rom}
+            </p>
+          )}
+          <Betekenis b={w.b} label={labels.pools.betekenis} />
+        </div>
+        <Beeld woord={w.w} beelden={beelden} />
+      </div>
+      <div className="mt-4 grid gap-6 sm:grid-cols-2">
+        <section>
+          <h3 className="eyebrow mb-2">{h.gewoon}</h3>
+          <ManVrouw
+            labels={labels}
+            rijen={[
+              { wie: "मैं", man: mEv, vrouw: fEv, erachter: "हूँ" },
+              { wie: "तुम", man: mMv, vrouw: fEv, erachter: "हो" },
+              { wie: "यह / वह", man: mEv, vrouw: fEv, erachter: "है" },
+              { wie: "हम / आप / वे", man: mMv, vrouw: fEv, erachter: "हैं" },
+            ]}
+          />
+        </section>
+        <section>
+          <h3 className="eyebrow mb-2">{h.bezig}</h3>
+          <ManVrouw
+            labels={labels}
+            rijen={[
+              { wie: "मैं", man: `${w.stam} रहा`, vrouw: `${w.stam} रही`, erachter: "हूँ" },
+              { wie: "यह / वह", man: `${w.stam} रहा`, vrouw: `${w.stam} रही`, erachter: "है" },
+              { wie: "हम / आप / वे", man: `${w.stam} रहे`, vrouw: `${w.stam} रही`, erachter: "हैं" },
+            ]}
+          />
+        </section>
+        <section>
+          <h3 className="eyebrow mb-2">{h.vt}</h3>
+          <ManVrouw
+            labels={labels}
+            rijen={[
+              { wie: h.enkelvoud, man: vmEv, vrouw: vfEv },
+              { wie: h.meervoud, man: vmMv, vrouw: vfMv },
+            ]}
+          />
+          <p className="mt-2 text-sm text-muted">{h.ne}</p>
+        </section>
+        <section>
+          <h3 className="eyebrow mb-2">{h.tk}</h3>
+          <ManVrouw
+            labels={labels}
+            rijen={[
+              { wie: "मैं", man: tkM[0], vrouw: tkF[0] },
+              { wie: "तू / यह / वह", man: tkM[1], vrouw: tkF[1] },
+              { wie: "तुम", man: tkM[2], vrouw: tkF[2] },
+              { wie: "हम / आप / वे", man: tkM[3], vrouw: tkF[3] },
+            ]}
+          />
+        </section>
+        <section>
+          <h3 className="eyebrow mb-2">{h.gb}</h3>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
+            <dt className="text-muted">{h.tegen.tum}</dt>
+            <dd lang="hi">
+              <Hi v={w.gb[0]} label={labels.uitspreken} />
+            </dd>
+            <dt className="text-muted">{h.tegen.aap}</dt>
+            <dd lang="hi">
+              <Hi v={w.gb[1]} label={labels.uitspreken} />
+            </dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  );
+}
+
 /** One line in the suggestions: enough to recognise the word, and often the answer already. */
 function regel(t: Treffer): string {
   if (t.soort === "naamwoord") {
@@ -289,10 +469,15 @@ function poolseRegel(t: PoolseTreffer): string {
   return `${t.woord.w}${t.woord.sie ? " się" : ""} · ${t.woord.tt[0]}${t.woord.b ? ` · ${t.woord.b}` : ""}`;
 }
 
+function hindiRegel(t: HindiTreffer): string {
+  return `${t.woord.w}${t.woord.rom ? ` ${t.woord.rom}` : ""}${t.woord.b ? ` · ${t.woord.b}` : ""}`;
+}
+
 /**
  * "Check a word": type a noun or verb of the language taught and see its
  * forms. Dutch: article, plural, the verb's forms. Polish: gender and cases,
- * aspect and forms; any form finds its word. The list comes as a prop
+ * aspect and forms; Hindi: gender and forms, the tenses, typed in Devanagari
+ * or Latin letters. Any form finds its word. The list comes as a prop
  * (prerendered with the page); the searching is done here, in the browser, as
  * you type.
  */
@@ -303,9 +488,11 @@ export function Woordzoeker({ lijst, labels, meer }: Props) {
   const taal = lijst.taal;
   const treffers = useMemo(
     () =>
-      lijst.taal === "pl"
-        ? zoek(lijst, invoer).map((t) => ({ taal: "pl" as const, t, key: `${t.soort}-${t.woord.w}`, regel: poolseRegel(t) }))
-        : zoek(lijst, invoer).map((t) => ({ taal: "nl" as const, t, key: `${t.soort}-${t.woord.w}`, regel: regel(t) })),
+      lijst.taal === "hi"
+        ? zoek(lijst, invoer).map((t) => ({ taal: "hi" as const, t, key: `${t.soort}-${t.woord.w}`, regel: hindiRegel(t) }))
+        : lijst.taal === "pl"
+          ? zoek(lijst, invoer).map((t) => ({ taal: "pl" as const, t, key: `${t.soort}-${t.woord.w}`, regel: poolseRegel(t) }))
+          : zoek(lijst, invoer).map((t) => ({ taal: "nl" as const, t, key: `${t.soort}-${t.woord.w}`, regel: regel(t) })),
     [lijst, invoer],
   );
   const kaart = treffers[Math.min(gekozen, treffers.length - 1)];
@@ -326,7 +513,7 @@ export function Woordzoeker({ lijst, labels, meer }: Props) {
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
-          placeholder={taal === "pl" ? labels.pools.voorbeeld : labels.voorbeeld}
+          placeholder={taal === "hi" ? labels.hindi.voorbeeld : taal === "pl" ? labels.pools.voorbeeld : labels.voorbeeld}
           aria-controls={lijstId}
           onChange={(e) => zoekWoord(e.target.value)}
           onKeyDown={(e) => {
@@ -360,7 +547,13 @@ export function Woordzoeker({ lijst, labels, meer }: Props) {
       {kaart && (
         <section className="mt-6 rounded-md border border-line bg-surface p-5" aria-live="polite">
           <p className="eyebrow mb-2">{kaart.t.soort === "naamwoord" ? labels.naamwoord : labels.werkwoord}</p>
-          {kaart.taal === "pl" ? (
+          {kaart.taal === "hi" ? (
+            kaart.t.soort === "naamwoord" ? (
+              <HindiNaamwoordKaart w={kaart.t.woord} labels={labels} beelden={lijst.beelden} />
+            ) : (
+              <HindiWerkwoordKaart w={kaart.t.woord} labels={labels} beelden={lijst.beelden} />
+            )
+          ) : kaart.taal === "pl" ? (
             kaart.t.soort === "naamwoord" ? (
               <PoolsNaamwoordKaart w={kaart.t.woord} labels={labels} beelden={lijst.beelden} />
             ) : (

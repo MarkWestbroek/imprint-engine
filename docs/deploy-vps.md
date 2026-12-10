@@ -677,6 +677,15 @@ het A-record `bhasha.imprint-engine.nl` naar de VPS, het Caddy-blok
 `./deploy.sh seed taal --only=page,menu --new` (de pagina `home-hi` en het
 menu `main-hi`). De stem voor de opnamen is `hi-IN-SwaraNeural`.
 
+Let op bij `import-lessen` en `seed`: ze draaien in de tools-image, en die
+bouwt `deploy.sh` pas bij een gewone uitrol opnieuw. Komen er nieuwe lessen of
+pagina's mee, bouw de tools-image dan eerst (`docker compose build tools`),
+anders importeer je de lessen van de vorige keer. Een menu dat al bestaat
+(zoals `main-hi`, dat er nu *Woorden* bij krijgt) verandert niet met `--new`:
+pas het aan in de admin (Menu's), of zet alleen dat menu opnieuw uit zijn
+bestand met `./deploy.sh seed taal --only=menu --slug=main-hi` (de andere
+menu's blijven zoals ze in de admin zijn).
+
 Accounts voor leerlingen sturen mail (bevestigen, wachtwoord vergeten): zet
 `TAAL_SMTP_HOST`, `TAAL_SMTP_USER`, `TAAL_SMTP_PASS` en `TAAL_MAIL_FROM` in
 `.env` en herstart de site (`docker compose up -d taal`). Zonder die waarden

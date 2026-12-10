@@ -1,0 +1,12 @@
+{
+  "houd": [],
+  "weg": ["हा", "बारा", "आपात", "कश"],
+  "ingang": {
+    "कार": "car"
+  },
+  "betekenis": {
+    "गोली": "bullet, pill, tablet",
+    "पैसा": "money; paisa",
+    "बुलाना": "to call, invite"
+  }
+}
