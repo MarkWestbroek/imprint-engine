@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Common Ground: oude groepsadressen sturen door**: na het herstel van een
+  backup in Pleio kregen zes groepen (en de ALV-wiki) een nieuw adres; de
+  oude adressen, ook van subpagina's en wikipagina's, sturen permanent door.
 - **Reacties en kanttekeningen tonen Markdown**: `**vet**` wordt vet, ook
   lijstjes, citaten, code en links. Het blijft ledeninvoer, dus geen rauwe HTML,
   geen koppen of plaatjes, `javascript:`-links vallen weg en links krijgen
