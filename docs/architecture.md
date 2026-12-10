@@ -2490,7 +2490,7 @@ flowchart LR
   V --> S["studio /admin/page/edit/speeltuin"]
   V -.->|menu, thema, site, gebruikers, bestanden| G["demo-guard: Niet in de demo"]
   M --> C["groepen, agenda, kantlijn"]
-  R["cron 04:30<br/>deploy.sh reset demo"] -->|schema's weg, migreren,<br/>seed-demo, herstart| DB[(Postgres demo)]
+  R["met de hand<br/>deploy.sh reset demo"] -->|schema's weg, migreren,<br/>seed-demo, herstart| DB[(Postgres demo)]
   S --> DB
   C --> DB
 ```
@@ -2510,11 +2510,12 @@ flowchart LR
   en `v3model`: die halen serverzijdig een adres op dat de redacteur intypt.
   `posts` komt van plugin-blog, niet uit de standaardset (dezelfde naam).
 - **Per verzoek gerenderd** (`dynamic = "force-dynamic"` in de root-layout):
-  na de nachtelijke reset is er geen build nodig, alleen een herstart (die ook
+  na een reset is er geen build nodig, alleen een herstart (die ook
   de drafts in het geheugen van de studio leegt). `robots.txt` sluit alles af.
 - **Reset:** `deploy.sh reset demo` gooit de schema's `drizzle` en `public` weg,
   migreert, draait `seed-demo` (via de store, nooit SQL) en herstart. De
-  datums in de seed tellen vanaf vandaag. De demo gaat niet mee in `backup.sh`.
+  datums in de seed tellen vanaf vandaag en reiken zo'n drie maanden vooruit;
+  Mark reset met de hand als de demo te vol raakt (geen cron). De demo gaat niet mee in `backup.sh`.
 
 ## 8. Tests: contractsuite en karakterisatie
 

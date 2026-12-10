@@ -25,7 +25,7 @@ De afgevallen opties uit juli gelden nog steeds:
   async server components, die draaien niet in de browser.
 - **Video of rondleiding**: geen echte demo; hooguit als aanvulling.
 
-Een aparte site heeft een eigen database die elke nacht wordt teruggezet.
+Een aparte site heeft een eigen database die af en toe wordt teruggezet.
 De echte studio, echte saves, echte leden, nul risico. En het bewijst de
 kernbelofte: *één motor, veel imprints*. De demo is gewoon nog een
 imprint.
@@ -39,7 +39,7 @@ flowchart LR
   T -->|Lid Sanne / Lid Joris| C[Groepen, agenda, kantlijn]
   S --> DB[(Postgres demo)]
   C --> DB
-  R[Cron 04:30] -->|leeg + seed| DB
+  R[Reset, met de hand] -->|leeg + seed| DB
   P[imprint-engine.nl/plugins] -.diepe links.-> C
 ```
 
@@ -83,13 +83,18 @@ voorkomen. Er is geen engine-wijziging voor nodig: `users.create` of
 `users.setPassword` met een willekeurig wachtwoord, en daarmee
 `auth.signIn`.
 
-### 3. Elke nacht terug naar de seed
+### 3. Af en toe terug naar de seed
 
-Een cronregel op de VPS om 04:30 (na de backup van 03:15):
+Eerst was dit een cronregel om 04:30. Mark koos op 7 december 2026 voor
+met de hand: als de demo te vol raakt, draait hij op de VPS
 
 ```bash
-30 4 * * *  /srv/imprint/deploy/vps/deploy.sh reset demo >> /srv/imprint-backups/demo-reset.log 2>&1
+cd /srv/imprint/deploy/vps && ./deploy.sh reset demo
 ```
+
+De datums in de seed reiken daarom zo'n drie maanden vooruit (de agenda
+raakt niet na een week leeg). Echte herhalingen (de Tuindag elke zaterdag)
+kent plugin-events nog niet: `repeat` is tekst, zie de backlog.
 
 `deploy.sh reset demo` maakt de database leeg, migreert, seedt (inhoud plus
 de twee demo-leden) en herstart de container. Om dat zonder nieuwe build te
@@ -98,9 +103,9 @@ layout) in plaats van prerendered: de reset is dan alleen database en
 herstart, een kwestie van seconden. Snelheid maakt op een demo met weinig
 bezoek niet uit. De demodatabase gaat niet mee in `backup.sh`.
 
-Alles wat bezoekers bouwden is de volgende ochtend weg. Dat is de feature, en
-een balk bovenaan elke pagina zegt het: "Dit is een speeltuin. Alles wordt
-elke nacht gewist."
+Alles wat bezoekers bouwden is na een reset weg. Dat is de feature, en
+een balk bovenaan elke pagina zegt het: "Dit is een speeltuin: alles wordt
+af en toe gewist."
 
 ### 4. Vangrails
 

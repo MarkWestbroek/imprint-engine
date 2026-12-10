@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Blocks, GitBranch, History, LayoutDashboard, Palette, PanelsTopLeft, ShieldCheck, Sparkles, Workflow } from "lucide-react";
+import { ArrowUpRight, Blocks, GitBranch, History, LayoutDashboard, Palette, PanelsTopLeft, ShieldCheck, Sparkles, Workflow } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export const metadata: Metadata = { title: "Mogelijkheden — Imprint" };
@@ -16,6 +16,7 @@ export default function MogelijkhedenPage() {
     <section className="page-hero"><div className="hero-grid" aria-hidden="true" /><p className="kicker">Mogelijkheden</p><h1>De pagina is de werkplek.</h1><p>Imprint brengt visuele redactie, gestructureerde content en betrouwbare historie samen.</p></section>
     <section className="studio-band compact-band">
       <div className="section-intro light"><p className="kicker">Dit is geen klassiek CMS</p><h2>Werk direct in het resultaat.</h2><p>Een team bouwt betekenisvolle pagina&apos;s uit echte content, precies in de vormgeving waarin bezoekers die straks zien.</p></div>
+      <a className="button button-primary studio-try" href="https://demo.imprint-engine.nl/probeer">Probeer de studio zelf <ArrowUpRight size={16} /></a>
       <div className="studio-scene" aria-label="Conceptuele weergave van de Imprint-studio">
         <aside className="studio-rail"><div className="rail-dot active"><LayoutDashboard size={18} /></div><div className="rail-dot"><Blocks size={18} /></div><div className="rail-dot"><Palette size={18} /></div></aside>
         <div className="studio-panel"><div className="panel-top"><span>Paginaopbouw</span><Sparkles size={16} /></div><div className="field-label">Geselecteerde widget</div><div className="field-value">Producten</div><div className="field-label">Weergave</div><div className="segmented"><span className="selected">Raster</span><span>Lijst</span></div><div className="field-label">Aantal</div><div className="range"><span /></div><button type="button">Wijzigingen opslaan</button></div>
