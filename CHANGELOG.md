@@ -12,6 +12,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   `data-print="hide"`). Een wikipagina heeft de knop "Deze pagina afdrukken /
   PDF", en `/<wiki>/print` zet de hele wiki met inhoudsopgave in één document;
   "Opslaan als PDF" in de browser maakt het bestand.
+- **Common Ground: oude groepsadressen sturen door**: na het herstel van een
+  backup in Pleio kregen zes groepen (en de ALV-wiki) een nieuw adres; de
+  oude adressen, ook van subpagina's en wikipagina's, sturen permanent door.
 - **Reacties en kanttekeningen tonen Markdown**: `**vet**` wordt vet, ook
   lijstjes, citaten, code en links. Het blijft ledeninvoer, dus geen rauwe HTML,
   geen koppen of plaatjes, `javascript:`-links vallen weg en links krijgen
