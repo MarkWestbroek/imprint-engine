@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { PluginCall } from "@imprint/runtime-admin";
 import type { ActionResult, Target, ThreadItem, ThreadStatus } from "./actions";
 import { Margin } from "./margin";
+import { AnnotationText } from "./text";
 
 /**
  * The annotations on an item (design/annotaties.md): the thread below it
@@ -141,7 +142,7 @@ export function Item({ item, status, run, call, depth, compact }: { item: Thread
       {editing ? (
         <Composer label="Opslaan" initial={item.text} onSubmit={(t) => run("edit", item.slug, t)} onCancel={() => setEditing(false)} />
       ) : (
-        <div className={`mt-2 whitespace-pre-wrap leading-relaxed ${compact ? "text-sm" : "text-[15px]"}`}>{item.text}</div>
+        <AnnotationText text={item.text} className={`mt-2 leading-relaxed ${compact ? "text-sm" : "text-[15px]"}`} />
       )}
       {versions && versions.length > 1 && (
         <ul className="mt-2 space-y-1 border-l-2 border-line pl-3 text-sm text-muted">

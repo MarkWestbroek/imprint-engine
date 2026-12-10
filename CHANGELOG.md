@@ -12,6 +12,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   `data-print="hide"`). Een wikipagina heeft de knop "Deze pagina afdrukken /
   PDF", en `/<wiki>/print` zet de hele wiki met inhoudsopgave in één document;
   "Opslaan als PDF" in de browser maakt het bestand.
+- **Reacties en kanttekeningen tonen Markdown**: `**vet**` wordt vet, ook
+  lijstjes, citaten, code en links. Het blijft ledeninvoer, dus geen rauwe HTML,
+  geen koppen of plaatjes, `javascript:`-links vallen weg en links krijgen
+  `rel="ugc nofollow"`. Een enkele Enter blijft een regelafbreking.
 - **Imprint-site: verwijzingen naar de demo**: op de voorpagina ("Probeer het
   zelf", in plaats van de link naar MusicBrain), op /mogelijkheden ("Probeer
   de studio zelf") en op /widgets.
