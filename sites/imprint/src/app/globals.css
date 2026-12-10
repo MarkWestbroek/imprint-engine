@@ -73,11 +73,19 @@
 .site-header nav a, .text-link { border-bottom: 1px solid transparent; }
 .site-header nav a:hover, .text-link:hover { border-color: currentColor; }
 .header-cta { justify-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; }
+.header-end { justify-self: end; display: inline-flex; align-items: center; gap: 22px; }
+/* The language choice (design/meertaligheid.md layer 4): the current language underlined, the other a link. */
+.site-header .lang-choice { gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.lang-choice [aria-current] { border-bottom: 1px solid currentColor; }
+.lang-choice a { opacity: .6; }
+.lang-choice a:hover { opacity: 1; }
 .mobile-menu { display: none; position: relative; justify-self: end; }
 .mobile-menu summary { display: grid; place-items: center; cursor: pointer; list-style: none; }
 .mobile-menu summary::-webkit-details-marker { display: none; }
 .mobile-menu div { position: absolute; top: 28px; right: 0; width: 190px; padding: 8px; border: 1px solid var(--ink); background: var(--paper); box-shadow: 5px 5px 0 var(--ink); }
 .mobile-menu div a { display: block; padding: 11px 10px; font-size: 12px; font-weight: 800; }
+.mobile-menu .lang-choice { display: flex; padding: 11px 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.mobile-menu div .lang-choice a { display: inline; padding: 0; }
 
 .hero {
 	min-height: min(760px, 88svh);
@@ -209,7 +217,7 @@
 
 @media (max-width: 1100px) {
 	.site-header { grid-template-columns: 1fr auto; }
-	.site-header nav, .header-cta { display: none; }
+	.site-header > nav, .header-end { display: none; }
 	.mobile-menu { display: block; }
 }
 

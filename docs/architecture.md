@@ -1659,6 +1659,29 @@ pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
 
+De site is tweetalig (design/meertaligheid.md laag 4): Nederlands zonder
+prefix, Engels onder `/en` met dezelfde slugs. Elke vaste route is een dun
+routebestand per taal (`app/over/page.tsx`, `app/en/over/page.tsx`) dat
+dezelfde view uit `src/views/` rendert met een `locale`; de tekst staat per
+taal in `src/texts/` (een `Catalog`, dus een ontbrekende sleutel compileert
+niet). De pagina's uit de store zijn vertaalde items en lopen door
+`app/[...slug]` en `app/en/[...slug]`; een Engels adres zonder vertaling
+stuurt door naar het Nederlandse. `src/lib/locale.ts` bundelt de adressen,
+de taalkeuze en de `hreflang`-alternates. `app/en/layout.tsx` zet alles in
+`<div lang="en">`; er is één root-layout.
+
+```mermaid
+flowchart LR
+    R1["app/over/page.tsx<br/>locale nl"] --> V["views/over.tsx"]
+    R2["app/en/over/page.tsx<br/>locale en"] --> V
+    V --> T["texts/over.ts<br/>nl · en"]
+    V --> C["SiteHeader<br/>taalkeuze + menu per taal"]
+    S1["app/[...slug]"] --> P["views/content-page.tsx"]
+    S2["app/en/[...slug]"] --> P
+    P --> ST[("store: page nl / en")]
+    P --> W["widgets<br/>ctx.locale, ctx.pathPrefix"]
+```
+
 Sinds december 2026 zijn `/praktijk` en `/merk` opgegaan in andere pagina's:
 `next.config.ts` stuurt `/praktijk` permanent door naar `/gemaakt-met` en `/merk`
 naar `/over#merk`. De ontwerpprincipes van de praktijkpagina staan op

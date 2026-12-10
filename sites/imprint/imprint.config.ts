@@ -15,8 +15,8 @@ export default defineImprint({
     contentDir: path.join(process.cwd(), "content"),
   },
   widgets: widgetRegistry,
-  // Written in Dutch (design/meertaligheid.md layer 1). English joins `locales` when the site gets its translation.
-  locales: ["nl"],
+  // Written in Dutch, translated into English under /en (design/meertaligheid.md layers 1 and 4).
+  locales: ["nl", "en"],
   defaultLocale: "nl",
   // A product site: pages and their chrome, no catalogue, planning or wiki.
   contentTypes: ["page", "menu", "theme", "site", "relations", "asset", "taglist"],

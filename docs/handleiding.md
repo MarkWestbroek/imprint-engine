@@ -234,7 +234,12 @@ zien, inclusief header en footer.
   alleen vertalingen die bestaan; een pagina zonder vertaling wijst naar de
   startpagina van de andere taal. Elke taal heeft een eigen menu met dezelfde
   naam (in de lijst *Menus* staat de taal erbij), zodat het Engelse menu
-  alleen pagina's noemt die er in het Engels zijn.
+  alleen pagina's noemt die er in het Engels zijn. De Imprint-site zelf
+  (imprint-engine.nl) is zo tweetalig: elke pagina staat ook onder `/en`. De
+  vier pagina's uit de admin (*Gemaakt met*, *Plugins*, *Widgets*,
+  *Techniek*) vertaal je daar met het tabblad `en`; de startpagina,
+  *Mogelijkheden*, *Over* en *Website laten bouwen* zijn code en worden door
+  de ontwikkelaar in beide talen bijgehouden.
 - **Een vertaling maken**: in de lijst staat bij elk item de kolom
   *Translations*, en boven het formulier en in de studio staan tabbladen per
   taal. `+ en` opent het item in het Engels: je begint met een kopie van de

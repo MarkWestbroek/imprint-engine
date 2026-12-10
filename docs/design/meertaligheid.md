@@ -283,7 +283,16 @@ Engelse versie.
   aanbevolen weg.
 - Widgets van plugins zonder taal (de blog) kennen `pathPrefix` niet en
   linken naar de basistaal; dat klopt, hun routes bestaan alleen daar.
-- De Imprint-site, inrichting en omnium, en als laatste de taaltraining.
+- Inrichting en omnium, en als laatste de taaltraining.
+
+**De Imprint-site (10-12-2026).** Tweede gebruiker van laag 4, en de eerste
+met vaste routes in code. Die routes hebben geen item om te vertalen: elke
+route bestaat als dun bestand per taal en rendert één view met een `locale`,
+met de tekst in een catalogus per pagina (`sites/imprint/src/texts`). De
+pagina's uit de store volgen het patroon van paratmos. De kop staat hier in
+de pagina en niet in een layout, dus de taalkeuze is een servercomponent die
+de vertalingen van de pagina meekrijgt; een client-component is niet nodig.
+Interne links in vertaalde inhoud staan met `/en` in de tekst zelf.
 
 **Wat de taaltraining erbij vraagt** (`sites/taal`, opgegeven door die sessie
 op 20-11-2026). Die site lost het nu lokaal op en gaat als laatste over:

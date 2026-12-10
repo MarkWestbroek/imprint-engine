@@ -1,0 +1,200 @@
+{
+  "slug": "gemaakt-met",
+  "lang": "en",
+  "title": "Made with Imprint",
+  "description": "Eight sites on the same engine: from product site and knowledge base to date poll and language course, each with its own theme.",
+  "publishedAt": "2026-12-01",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "hero",
+                "config": {
+                  "title": "Eight sites, one engine, no two *the same*.",
+                  "subtitle": "Everything below runs on Imprint: the same content store, the same studio, the same history. What differs is what a site chooses for itself: its plugins, its widgets and its theme.",
+                  "variant": "open"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 2,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "A theme per site",
+                  "markdown": "The engine does not prescribe a house style. Every site has its own theme: colours, typefaces and shapes live in the site as tokens, and the standard widgets only borrow the names. That is why the same cards widget can look like a patch panel on one site and like a business brochure on another.\n\nA site can also offer more than one theme. MusicBrain has four, and the visitor chooses. Themes are content: an editor adjusts them in the admin, with version history."
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "specs",
+                "config": {
+                  "title": "In numbers",
+                  "items": [
+                    {
+                      "label": "Sites",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Plugins in use",
+                      "value": "9 of 12"
+                    },
+                    {
+                      "label": "Engine",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "showcase",
+                "config": {
+                  "title": "The sites",
+                  "items": [
+                    {
+                      "name": "MusicBrain",
+                      "tagline": "Product site for open music hardware",
+                      "markdown": "The first imprint, and the site the engine grew out of. Products, components, releases and board documentation are tied together in one content model; the patch editor delivers its patches and releases itself through the API. Visitors choose one of the four themes themselves.",
+                      "url": "https://musicbrain.nl",
+                      "image": "/showcase/musicbrain.jpg",
+                      "plugins": [
+                        "planning",
+                        "wiki",
+                        "patches"
+                      ],
+                      "theme": "dark with amber, plus three alternatives (dark, light, neon); Geist",
+                      "status": "live"
+                    },
+                    {
+                      "name": "Imprint",
+                      "tagline": "The site you are looking at now",
+                      "markdown": "This page is itself the proof: it comes from the content store and was put together from widgets in the studio, with one custom widget for this gallery. A product site needs no plugins.",
+                      "url": "https://imprint-engine.nl",
+                      "image": "/showcase/imprint.jpg",
+                      "plugins": [],
+                      "theme": "paper, ink and coral; Fraunces with Manrope",
+                      "status": "live"
+                    },
+                    {
+                      "name": "Paratmos",
+                      "tagline": "Business site with a knowledge base",
+                      "markdown": "A consultancy with services, experience, a knowledge base, a glossary and a blog, in Dutch and English. Moved over from WordPress, with redirects from the old addresses.",
+                      "url": "https://paratmos.nl",
+                      "image": "/showcase/paratmos.jpg",
+                      "plugins": [
+                        "wiki",
+                        "glossary",
+                        "blog"
+                      ],
+                      "theme": "deep blue and white, businesslike",
+                      "status": "live"
+                    },
+                    {
+                      "name": "Mark Westbroek",
+                      "tagline": "Personal site",
+                      "markdown": "Small and idiosyncratic: a single page as a patch panel, with eight cables running to eight pursuits. It shows how far a site may stray from the standard and still run on the same engine.",
+                      "url": "https://markwestbroek.nl",
+                      "image": "/showcase/markwestbroek.jpg",
+                      "plugins": [],
+                      "theme": "black rack with coloured cables; Big Shoulders with IBM Plex",
+                      "status": "live"
+                    },
+                    {
+                      "name": "Agendaas",
+                      "tagline": "Date poll without advertising",
+                      "markdown": "Not a content site but an application: an organiser proposes times, participants answer without an account through a link of their own, and after thirty days everything is gone. The whole application is one plugin on the engine.",
+                      "url": "https://agendaas.nl",
+                      "image": "/showcase/agendaas.jpg",
+                      "plugins": [
+                        "prikker"
+                      ],
+                      "theme": "off-white with pine green, calm",
+                      "status": "live"
+                    },
+                    {
+                      "name": "Langzaam maar zeker",
+                      "tagline": "Dutch language course",
+                      "markdown": "Forty-five short Dutch lessons for Polish speakers, with dialogues, exercises and audio for every sentence. The explanations are in Polish, English or Dutch; the same site also runs the other way round, as Polish for Dutch speakers.",
+                      "url": "https://taal.imprint-engine.nl",
+                      "image": "/showcase/taal.jpg",
+                      "plugins": [
+                        "taal"
+                      ],
+                      "theme": "warm paper with dark green; Fraunces with Inter",
+                      "status": "live"
+                    },
+                    {
+                      "name": "Omnium",
+                      "tagline": "Product site with presentations",
+                      "markdown": "The site of the Omnium modelling workbench. Presentations are content here: a deck of slides with speaker notes, viewable on the site itself.",
+                      "url": "https://omnium.imprint-engine.nl",
+                      "image": "/showcase/omnium.jpg",
+                      "plugins": [
+                        "presentations"
+                      ],
+                      "theme": "white with indigo; Inter",
+                      "status": "live"
+                    },
+                    {
+                      "name": "Inrichting",
+                      "tagline": "Members-only workspace on an external register",
+                      "markdown": "Specialised, and instructive for that reason: the data comes straight from the Omnium register and Imprint keeps no copy of it. The site supplies only pages, menu and accounts, and lets you view the register as it was at an earlier moment.",
+                      "plugins": [
+                        "omnium"
+                      ],
+                      "theme": "sober and functional; Inter",
+                      "status": "besloten"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "A site of your own on Imprint?",
+                  "markdown": "The code is open source under the EUPL-1.2. A site is a single container and can be self-hosted.",
+                  "tone": "accent",
+                  "buttonLabel": "Have a website built",
+                  "buttonUrl": "/en/voor-opdrachtgevers"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

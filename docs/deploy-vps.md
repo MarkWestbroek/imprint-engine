@@ -102,7 +102,7 @@ cp .env.example .env && chmod 600 .env     # invullen: openssl rand -hex 24 per 
 # De Imprint-site eerst: draait al op Postgres, niets te migreren.
 docker compose build tools
 ./deploy.sh migrate imprint                        # start postgres, maakt het schema
-./deploy.sh seed imprint --only=site,page,user --lang=nl   # content/ + eerste admin; zonder --lang wordt het "en"
+./deploy.sh seed imprint --only=site,page,user   # content/ + eerste admin, in de taal uit site.json (defaultLocale)
 SITES=imprint ./deploy.sh                          # bouwt (SSG leest de database) en start
 curl -I http://127.0.0.1:3100/
 ```
@@ -124,7 +124,8 @@ SITES=imprint ./deploy.sh
 
 Het script werkt via de store (historie blijft) en doet bij een tweede keer
 niets. Wie het vergeet, ziet de pagina's nog wel: lezen valt terug op `en`.
-Een latere seed van zo'n site krijgt `--lang=nl` mee.
+Een latere seed neemt de taal uit `site.json` (`defaultLocale`); `--lang=nl`
+meegeven mag, en moet bij een site zonder `defaultLocale` in dat bestand.
 
 Dan Caddy: neem het blok uit [Caddyfile.snippet](../deploy/vps/Caddyfile.snippet)
 over in `/etc/caddy/Caddyfile` en `sudo systemctl reload caddy` — **pas als
