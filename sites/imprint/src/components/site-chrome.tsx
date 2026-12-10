@@ -21,7 +21,7 @@ export function SiteHeader({ locale }: { locale?: string } = {}) {
     { href: "/over", label: t.nav.about },
   ];
   return (
-    <header className="site-header">
+    <header data-print="hide" className="site-header">
       <Link className="brand" href="/" aria-label={t.homeLabel}>
         <BrandMark className="brand-mark" />
         <span>Imprint</span>
@@ -49,7 +49,7 @@ export function SiteHeader({ locale }: { locale?: string } = {}) {
 export function SiteFooter({ locale }: { locale?: string } = {}) {
   const t = texts(locale);
   return (
-    <footer className="site-footer">
+    <footer data-print="hide" className="site-footer">
       <Link className="brand" href="/">
         <BrandMark className="brand-mark" />
         <span>Imprint</span>

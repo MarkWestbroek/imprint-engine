@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Wiki, WikiFolder, WikiPage } from "./schemas";
-import { Markdown } from "@imprint/runtime-admin";
+import { Markdown, PrintButton } from "@imprint/runtime-admin";
+import { introOf } from "./book";
 import { wikiPageHref } from "./href";
 import { TreeToggle } from "./tree-toggle";
 
@@ -25,12 +26,6 @@ type TreeProps = {
   openPath: Set<string>;
   depth: number;
 };
-
-const sameTitle = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
-
-/** The folder's own page: the one in it with the folder's title. */
-const introOf = (folder: WikiFolder, pages: WikiPage[]) =>
-  pages.find((p) => p.folder === folder.slug && sameTitle(p.title, folder.title)) ?? null;
 
 function pageLinkClass(active: boolean) {
   return active ? "font-semibold text-accent" : "text-muted hover:text-foreground";
@@ -123,16 +118,19 @@ export function WikiView({
   folders,
   pages,
   current,
+  printHref,
 }: {
   wiki: Wiki;
   folders: WikiFolder[];
   pages: WikiPage[];
   current: WikiPage | null;
+  /** The whole wiki as one document to print (`/<wiki>/print`); without it, no link. */
+  printHref?: string;
 }) {
   const hasFolders = folders.some((f) => folders.some((c) => c.parent === f.slug) || pages.some((p) => p.folder === f.slug));
   return (
-    <div className="grid gap-8 md:grid-cols-[260px_1fr]">
-      <aside className="text-sm">
+    <div className="grid gap-8 md:grid-cols-[260px_1fr] print:block">
+      <aside data-print="hide" className="text-sm">
         <div className="flex items-baseline justify-between gap-2">
           <Link href={`/${wiki.slug}`} className="eyebrow hover:underline">
             {wiki.title}
@@ -156,6 +154,16 @@ export function WikiView({
 
       {/* 48rem by default for readable lines; a site can widen it with --wiki-article-width. */}
       <article className="min-w-0 max-w-[var(--wiki-article-width,48rem)]">
+        {(current || (printHref && pages.length > 0)) && (
+          <div data-print="hide" className="mb-3 flex justify-end gap-4">
+            {current && <PrintButton label="Deze pagina afdrukken / PDF" />}
+            {printHref && pages.length > 0 && (
+              <Link href={printHref} className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline">
+                Hele wiki afdrukken / PDF
+              </Link>
+            )}
+          </div>
+        )}
         {current ? (
           <>
             <h1 className="text-3xl font-semibold tracking-tight">{current.title}</h1>

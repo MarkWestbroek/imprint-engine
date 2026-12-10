@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../../../../packages/runtime-admin/src/print.css";
 /*
  * Engine-packages leveren de renderer, de standaardwidgets en de
  * registerwidgets, met classes buiten deze site-map; Tailwind moet ze dus

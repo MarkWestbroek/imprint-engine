@@ -1188,7 +1188,9 @@ niet van elkaar afwijken.
   (twee typen met regels, bordadmin, acties, widget, pure bordlogica met
   tests; de site componeert de widget in zijn catalogus en viewers) en
   [plugin-wiki](../packages/plugin-wiki/src/index.ts) (drie typen, boomstudio,
-  acties incl. publiceren, publieke route, `WikiView`) en
+  acties incl. publiceren, publieke route, `WikiView`; `/<wiki>/print` is de
+  hele wiki als één afdrukdocument, `bookOrder` in `book.ts` zet de boom in
+  leesvolgorde) en
   [plugin-glossary](../packages/plugin-glossary/src/index.ts) (type `term`
   met samenvatting, tekst en tags; de widget `glossary` — kaarten met een
   zoekveld dat in de browser filtert, optioneel één tag — die de site in zijn

@@ -30,7 +30,7 @@ const WIZARD: NavItem = { href: "/inrichting/omgevingswizard", label: "Omgeving 
 export function SiteHeader({ nav, user }: { nav: NavItem[]; user?: string }) {
   const items = [...nav, WIZARD];
   return (
-    <header className="ir-header">
+    <header data-print="hide" className="ir-header">
       <div className="ir-container ir-header-row">
         <Link className="ir-brand" href="/" aria-label="Inrichting, naar het overzicht">
           <span className="ir-mark" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function SiteHeader({ nav, user }: { nav: NavItem[]; user?: string }) {
 
 export function SiteFooter() {
   return (
-    <footer className="ir-footer">
+    <footer data-print="hide" className="ir-footer">
       <div className="ir-container ir-footer-row">
         <p>
           De gegevens komen rechtstreeks uit het Omnium-register; deze site bewaart er geen kopie van. Wijzigen gebeurt in

@@ -53,7 +53,7 @@ export const languageLabel = (locale: string) => tekstenVoor(locale).taal;
 export function SiteHeader({ nav, locale = "nl", languages }: { nav: NavItem[]; locale?: string; languages?: React.ReactNode }) {
   const t = tekstenVoor(locale);
   return (
-    <header className="pm-header">
+    <header data-print="hide" className="pm-header">
       <div className="pm-container pm-header-row">
         <Link href={locale === "nl" ? "/" : `/${locale}`} aria-label={t.home} className="pm-logo">
           <Beeldmerk />
@@ -74,7 +74,7 @@ export function SiteHeader({ nav, locale = "nl", languages }: { nav: NavItem[]; 
 export function SiteFooter({ locale = "nl" }: { locale?: string }) {
   const t = tekstenVoor(locale);
   return (
-    <footer className="pm-footer pm-mono">
+    <footer data-print="hide" className="pm-footer pm-mono">
       <div className="pm-container pm-footer-row">
         <span>{t.regel}</span>
         <span className="pm-footer-links">

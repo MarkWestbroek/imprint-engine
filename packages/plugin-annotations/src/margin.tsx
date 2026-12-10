@@ -214,7 +214,7 @@ export function Margin({ target, items, status, run, call }: { target: Target; i
     );
 
   return (
-    <div ref={host} className="contents">
+    <div ref={host} data-print="hide" className="contents">
       {pending && status.canAnnotate && (
         <button
           type="button"
