@@ -785,7 +785,12 @@ het menu heeft *Het schrift* als apart punt. Fase 0 (10 lessen) gaat over
 overleven: kennismaken, de markt, de weg. Fase 1 (lessen 11–20) brengt de
 tijden: gewoonlijk (*maiṁ roz uṭhtī hūṁ*), nu bezig (*kar rahī hūṁ*), de
 toekomst, de verleden tijd zonder en met **ने**, plus *kā/kī/ke*, de verbogen
-vorm, *kunnen* en **को**. Elke les linkt naar zijn grammatica.
+vorm, *kunnen* en **को**. Fase 2 (lessen 21–30) maakt het praten rijker: de
+gebiedende wijs bij **तुम** en **मत**, *zou moeten* (**चाहिए** met een
+infinitief), moeten (**है**, **पड़ना**), *-kar* (nadat), samengestelde
+werkwoorden (**बैठ जाइए**), **वाला**, vergelijken, de voltooide tijd, de
+aanvoegende wijs (**चलें?**) en **अगर … तो**. Elke les linkt naar zijn
+grammatica.
 
 **Zoek een woord in het Hindi** (`/nl/hindi/woorden`, menu *Woorden*). Typ
 een zelfstandig naamwoord of werkwoord, in het Devanagari of gewoon in
