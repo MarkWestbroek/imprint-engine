@@ -6,6 +6,11 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Vertaling naast het origineel**: *Side by side* naast de taaltabs zet
+  het origineel en de vertaling naast elkaar. Een pagina staat er met de echte
+  widgets, rij voor rij tegenover elkaar, en wat in het origineel veranderde
+  sinds de gevolgde versie is gemarkeerd. Andere typen tonen hun velden naast
+  elkaar. Op de Imprint-site en paratmos.
 - **Vertalingen weten welke bronversie ze volgen**: een nieuwe vertaling
   legt vast van welke versie van het origineel ze komt (kerntype
   `translation`). *Outdated* klopt daardoor altijd: een tikfout in de
