@@ -1232,6 +1232,36 @@ Bezoekers zoeken over alles heen op `/search` (ook bereikbaar als `/zoeken`).
 Zolang de teksten concepten zijn, vraagt de site zoekmachines om haar niet op
 te nemen.
 
+## pi-utrecht.nl: de praktijksite
+
+De site van de praktijk voor Postural Integration heeft alleen pagina's:
+*Over PI* (de startpagina), *Waarom PI*, *Een traject*, *Kennismaken*, *Over
+mij*, *Links* en *Contact*. Je bewerkt ze onder *Pages* in de studio.
+
+- **Twee talen.** Elke pagina bestaat in het Nederlands en het Engels, met
+  dezelfde slug (`/traject` en `/en/traject`). De Engelse versie bewerk je via
+  `/admin/page/edit/<slug>?lang=en`; het Engelse menu is een eigen menu
+  (`main` in het Engels). Met NL · EN in de kop wisselt de bezoeker naar
+  dezelfde pagina in de andere taal.
+- **Opening**: de bovenkant van de startpagina. Een brede foto over de hele
+  breedte, met daaronder op een zandkleurige band de kop, één regel en één
+  knop. De foto kies je uit de beeldbibliotheek of geef je als pad op
+  (`/beeld/handen.jpg`); geef ook een korte beschrijving (alt-tekst).
+- **Contactformulier**: berichten komen per mail binnen op het adres dat op de
+  server is ingesteld; het adres staat nergens op de site. Kies per formulier
+  de taal van de labels (nl of en).
+- **Levensloop** op *Over mij* is een tijdlijn: per regel een periode, een
+  titel en een korte tekst (met links).
+- **Leeftijden die vanzelf kloppen**: schrijf in een tekst
+  `{{leeftijd:1969}}` en de bezoeker ziet de leeftijd van vandaag. Met een
+  maand (`{{leeftijd:1969-03}}`) of een hele datum (`{{leeftijd:1969-03-15}}`)
+  klopt hij ook rond de verjaardag; met alleen een jaar telt 1 januari.
+
+Oude adressen van de WordPress-site (bijvoorbeeld
+`/over-postural-integration/hoe-lang-duurt-een-traject`) sturen vanzelf door
+naar de nieuwe pagina. Zolang de site nog niet op pi-utrecht.nl staat, vraagt
+hij zoekmachines om hem niet op te nemen.
+
 ## De inrichting (Omnium-register)
 
 Een site met de plugin **Omnium** laat de inrichting van e-diensten zien uit

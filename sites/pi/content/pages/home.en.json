@@ -1,0 +1,115 @@
+{
+  "slug": "home",
+  "title": "Postural Integration",
+  "description": "Postural Integration® (PI) in Utrecht: body-oriented therapy that treats body, breath and feeling as one whole. With Mark Westbroek.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "opening",
+                "config": {
+                  "kop": "Postural Integration",
+                  "tekst": "Body-oriented therapy in Utrecht: working with the body, the breath and the feelings, as one whole.",
+                  "knopLabel": "Come and get acquainted",
+                  "knopUrl": "/en/kennismaken",
+                  "beeld": "/beeld/handen.jpg",
+                  "beeldAlt": "Hands working the connective tissue of a leg with a deep stroke"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "What is Postural Integration® or PI?",
+                  "markdown": "PI (pronounced *pee-eye*) is a method developed by Jack Painter that is itself an integration of a number of other techniques and forms of therapy. We start from the idea that body and mind are not two separate parts, but together (with something like the soul) form one whole. We call this the *bodymind*.\n\nThe deep connective-tissue strokes, based on Ida Rolf's Rolfing®, are used to bring fixed patterns into awareness. These patterns can often be recognised in a person's characteristic posture. In this way we help the bodymind grow towards a more grounded, harmonious, centred and graceful posture. That posture shows in behaviour, in relationships and in one's attitude to life: when the posture changes, the attitude to life changes with it.\n\nBreathing is another important focus. How free or how restricted is it? Deep or shallow, high or full? By breathing into the strokes the body can become freer, and as the body becomes freer, the breath can flow more by itself.\n\nIn PI we use elements of bioenergetics, from Alexander Lowen and John Pierrakos, and certainly of the work of Wilhelm Reich. Working with Reich's character structures, which Lowen and Pierrakos developed further, is very important, even if it is not always visible to the client.\n\nWe also work with Gestalt dialogues to bring inner contradictions to light and resolve them, with psychodrama when needed, and with emotional expression. Every kind of energy is welcome: fear, anger, sadness and shame, but also joy, happiness and excitement. It is about recognising what is natural, what is normal in an organic sense. Because emotions are allowed to take their place, they also make room for others, so that what was stuck can come loose and movement returns."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "quote",
+                "config": {
+                  "text": "This is the path to naturalness, or ‘by-itself-ness’ (vanzelfheid, in Dutch), as I like to call it.",
+                  "variant": "pull"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "An important difference from many other forms of therapy is that the PI therapist is present as themselves, with the method as a guide. The therapist follows the client in the direction their bodymind indicates: towards more love, more freedom, more responsibility, more or deeper insight into one's own motives, more and freer movement, more joy, more feeling, more strength, more flexibility, and much more more."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "cards",
+                "config": {
+                  "title": "Read on",
+                  "columns": 3,
+                  "items": [
+                    {
+                      "title": "Why a PI process?",
+                      "markdown": "Curiosity, being stuck in patterns, or the feeling that more is possible.",
+                      "href": "/en/waarom-pi",
+                      "newTab": false
+                    },
+                    {
+                      "title": "How long does it take?",
+                      "markdown": "Usually ten to thirty sessions of about an hour and a half, step by step.",
+                      "href": "/en/traject",
+                      "newTab": false
+                    },
+                    {
+                      "title": "Getting acquainted",
+                      "markdown": "Come and talk first, and experience a few elements of the method.",
+                      "href": "/en/kennismaken",
+                      "newTab": false
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lang": "en"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "kennismaken",
+  "title": "Starting a process, or not?",
+  "description": "Getting acquainted with Postural Integration: talk first and experience a few elements of the method.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Many people don't know Postural Integration yet, but have tried other things. For mental and emotional issues that ranges from talking to a psychologist or taking a mindfulness or meditation course to a psychiatric admission, emotional bodywork or energy-work groups.\n\nSometimes people come with mainly physical complaints that they suspect or know have an emotional cause, without being able to find it themselves. Physiotherapy, osteopathy, manual therapy or other work that acts mainly on the physical level may have relieved the complaints for a while, but hasn't pulled out the sting. The complaints come back, often under stress. My experience is that in a PI process, or sometimes even in a first session, you will almost certainly put your finger on it, sometimes literally. That is the holistic side of PI: integrating the physical, mental, emotional, energetic and spiritual layers of being, so that the whole can become one again, or in other words, can heal.\n\nBecause the method is often unfamiliar, and because experiencing it is the best way to know what it actually is, I invite you to come and talk first about what PI is, and to experience a few elements of the method as well.\n\nSometimes a few sessions are a good way to find out what PI can do for you. Every session counts: you always learn something from it, and we try to round off each session. Something may come loose in a session, and it is fine if that keeps working for a few days or a week, but it should not get in the way of your daily life. After a session there should always be more strength, an anchor that helps you in your daily activities."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Get acquainted?",
+                  "markdown": "Send a message and we will arrange a time to talk.",
+                  "tone": "accent",
+                  "buttonLabel": "Get in touch",
+                  "buttonUrl": "/en/contact"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lang": "en"
+}

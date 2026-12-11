@@ -83,6 +83,7 @@ export const FOLDERS: Record<string, string> = {
   "help.imprint-engine.nl: deze handleiding": "per-site",
   "markwestbroek.nl: de patchbay": "per-site",
   "paratmos.nl: pagina's, blog, kennisbank en begrippen": "per-site",
+  "pi-utrecht.nl: de praktijksite": "per-site",
   "imprint-engine.nl: de vaste pagina's": "imprint-engine-nl",
   "imprint-engine.nl: de galerij \"Gemaakt met Imprint\"": "imprint-engine-nl",
   "imprint-engine.nl: de plugincatalogus": "imprint-engine-nl",

@@ -1,0 +1,45 @@
+{
+  "slug": "kennismaken",
+  "title": "Het starten van een traject, of niet?",
+  "description": "Kennismaken met Postural Integration: eerst praten en een paar elementen uit de methode ervaren.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Veel mensen kennen Postural Integration nog niet, maar hebben wel andere dingen gedaan. Bij mentale en emotionele problemen loopt dat uiteen van gesprekken met een psycholoog of een cursus mindfulness of meditatie tot een psychiatrische opname, emotioneel lichaamswerk of groepen voor energetisch werk.\n\nSoms komen mensen met vooral lichamelijke klachten, waarvan ze vermoeden of weten dat er een emotionele oorzaak achter zit, zonder dat ze daar zelf achter komen. Fysiotherapie, osteopathie, manuele therapie of ander werk dat vooral op het lichamelijke niveau werkt, heeft de klachten dan misschien tijdelijk verholpen, maar de angel er nog niet uitgehaald. De klachten komen terug, vaak bij stress. Mijn ervaring is dat je daar in een PI-traject, of soms al in een eerste sessie, vrijwel zeker de vinger achter krijgt, soms letterlijk. Dat is het holistische van PI: het integreren van de lichamelijke, mentale, emotionele, energetische en spirituele lagen van het zijn, waardoor het geheel weer één kan worden, oftewel kan helen.\n\nOmdat de methode vaak onbekend is, en omdat ervaren de beste manier is om te weten wat dit nu eigenlijk is, nodig ik je uit om eerst te komen praten over wat PI is en daarbij ook een paar elementen uit de methode te ervaren.\n\nSoms is een aantal sessies een goed idee om te weten wat PI voor je kan doen. Elke sessie is meegenomen: je leert er altijd iets van, en we proberen elke sessie rond te maken. Er kan in een sessie iets loskomen, en het is goed als dat een paar dagen of een week doorwerkt, maar het zou je niet moeten belemmeren in je dagelijks functioneren. Na een sessie zou er steeds meer stevigheid zijn, een anker dat je helpt in je dagelijkse bezigheden."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Kennismaken?",
+                  "markdown": "Stuur een bericht, dan spreken we een moment af om te praten.",
+                  "tone": "accent",
+                  "buttonLabel": "Neem contact op",
+                  "buttonUrl": "/contact"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

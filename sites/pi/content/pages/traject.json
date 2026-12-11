@@ -1,0 +1,72 @@
+{
+  "slug": "traject",
+  "title": "Hoe lang duurt een traject?",
+  "description": "Een Postural Integration-traject: meestal tien tot dertig sessies van ongeveer anderhalf uur.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Een PI-traject doe je doorgaans niet in een paar sessies, al is elke cliënt en elke situatie anders. In principe betrekken en bereiken we het hele lichaam, in rust en in het tempo dat goed is voor jou. Stap voor stap: van oppervlakkig naar diep, van boven naar onder, links en rechts, voor en achter. Dat duurt meestal minimaal tien en vaker tot dertig sessies, of meer als er meer ‘werk’ is.\n\nEen sessie duurt zo’n anderhalf uur. Een relatief klein deel daarvan is praten en een groot deel is werken met het lichaam, maar wat er besproken is, gaat mee in de hele sessie.\n\nIn het begin zijn de sessies ongeveer eens per week, later wat minder vaak.\n\nOmdat ervaren de beste manier is om te weten wat PI is en wat het voor je kan doen, nodig ik iedereen uit om eerst eens te komen praten. Als je daaraan toe bent, passen we daarbij een paar elementen uit PI toe."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Kort samengevat",
+                  "markdown": "- **Duur van een sessie:** ongeveer anderhalf uur\n- **Aantal sessies:** meestal tien tot dertig\n- **Frequentie:** in het begin eens per week, later minder vaak",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Kennismaken",
+                      "href": "/kennismaken",
+                      "style": "primary",
+                      "newTab": false
+                    },
+                    {
+                      "label": "Contact",
+                      "href": "/contact",
+                      "style": "secondary",
+                      "newTab": false
+                    }
+                  ],
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

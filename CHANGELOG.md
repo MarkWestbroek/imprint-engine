@@ -6,6 +6,14 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Nieuwe site `sites/pi` (pi-utrecht.nl)**: Marks praktijk voor Postural
+  Integration, overgezet van WordPress (pi.markwestbroek.nl). Zeven pagina's in
+  het Nederlands en het Engels (de vijf ontbrekende Engelse vertaald), een
+  nieuwe vormgeving en beeldmerk, een openingswidget met foto, en een
+  contactformulier in plaats van telefoonnummers. Leeftijden in een tekst
+  (`{{leeftijd:1969}}`) rekenen zichzelf bij. De oude adressen onder
+  `over-postural-integration/` sturen door. Op de VPS poort 3980 (compose,
+  Caddy-blok, pg-init, stats); nog niet live.
 - **Vertaling naast het origineel**: *Side by side* naast de taaltabs zet
   het origineel en de vertaling naast elkaar. Een pagina staat er met de echte
   widgets, rij voor rij tegenover elkaar, en wat in het origineel veranderde

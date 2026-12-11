@@ -1,0 +1,114 @@
+{
+  "slug": "home",
+  "title": "Postural Integration",
+  "description": "Postural Integration® (PI) in Utrecht: lichaamsgerichte therapie die lichaam, adem en gevoel als één geheel benadert. Bij Mark Westbroek.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "opening",
+                "config": {
+                  "kop": "Postural Integration",
+                  "tekst": "Lichaamsgerichte therapie in Utrecht: werken met het lichaam, de adem en het gevoel, als één geheel.",
+                  "knopLabel": "Kom kennismaken",
+                  "knopUrl": "/kennismaken",
+                  "beeld": "/beeld/handen.jpg",
+                  "beeldAlt": "Handen die met een diepe stroke het bindweefsel van een been behandelen"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Wat is Postural Integration® of PI?",
+                  "markdown": "PI (spreek uit: *pie-ai*) is een door Jack Painter ontwikkelde methode die op zichzelf een integratie is van een aantal andere technieken en therapievormen. We gaan ervan uit dat lichaam en geest niet twee afzonderlijke delen zijn, maar samen (met zoiets als de ziel) één geheel vormen. Dat noemen we de *bodymind*.\n\nDe diepe bindweefselstrokes, gebaseerd op Ida Rolfs Rolfing®, gebruiken we om vastgezette patronen bewust te maken. Die patronen zijn vaak te herkennen in iemands karakteristieke houding. Zo helpen we de bodymind te groeien naar een meer gegronde, harmonische, gecenterde en gracieuze houding. Die houding zie je terug in het gedrag, in relaties en in de levenshouding: als het postuur verandert, verandert de levenshouding mee.\n\nDe ademhaling is een ander belangrijk aandachtspunt. Hoe vrij of hoe beperkt is die? Diep of oppervlakkig, hoog of vol? Door in de strokes te ademen kan het lichaam vrijer worden, en als het lichaam vrijer wordt, kan de adem meer vanzelf gaan.\n\nWe gebruiken in PI elementen uit de bio-energetica van Alexander Lowen en John Pierrakos, en zeker ook uit het werk van Wilhelm Reich. Het werken met de karakterstructuren van Reich, die Lowen en Pierrakos verder hebben uitgewerkt, is heel belangrijk, al is dat voor de cliënt niet altijd zichtbaar.\n\nVerder werken we met Gestalt-dialogen om tegenstellingen aan het licht te brengen en rond te maken, met psychodrama als dat nodig is, en met emotionele expressie. Elk soort energie mag er zijn: angst, woede, verdriet en schaamte, maar ook vreugde, blijdschap en opwinding. Het gaat om de erkenning van wat natuurlijk is, wat in organische zin normaal is. Doordat emoties hun plaats mogen innemen, maken ze ook plaats voor andere, zodat wat vastzat los mag komen en er (weer) beweging ontstaat."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "quote",
+                "config": {
+                  "text": "Dit is het pad naar natuurlijkheid, of ‘vanzelfheid’, zoals ik het ook wel noem.",
+                  "variant": "pull"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Een belangrijk verschil met veel andere therapievormen is dat de PI-therapeut als zichzelf aanwezig is, met de methode als leidraad. De therapeut volgt de cliënt in de richting die zijn of haar bodymind aangeeft: op weg naar meer liefde, meer vrijheid, meer verantwoordelijkheid, meer of dieper inzicht in de eigen drijfveren, meer en vrijere beweging, meer vreugde, meer gevoel, meer stevigheid, meer flexibiliteit, en nog veel meer meer."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "cards",
+                "config": {
+                  "title": "Verder lezen",
+                  "columns": 3,
+                  "items": [
+                    {
+                      "title": "Waarom een PI-traject?",
+                      "markdown": "Nieuwsgierigheid, vastzitten in patronen, of het gevoel dat er meer mogelijk is.",
+                      "href": "/waarom-pi",
+                      "newTab": false
+                    },
+                    {
+                      "title": "Hoe lang duurt een traject?",
+                      "markdown": "Meestal tien tot dertig sessies van zo’n anderhalf uur, stap voor stap.",
+                      "href": "/traject",
+                      "newTab": false
+                    },
+                    {
+                      "title": "Kennismaken",
+                      "markdown": "Kom eerst praten en ervaar een paar elementen uit de methode.",
+                      "href": "/kennismaken",
+                      "newTab": false
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
