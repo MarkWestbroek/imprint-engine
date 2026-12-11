@@ -73,6 +73,12 @@ werkt, met haar collega Rahul en haar buurvrouw.
   Gebruik een constructie niet vóór de les die haar uitlegt (geen **ने** vóór
   les 20). De werkwoordsvormen in de spelling van nu: **किए**, **गई**,
   **कीजिए**, niet **किये**.
+- Fase 2 (lessen 21–30) doet hetzelfde voor: de gebiedende wijs bij **तुम**
+  en **मत**, **चाहिए** met een infinitief (zou moeten), moeten met **है** en
+  **पड़ना**, *-kar* (nadat), samengestelde werkwoorden (**ले लीजिए**,
+  **बैठ जाइए**), **वाला**, vergelijken (**से बड़ा**, **सबसे**), de voltooide
+  tijd (**गई हूँ**, **खाया है**), de aanvoegende wijs (**चलें?**,
+  **आऊँ?**) en **अगर … तो**.
 
 ## Methode
 

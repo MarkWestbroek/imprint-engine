@@ -14,6 +14,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   (`{{leeftijd:1969}}`) rekenen zichzelf bij. De oude adressen onder
   `over-postural-integration/` sturen door. Op de VPS poort 3980 (compose,
   Caddy-blok, pg-init, stats); nog niet live.
+- **Hindi fase 2**: lessen 21–30 op bhasha, elk met één nieuwe constructie
+  (gebiedende wijs bij *tum*, *zou moeten*, moeten, *-kar*, samengestelde
+  werkwoorden, *vālā*, vergelijken, voltooide tijd, aanvoegende wijs,
+  *agar … to*) en een grammatica-onderwerp erbij.
 - **help.imprint-engine.nl** (`sites/help`): de handleiding voor redacteuren
   als eigen imprint, met een pagina per hoofdstuk in mappen, zoeken, een vast
   adres per kopje en een afdrukversie. De bron blijft `docs/handleiding.md`:
