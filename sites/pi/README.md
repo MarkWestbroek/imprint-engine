@@ -18,8 +18,11 @@ staat de site op `noindex` (`src/app/layout.tsx`).
   (de opening van de voorpagina: brede foto, daaronder kop, regel en knop;
   `.op-*`) en `contact` (het contactformulier, mailt naar `CONTACT_TO`). De
   widget `text` heeft hier een eigen, open viewer zonder kader; die maakt van
-  `{{leeftijd:1969}}` (of `1969-03`, `1969-03-15`) een leeftijd die bij elk
-  bezoek opnieuw wordt berekend (`src/lib/leeftijd.ts`).
+  `{{leeftijd:1969}}` (of `1969-03`, `1969-03-15`) een leeftijd
+  (`src/lib/leeftijd.ts`). Die wordt alleen op de server uitgerekend: een
+  geboortedatum komt nooit in de pagina (geen client-component, want die krijgt
+  zijn props in de broncode mee). De paginaroutes hebben `revalidate = 86400`,
+  zodat de leeftijd zonder rebuild meeloopt.
 - **Huisstijl**: papier, zand, warme inkt en klei; Lora voor koppen, Nunito
   Sans voor tekst. Het beeldmerk (drie bogen om één punt) staat als SVG in
   `src/components/site-chrome.tsx` en `src/app/icon.svg`. Tokens in

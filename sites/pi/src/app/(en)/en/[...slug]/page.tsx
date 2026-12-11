@@ -4,6 +4,9 @@ import { isInternal, PageView } from "@/components/page-view";
 import { store } from "@/lib/content";
 import { pageHref, pageMetadata, pageReadOptions, SITE } from "@/lib/locale";
 
+// Once a day a fresh render: ages from {{leeftijd:…}} move on without a rebuild (lib/leeftijd.ts).
+export const revalidate = 86400;
+
 /**
  * An English page: the same slug as the Dutch one, under /en. Only pages are
  * translated; a page without an English version (there should be none)

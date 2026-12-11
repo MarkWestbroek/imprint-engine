@@ -1256,9 +1256,12 @@ mij*, *Links* en *Contact*. Je bewerkt ze onder *Pages* in de studio.
 - **Levensloop** op *Over mij* is een tijdlijn: per regel een periode, een
   titel en een korte tekst (met links).
 - **Leeftijden die vanzelf kloppen**: schrijf in een tekst
-  `{{leeftijd:1969}}` en de bezoeker ziet de leeftijd van vandaag. Met een
+  `{{leeftijd:1969}}` en de bezoeker ziet de leeftijd. Met een
   maand (`{{leeftijd:1969-03}}`) of een hele datum (`{{leeftijd:1969-03-15}}`)
-  klopt hij ook rond de verjaardag; met alleen een jaar telt 1 januari.
+  klopt hij ook rond de verjaardag; met alleen een jaar telt 1 januari. Alleen
+  het getal komt op de pagina, nooit de datum zelf (ook niet in de broncode).
+  De site werkt de pagina's één keer per dag bij, dus op een verjaardag kan de
+  nieuwe leeftijd tot een dag later verschijnen.
 
 Oude adressen van de WordPress-site (bijvoorbeeld
 `/over-postural-integration/hoe-lang-duurt-een-traject`) sturen vanzelf door

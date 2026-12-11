@@ -2520,7 +2520,10 @@ Twee site-eigen keuzes: `menuToNav(menu, locale)` zet het `/en`-voorvoegsel
 voor de Engelse menuregels, en de widget `text` krijgt een eigen viewer zonder
 `WidgetFrame` (open tekst op de pagina). Oude WordPress-adressen lopen via
 `aliases` in de siteconfig; de catch-all kijkt eerst naar de hele slug, dan
-naar het eerste segment.
+naar het eerste segment. `{{leeftijd:…}}` in een tekst rekent de viewer op de
+server uit; de paginaroutes hebben `revalidate = 86400` (ISR) in plaats van
+een client-component, omdat props van een client-component in de RSC-payload
+en dus in de broncode van de pagina staan: zo blijft een geboortedatum privé.
 
 ```mermaid
 flowchart LR
