@@ -1190,7 +1190,9 @@ niet van elkaar afwijken.
   [plugin-wiki](../packages/plugin-wiki/src/index.ts) (drie typen, boomstudio,
   acties incl. publiceren, publieke route, `WikiView`; `/<wiki>/print` is de
   hele wiki als één afdrukdocument en `/<wiki>/print/<map>` één map met wat
-  eronder hangt (`bookOrder(folders, pages, from)`), `bookOrder` in `book.ts` zet de boom in
+  eronder hangt (`bookOrder(folders, pages, from)`); `Wiki.print` (all, short,
+  page, off) bepaalt welke links er boven een pagina staan (`printLinks`) en of
+  er een afdrukversie is. `bookOrder` in `book.ts` zet de boom in
   leesvolgorde) en
   [plugin-glossary](../packages/plugin-glossary/src/index.ts) (type `term`
   met samenvatting, tekst en tags; de widget `glossary` — kaarten met een

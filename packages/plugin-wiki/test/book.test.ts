@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { bookOrder, folderPath } from "../src/book";
+import { bookOrder, folderPath, printLinks } from "../src/book";
 import { WikiFolderSchema, WikiPageSchema } from "../src/schemas";
 
 const folder = (slug: string, title: string, order: number, parent = "") => WikiFolderSchema.parse({ slug, wiki: "w", parent, title, order });
@@ -61,5 +61,18 @@ describe("wiki as a book", () => {
     assert.deepEqual(folderPath("verdwenen-folder", folders), []);
     const cyclic = [folder("a", "A", 0, "b"), folder("b", "B", 0, "a")];
     assert.equal(folderPath("a", cyclic).length, 2, "a cycle ends");
+  });
+
+  it("offers the print links from small to large, as the wiki's setting says", () => {
+    const diep = pages.find((p) => p.slug === "diep")!;
+    const slugs = (mode: Parameters<typeof printLinks>[0]) => {
+      const l = printLinks(mode, diep, folders, true);
+      return [l.page ? "page" : null, ...l.parts.map((f) => f.slug), l.whole ? "wiki" : null].filter(Boolean);
+    };
+    assert.deepEqual(slugs("all"), ["page", "details", "verdieping", "wiki"], "own folder first, then the one above it");
+    assert.deepEqual(slugs("short"), ["page", "details", "wiki"]);
+    assert.deepEqual(slugs("page"), ["page"]);
+    assert.deepEqual(slugs("off"), []);
+    assert.deepEqual(printLinks("all", null, folders, true), { page: false, parts: [], whole: true }, "the wiki's start page: only the whole wiki");
   });
 });
