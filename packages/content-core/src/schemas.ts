@@ -661,3 +661,22 @@ export const SiteConfigSchema = z.object({
     .default({}),
 });
 export type SiteConfig = z.infer<typeof SiteConfigSchema>;
+
+/**
+ * Which version of the source a translation follows (design/meertaligheid.md
+ * layer 4): one per translated item and language, keyed `translationKey`.
+ * `version` is the source's `txFrom` the translation was made or checked
+ * against; a later source version makes the translation outdated, whatever
+ * is saved on the translation itself in between (a typo fix does not count).
+ */
+export const TranslationSchema = z.object({
+  /** The translated item: its type, slug and language. */
+  type: z.string().min(1),
+  item: z.string().min(1),
+  lang: Locale,
+  source: z.object({ lang: Locale, version: z.string().datetime({ offset: true }) }),
+});
+export type Translation = z.infer<typeof TranslationSchema>;
+
+/** The slug of a translation record: `<type>~<lang>~<item>` (an item slug may hold slashes, never a tilde). */
+export const translationKey = (type: string, item: string, lang: string) => `${type}~${lang}~${item}`;

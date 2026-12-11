@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Vertalingen weten welke bronversie ze volgen**: een nieuwe vertaling
+  legt vast van welke versie van het origineel ze komt (kerntype
+  `translation`). *Outdated* klopt daardoor altijd: een tikfout in de
+  vertaling opslaan maakt haar niet meer bij. Met *Checked* in de melding zegt
+  de redacteur dat de vertaling het origineel weer volgt. Aangesloten op de
+  Imprint-site en paratmos.
 - **Common Ground: Pleio-import houdt wiki-instellingen vast**: een nieuwe
   sync zet de afdrukinstellingen van een wiki (afdruklinks, reacties
   meeprinten) niet meer terug naar de standaard.

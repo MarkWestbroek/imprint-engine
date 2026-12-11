@@ -37,7 +37,7 @@ export async function ItemEditScreen({
   slug: string | undefined;
   /** Absent = the language items of this type have by default (the site's base language for pages). */
   lang?: string;
-  actions: Pick<AdminActions, "saveItem">;
+  actions: Pick<AdminActions, "saveItem" | "markTranslationCurrent">;
 }) {
   if (!admin.imprint.contentTypes.has(type, "editable")) notFound();
   // An asset's file part is the upload's, not a form's: it is edited in the library.
@@ -75,7 +75,7 @@ export async function ItemEditScreen({
         {item ? `Edit ${type}: ${slug}` : startFrom ? `Translate ${type}: ${slug}` : `New ${type}`}
       </h1>
       <div className="mt-6">
-        {slug && translations && <LanguageTabs type={type} slug={slug} current={itemLangNow} state={translations} />}
+        {slug && translations && <LanguageTabs type={type} slug={slug} current={itemLangNow} state={translations} markCurrent={actions.markTranslationCurrent} />}
         <ItemEditor
           type={contentType}
           initialData={
