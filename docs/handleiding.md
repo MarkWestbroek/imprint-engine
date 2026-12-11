@@ -1,11 +1,12 @@
 # Imprint — handleiding voor redacteuren
 
-> **Let op:** deze handleiding leeft nu ook als de **Help-wiki** op de site
-> (`/help`, bewerkbaar in de admin onder Content → Wikis). De wiki is de
-> levende versie; dit bestand blijft voorlopig als reservekopie staan.
+> Deze handleiding staat online op **https://help.imprint-engine.nl**, met
+> een pagina per hoofdstuk en een zoekvak. De bron is dit bestand
+> (`docs/handleiding.md` in git): wat hier staat, verschijnt daar bij de
+> volgende uitrol.
 
-Imprint is de publicatiemotor achter MusicBrain en toekomstige merk- en
-productsites. Als redacteur beheer je er de inhoud, structuur en vormgeving
+Imprint is de publicatiemotor achter MusicBrain, imprint-engine.nl en de andere
+sites onder "Per site". Als redacteur beheer je er de inhoud, structuur en vormgeving
 van een site mee zonder in de code te werken. Je bouwt pagina's met widgets,
 beheert productinformatie en wiki's, plant publicaties en kunt altijd naar een
 eerdere versie terug.
@@ -14,13 +15,10 @@ Deze handleiding legt uit wat je in de beheeromgeving kunt doen. Zoek je de
 techniek achter Imprint, lees dan de [architectuur](architecture.md). Een kaart
 van alle documenten staat in het [documentatieoverzicht](README.md).
 
-De eerste imprint draait live: **https://musicbrain.nl**, beheer via
-**https://musicbrain.nl/admin**.
-
-Imprint heeft daarnaast een eigen productsite en eigen contentdatabase. De
-siteconfig komt al uit de ContentStore, maar de pagina-inhoud staat voorlopig
-nog in code en er is nog geen beheeromgeving; redactioneel werken zoals
-hieronder beschreven gebeurt daarom alleen in de MusicBrain-instantie.
+Elke site heeft haar eigen beheeromgeving op `/admin` (bijvoorbeeld
+**https://musicbrain.nl/admin**); de knop **Help** daar opent deze handleiding.
+Wil je eerst rondkijken zonder account, probeer dan de demo op
+**https://demo.imprint-engine.nl/probeer**.
 
 ## Beginnen
 
@@ -234,17 +232,26 @@ zien, inclusief header en footer.
   alleen vertalingen die bestaan; een pagina zonder vertaling wijst naar de
   startpagina van de andere taal. Elke taal heeft een eigen menu met dezelfde
   naam (in de lijst *Menus* staat de taal erbij), zodat het Engelse menu
-  alleen pagina's noemt die er in het Engels zijn.
+  alleen pagina's noemt die er in het Engels zijn. De Imprint-site zelf
+  (imprint-engine.nl) is zo tweetalig: elke pagina staat ook onder `/en`. De
+  vier pagina's uit de admin (*Gemaakt met*, *Plugins*, *Widgets*,
+  *Techniek*) vertaal je daar met het tabblad `en`; de startpagina,
+  *Mogelijkheden*, *Over* en *Website laten bouwen* zijn code en worden door
+  de ontwikkelaar in beide talen bijgehouden.
 - **Een vertaling maken**: in de lijst staat bij elk item de kolom
   *Translations*, en boven het formulier en in de studio staan tabbladen per
   taal. `+ en` opent het item in het Engels: je begint met een kopie van de
   Nederlandse versie, als concept, en er is niets opgeslagen tot je op Save
   drukt. Vertaal de tekst, haal *draft* weg en sla op. `en ✓` opent een
   vertaling die er al is.
-- **Verouderde vertaling**: wordt de Nederlandse versie gewijzigd nadat de
-  vertaling is opgeslagen, dan staat er *outdated* in de lijst en een melding
-  boven de vertaling, met een link naar wat er veranderd is. Sla de vertaling
-  opnieuw op als ze weer klopt.
+- **Verouderde vertaling**: een vertaling onthoudt van welke versie van de
+  Nederlandse pagina ze is gemaakt. Wordt de Nederlandse versie daarna
+  gewijzigd, dan staat er *outdated* in de lijst en een melding boven de
+  vertaling, met een link naar wat er veranderd is. Alleen opslaan haalt dat
+  niet weg: een tikfout in de vertaling verbeteren maakt haar nog niet bij.
+  Klopt de vertaling weer met het origineel, klik dan in de melding op
+  **Checked: follows the nl version of …**. Onder de tabbladen staat steeds
+  welke versie van het origineel de vertaling volgt.
 - **Taal**: een nieuwe pagina krijgt de taal van de site. Het veld **lang** in
   de instellingen is een keuzelijst met de talen die de site heeft. Staat een
   pagina in een taal die de site niet heeft, dan zegt een melding bovenaan dat,
@@ -536,6 +543,46 @@ beschrijving, toegang).
 - **Verwijderen** kan per pagina of lege folder en is herstelbaar via
   History.
 
+### Afdrukken en PDF
+
+Boven elke wikipagina staan twee links. **Deze pagina afdrukken / PDF** opent
+het afdrukvenster van de browser; kies daar "Opslaan als PDF" voor een
+bestand. **Hele wiki afdrukken / PDF** opent de hele wiki als één document
+(`/<wiki>/print`): titel, inhoudsopgave en alle pagina's in de volgorde van
+de boom, elk hoofdstuk op een nieuwe bladzijde. Je ziet en drukt alleen af wat
+je mag lezen: een beperkte pagina komt er alleen in als je ingelogd bent.
+
+Is de hele wiki te groot, dan druk je **een deel** af: één map met alles wat
+eronder hangt (`/<wiki>/print/<map>`). Boven een wikipagina staan de links van
+klein naar groot: de pagina, dan **Deel: <mapnaam>** voor de map waar ze in
+zit, de map daarboven enzovoort, en als laatste de hele wiki. In de afdrukversie van de hele wiki staat in
+de inhoudsopgave achter elke map **alleen dit deel**. Het document van een
+deel heeft de map als titel, begint met de inleiding van die map en heeft
+een eigen inhoudsopgave.
+
+Welke links er staan, stel je per wiki in: open de wiki in de studio en kies
+bij **Afdrukken / PDF**:
+
+- *pagina, elke map erboven, hele wiki* (standaard);
+- *pagina, de eigen map, hele wiki*: korter, alleen de map waar de pagina in zit;
+- *alleen de pagina*: geen afdrukversie van mappen of de hele wiki;
+- *uit*: geen knoppen en geen afdrukversie.
+
+Afdrukken via het menu van de browser (Ctrl+P) blijft altijd mogelijk; de
+instelling gaat over de knoppen en de samengestelde documenten.
+
+Reacties en kanttekeningen van leden blijven normaal van het papier. Vink je
+bij dezelfde instelling **Reacties en kanttekeningen meeprinten** aan, dan
+gaan ze mee: onder de pagina, en in de afdrukversie van een map of de hele
+wiki onder elke pagina die ze heeft. Een kanttekening staat dan met de
+passage waar ze bij hoort, want op papier is er geen kantlijn. Knoppen en
+het invulveld vallen weg, en je ziet alleen wat je mag lezen.
+
+Op papier vallen menu, voettekst, de wikiboom, reacties en knoppen weg, en het
+thema wijkt voor zwart op wit. Een link naar buiten krijgt zijn adres erachter.
+Dat geldt voor elke pagina van elke site: ook zonder knop geeft Ctrl+P (of
+Cmd+P) een nette afdruk.
+
 ## Thema's
 
 Onder **Themes** beheer je kleurenschema's (met kleurpickers en een live
@@ -688,9 +735,10 @@ importscript; de beelden moeten dan als bestand in de site staan.
 
 De site `taal` (taal.imprint-engine.nl) is een site waarop je Nederlands
 leert, vanuit het Pools of vanuit het Engels. Dezelfde site heeft een tweede
-pakket: Pools voor Nederlandstaligen (`/nl/polski`, straks ook
+pakket: Pools voor Nederlandstaligen (`/nl/polski`, ook
 jezyk.imprint-engine.nl), een eigen cursus van 45 lessen met een eigen
-grammatica. Het adres zegt wat je ziet:
+grammatica, en een derde: Hindi voor Nederlandstaligen (`/nl/hindi`, ook
+bhasha.imprint-engine.nl), 20 lessen in twee fasen, nog in opbouw. Het adres zegt wat je ziet:
 `/pl/nederlands/dit-en-dat` is de les *Dit en dat* uit het pakket Nederlands,
 met de site in het Pools; `/en/nederlands/dit-en-dat` is dezelfde les met
 Engelse vertaling, uitleg en oefenvragen. Rechtsboven wissel je de taal van de
@@ -704,13 +752,15 @@ een eigen menu, allebei gewoon te bewerken in de admin:
 | Pools | `/` | `home` | `main` |
 | Engels | `/en` | `home-en` | `main-en` |
 | Nederlands (leert Pools) | `/nl` | `home-nl` | `main-nl` |
+| Nederlands (leert Hindi) | `/hindi` | `home-hi` | `main-hi` |
 
 Een losse pagina (zoals *The method*, `/about-the-method`) hoort bij de ingang
 waarvan het menu ernaar linkt: daar krijgt hij dat menu en die voettekst.
 Nederlands leren in het Nederlands, zonder vertaling (`/nl/nederlands`), heeft
 geen eigen ingang en gebruikt die van het Pools. De Poolse cursus heet in de
 kop *Powoli, ale do przodu* en heeft geen taalkeuze: hij is er alleen voor de
-Nederlandse lezer.
+Nederlandse lezer. De Hindi-cursus heet *Dhīre-dhīre* en heeft ook geen
+taalkeuze.
 
 **De Poolse cursus.** De lessen staan in de admin tussen de Nederlandse, met
 een id dat met `pl-` begint (`pl-0-01`), `taal: pl` en `steuntaal: nl`. Alles
@@ -718,6 +768,34 @@ werkt hetzelfde, met de talen omgekeerd: de dialoog en de antwoorden zijn
 Pools, de vertaling, de uitleg en de vragen Nederlands. Wie een antwoord typt
 hoeft geen Poolse tekens te gebruiken: *l* telt als *ł*, *a* als *ą*. De
 grammatica heeft een eigen groep *Naamvallen*.
+
+**De Hindi-cursus.** Ook deze lessen staan tussen de andere, met een id dat
+met `hi-` begint (`hi-0-01`) en `taal: hi`. Het Hindi staat in het eigen
+schrift, het Devanagari. De leerling kan dat in het begin nog niet lezen, dus
+onder elke Hindi-zin, bij elk brokje en bij de oefeningen staat hoe je het
+uitspreekt, in Latijnse letters: नमस्ते met *namaste* eronder. Die
+romanisering maakt de site zelf; je hoeft haar niet te schrijven. Waar de
+machine het mis heeft (meestal een naam: *Rāhul* met een hoofdletter), zet je
+het goede onder *Uitspraak* in de les: het Hindi-woord of de hele zin, met
+daarnaast hoe het moet. De controle meldt een uitspraak die niet bij het
+schrift past. Bij een typoefening telt het antwoord in het Devanagari, maar
+ook gewoon in Latijnse letters, zonder streepjes en puntjes: *mujhe chai
+chahiye* is goed. De grammatica begint met de groep *Schrift en uitspraak*;
+het menu heeft *Het schrift* als apart punt. Fase 0 (10 lessen) gaat over
+overleven: kennismaken, de markt, de weg. Fase 1 (lessen 11–20) brengt de
+tijden: gewoonlijk (*maiṁ roz uṭhtī hūṁ*), nu bezig (*kar rahī hūṁ*), de
+toekomst, de verleden tijd zonder en met **ने**, plus *kā/kī/ke*, de verbogen
+vorm, *kunnen* en **को**. Elke les linkt naar zijn grammatica.
+
+**Zoek een woord in het Hindi** (`/nl/hindi/woorden`, menu *Woorden*). Typ
+een zelfstandig naamwoord of werkwoord, in het Devanagari of gewoon in
+Latijnse letters en in welke vorm ook: *ghar* vindt घर, *kiya* en *karenge*
+vinden करना, *ladka* vindt लड़का. Bij een zelfstandig naamwoord zie je het
+geslacht en de vormen (gewoon, voor een achterzetsel, als je iemand aanspreekt),
+bij een werkwoord *gewoonlijk*, *nu bezig*, de verleden tijd, de toekomst en de
+gebiedende wijs, voor een man en voor een vrouw. Onder elke vorm staat de
+uitspraak; klik erop om hem te horen. De betekenis staat er in het Engels, zoals
+bij het Pools. Ruim 200 concrete woorden hebben een plaatje (कुत्ता 🐕, चाय 🍵).
 
 **Wat de leerling ziet.** Het pakket Nederlands heeft 45 lessen in zes
 fasen, van losse brokken (fase 0) tot beleefd vragen en bijzinnen (fase 5).
@@ -865,7 +943,7 @@ lessen. Een fout herstel je in `sites/taal/woorden/pl-aanvullingen.json`
 (`houd`, `weg`, en `sie` voor werkwoorden die alleen met *się* voorkomen);
 daarna maak je de lijst opnieuw met `scripts/woorden-maken-pl.ts`.
 
-**Plaatjes bij de woorden.** In beide woordzoekers staat bij een concreet
+**Plaatjes bij de woorden.** In de woordzoekers staat bij een concreet
 woord een plaatje (de appel 🍎, *rower* 🚲), ook klein in de lijst met
 suggesties. Een woord met twee gewone betekenissen krijgt er twee: *bank*
 🏦 🛋, *slot* 🔒 🏰, *zamek* 🏰 🔒. Een abstract woord (*tijd*, *probleem*)
@@ -874,7 +952,11 @@ en staan in `sites/taal/public/beeld/`. Welk woord welk plaatje krijgt, staat in
 `sites/taal/woorden/beelden.json`. Een verkeerd plaatje herstel je in
 `woorden/beelden-aanvullingen.json`, per taal: `weg` (geen plaatje) of `keuze`
 (woord → precies deze emoji, met de code uit Fluent, bijvoorbeeld `1f34e` voor
-🍎). Daarna maak je de koppeling opnieuw met `scripts/beelden-maken.ts`.
+🍎). Daarna maak je de koppeling opnieuw met `scripts/beelden-maken.ts`; met
+`hi` erachter alleen die van het Hindi, de andere talen blijven dan zoals ze
+zijn. Het Hindi koppelt alleen op de naam van een emoji (`"trefwoorden":
+false`): de trefwoorden in het Hindi zijn te ruim (*chintā*, zorg, gaf 🫦).
+Wat er verder bij hoort, staat met de hand onder `keuze`.
 
 Hoe je een goede les schrijft, staat in `sites/taal/SCHRIJFWIJZER.md`.
 
@@ -902,6 +984,19 @@ les.
 
 De Poolse teksten zijn een eerste vertaling en moeten nog worden nagelezen.
 Tot dan vraagt de site zoekmachines om haar niet op te nemen.
+
+## imprint-engine.nl: de vaste pagina's
+
+Het menu van imprint-engine.nl heeft zes items: Mogelijkheden, Gemaakt met
+Imprint, Plugins, Widgets, Website laten bouwen en Over. Mogelijkheden,
+Website laten bouwen en Over zijn vaste pagina's in de code; de andere drie
+bewerk je in de studio.
+
+**Over** (`/over`) vertelt wie Imprint maakt (een product van Paratmos, het
+bedrijf van Mark Westbroek), wat een opdrachtgever zeker heeft (open source,
+zelf te hosten, inhoud met historie mee te nemen) en waar het merk vandaan
+komt. De oude adressen `/praktijk` en `/merk` sturen door naar de galerij en
+naar het merk op de Over-pagina.
 
 ## imprint-engine.nl: de galerij "Gemaakt met Imprint"
 
@@ -945,7 +1040,10 @@ item:
   een **url**: het adres op die site waar de plugin te zien is (bijvoorbeeld
   `https://paratmos.nl/begrippen`). Zonder url gaat de link naar de galerij.
   Geen sites betekent "nog geen live site";
-- **source**: het adres van de code.
+- **source**: het adres van de code;
+- **tryUrl**: waar je de plugin zelf kunt proberen, een adres op de demo
+  (bijvoorbeeld `https://demo.imprint-engine.nl/groups`). De kaart toont dan
+  "Probeer het in de demo".
 
 Komt er een site bij die een plugin gebruikt, werk dan beide pagina's bij:
 de plugin bij de site in de galerij, en de site bij de plugin in de
@@ -971,6 +1069,71 @@ zonder voorbeeld (bijvoorbeeld de kaart of de video) zegt waarom: hij heeft
 een bestand, het netwerk of inhoud van de site nodig. Een nieuwe widget
 verschijnt na de eerstvolgende uitrol vanzelf; alleen de cijfers in "In
 cijfers" tel je zelf bij.
+
+## help.imprint-engine.nl: deze handleiding
+
+Deze handleiding is zelf een imprint: **https://help.imprint-engine.nl**. Elk
+`##`-hoofdstuk van `docs/handleiding.md` is daar een pagina, in een map
+(Aan de slag, Pagina's en inhoud, Samen, Per site, Voor gevorderden). Een
+pagina houdt haar adres zolang de titel van het hoofdstuk gelijk blijft, dus je
+kunt er gerust naar linken, ook naar een kopje erin
+(`…/inloggen-account#wachtwoord-kwijt`). Linksboven op elke pagina staan de
+afdrukknoppen: de pagina, de map of de hele handleiding als pdf.
+
+Bewerken doe je niet op de site maar in het bestand: wie iets aan Imprint
+verandert, schrijft het hoofdstuk erbij, en bij de volgende uitrol van de
+help-site staat het online. Elke wijziging wordt daar een nieuwe versie van de
+pagina, zodat ook de handleiding haar geschiedenis heeft.
+
+- **Een nieuw hoofdstuk** komt vanzelf online. Zonder regel in `FOLDERS`
+  (`sites/help/scripts/handleiding.ts`) staat het in de map *Overig*; zet het
+  daar in de juiste map.
+- **Een titel wijzigen** geeft de pagina een nieuw adres; pas dan ook de regel
+  in `FOLDERS` aan (een test wijst je erop).
+- **Een hoofdstuk weghalen** haalt de pagina van de site; haar geschiedenis
+  blijft bewaard.
+
+## demo.imprint-engine.nl: de demo
+
+De demo is een verzonnen buurttuin, **De Wilg**, waar iedereen Imprint kan
+proberen zonder account. Alles wat bezoekers maken, verdwijnt om de zoveel
+tijd: dan staat de tuin er weer zoals hij begon. De beheerder maakt de demo leeg
+als hij te vol raakt.
+
+imprint-engine.nl verwijst naar **/probeer** vanuit het menu ("Probeer"), de
+voorpagina, /mogelijkheden en /widgets (vaste tekst of de pagina `widgets` in
+`sites/imprint/content/pages`) en vanuit plugins met een `tryUrl`.
+
+Op **/probeer** kies je:
+
+- **Naar de studio**: je wordt redacteur en komt op de pagina *Speeltuin*.
+  Bouw een pagina, sla op, en andere bezoekers zien hem tot de demo weer
+  wordt leeggemaakt. Je kunt ook berichten, evenementen, groepen en begrippen
+  bewerken. Menu, thema, instellingen, gebruikers en bestanden niet: daar
+  zie je "Niet in de demo".
+- **Inloggen als Sanne** of **als Joris**: twee leden. Sanne beheert de
+  Moestuinploeg en heeft een aanvraag van Joris klaarstaan; Joris beheert de
+  Bijenwerkgroep. Meld je aan voor een evenement, zet een kanttekening bij een
+  zin in een bericht, of keur als Sanne de aanvraag goed. Open de ander in een
+  privévenster om te zien wat die ziet.
+
+Met het palet rechtsboven kies je een van vijf thema's: Buurttuin, Zomer
+(warmer en breder), Herfst (met een schreefletter), Avond (donker) en Hoog
+contrast. Zo zie je dat een thema kleuren, lettertype en paginabreedte
+bepaalt.
+
+Sanne en Joris hebben een bevestigd voorbeeldadres (`@example.org`): zonder
+bevestigd adres mag een lid geen kanttekening plaatsen, zich niet aanmelden en
+geen lid worden. De demo verstuurt geen mail.
+
+Drie widgets ontbreken in de demo (extern album, API-inhoud en het
+modeldiagram via een adres), omdat ze de server iets laten ophalen wat de
+redacteur intypt.
+
+Voor de beheerder van de demo is er het account `beheer` (wachtwoord alleen
+in `.env` op de VPS). De inhoud waarmee de tuin na het leegmaken begint, staat in
+`sites/demo/scripts/demo-content.ts`: wil je iets blijvend veranderen, dan
+daar, niet in de admin.
 
 ## markwestbroek.nl: de patchbay
 
@@ -1467,7 +1630,11 @@ leden); een gewone pagina doet standaard niet mee en zet het per pagina aan
 met het veld *Annotations* in de pagina-eigenschappen (`off`, `members`,
 `public`).
 
-- **Reageren** kan als ingelogd lid met bevestigd e-mailadres; Markdown mag.
+- **Reageren** kan als ingelogd lid met bevestigd e-mailadres; Markdown mag:
+  `**vet**`, `_schuin_`, `~~doorgehaald~~`, lijstjes, citaten (`>`), `code`
+  en links. Een Enter blijft een nieuwe regel. Koppen, plaatjes en HTML
+  worden niet getoond (alleen hun tekst), en links openen in een nieuw
+  tabblad. Hetzelfde geldt voor kanttekeningen.
   **Beantwoorden** maakt een antwoord onder de reactie (tot vier niveaus
   diep).
 - **Je eigen reactie** kun je bewerken en verwijderen. Een bewerking is een

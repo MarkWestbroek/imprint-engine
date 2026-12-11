@@ -1,5 +1,6 @@
 import { audioKaart, zinKey, type AudioKaart, type Stemmen } from "./audio";
 import { teksten, type Teksten } from "./i18n";
+import { Latijn } from "./latijn";
 import { Oefeningen } from "./oefeningen";
 import { metVertaling, oefeningenVoor } from "./lessen";
 import type { Les } from "./schemas";
@@ -33,6 +34,7 @@ export function Lesdialoog({ les, ui, stemmen, brokken = true }: { les: Les; ui:
                 </td>
                 <td className="py-3 pr-4 text-lg font-medium" lang={les.taal}>
                   {regel[les.taal]}
+                  <Latijn tekst={regel[les.taal] ?? ""} taal={les.taal} uitspraak={les.uitspraak} />
                 </td>
                 {vertaald && (
                   <td className="py-3 text-muted" lang={ui}>
@@ -51,6 +53,7 @@ export function Lesdialoog({ les, ui, stemmen, brokken = true }: { les: Les; ui:
             {les.brokken.map((brok) => (
               <li key={brok} className="flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-4 pr-1">
                 <span lang={les.taal}>{brok}</span>
+                <Latijn tekst={brok} taal={les.taal} uitspraak={les.uitspraak} inline />
                 <Zin text={brok} lang={les.taal} audio={audio} t={t} />
               </li>
             ))}
@@ -65,5 +68,5 @@ export function Lesdialoog({ les, ui, stemmen, brokken = true }: { les: Les; ui:
 export function LesOefeningen({ les, ui, stemmen }: { les: Les; ui: string; stemmen?: Stemmen }) {
   const lijst = oefeningenVoor(les, ui);
   if (lijst.length === 0) return null;
-  return <Oefeningen lesId={les.id} taal={les.taal} oefeningen={lijst} audio={audioKaart(les, stemmen)} t={teksten(ui)} />;
+  return <Oefeningen lesId={les.id} taal={les.taal} oefeningen={lijst} audio={audioKaart(les, stemmen)} t={teksten(ui)} uitspraak={les.uitspraak} />;
 }

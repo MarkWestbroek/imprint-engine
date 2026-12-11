@@ -1188,7 +1188,17 @@ niet van elkaar afwijken.
   (twee typen met regels, bordadmin, acties, widget, pure bordlogica met
   tests; de site componeert de widget in zijn catalogus en viewers) en
   [plugin-wiki](../packages/plugin-wiki/src/index.ts) (drie typen, boomstudio,
-  acties incl. publiceren, publieke route, `WikiView`) en
+  acties incl. publiceren, publieke route, `WikiView`; `/<wiki>/print` is de
+  hele wiki als één afdrukdocument en `/<wiki>/print/<map>` één map met wat
+  eronder hangt (`bookOrder(folders, pages, from)`); `Wiki.print` (all, short,
+  page, off) bepaalt welke links er boven een pagina staan (`printLinks`) en of
+  er een afdrukversie is. `Wiki.printAnnotations` zet `data-print-annotations`
+  op de pagina; `print.css` toont dan wat `data-print="annotations"` draagt (de
+  draad van plugin-annotations). In de afdrukversie hangt de wiki onder elke
+  pagina `PublicRouteContext.itemExtra(item)`: de site verbindt daar de plugins
+  (commonground geeft een alleen-lezen draad, `printOnly`), de wiki kent de
+  annotaties niet. `bookOrder` in `book.ts` zet de boom in
+  leesvolgorde) en
   [plugin-glossary](../packages/plugin-glossary/src/index.ts) (type `term`
   met samenvatting, tekst en tags; de widget `glossary` — kaarten met een
   zoekveld dat in de browser filtert, optioneel één tag — die de site in zijn
@@ -1237,7 +1247,9 @@ niet van elkaar afwijken.
   het wortel-item en leidt daar de leesrechten van af — een annotatie slaat
   geen `access` op. De acties `status/list/add/edit/remove/hide/history`
   lopen door de plugin-dispatcher; `AnnotationThread` is een client-eiland
-  dat de site onder een item hangt. Daarvoor zegt een plugin-route in
+  dat de site onder een item hangt; de tekst van een annotatie gaat door
+  `AnnotationText` (react-markdown zonder rauwe HTML, een vaste lijst
+  elementen, links met `rel="ugc nofollow"`). Daarvoor zegt een plugin-route in
   `PublicRouteResult.item` welk item ze toonde. **Beleid**: de plugin is de
   PIP — hij lost per item (`annotations`-veld) dan wel per type (config
   `targets`) op of annoteren mag en geeft dat als `on: {access,
@@ -1650,10 +1662,45 @@ De repository bevat naast MusicBrain een tweede site onder `sites/imprint`:
 de publieke productsite van Imprint zelf. Ze draait op een eigen
 **Postgres**-database (`DATABASE_URL`, §4), zonder URL op de eigen
 `content/`-map, en deelt met MusicBrain alleen de engine-packages. De vaste
-routes (`/`, `/mogelijkheden`, `/praktijk`, `/merk`) zijn code; alle andere
+routes (`/`, `/mogelijkheden`, `/over`, `/voor-opdrachtgevers`) zijn code; alle andere
 pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
+
+Welke bronversie een vertaling volgt, staat in een eigen kerntype `translation`
+(`content-core` `TranslationSchema`, sleutel `translationKey(type, slug, taal)`).
+De admin schrijft het bij een nieuwe vertaling (`saveItem`, `savePageDraft`) en
+bij *Checked* (`markTranslationCurrent`, een optionele actie die alleen een
+meertalige site aansluit); `isOutdated(vertaling, bron, record)` vergelijkt
+met die versie.
+
+De site is tweetalig (design/meertaligheid.md laag 4): Nederlands zonder
+prefix, Engels onder `/en` met dezelfde slugs. Elke vaste route is een dun
+routebestand per taal (`app/over/page.tsx`, `app/en/over/page.tsx`) dat
+dezelfde view uit `src/views/` rendert met een `locale`; de tekst staat per
+taal in `src/texts/` (een `Catalog`, dus een ontbrekende sleutel compileert
+niet). De pagina's uit de store zijn vertaalde items en lopen door
+`app/[...slug]` en `app/en/[...slug]`; een Engels adres zonder vertaling
+stuurt door naar het Nederlandse. `src/lib/locale.ts` bundelt de adressen,
+de taalkeuze en de `hreflang`-alternates. `app/en/layout.tsx` zet alles in
+`<div lang="en">`; er is één root-layout.
+
+```mermaid
+flowchart LR
+    R1["app/over/page.tsx<br/>locale nl"] --> V["views/over.tsx"]
+    R2["app/en/over/page.tsx<br/>locale en"] --> V
+    V --> T["texts/over.ts<br/>nl · en"]
+    V --> C["SiteHeader<br/>taalkeuze + menu per taal"]
+    S1["app/[...slug]"] --> P["views/content-page.tsx"]
+    S2["app/en/[...slug]"] --> P
+    P --> ST[("store: page nl / en")]
+    P --> W["widgets<br/>ctx.locale, ctx.pathPrefix"]
+```
+
+Sinds december 2026 zijn `/praktijk` en `/merk` opgegaan in andere pagina's:
+`next.config.ts` stuurt `/praktijk` permanent door naar `/gemaakt-met` en `/merk`
+naar `/over#merk`. De ontwerpprincipes van de praktijkpagina staan op
+`/mogelijkheden`.
 
 De site heeft drie eigen domeinwidgets. De eerste is **`showcase`** (schema `ShowcaseConfig` in
 `src/widgets/registry.ts`, viewer `src/widgets/showcase.tsx`), de galerij op
@@ -2140,8 +2187,61 @@ in het adres de ingang waarvan het menu ernaar linkt. Het tweede pakket,
 **Pools voor Nederlandstaligen**, is geen tweede site: lessen met `taal: pl`
 onder `lessen/pl/`, grammatica onder `grammatica/pl/`, dezelfde routes
 (`/nl/polski/…`). jezyk.imprint-engine.nl is een extra hostnaam op dezelfde
-container; Caddy herschrijft daar `/` naar `/nl`. Alles van de lessen
-zit in `@imprint/plugin-taal`.
+container; Caddy herschrijft daar `/` naar `/nl`. Het derde pakket, **Hindi**,
+staat er op dezelfde manier (`lessen/hi/`, `grammatica/hi/`, `/nl/hindi/…`),
+met een ingang `/hindi` (`home-hi`, `main-hi`): de lezer is net als bij het
+Pools Nederlands, dus de start kan niet `/nl` zijn. `ingangVoor` kijkt eerst of
+het adres de start van een ingang is. bhasha.imprint-engine.nl herschrijft `/`
+naar `/hindi`. Alles van de lessen zit in `@imprint/plugin-taal`.
+
+**Een taal met een eigen schrift** (`schrift.ts`, puur). Bij een taal uit
+`SCHRIFTTALEN` (nu `hi`) krijgt elke tekst in dat schrift een romanisering
+eronder (`latijn.tsx`, geen hooks: server en oefeningen). `transliteratie`
+maakt die letter voor letter, met de regel voor de ingebouwde *a* die het
+Hindi laat vallen (van rechts naar links: समझना → *samajhnā*). Uitzonderingen
+staan in het lesveld `uitspraak` (tekst of woord → romanisering). De
+lescontrole eist dat elke uitzondering bij een tekst of woord van de les hoort
+en bij het schrift past (`klinktAls`: beide los gemaakt en zonder *a*
+vergeleken), en dat wat gezegd wordt in het schrift staat. `typGoed`
+vergelijkt een antwoord in Latijnse letters met de romanisering van het
+antwoord via `los()`: zonder accenten, *ee*→*i*, *chh*→*c*, een nasale *n* en
+een slot-*a* weg, zodat *main theek hoon* en *maiṁ ṭhīk hūṁ* gelijk zijn.
+
+**Zoek een woord in het Hindi** (`woorden.ts`: `HindiWoordenlijst`,
+`hindiZoekvorm`). `sites/taal/scripts/woorden-maken-hi.ts` maakt
+`woorden/hi.json` uit Wiktionary (kaikki) en de ondertitelfrequenties, zoals
+het Poolse script: een zelfstandig naamwoord met geslacht en drie vormen per
+getal (recht, verbogen, vocatief), een werkwoord met stam, de gewone en de
+voltooide deelwoorden (m/v, enkel/meervoud), de toekomende tijd en de
+gebiedende wijs, in de huidige spelling (किए, गई, कीजिए; Wiktionary heeft nog
+किये). Een vorm die bij meer woorden hoort telt voor het woord dat het meest
+gebruikt wordt in zijn eigen vormen (कर is करना, geen "hand"). Correcties in
+`woorden/hi-aanvullingen.json`: `weg`, `houd`, `ingang` (welke van de
+gelijknamige woorden: कार "car", niet "tax") en `betekenis`. Zoeken
+vergelijkt met `hindiZoekvorm`: Devanagari zonder nukta, ँ als ं en de oude
+spelling met *y* als de nieuwe; Latijnse letters via `los()` tegen
+Wiktionary's romanisering en de `transliteratie` van elke vorm (ṛ ook als
+*d*: *ladka*).
+
+```mermaid
+flowchart LR
+    K["kaikki Hindi.jsonl<br/>+ hi_full.txt"] -- "woorden-maken-hi.ts<br/>(+ hi-aanvullingen.json)" --> J["woorden/hi.json"]
+    J -- "TAAL.woorden('hi')" --> P["/&lt;ui&gt;/hindi/woorden<br/>SSG"]
+    P --> Z["Woordzoeker (client)"]
+    Q["getypt: kiya / गयी / ghar"] -- "hindiZoekvorm" --> Z
+    Z --> C["kaart: geslacht + vormen,<br/>of tijden voor man en vrouw,<br/>elke vorm met romanisering"]
+```
+
+```mermaid
+flowchart LR
+    D["Devanagari in de les<br/>नमस्ते।"] --> L{"les.uitspraak<br/>tekst of woord?"}
+    L -- ja --> E["eigen romanisering<br/>Rāhul"]
+    L -- nee --> T["transliteratie()<br/>namaste."]
+    E --> V["Latijn onder de tekst<br/>(dialoog, brokken, oefeningen)"]
+    T --> V
+    I["getypt: mujhe chai chahiye"] -- "los()" --> C{"gelijk?"}
+    V -- "los()" --> C
+```
 
 ```mermaid
 flowchart LR
@@ -2315,9 +2415,12 @@ flowchart LR
   per taal woord → hoogstens twee Fluent Emoji (MIT), als code (`1f34e`).
   Het script koppelt via de emojinamen van Unicode (CLDR) in het Nederlands en
   het Pools: eerst op de naam (🍎 heet "rode appel"/"czerwone jabłko"), anders
-  op een trefwoord dat hoogstens twee emoji hebben. Correcties per taal in
-  `beelden-aanvullingen.json` (`weg`, `keuze`). Alleen de gebruikte plaatjes
-  gaan naar `public/beeld/` (≈540 SVG's, ≈1,7 MB in de repo; de browser haalt
+  op een trefwoord dat hoogstens twee emoji hebben. Het Hindi alleen op de naam
+  (`"trefwoorden": false`), de rest met de hand. Correcties per taal in
+  `beelden-aanvullingen.json` (`weg`, `keuze`). Een vierde argument (`hi`)
+  maakt alleen die talen opnieuw; de andere komen ongewijzigd uit
+  `beelden.json`, zodat een nieuwere CLDR ze niet ongevraagd verandert. Alleen
+  de gebruikte plaatjes gaan naar `public/beeld/` (≈560 SVG's, ≈1,8 MB in de repo; de browser haalt
   er per kaart één of twee, lazy). De site voegt ze bij het laden aan de lijst
   toe met `metBeelden(lijst, beelden)`; `LijstBeelden` is een optioneel veld
   van beide woordenlijsten, zodat de woordenlijst-scripts en het
@@ -2486,6 +2589,71 @@ flowchart LR
 - `test/content.test.tsx` rendert elke pagina, valideert de plugin-inhoud met
   de schema's van de plugins en controleert dat elke interne link in pagina's,
   wiki, begrippen en posts naar een bestaand adres wijst.
+
+Een tiende site, `sites/demo`, is de **demo** (poort 3850,
+demo.imprint-engine.nl; ontwerp in [design/editor-demo.md](design/editor-demo.md)):
+een verzonnen buurttuin om de studio en de plugins voor leden te proberen. De
+opbouw komt van `sites/commonground` (dezelfde zes plugins), de inhoud uit
+`scripts/demo-content.ts`.
+
+```mermaid
+flowchart LR
+  B[Bezoeker] -->|/probeer| T{Kies}
+  T -->|Naar de studio| V["wegwerpredacteur<br/>bezoeker-xxxxxx, rol editor"]
+  T -->|Sanne / Joris| M["demo-lid, rol reader<br/>nieuw willekeurig wachtwoord"]
+  V --> S["studio /admin/page/edit/speeltuin"]
+  V -.->|menu, thema, site, gebruikers, bestanden| G["demo-guard: Niet in de demo"]
+  M --> C["groepen, agenda, kantlijn"]
+  R["met de hand<br/>deploy.sh reset demo"] -->|schema's weg, migreren,<br/>seed-demo, herstart| DB[(Postgres demo)]
+  S --> DB
+  C --> DB
+```
+
+- **Inloggen zonder wachtwoord, zonder engine-wijziging.** `/probeer` maakt
+  met `users.create` een wegwerpaccount en logt in met `auth.signIn`; voor een
+  demo-lid zet hij eerst `users.setPassword` op een nieuw willekeurig
+  wachtwoord. De sessie duurt twee uur (`session.hours`). Een test bewaakt dat
+  deze actions in geen andere site voorkomen.
+- **De smallere regel staat in de site.** De admin van de engine vraagt bij
+  opslaan alleen `canEdit` (update op `*`). Wat een wegwerpredacteur niet mag
+  (menu, thema, site, relaties, gebruikers, tokens, bestanden) weigeren de
+  admin-routes en `"use server"`-wrappers van de site (`src/lib/demo-guard.tsx`);
+  uploads weigert daarnaast een PDP die `inProcessPdp` omwikkelt
+  (`imprint.config.ts`).
+- **Geen SSRF.** De catalogus is de hele standaardset, behalve `album`, `api`
+  en `v3model`: die halen serverzijdig een adres op dat de redacteur intypt.
+  `posts` komt van plugin-blog, niet uit de standaardset (dezelfde naam).
+- **Per verzoek gerenderd** (`dynamic = "force-dynamic"` in de root-layout):
+  na een reset is er geen build nodig, alleen een herstart (die ook
+  de drafts in het geheugen van de studio leegt). `robots.txt` sluit alles af.
+- **Reset:** `deploy.sh reset demo` gooit de schema's `drizzle` en `public` weg,
+  migreert, draait `seed-demo` (via de store, nooit SQL) en herstart. De
+  datums in de seed tellen vanaf vandaag en reiken zo'n drie maanden vooruit;
+  Mark reset met de hand als de demo te vol raakt (geen cron). De demo gaat niet mee in `backup.sh`.
+
+Een elfde site, `sites/help`, is **help.imprint-engine.nl** (poort 3150;
+ontwerp in [design/help-site.md](design/help-site.md)): de handleiding voor
+redacteuren als wiki, zonder admin. De bron is `docs/handleiding.md`; de
+build importeert hem.
+
+```mermaid
+flowchart LR
+  MD["docs/handleiding.md"] -->|"npm run build = import-handleiding.ts && next build"| P["parseHandleiding()<br/>## → pagina, FOLDERS → map,<br/>links → GitHub / #anker"]
+  P -->|"putItem alleen bij verschil,<br/>deleteItem wat verdween"| DB[(Postgres help)]
+  DB -->|wikiPlugin publicRoute, SSG| S["/handleiding/&lt;map&gt;/&lt;pagina&gt;"]
+  DB -->|SearchPage over wiki-page| Z["/zoeken"]
+```
+
+- **De build schrijft.** `npm run build` draait eerst `scripts/import-handleiding.ts`;
+  op de VPS heeft de build de database (BuildKit-secret), in CI niet: dan slaat
+  de import over. Het script schrijft via de store, alleen waar de
+  gevalideerde data verschilt van de huidige versie.
+- **Puur deel apart.** `scripts/handleiding.ts` (`parseHandleiding`) kent geen
+  store of bestanden; de tests draaien het op het echte bestand: elk hoofdstuk
+  een pagina, geen verouderde regel in `FOLDERS`, geen relatieve links, en
+  dezelfde kopje-ids als de `Markdown` van de engine (die `headingId` niet
+  exporteert; de site heeft dezelfde regel).
+- **Een lege widget-registry**: de site bouwt geen pagina's uit widgets.
 
 ## 8. Tests: contractsuite en karakterisatie
 

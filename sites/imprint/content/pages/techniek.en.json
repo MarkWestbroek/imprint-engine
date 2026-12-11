@@ -1,0 +1,107 @@
+{
+  "slug": "techniek",
+  "lang": "en",
+  "title": "How Imprint renders this page",
+  "description": "A page from the database, built from widgets and rendered by the same engine as MusicBrain.",
+  "publishedAt": "2026-09-16",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "hero",
+                "config": {
+                  "title": "This page comes from the *database*.",
+                  "subtitle": "Not a hand-written route, but rows, cells and widgets, rendered by the same engine as MusicBrain.",
+                  "variant": "open"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 2,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "What happens here",
+                  "markdown": "The route reads this page through the `ContentStore`: from Postgres if `DATABASE_URL` is set, otherwise from the `content/` folder. The engine renderer lays out the rows and cells and hands each widget its configuration and a `WidgetContext`.\n\nThis site uses eight standard widgets. It does not know MusicBrain's domain widgets, such as planning and board-specs: a page that uses them anyway gives a clear error when it is read."
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "specs",
+                "config": {
+                  "items": [
+                    { "value": "1", "label": "renderer" },
+                    { "value": "2", "label": "sites" },
+                    { "value": "8", "label": "widgets here" }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "table",
+                "config": {
+                  "title": "Who supplies what",
+                  "headers": ["Layer", "Supplies"],
+                  "rows": [
+                    ["Engine", "renderer, contracts and storage history"],
+                    ["Library", "the standard widgets"],
+                    ["Backend", "Postgres or MariaDB, behind the same contract"],
+                    ["Site", "brand, navigation, choice of widgets and content"]
+                  ]
+                }
+              },
+              {
+                "type": "accordion",
+                "config": {
+                  "title": "Questions",
+                  "items": [
+                    {
+                      "title": "Why not ordinary code?",
+                      "markdown": "Because an editor will soon put a page like this together in the studio, without a new release."
+                    },
+                    {
+                      "title": "Does this look the same on every site?",
+                      "markdown": "No. The widgets use the site's design tokens; the brand remains Imprint's own."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Source code",
+                  "markdown": "The engine, the library and both sites are open source.",
+                  "buttonLabel": "View the code",
+                  "buttonUrl": "https://github.com/MarkWestbroek/imprint-engine"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

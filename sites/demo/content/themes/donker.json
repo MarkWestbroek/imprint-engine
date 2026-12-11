@@ -1,0 +1,17 @@
+{
+  "name": "donker",
+  "label": "Avond",
+  "colors": {
+    "background": "#151b14",
+    "surface": "#1f271d",
+    "border": "#344131",
+    "foreground": "#eef2e8",
+    "muted": "#aab5a2",
+    "accent": "#a9cf6d",
+    "accentStrong": "#c4e391",
+    "accent2": "#e6b84f"
+  },
+  "fonts": { "sans": "", "mono": "" },
+  "layout": { "width": "1100px" },
+  "order": 3
+}

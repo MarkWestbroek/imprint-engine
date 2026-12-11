@@ -22,7 +22,20 @@ export const WikiFieldsSchema = z.object({
   description: z.string().default(""),
   access: Access.default("public"),
   order: z.number().int().default(0),
+  /**
+   * Printing and PDF (the links above a page; `/<wiki>/print`):
+   * "all" = this page, each folder it is in (nearest first), the whole wiki;
+   * "short" = this page, its own folder, the whole wiki; "page" = this page only;
+   * "off" = no links and no print version. Ctrl+P keeps working in the browser.
+   */
+  print: z.enum(["all", "short", "page", "off"]).default("all"),
+  /** Members' annotations (comments, notes in the margin) go along on paper and in the print version. */
+  printAnnotations: z.boolean().default(false),
 });
+
+export type WikiPrint = Wiki["print"];
+/** Whether the wiki has print versions of more than one page (`/<wiki>/print`, `/<wiki>/print/<folder>`). */
+export const printsParts = (mode: WikiPrint) => mode === "all" || mode === "short";
 export const WikiSchema = z.preprocess(legacyVisibilityToAccess, WikiFieldsSchema);
 export type Wiki = z.infer<typeof WikiFieldsSchema>;
 

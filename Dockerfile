@@ -45,6 +45,8 @@ COPY sites/markwestbroek/package.json sites/markwestbroek/
 COPY sites/paratmos/package.json sites/paratmos/
 COPY sites/agendaas/package.json sites/agendaas/
 COPY sites/pi/package.json sites/pi/
+COPY sites/demo/package.json sites/demo/
+COPY sites/help/package.json sites/help/
 RUN --mount=type=cache,target=/root/.npm npm ci --include=dev --no-audit --no-fund
 COPY . .
 

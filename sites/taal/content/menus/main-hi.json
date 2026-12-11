@@ -1,0 +1,21 @@
+{
+  "name": "main-hi",
+  "items": [
+    {
+      "label": "Lessen",
+      "url": "/nl/hindi"
+    },
+    {
+      "label": "Grammatica",
+      "url": "/nl/hindi/grammatica"
+    },
+    {
+      "label": "Woorden",
+      "url": "/nl/hindi/woorden"
+    },
+    {
+      "label": "Het schrift",
+      "url": "/nl/hindi/grammatica/schrift"
+    }
+  ]
+}

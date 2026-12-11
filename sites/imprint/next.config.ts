@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   // Trace from the monorepo root, so the workspace packages end up in the output.
   outputFileTracingRoot: path.join(__dirname, "../../"),
+  // Pages that were folded into others (December 2026): old links keep working.
+  async redirects() {
+    return [
+      { source: "/praktijk", destination: "/gemaakt-met", permanent: true },
+      { source: "/merk", destination: "/over#merk", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

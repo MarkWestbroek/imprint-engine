@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { heeftSchrift, los, transliteratie } from "./schrift";
 
 /**
  * The word list behind "check a word" (pure: server, client and Node
@@ -127,7 +128,53 @@ export const PoolseWoordenlijst = z.object({
 });
 export type PoolseWoordenlijst = z.infer<typeof PoolseWoordenlijst>;
 
-export const Woordenlijst = z.discriminatedUnion("taal", [NederlandseWoordenlijst, PoolseWoordenlijst]);
+/** Three forms of a Hindi noun in one number: direct, oblique (before a postposition: घर में), vocative. */
+const Drie = z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]);
+/** Four forms of a Hindi participle: masculine singular, masculine plural, feminine singular, feminine plural. */
+const Vier = z.tuple([z.string().min(1), z.string().min(1), z.string().min(1), z.string().min(1)]);
+
+export const HindiNaamwoord = z.object({
+  /** The word in Devanagari: `घर`. */
+  w: z.string().min(1),
+  /** Wiktionary's romanisation of the word (`ghar`); the forms are romanised by the site. */
+  rom: z.string().optional(),
+  g: z.enum(["m", "f"]),
+  ev: Drie,
+  mv: Drie,
+  b: z.string().optional(),
+  r: z.number().int().min(0),
+});
+export type HindiNaamwoord = z.infer<typeof HindiNaamwoord>;
+
+export const HindiWerkwoord = z.object({
+  /** The infinitive: `करना`. */
+  w: z.string().min(1),
+  rom: z.string().optional(),
+  /** The stem: `कर` (कर रहा है, कर सकता है). */
+  stam: z.string().min(1),
+  /** The habitual participle (मैं करता हूँ): m sg, m pl, f sg, f pl. */
+  gewoon: Vier,
+  /** The perfective participle, the past (मैं गया, मैंने किया): m sg, m pl, f sg, f pl. */
+  vt: Vier,
+  /** The future, masculine then feminine: मैं, तू/यह/वह, तुम, हम/आप/ये/वे. */
+  tk: z.tuple([Vier, Vier]),
+  /** The imperative: to तुम, and the polite one to आप. */
+  gb: z.tuple([z.string().min(1), z.string().min(1)]),
+  b: z.string().optional(),
+  r: z.number().int().min(0),
+});
+export type HindiWerkwoord = z.infer<typeof HindiWerkwoord>;
+
+export const HindiWoordenlijst = z.object({
+  taal: z.literal("hi"),
+  bron: Bron,
+  beelden: LijstBeelden.optional(),
+  naamwoorden: z.array(HindiNaamwoord),
+  werkwoorden: z.array(HindiWerkwoord),
+});
+export type HindiWoordenlijst = z.infer<typeof HindiWoordenlijst>;
+
+export const Woordenlijst = z.discriminatedUnion("taal", [NederlandseWoordenlijst, PoolseWoordenlijst, HindiWoordenlijst]);
 export type Woordenlijst = z.infer<typeof Woordenlijst>;
 
 /**
@@ -157,12 +204,37 @@ export const zoekvorm = (s: string): string =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/ł/g, "l");
 
-type Woord = Naamwoord | Werkwoord | PoolsNaamwoord | PoolsWerkwoord;
+/**
+ * Hindi, for comparing: Devanagari without nukta (ज़ = ज), ँ as ं, and the
+ * older spelling with a glide as the current one (किये = किए, गयी = गई); Latin
+ * as loose as the exercises take it (`los`: *aap* = *āp*, *chahiye* = *cāhie*).
+ */
+export function hindiZoekvorm(s: string): string {
+  const t = s.trim();
+  if (!heeftSchrift(t)) return los(t);
+  return t
+    .normalize("NFD")
+    .replace(/़/g, "")
+    .replace(/ँ/g, "ं")
+    .replace(/([ा-ौअ-औक-ह])य([ेी])/g, (_, v: string, k: string) => v + (k === "े" ? "ए" : "ई"))
+    .normalize("NFC");
+}
+
+type Woord = Naamwoord | Werkwoord | PoolsNaamwoord | PoolsWerkwoord | HindiNaamwoord | HindiWerkwoord;
 export type Treffer<N extends Woord = Naamwoord, V extends Woord = Werkwoord> = { soort: "naamwoord"; woord: N } | { soort: "werkwoord"; woord: V };
 export type PoolseTreffer = Treffer<PoolsNaamwoord, PoolsWerkwoord>;
+export type HindiTreffer = Treffer<HindiNaamwoord, HindiWerkwoord>;
+
+/** A Hindi word: every form, then each also in Latin letters (Wiktionary's for the word, the site's for the forms). */
+function hindiVormen(woord: HindiNaamwoord | HindiWerkwoord): string[] {
+  const dev = "stam" in woord ? [woord.w, woord.stam, ...woord.gewoon, ...woord.vt, ...woord.tk.flat(), ...woord.gb] : [woord.w, ...woord.ev, ...woord.mv];
+  const lat = [...(woord.rom ? [woord.rom] : []), ...dev.map((v) => transliteratie(v))];
+  // ड़ is ṛ, but often typed as d: laṛkā as ladka, paṛhnā as padhna.
+  return [...dev, ...lat, ...lat.filter((v) => v.includes("ṛ")).map((v) => v.replace(/ṛ/g, "d"))];
+}
 
 /** Every form a word can be found by: the word itself first, then its other forms. */
-function vormenVan(woord: Woord): string[] {
+function vormenVan(woord: Naamwoord | Werkwoord | PoolsNaamwoord | PoolsWerkwoord): string[] {
   // Polish noun: every case, singular and plural.
   if ("ev" in woord) return [woord.w, ...woord.ev, ...woord.mv];
   // Polish verb: its forms (not its partner: that is a word of its own).
@@ -178,7 +250,13 @@ const index = new WeakMap<object, Ingang[]>();
 function ingangen(lijst: Woordenlijst): Ingang[] {
   let alle = index.get(lijst);
   if (!alle) {
-    const maak = (t: Treffer<Woord, Woord>): Ingang => ({ t, vormen: [...new Set(vormenVan(t.woord).map(zoekvorm))] });
+    const hindi = lijst.taal === "hi";
+    const maak = (t: Treffer<Woord, Woord>): Ingang => ({
+      t,
+      vormen: hindi
+        ? [...new Set(hindiVormen(t.woord as HindiNaamwoord | HindiWerkwoord).map(hindiZoekvorm))].filter(Boolean)
+        : [...new Set(vormenVan(t.woord as Naamwoord | Werkwoord | PoolsNaamwoord | PoolsWerkwoord).map(zoekvorm))],
+    });
     alle = [
       ...lijst.naamwoorden.map((woord) => maak({ soort: "naamwoord", woord })),
       ...lijst.werkwoorden.map((woord) => maak({ soort: "werkwoord", woord })),
@@ -196,8 +274,9 @@ function ingangen(lijst: Woordenlijst): Ingang[] {
  */
 export function zoek(lijst: NederlandseWoordenlijst, invoer: string, max?: number): Treffer[];
 export function zoek(lijst: PoolseWoordenlijst, invoer: string, max?: number): PoolseTreffer[];
+export function zoek(lijst: HindiWoordenlijst, invoer: string, max?: number): HindiTreffer[];
 export function zoek(lijst: Woordenlijst, invoer: string, max = 8): Treffer<Woord, Woord>[] {
-  const q = zoekvorm(invoer);
+  const q = lijst.taal === "hi" ? hindiZoekvorm(invoer) : zoekvorm(invoer);
   if (!q) return [];
   const rang = ({ vormen }: Ingang): number => {
     if (vormen[0] === q) return 0;

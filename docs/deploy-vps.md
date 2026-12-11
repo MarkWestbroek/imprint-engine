@@ -102,7 +102,7 @@ cp .env.example .env && chmod 600 .env     # invullen: openssl rand -hex 24 per 
 # De Imprint-site eerst: draait al op Postgres, niets te migreren.
 docker compose build tools
 ./deploy.sh migrate imprint                        # start postgres, maakt het schema
-./deploy.sh seed imprint --only=site,page,user     # content/ + eerste admin
+./deploy.sh seed imprint --only=site,page,user   # content/ + eerste admin, in de taal uit site.json (defaultLocale)
 SITES=imprint ./deploy.sh                          # bouwt (SSG leest de database) en start
 curl -I http://127.0.0.1:3100/
 ```
@@ -124,7 +124,8 @@ SITES=imprint ./deploy.sh
 
 Het script werkt via de store (historie blijft) en doet bij een tweede keer
 niets. Wie het vergeet, ziet de pagina's nog wel: lezen valt terug op `en`.
-Een latere seed van zo'n site krijgt `--lang=nl` mee.
+Een latere seed neemt de taal uit `site.json` (`defaultLocale`); `--lang=nl`
+meegeven mag, en moet bij een site zonder `defaultLocale` in dat bestand.
 
 Dan Caddy: neem het blok uit [Caddyfile.snippet](../deploy/vps/Caddyfile.snippet)
 over in `/etc/caddy/Caddyfile` en `sudo systemctl reload caddy` — **pas als
@@ -712,6 +713,23 @@ en het menu `main-nl` met `./deploy.sh seed taal --only=page,menu --new`
 (`--new` laat bestaande pagina's en menu's met rust). De Poolse opnamen maak je net als de
 Nederlandse in de admin (Taal → Audio); de stem is `pl-PL-ZofiaNeural`.
 
+**Hindi voor Nederlandstaligen** (`bhasha.imprint-engine.nl`) gaat net zo:
+het pakket `/nl/hindi` met de ingang `/hindi`, in dezelfde container. Nodig:
+het A-record `bhasha.imprint-engine.nl` naar de VPS, het Caddy-blok
+`bhasha.imprint-engine.nl` uit de snippet (het herschrijft `/` naar
+`/hindi`), `./deploy.sh import-lessen taal` en
+`./deploy.sh seed taal --only=page,menu --new` (de pagina `home-hi` en het
+menu `main-hi`). De stem voor de opnamen is `hi-IN-SwaraNeural`.
+
+Let op bij `import-lessen` en `seed`: ze draaien in de tools-image, en die
+bouwt `deploy.sh` pas bij een gewone uitrol opnieuw. Komen er nieuwe lessen of
+pagina's mee, bouw de tools-image dan eerst (`docker compose build tools`),
+anders importeer je de lessen van de vorige keer. Een menu dat al bestaat
+(zoals `main-hi`, dat er nu *Woorden* bij krijgt) verandert niet met `--new`:
+pas het aan in de admin (Menu's), of zet alleen dat menu opnieuw uit zijn
+bestand met `./deploy.sh seed taal --only=menu --slug=main-hi` (de andere
+menu's blijven zoals ze in de admin zijn).
+
 Accounts voor leerlingen sturen mail (bevestigen, wachtwoord vergeten): zet
 `TAAL_SMTP_HOST`, `TAAL_SMTP_USER`, `TAAL_SMTP_PASS` en `TAAL_MAIL_FROM` in
 `.env` en herstart de site (`docker compose up -d taal`). Zonder die waarden
@@ -725,6 +743,55 @@ studio heeft aangepast.
 
 Opnieuw importeren (Pleio gewijzigd): `./deploy.sh import-pleio commonground`
 en daarna `SITES=commonground ./deploy.sh`, want de build leest de database.
+
+**De demo** (`demo`, poort 3850, demo.imprint-engine.nl; ontwerp in
+[design/editor-demo.md](design/editor-demo.md)). Eenmalig:
+
+```bash
+cd /srv/imprint/deploy/vps
+# geheimen in .env, zonder ze te tonen; DEMO_ADMIN_PASSWORD is voor het account `beheer`
+printf 'DEMO_DB_PASSWORD=%s
+DEMO_SESSION_SECRET=%s
+DEMO_ADMIN_PASSWORD=%s
+'   "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" "$(openssl rand -hex 12)" >> .env
+# SITES in .env aanvullen met demo
+set -a; . ./.env; set +a
+docker compose exec -T postgres psql -U postgres -c "CREATE ROLE demo LOGIN PASSWORD '$DEMO_DB_PASSWORD'" -c "CREATE DATABASE demo OWNER demo"
+docker compose build tools
+./deploy.sh reset demo || true      # de eerste keer bestaat de container nog niet: herstarten faalt
+SITES=demo ./deploy.sh
+```
+
+Daarna het A-record `demo.imprint-engine.nl` naar de VPS, het Caddy-blok uit
+de snippet en `sudo systemctl reload caddy`.
+
+Leegmaken gaat met de hand, als de demo te vol raakt (geen cron):
+`./deploy.sh reset demo`. De agenda in de seed reikt zo'n drie maanden vooruit.
+
+`reset` weigert elke andere site. `backup.sh` slaat de demo over. Na een
+gewone uitrol (`SITES=demo ./deploy.sh`) blijft de inhoud van die dag staan;
+de seed draait alleen bij een reset.
+
+**De help-site** (`help`, poort 3150, help.imprint-engine.nl; ontwerp in
+[design/help-site.md](design/help-site.md)). De build importeert
+`docs/handleiding.md` in de database, dus bijwerken is gewoon
+`SITES=help ./deploy.sh` (na de merge van een wijziging in de handleiding).
+Eenmalig:
+
+```bash
+cd /srv/imprint/deploy/vps
+printf 'HELP_DB_PASSWORD=%s\n' "$(openssl rand -hex 24)" >> .env   # zonder het te tonen
+# SITES in .env aanvullen met help
+set -a; . ./.env; set +a
+docker compose exec -T postgres psql -U postgres -c "CREATE ROLE help LOGIN PASSWORD '$HELP_DB_PASSWORD'" -c "CREATE DATABASE help OWNER help"
+SITES=help ./deploy.sh
+```
+
+Daarna het A-record `help.imprint-engine.nl` naar de VPS, het Caddy-blok uit
+de snippet, het logbestand (`sudo install -m 0644 -o caddy -g caddy /dev/null
+/var/log/caddy/help.log`, anders weigert Caddy de reload) en `sudo systemctl
+reload caddy`. Een nieuwe env-var bij postgres (`HELP_DB_PASSWORD`) laat
+compose die container opnieuw aanmaken: een paar seconden zonder database.
 
 ## Valkuilen
 

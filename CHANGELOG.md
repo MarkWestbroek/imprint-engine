@@ -14,6 +14,101 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   (`{{leeftijd:1969}}`) rekenen zichzelf bij. De oude adressen onder
   `over-postural-integration/` sturen door. Op de VPS poort 3980 (compose,
   Caddy-blok, pg-init, stats); nog niet live.
+- **help.imprint-engine.nl** (`sites/help`): de handleiding voor redacteuren
+  als eigen imprint, met een pagina per hoofdstuk in mappen, zoeken, een vast
+  adres per kopje en een afdrukversie. De bron blijft `docs/handleiding.md`:
+  de build importeert het bestand in de wiki (alleen gewijzigde hoofdstukken
+  krijgen een nieuwe versie). De knop Help in de admin van elke site wijst
+  erheen.
+- **Vertalingen weten welke bronversie ze volgen**: een nieuwe vertaling
+  legt vast van welke versie van het origineel ze komt (kerntype
+  `translation`). *Outdated* klopt daardoor altijd: een tikfout in de
+  vertaling opslaan maakt haar niet meer bij. Met *Checked* in de melding zegt
+  de redacteur dat de vertaling het origineel weer volgt. Aangesloten op de
+  Imprint-site en paratmos.
+- **Common Ground: Pleio-import houdt wiki-instellingen vast**: een nieuwe
+  sync zet de afdrukinstellingen van een wiki (afdruklinks, reacties
+  meeprinten) niet meer terug naar de standaard.
+- **Wiki: reacties en kanttekeningen meeprinten**: een vinkje bij *Afdrukken /
+  PDF* in de wikistudio. Dan gaan de annotaties van leden mee op papier, onder
+  de pagina en in de afdrukversie van een map of de hele wiki; kanttekeningen
+  met hun passage, zonder knoppen. Een site hangt ze in de afdrukversie via
+  `itemExtra` van de publieke route (commonground doet dat).
+- **Wiki: afdrukken instellen per wiki**: de instelling *Afdrukken / PDF* in
+  de wikistudio kiest welke links er boven een pagina staan (alles, kort,
+  alleen de pagina, uit). De links staan nu van klein naar groot: de pagina,
+  de eigen map, de map daarboven, de hele wiki.
+- **Een deel van een wiki als PDF**: `/<wiki>/print/<map>` zet één map met
+  alles eronder in één afdrukdocument, voor een wiki die als geheel te groot
+  is. Boven een wikipagina staat per map waar ze in zit een link "Deel: …",
+  en de inhoudsopgave van de hele afdrukversie biedt elke map los aan.
+- **De Imprint-site in het Engels**: alle pagina's van imprint-engine.nl
+  bestaan ook onder `/en` (zelfde slugs), met een taalkeuze NL/EN in de kop en
+  `hreflang` op elke pagina. De vier vaste routes hebben hun tekst per taal in
+  `src/texts/`, de vier pagina's uit de store een vertaling als eigen item
+  (`content/pages/<slug>.en.json`). De eigen widgets (galerij,
+  plugincatalogus) volgen de taal van de pagina.
+- **Seed kent de taal van de site**: zonder `--lang` neemt `db:seed` de
+  `defaultLocale` uit `site.json` in plaats van `en`, en `--new` kijkt per
+  taal of een pagina er al is, zodat een vertaling naast een bestaande pagina
+  geseed kan worden.
+- **Taaltraining: plaatjes bij de Hindi-woorden**: 217 woorden in *Zoek een
+  woord* hebben een plaatje (कुत्ता 🐕, चाय 🍵), op de Unicode-naam in het
+  Hindi en met de hand. `beelden-maken.ts` kan één taal opnieuw maken
+  (`… hi`) en per taal alleen op de naam koppelen (`"trefwoorden": false`).
+- **Taaltraining: Hindi fase 1 en *Zoek een woord***: tien lessen erbij
+  (11–20: prijzen, een gewone dag, nu bezig, plannen, van wie, kleren, kunnen,
+  bij de dokter, gisteren, wat heb je gegeten) met negen nieuwe
+  grammatica-onderwerpen, van de tegenwoordige tijd tot **ने**. Op
+  `/nl/hindi/woorden` zoek je een Hindi-woord in het Devanagari of in Latijnse
+  letters (*kiya* vindt करना) en zie je geslacht en vormen of de tijden voor
+  een man en een vrouw (`woorden-maken-hi.ts`, `HindiWoordenlijst`). De
+  romanisering onder een lestitel laat de Nederlandse uitleg tussen haakjes
+  weg. `seed` kent `--slug=` om één pagina of menu opnieuw te zetten.
+- **Taaltraining: Hindi voor Nederlandstaligen** (`/nl/hindi`, ingang
+  `/hindi`, straks bhasha.imprint-engine.nl): een eerste fase van tien lessen
+  en elf grammatica-onderwerpen, te beginnen met het schrift. Onder elke
+  Hindi-tekst staat hoe je hem uitspreekt; de site maakt die romanisering
+  zelf uit het Devanagari, een les vult alleen de uitzonderingen aan
+  (`uitspraak`). Een getypt antwoord mag ook in gewone Latijnse letters
+  (*mujhe chai chahiye*). Nieuw in `@imprint/plugin-taal`: `schrift.ts`, de
+  grammaticagroep `schrift` en een Hindi-stem voor de opnamen.
+- **Afdrukken en PDF**: elke site drukt alleen de inhoud af. Menu, voettekst,
+  reacties en knoppen vallen weg, het thema wordt zwart op wit en externe links
+  krijgen hun adres erachter (`runtime-admin/src/print.css`, markering
+  `data-print="hide"`). Een wikipagina heeft de knop "Deze pagina afdrukken /
+  PDF", en `/<wiki>/print` zet de hele wiki met inhoudsopgave in één document;
+  "Opslaan als PDF" in de browser maakt het bestand.
+- **Common Ground: oude groepsadressen sturen door**: na het herstel van een
+  backup in Pleio kregen zes groepen (en de ALV-wiki) een nieuw adres; de
+  oude adressen, ook van subpagina's en wikipagina's, sturen permanent door.
+- **Reacties en kanttekeningen tonen Markdown**: `**vet**` wordt vet, ook
+  lijstjes, citaten, code en links. Het blijft ledeninvoer, dus geen rauwe HTML,
+  geen koppen of plaatjes, `javascript:`-links vallen weg en links krijgen
+  `rel="ugc nofollow"`. Een enkele Enter blijft een regelafbreking.
+- **Imprint-site: verwijzingen naar de demo**: op de voorpagina ("Probeer het
+  zelf", in plaats van de link naar MusicBrain), op /mogelijkheden ("Probeer
+  de studio zelf") en op /widgets.
+- **Demosite** (`sites/demo`, demo.imprint-engine.nl): een verzonnen
+  buurttuin om Imprint zonder account te proberen. Op `/probeer` word je
+  wegwerpredacteur in de studio (pagina's, berichten, evenementen en groepen
+  wel; menu, thema, instellingen, gebruikers en bestanden niet) of log je in
+  als een van twee demo-leden voor groepen, agenda en kanttekeningen. Af en
+  toe leeg en opnieuw gevuld, met de hand (`deploy.sh reset demo`); niet in de backup.
+  imprint-engine.nl linkt erheen vanuit het menu ("Probeer") en vanuit vijf
+  plugins in de catalogus (veld `tryUrl`). Vijf thema's (Buurttuin, Zomer,
+  Herfst met schreefletter, Avond, Hoog contrast); de demo-leden hebben een
+  bevestigd voorbeeldadres, anders weigeren kanttekeningen en aanmelden.
+- **Imprint-site: pagina Over** (`/over`, in het menu): Imprint als product van
+  Paratmos, wie erachter zit, wat een opdrachtgever zeker heeft (open source,
+  zelf te hosten, inhoud met historie mee te nemen) en het merk. "In de
+  praktijk" en "Merkvoorstellen" zijn uit het menu; `/praktijk` stuurt door naar
+  de galerij, `/merk` naar het merk op `/over`. De ontwerpprincipes staan nu op
+  Mogelijkheden.
+- **Imprint-site: voor opdrachtgevers compleet** (nl, en, pl): ook Prikker,
+  Taaltraining, Patchpool en Omnium-register staan bij de modules, met een
+  link naar `/plugins`. Een test bewaakt dat elke plugin uit de catalogus er
+  staat, zoals al voor elke standaardwidget.
 - **Agendaas: afspraakpagina** (`/a/afspraakpagina`): anderen plannen een
   afspraak op de vrije plekken van jouw agenda. Je geeft een gepubliceerd
   agenda-adres (alleen bezet/vrij), werktijden en duur op; een bezoeker ziet

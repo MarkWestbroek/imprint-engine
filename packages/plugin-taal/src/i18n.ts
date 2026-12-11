@@ -29,7 +29,7 @@ export type Teksten = {
   grammatica: {
     naam: string;
     intro: string;
-    groepen: Record<"werkwoorden" | "naamwoorden" | "naamvallen" | "voornaamwoorden" | "zinsbouw" | "verschil", string>;
+    groepen: Record<"schrift" | "werkwoorden" | "naamwoorden" | "naamvallen" | "voornaamwoorden" | "zinsbouw" | "verschil", string>;
     anders: string;
     meer: string;
     inLessen: string;
@@ -76,11 +76,35 @@ export type Teksten = {
       vt: string;
       betekenis: string;
     };
+    /** The Hindi list: its own introduction, and the forms of a Hindi noun and verb. */
+    hindi: {
+      intro: string;
+      voorbeeld: string;
+      geslacht: Record<"m" | "f", string>;
+      vorm: string;
+      /** Direct, oblique (before a postposition), vocative: the order of the forms. */
+      vormen: string[];
+      enkelvoud: string;
+      meervoud: string;
+      man: string;
+      vrouw: string;
+      gewoon: string;
+      bezig: string;
+      vt: string;
+      /** Under the past: with an object the subject takes ने and the verb follows the object. */
+      ne: string;
+      tk: string;
+      gb: string;
+      /** Before the imperative to तुम, and to आप. */
+      tegen: Record<"tum" | "aap", string>;
+    };
   };
   speel: string;
   langzaam: string;
   luister: string;
   zetOpVolgorde: string;
+  /** Under a typing exercise in a language with a script of its own: Latin letters count too. */
+  typLatijn: string;
   zegIn: string;
   zegHardopIn: string;
   voorbeeld: string;
@@ -107,8 +131,8 @@ export type Teksten = {
 };
 
 const nl: Teksten = {
-  inTaal: { nl: "in het Nederlands", pl: "in het Pools", it: "in het Italiaans", de: "in het Duits" },
-  pakket: { nl: "Nederlands", pl: "Pools", it: "Italiaans", de: "Duits" },
+  inTaal: { nl: "in het Nederlands", pl: "in het Pools", it: "in het Italiaans", de: "in het Duits", hi: "in het Hindi" },
+  pakket: { nl: "Nederlands", pl: "Pools", it: "Italiaans", de: "Duits", hi: "Hindi" },
   lessen: "Lessen",
   fase: "Fase",
   alleLessen: "Alle lessen",
@@ -131,6 +155,7 @@ const nl: Teksten = {
     naam: "Grammatica",
     intro: "De vormen en regels op een rij, om op te zoeken als je de taal al een beetje kent. Vetgedrukte woorden zijn {taal}: klik erop om ze te horen.",
     groepen: {
+      schrift: "Schrift en uitspraak",
       werkwoorden: "Werkwoorden",
       naamwoorden: "Zelfstandige naamwoorden en lidwoorden",
       voornaamwoorden: "Voornaamwoorden",
@@ -183,11 +208,30 @@ const nl: Teksten = {
       vt: "Verleden tijd",
       betekenis: "Engels:",
     },
+    hindi: {
+      intro: "Typ een Hindi zelfstandig naamwoord of werkwoord, in het Devanagari of gewoon in Latijnse letters, in welke vorm ook: *ghar* vindt **घर**, *kiya* vindt **करना**. Accenten hoeven niet. Bij een zelfstandig naamwoord zie je het geslacht en de vormen, bij een werkwoord de tijden. De lijst heeft zo'n {aantal} veelgebruikte woorden.",
+      voorbeeld: "bijv. ghar, kitab, karna, गया",
+      geslacht: { m: "mannelijk", f: "vrouwelijk" },
+      vorm: "vorm",
+      vormen: ["gewoon", "voor een achterzetsel", "als je iemand aanspreekt"],
+      enkelvoud: "enkelvoud",
+      meervoud: "meervoud",
+      man: "een man",
+      vrouw: "een vrouw",
+      gewoon: "Gewoonlijk",
+      bezig: "Nu bezig",
+      vt: "Verleden tijd",
+      ne: "Met een lijdend voorwerp krijgt de doener ने (मैंने, आपने) en richt het werkwoord zich naar het voorwerp.",
+      tk: "Toekomende tijd",
+      gb: "Gebiedende wijs",
+      tegen: { tum: "tegen तुम", aap: "beleefd, tegen आप" },
+    },
   },
   speel: "Speel af",
   langzaam: "Langzaam",
   luister: "Luister",
   zetOpVolgorde: "Zet de woorden op volgorde.",
+  typLatijn: "Typ in het Devanagari of gewoon in Latijnse letters: namaste telt ook.",
   zegIn: "Zeg {taal}:",
   zegHardopIn: "Zeg hardop {taal}:",
   voorbeeld: "Voorbeeld",
@@ -214,8 +258,8 @@ const nl: Teksten = {
 };
 
 const pl: Teksten = {
-  inTaal: { nl: "po niderlandzku", pl: "po polsku", it: "po włosku", de: "po niemiecku" },
-  pakket: { nl: "Niderlandzki", pl: "Polski", it: "Włoski", de: "Niemiecki" },
+  inTaal: { nl: "po niderlandzku", pl: "po polsku", it: "po włosku", de: "po niemiecku", hi: "w hindi" },
+  pakket: { nl: "Niderlandzki", pl: "Polski", it: "Włoski", de: "Niemiecki", hi: "Hindi" },
   lessen: "Lekcje",
   fase: "Etap",
   alleLessen: "Wszystkie lekcje",
@@ -238,6 +282,7 @@ const pl: Teksten = {
     naam: "Gramatyka",
     intro: "Formy i reguły w jednym miejscu, do sprawdzenia, kiedy już trochę znasz język. Pogrubione słowa są {taal}: kliknij, żeby je usłyszeć.",
     groepen: {
+      schrift: "Pismo i wymowa",
       werkwoorden: "Czasowniki",
       naamwoorden: "Rzeczowniki i rodzajniki",
       voornaamwoorden: "Zaimki",
@@ -290,11 +335,30 @@ const pl: Teksten = {
       vt: "Czas przeszły",
       betekenis: "Po angielsku:",
     },
+    hindi: {
+      intro: "Wpisz rzeczownik lub czasownik w hindi, w dewanagari albo zwykłymi literami łacińskimi, w dowolnej formie: *ghar* znajduje **घर**, *kiya* znajduje **करना**. Znaki diakrytyczne nie są potrzebne. Przy rzeczowniku widzisz rodzaj i formy, przy czasowniku czasy. Lista ma około {aantal} częstych słów.",
+      voorbeeld: "np. ghar, kitab, karna, गया",
+      geslacht: { m: "męski", f: "żeński" },
+      vorm: "forma",
+      vormen: ["prosta", "przed poimkiem", "w wołaniu"],
+      enkelvoud: "liczba pojedyncza",
+      meervoud: "liczba mnoga",
+      man: "mężczyzna",
+      vrouw: "kobieta",
+      gewoon: "Zwykle",
+      bezig: "Teraz, w trakcie",
+      vt: "Czas przeszły",
+      ne: "Z dopełnieniem wykonawca dostaje ने (मैंने, आपने), a czasownik zgadza się z dopełnieniem.",
+      tk: "Czas przyszły",
+      gb: "Tryb rozkazujący",
+      tegen: { tum: "do तुम", aap: "grzecznie, do आप" },
+    },
   },
   speel: "Odtwórz",
   langzaam: "Powoli",
   luister: "Posłuchaj",
   zetOpVolgorde: "Ułóż słowa w odpowiedniej kolejności.",
+  typLatijn: "Pisz dewanagari albo zwykłymi literami łacińskimi: namaste też się liczy.",
   zegIn: "Powiedz {taal}:",
   zegHardopIn: "Powiedz na głos {taal}:",
   voorbeeld: "Przykład",
@@ -321,8 +385,8 @@ const pl: Teksten = {
 };
 
 const en: Teksten = {
-  inTaal: { nl: "in Dutch", pl: "in Polish", it: "in Italian", de: "in German" },
-  pakket: { nl: "Dutch", pl: "Polish", it: "Italian", de: "German" },
+  inTaal: { nl: "in Dutch", pl: "in Polish", it: "in Italian", de: "in German", hi: "in Hindi" },
+  pakket: { nl: "Dutch", pl: "Polish", it: "Italian", de: "German", hi: "Hindi" },
   lessen: "Lessons",
   fase: "Phase",
   alleLessen: "All lessons",
@@ -345,6 +409,7 @@ const en: Teksten = {
     naam: "Grammar",
     intro: "The forms and rules side by side, to look up once you know a little of the language. Words in bold are {taal}: click them to hear them.",
     groepen: {
+      schrift: "Script and pronunciation",
       werkwoorden: "Verbs",
       naamwoorden: "Nouns and articles",
       voornaamwoorden: "Pronouns",
@@ -397,11 +462,30 @@ const en: Teksten = {
       vt: "Past tense",
       betekenis: "Meaning:",
     },
+    hindi: {
+      intro: "Type a Hindi noun or verb, in Devanagari or plain Latin letters, in any form: *ghar* finds **घर**, *kiya* finds **करना**. No accents needed. A noun shows its gender and forms, a verb its tenses. The list has some {aantal} common words.",
+      voorbeeld: "e.g. ghar, kitab, karna, गया",
+      geslacht: { m: "masculine", f: "feminine" },
+      vorm: "form",
+      vormen: ["plain", "before a postposition", "calling someone"],
+      enkelvoud: "singular",
+      meervoud: "plural",
+      man: "a man",
+      vrouw: "a woman",
+      gewoon: "Usually",
+      bezig: "Going on now",
+      vt: "Past tense",
+      ne: "With an object the doer takes ने (मैंने, आपने) and the verb agrees with the object.",
+      tk: "Future tense",
+      gb: "Imperative",
+      tegen: { tum: "to तुम", aap: "polite, to आप" },
+    },
   },
   speel: "Play",
   langzaam: "Slowly",
   luister: "Listen",
   zetOpVolgorde: "Put the words in order.",
+  typLatijn: "Type in Devanagari or simply in Latin letters: namaste counts too.",
   zegIn: "Say {taal}:",
   zegHardopIn: "Say aloud {taal}:",
   voorbeeld: "Example",

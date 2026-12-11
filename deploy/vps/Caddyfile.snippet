@@ -92,6 +92,48 @@ commonground.imprint-engine.nl {
 	reverse_proxy 127.0.0.1:3400
 }
 
+# De demo (docs/design/editor-demo.md): een speeltuin die af en toe wordt gewist.
+demo.imprint-engine.nl {
+	import veilig
+	log {
+		output file /var/log/caddy/demo.log {
+			roll_size 50MiB
+			roll_keep 5
+			roll_keep_for 720h
+			mode 0644
+		}
+		format filter {
+			request>remote_ip ip_mask 24 48
+			request>client_ip ip_mask 24 48
+			request>headers>Cookie delete
+			request>headers>Authorization delete
+			resp_headers>Set-Cookie delete
+		}
+	}
+	reverse_proxy 127.0.0.1:3850
+}
+
+# De handleiding (docs/design/help-site.md), uit docs/handleiding.md.
+help.imprint-engine.nl {
+	import veilig
+	log {
+		output file /var/log/caddy/help.log {
+			roll_size 50MiB
+			roll_keep 5
+			roll_keep_for 720h
+			mode 0644
+		}
+		format filter {
+			request>remote_ip ip_mask 24 48
+			request>client_ip ip_mask 24 48
+			request>headers>Cookie delete
+			request>headers>Authorization delete
+			resp_headers>Set-Cookie delete
+		}
+	}
+	reverse_proxy 127.0.0.1:3150
+}
+
 # Informatiesite over Omnium (Nederlands); concept, nog op noindex.
 omnium.imprint-engine.nl {
 	import veilig
@@ -167,6 +209,34 @@ jezyk.imprint-engine.nl {
 	}
 	@voorpagina path /
 	rewrite @voorpagina /nl
+	reverse_proxy 127.0.0.1:3700
+}
+
+# Hindi voor Nederlandstaligen (bhāṣā, 'taal'): dezelfde site en container als
+# taal, met de ingang /hindi (startpagina `home-hi`, lessen onder /nl/hindi)
+# als voorpagina.
+bhasha.imprint-engine.nl {
+	import veilig
+	log {
+		output file /var/log/caddy/taal.log {
+			roll_size 50MiB
+			roll_keep 5
+			roll_keep_for 720h
+			mode 0644
+		}
+		format filter {
+			request>remote_ip ip_mask 24 48
+			request>client_ip ip_mask 24 48
+			request>headers>Cookie delete
+			request>headers>Authorization delete
+			resp_headers>Set-Cookie delete
+			request>uri query {
+				delete token
+			}
+		}
+	}
+	@voorpagina path /
+	rewrite @voorpagina /hindi
 	reverse_proxy 127.0.0.1:3700
 }
 

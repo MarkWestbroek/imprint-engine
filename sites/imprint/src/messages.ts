@@ -3,15 +3,16 @@ import type { Catalog } from "@imprint/content-core";
 /**
  * The fixed texts of this site's header and footer, per language
  * (design/meertaligheid.md layer 2). Dutch is the site's language; English is
- * here for the translation the site gets (layer 4).
+ * the translation under /en (layer 4).
  */
 export type SiteMessages = {
   homeLabel: string;
   mainNavigation: string;
   openMenu: string;
+  language: string;
   viewCode: string;
   footerLine: string;
-  nav: { features: string; made: string; plugins: string; widgets: string; practice: string; brand: string; clients: string };
+  nav: { features: string; made: string; plugins: string; widgets: string; about: string; clients: string; demo: string };
 };
 
 export const siteMessages = {
@@ -19,16 +20,18 @@ export const siteMessages = {
     homeLabel: "Imprint, to the home page",
     mainNavigation: "Main navigation",
     openMenu: "Open menu",
+    language: "Language",
     viewCode: "View the code",
     footerLine: "Developed from a real product site, not from an empty template.",
-    nav: { features: "Features", made: "Made with Imprint", plugins: "Plugins", widgets: "Widgets", practice: "In practice", brand: "Brand proposals", clients: "Have a website built" },
+    nav: { features: "Features", made: "Made with Imprint", plugins: "Plugins", widgets: "Widgets", clients: "Have a website built", about: "About", demo: "Try it" },
   },
   nl: {
     homeLabel: "Imprint, naar home",
     mainNavigation: "Hoofdnavigatie",
     openMenu: "Menu openen",
+    language: "Taal",
     viewCode: "Bekijk de code",
     footerLine: "Ontwikkeld vanuit een echte productsite, niet vanuit een leeg template.",
-    nav: { features: "Mogelijkheden", made: "Gemaakt met Imprint", plugins: "Plugins", widgets: "Widgets", practice: "In de praktijk", brand: "Merkvoorstellen", clients: "Website laten bouwen" },
+    nav: { features: "Mogelijkheden", made: "Gemaakt met Imprint", plugins: "Plugins", widgets: "Widgets", clients: "Website laten bouwen", about: "Over", demo: "Probeer" },
   },
 } satisfies Catalog<SiteMessages>;

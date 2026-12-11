@@ -1,0 +1,108 @@
+{
+  "slug": "widgets",
+  "lang": "en",
+  "title": "Widgets",
+  "description": "The standard widgets of Imprint, each with a live example: from text, table and hero to timeline, tabs and pricing table.",
+  "publishedAt": "2026-12-02",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "hero",
+                "config": {
+                  "title": "A page is a stack of *widgets*.",
+                  "subtitle": "An editor builds a page from rows, cells and widgets. This is the standard library: every widget below is drawn by the same code that draws it on a site, in the theme of this site.",
+                  "variant": "open"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 2,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "How this page comes about",
+                  "markdown": "This catalogue is not maintained; it is **read from the code**. Every widget brings its name, version, a one-line guide, its fields and an example. When a widget is added, it appears here after the next deployment. The lines of explanation and the examples come straight from the library.\n\nA site chooses which widgets it offers, and adds its own widgets for what belongs to its domain. The [gallery](/en/gemaakt-met) and the [plugin catalogue](/en/plugins) of this site are such custom widgets, as is this page itself.\n\nWant to put a page together yourself? [Try the studio](https://demo.imprint-engine.nl/probeer) in the demo: a made-up neighbourhood garden that starts afresh every now and then."
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "specs",
+                "config": {
+                  "title": "In numbers",
+                  "items": [
+                    {
+                      "label": "Standard widgets",
+                      "value": "38"
+                    },
+                    {
+                      "label": "With a live example",
+                      "value": "24"
+                    },
+                    {
+                      "label": "To maintain",
+                      "value": "0"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "widgets",
+                "config": {
+                  "title": "The library",
+                  "intro": "Pick a widget, or browse. Below each example are the fields an editor fills in.",
+                  "fieldsLabel": "Fields",
+                  "requiredLabel": "required",
+                  "noExampleLabel": "No example on this page."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "A widget that is not listed?",
+                  "markdown": "A new widget is one schema and one viewer. Generic widgets go into the library; widgets for a single domain stay with the site or in a plugin.",
+                  "tone": "accent",
+                  "buttonLabel": "View the plugins",
+                  "buttonUrl": "/en/plugins"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

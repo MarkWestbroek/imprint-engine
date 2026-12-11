@@ -1,5 +1,6 @@
 import { ArrowUpRight, Lock } from "lucide-react";
 import { imgProps, Markdown, resolveMedia, type WidgetContext } from "@imprint/runtime-admin";
+import { widgetTextsFor } from "@/texts/widgets";
 import type { ShowcaseConfig } from "./registry";
 
 /** The address as a visitor reads it: no scheme, no trailing slash. */
@@ -9,9 +10,11 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
  * Viewer of the `showcase` widget (/gemaakt-met): a card per site made with
  * Imprint. The screenshot links to the site; a site behind a login has no
  * link and says so. A plugin tag links to its card in the catalogue
- * (/plugins#<name>, ./plugin-catalog.tsx).
+ * (/plugins#<name>, ./plugin-catalog.tsx). The fixed texts, the status and
+ * that link follow the page's language (ctx.locale, ctx.pathPrefix).
  */
 export async function ShowcaseWidget({ config, ctx }: { config: ShowcaseConfig; ctx: WidgetContext }) {
+  const t = widgetTextsFor(ctx.locale);
   const items = await Promise.all(
     config.items.map(async (item) => ({ ...item, media: item.image ? await resolveMedia(ctx, item.image) : null }))
   );
@@ -39,7 +42,7 @@ export async function ShowcaseWidget({ config, ctx }: { config: ShowcaseConfig; 
               )}
               <div className="showcase-body">
                 <p className="showcase-meta">
-                  <span className={`showcase-status is-${item.status.replace(" ", "-")}`}>{item.status}</span>
+                  <span className={`showcase-status is-${item.status.replace(" ", "-")}`}>{t.status[item.status]}</span>
                   {item.tagline}
                 </p>
                 <h3>{item.name}</h3>
@@ -56,18 +59,18 @@ export async function ShowcaseWidget({ config, ctx }: { config: ShowcaseConfig; 
                         <ul className="showcase-tags">
                           {item.plugins.map((plugin) => (
                             <li key={plugin}>
-                              <a href={`/plugins#${plugin}`}>{plugin}</a>
+                              <a href={`${ctx.pathPrefix ?? ""}/plugins#${plugin}`}>{plugin}</a>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        "geen: alleen pagina's en widgets"
+                        t.noPlugins
                       )}
                     </dd>
                   </div>
                   {item.theme && (
                     <div>
-                      <dt>Thema</dt>
+                      <dt>{t.theme}</dt>
                       <dd>{item.theme}</dd>
                     </div>
                   )}

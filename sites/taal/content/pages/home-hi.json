@@ -1,0 +1,122 @@
+{
+  "slug": "home-hi",
+  "title": "Dhīre-dhīre: Hindi vanaf de eerste zin",
+  "description": "Korte lessen Hindi voor Nederlandstaligen: kant-en-klare zinnen voor de markt, de riksja en het theestalletje, met onder elke zin hoe je hem uitspreekt.",
+  "publishedAt": "2026-12-10",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "hero",
+                "config": {
+                  "title": "Hindi *vanaf de eerste zin*",
+                  "subtitle": "Korte lessen voor Nederlandstaligen. Kant-en-klare zinnen voor de markt, de riksja en het theestalletje, in het Devanagari met eronder hoe je ze uitspreekt. Luister, zeg na en spreek hardop.",
+                  "align": "left",
+                  "variant": "open"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "verder",
+                "config": {
+                  "ui": "nl",
+                  "taal": "hi"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "cards",
+                "config": {
+                  "title": "Hoe het werkt",
+                  "columns": 3,
+                  "items": [
+                    {
+                      "icon": "🔤",
+                      "title": "Lezen hoeft nog niet",
+                      "markdown": "Onder elke zin staat hoe je hem uitspreekt: *namaste*. Het schrift leer je ernaast, in je eigen tempo."
+                    },
+                    {
+                      "icon": "🎧",
+                      "title": "Luister en spreek",
+                      "markdown": "Elke zin kun je gewoon en langzaam afspelen. Bij “zeg” luistert de browser mee en controleert wat je zegt."
+                    },
+                    {
+                      "icon": "⌨️",
+                      "title": "Typen zonder Hindi-toetsenbord",
+                      "markdown": "Bij de typoefeningen tellen gewone letters: *mujhe chai chahiye* is goed."
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "cards",
+                "config": {
+                  "title": "Om te beginnen",
+                  "columns": 2,
+                  "items": [
+                    {
+                      "title": "Fase 0: de eerste zinnen",
+                      "markdown": "Namaste, yah kyā hai, mujhe chāy chāhiye: kennismaken, op de markt, de weg vragen, afspreken. Lessen 1–10.",
+                      "href": "/nl/hindi"
+                    },
+                    {
+                      "title": "Het schrift en de uitspraak",
+                      "markdown": "Hoe het Devanagari werkt, welke klanken het Nederlands niet heeft, en hoe de romanisering in deze cursus te lezen.",
+                      "href": "/nl/hindi/grammatica/schrift"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "tone": "muted",
+                  "markdown": "**In opbouw.** Dit is de eerste fase; er komen meer lessen bij. Een account is niet nodig: alle lessen werken zonder. [Account maken](/nl/account/register)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

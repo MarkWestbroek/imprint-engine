@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { PluginCall } from "@imprint/runtime-admin";
 import type { ActionResult, Target, ThreadItem, ThreadStatus } from "./actions";
 import { Margin } from "./margin";
+import { AnnotationText } from "./text";
 
 /**
  * The annotations on an item (design/annotaties.md): the thread below it
@@ -17,7 +18,26 @@ import { Margin } from "./margin";
  */
 export type Run = (action: string, ...args: unknown[]) => Promise<boolean>;
 
-export function AnnotationThread({ target, call, loginHref, title = "Reacties" }: { target: Target; call?: PluginCall; loginHref: string; title?: string }) {
+/**
+ * On paper the thread is off, unless the page asks for it (data-print-annotations,
+ * runtime-admin/print.css): then the annotations print without forms and buttons,
+ * and those on a passage as a list with their quote instead of balloons.
+ * `printOnly`: the read-only variant for a print version of many items (a wiki
+ * as one document): no forms, no margin, nothing when there are no annotations.
+ */
+export function AnnotationThread({
+  target,
+  call,
+  loginHref,
+  title = "Reacties",
+  printOnly = false,
+}: {
+  target: Target;
+  call?: PluginCall;
+  loginHref: string;
+  title?: string;
+  printOnly?: boolean;
+}) {
   const [status, setStatus] = useState<ThreadStatus | null | undefined>(undefined);
   const [items, setItems] = useState<ThreadItem[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -34,6 +54,9 @@ export function AnnotationThread({ target, call, loginHref, title = "Reacties" }
   }, [refresh]);
 
   if (!call || status === undefined || status === null || status.setting === "off") return null;
+  if (printOnly && items.length === 0) return null;
+  // Read-only in a print version: no reply, edit or moderation buttons.
+  const shown: ThreadStatus = printOnly ? { ...status, canAnnotate: false, canModerate: false, name: null } : status;
 
   const run: Run = async (action, ...args) => {
     setError(null);
@@ -50,22 +73,38 @@ export function AnnotationThread({ target, call, loginHref, title = "Reacties" }
   const inline = items.filter((i) => i.selector.length > 0);
 
   return (
-    <section className="mt-12 max-w-3xl border-t border-line pt-6" aria-label={title}>
+    <section data-print={items.length > 0 ? "annotations" : "hide"} className={`${printOnly ? "mt-6" : "mt-12"} max-w-3xl border-t border-line pt-6`} aria-label={title}>
       <h2 className="text-xl font-semibold">
         {title} <span className="font-normal text-muted">({count(items)})</span>
       </h2>
       {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
       {items.length === 0 && <p className="mt-2 text-sm text-muted">Nog geen reacties.</p>}
-      {status.inline && <Margin target={target} items={inline} status={status} run={run} call={call} />}
+      {status.inline && !printOnly && <Margin target={target} items={inline} status={status} run={run} call={call} />}
+      {inline.length > 0 && (
+        // On paper (and in a print version) the passages as a list with their quote; on screen the margin has them.
+        <div className={printOnly ? "mt-4" : "mt-4 hidden print:block"}>
+          <h3 className="text-sm font-semibold text-muted">Kanttekeningen bij de tekst</h3>
+          <div className="mt-2 space-y-3">
+            {inline.map((item) => (
+              <div key={item.slug}>
+                {item.quote && <blockquote className="border-l-2 border-line pl-3 text-sm italic text-muted">{item.quote}</blockquote>}
+                <ul className="mt-1">
+                  <Item item={item} status={shown} run={run} call={call} depth={0} compact />
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <ul className="mt-4 space-y-4">
         {whole.map((item) => (
-          <Item key={item.slug} item={item} status={status} run={run} call={call} depth={0} />
+          <Item key={item.slug} item={item} status={shown} run={run} call={call} depth={0} />
         ))}
       </ul>
-      {status.canAnnotate ? (
+      {printOnly ? null : status.canAnnotate ? (
         <Composer label="Reageer" onSubmit={(text) => run("add", target, text)} />
       ) : !status.signedIn ? (
-        <p className="mt-6 text-sm text-muted">
+        <p data-print="hide" className="mt-6 text-sm text-muted">
           <Link href={loginHref} className="underline">
             Log in
           </Link>{" "}
@@ -81,6 +120,7 @@ export function Composer({ label, initial = "", autoFocus, onSubmit, onCancel }:
   const [busy, setBusy] = useState(false);
   return (
     <form
+      data-print="hide"
       className="mt-4 space-y-2"
       onSubmit={async (e) => {
         e.preventDefault();
@@ -141,7 +181,7 @@ export function Item({ item, status, run, call, depth, compact }: { item: Thread
       {editing ? (
         <Composer label="Opslaan" initial={item.text} onSubmit={(t) => run("edit", item.slug, t)} onCancel={() => setEditing(false)} />
       ) : (
-        <div className={`mt-2 whitespace-pre-wrap leading-relaxed ${compact ? "text-sm" : "text-[15px]"}`}>{item.text}</div>
+        <AnnotationText text={item.text} className={`mt-2 leading-relaxed ${compact ? "text-sm" : "text-[15px]"}`} />
       )}
       {versions && versions.length > 1 && (
         <ul className="mt-2 space-y-1 border-l-2 border-line pl-3 text-sm text-muted">
@@ -152,7 +192,7 @@ export function Item({ item, status, run, call, depth, compact }: { item: Thread
           ))}
         </ul>
       )}
-      <div className="mt-2 flex flex-wrap gap-3">
+      <div data-print="hide" className="mt-2 flex flex-wrap gap-3">
         {status.canAnnotate && depth < 4 && !replying && (
           <button type="button" className={quiet} onClick={() => setReplying(true)}>
             beantwoorden

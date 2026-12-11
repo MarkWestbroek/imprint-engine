@@ -36,7 +36,7 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
 
 - [ ] **Imprint-site als showcase** (1 dec 2026):
       - [x] ~~Galerij "Gemaakt met Imprint"~~ (`/gemaakt-met`, widget
-            `showcase`). Uitrollen: `./deploy.sh seed imprint --only=page`
+            `showcase`). Uitrollen: `./deploy.sh seed imprint --only=page --lang=nl`
             en `SITES=imprint ./deploy.sh`.
       - [x] ~~Plugincatalogus~~ (`/plugins`, widget `plugins`): een kaart
             per plugin, met de sites die hem gebruiken. Uitrollen als de
@@ -48,13 +48,22 @@ voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
             uit `example` laten lezen (één bron, raakt de goldens);
             voorbeelden voor de widgets die nu een bestand of het netwerk
             nodig hebben; uitleg en voorbeelden per taal.
-      - [ ] Demo-site (`demo.imprint-engine.nl`): plugins om zelf te
-            proberen, met name groepen, agenda en annotaties (leden,
-            demo-account, nachtelijke reset).
+      - [x] Demo-site (`demo.imprint-engine.nl`): gebouwd 7 dec 2026
+            (`sites/demo`, buurttuin De Wilg; [design/editor-demo.md](design/editor-demo.md)).
+            - [x] Live gezet 7 dec 2026 (DNS, `.env`, database, Caddy). Leegmaken
+                  met de hand (Mark), geen cron.
+            - [x] "Probeer"-links op imprint-engine.nl: menu, voorpagina,
+                  /mogelijkheden, /widgets en vijf plugins op /plugins.
+            - [ ] Als het nodig blijkt: limiet op opslaan en kanttekeningen
+                  per sessie, `rel="nofollow ugc"` op links van bezoekers.
       - [ ] Mogelijkheden uitbreiden (meertaligheid, beeldbibliotheek,
             thema's, toegang, tijdreizen, API, bezoekcijfers).
-      - [ ] "Voor opdrachtgevers": het vertrouwenspunt (open source, zelf
-            hosten, export met historie).
+      - [x] ``Het vertrouwenspunt`` (open source, zelf hosten, export met
+            historie): op de nieuwe pagina `/over`, met wie erachter zit en
+            het merk. `/praktijk` en `/merk` sturen door.
+      - [ ] Exports naar gangbare formaten (CSV/Excel per contenttype,
+            Word/Markdown per pagina, WordPress-WXR), naast de JSON-backup.
+            Alleen inhoud; functies (plugins, widgets) gaan niet mee.
       - [ ] Architectuurdocumentatie als wiki op de site ("voor architecten
             en developers"), gemodelleerd in Omnium.
       - [ ] Een pagina per site in de galerij, en schermafbeeldingen
@@ -682,11 +691,17 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       `SchemaForm`, widgethulp uit het widget-contract (§1 "`help` als
       markdown"), de Help-wiki als referentie. Eén ontwerp voor beide tools
       maken. _(ontwerp eerst; M)_
-- [ ] **Handleiding: één bron kiezen** — de redacteurshandleiding leeft nu
-      twee keer: `docs/handleiding.md` (git, reservekopie) en de Help-wiki
-      (live, bewerkbaar). Dubbel onderhoud loopt uit de pas. Opties: de
-      wiki leidend maken en het md-bestand laten vervallen (of genereren
-      uit de wiki), of andersom een "publiceer docs → wiki"-script. _(S)_
+- [x] **help.imprint-engine.nl: één generieke help** (Mark, 7 december
+      2026; gebouwd 11 december, `sites/help`,
+      [design/help-site.md](design/help-site.md)) — de handleiding als wiki,
+      bij elke build geïmporteerd uit `docs/handleiding.md`; de knop Help in
+      elke admin wijst erheen.
+      - [ ] Live zetten: DNS-record, `.env`, database, Caddy (docs/deploy-vps.md, "De help-site").
+      - [ ] musicbrain.nl/help (de oude Help-wiki, juli): weghalen of
+            doorverwijzen naar help.imprint-engine.nl (Mark beslist).
+      - [ ] Oude adressen bij een hernoemd hoofdstuk (aliaslijst), als het nodig blijkt.
+- [x] **Handleiding: één bron kiezen** — besloten 11 december 2026:
+      `docs/handleiding.md` is leidend, de help-site wordt eruit gegenereerd.
 - [ ] **Documentatie differentiëren** — `docs` is nu één optioneel veld (pagina-slug
       of inline markdown). Het UML liet `Documentation` bewust vaag; board-spec was
       de eerste uitwerking. _(open ontwerp; M)_
@@ -934,8 +949,13 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [x] ~~Stap A: `locales` + basistaal in lezen/schrijven, `<html lang>`,
             waarschuwing in de studio.~~ Gebouwd 20-11-2026, aangezet op de
             Imprint-site.
-      - [ ] Stap A uitrollen op de Imprint-site: op de VPS eerst
-            `./deploy.sh relabel-lang imprint --to=nl`, dan bouwen. _(S)_
+      - [x] ~~Stap A uitrollen op de Imprint-site.~~ Op 10-12-2026 bleek er
+            niets om te zetten: de vier pagina's stonden al als `nl` in de
+            database. De vier dubbele `en`-rijen zijn via de store verwijderd.
+      - [ ] De Imprint-site in het Engels (`/en`): gebouwd 10-12-2026. Uitrollen:
+            tools-image bouwen, de siteconfig en de Engelse pagina's seeden
+            (`./deploy.sh seed imprint --only=site,page --new`; de siteconfig
+            krijgt daarmee `translations` en het echte `baseUrl`), dan bouwen. _(S)_
       - [x] ~~Stap A op inrichting en omnium: `defaultLocale: "nl"` in de
             config, `<html lang>` uit de config.~~ In de code sinds 20-11-2026.
       - [ ] `relabel-lang` draaien voor omnium (VPS:
@@ -983,9 +1003,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [ ] **W8** Press kit als downloadbare zip. _(should; S)_
 - [ ] **W11** Community: links + GitHub Discussions embed. _(should; S)_
 - [ ] **W12** Privacy-vriendelijke analytics (Plausible/Umami). _(should; S)_
-- [ ] **W9** Embedded demo van de editor. **Ontwerp ligt klaar** (aparte
-      demo-imprint met nachtelijke reset; open vragen voor Mark):
-      [design/editor-demo.md](design/editor-demo.md). _(could; M)_
+- [x] **W9** Demo van de studio en de samen-plugins: `sites/demo` op
+      `demo.imprint-engine.nl`, met reset op afroep, wegwerpredacteur en
+      twee demo-leden ([design/editor-demo.md](design/editor-demo.md)). Live
+      zetten staat hierboven bij imprint-engine.nl.
 - [ ] **W10** Dealer-portal achter login. _(later; L)_
 - [ ] **Placeholder-content vervangen** — productteksten, links, domein zijn nog
       door mij verzonnen. _(README; M — jouw tekst)_
@@ -1230,6 +1251,31 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             ma* zonder *ich*, *do czwartej* voor een kantoor.
       - [x] ~~Pools: *Zoek een woord*~~ — geslacht en naamvallen, aspect met
             partner en vormen, uit Wiktionary (20-11).
+      - [x] ~~Hindi voor Nederlandstaligen, fase 0~~ — `/nl/hindi`, ingang
+            `/hindi`: 10 lessen en 11 grammatica-onderwerpen, romanisering
+            onder elke Hindi-tekst, typen in Latijnse letters (10-12).
+      - [x] ~~bhasha.imprint-engine.nl: A-record en Caddy-blok~~ (live 10-12).
+      - [ ] Hindi-opnamen maken in de admin (Taal → Audio, stem
+            `hi-IN-SwaraNeural`); kost Azure-tegoed, Marks keuze. **S**
+      - [x] ~~Hindi: fase 1 en *Zoek een woord*~~ — lessen 11–20 met negen
+            nieuwe grammatica-onderwerpen (tijden, *kā/kī/ke*, verbogen vorm,
+            *kunnen*, **को**, **ने**); woordenlijst van ≈1500 zelfstandige
+            naamwoorden en 300 werkwoorden uit Wiktionary, te zoeken in
+            Devanagari en Latijnse letters (10-12).
+      - [ ] Hindi: de lessen laten nalezen door iemand die Hindi spreekt,
+            vóór de cursus openbaar wordt. Geschreven door Claude; de
+            romanisering is machinaal en op 190 teksten met de hand
+            nagelopen. Bewuste keuzes: overal *āp*; Engelse leenwoorden waar
+            ze gewoon zijn (*frī*, *plīz*, *sṭeśan*); *dāyeṁ/bāyeṁ* met *y*.
+            Twijfels uit fase 1: vrouwen in het meervoud met **हम … घूमे /
+            बैठे** (spreektaal) tegenover **हम करती हैं** in de grammatica;
+            **बैग** mannelijk; **हेलो**; afdingen met **… में दीजिए न**;
+            **खाना बनाना आता है**; **मैं कल नहीं आ पाया**.
+      - [ ] Hindi: fase 2 en verder (gebiedende wijs uitgebreid, *chāhie*
+            met infinitief, samengestelde werkwoorden, *-kar*), bijvoeglijke
+            naamwoorden in de woordenlijst. **M**
+      - [x] ~~Hindi: plaatjes bij de woorden~~ — 217 woorden, op de
+            CLDR-naam in het Hindi plus ≈150 met de hand (10-12).
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de
             Engelse van Wiktionary; bijvoeglijke naamwoorden erbij; de lijst
             laten nalopen (staartje met namen en straattaal uit de
@@ -1359,7 +1405,9 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             zonder account en QR-toegang (Pleio-opties), de organisatie als
             account i.p.v. tekst.
       - [ ] Agenda: dagelijkse herbouw (of ISR met tijd) zodat "komend" op
-            statische pagina's niet veroudert; herhalingen uitrollen.
+            statische pagina's niet veroudert; herhalingen uitrollen (nu is
+            `repeat` tekst: na de eerste keer staat een reeks bij "Eerder";
+            de demo-Tuindag heeft hetzelfde).
       - [x] ~~Statusupdates~~ — als `post` met `kind: update`, 135 publieke per
             groep geïmporteerd (01-10). Mark's export (172) is deels anders
             dan de API; de 6 groepsgebonden wachten op de besloten test.

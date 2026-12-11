@@ -1,0 +1,17 @@
+{
+  "name": "zomer",
+  "label": "Zomer",
+  "colors": {
+    "background": "#fffbf0",
+    "surface": "#fdefc8",
+    "border": "#ecd49a",
+    "foreground": "#2e2210",
+    "muted": "#6e5a34",
+    "accent": "#a4461c",
+    "accentStrong": "#7c3210",
+    "accent2": "#f2b51d"
+  },
+  "fonts": { "sans": "", "mono": "" },
+  "layout": { "width": "1280px" },
+  "order": 1
+}

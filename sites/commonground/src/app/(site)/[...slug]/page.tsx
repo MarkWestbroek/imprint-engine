@@ -3,7 +3,7 @@ import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { pluginPublicRoute, readOpts } from "@imprint/runtime-admin";
 import { isInternal, PageView } from "@/components/page-view";
 import { ItemTools } from "@/components/item-tools";
-import { Thread } from "@/components/thread";
+import { printThread, Thread } from "@/components/thread";
 import { imprint, store } from "@/lib/content";
 import { pluginAction } from "@/app/admin/actions";
 
@@ -39,7 +39,7 @@ export default async function ContentPage({ params }: Props) {
   const target = (await store.getSiteConfig(opts)).aliases[parts[0]!];
   if (target) permanentRedirect(`/${[target, ...parts.slice(1)].join("/")}`);
   // `call`: a server action reference is static, so client islands (a join button) may act on a prerendered page.
-  const hit = await pluginPublicRoute({ imprint, slug: slug.split("/"), members: false, session: null, call: pluginAction });
+  const hit = await pluginPublicRoute({ imprint, slug: slug.split("/"), members: false, session: null, call: pluginAction, itemExtra: printThread(`/${slug}`) });
   if (hit) {
     if ("redirect" in hit) redirect(hit.redirect);
     return (

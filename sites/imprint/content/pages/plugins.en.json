@@ -1,0 +1,390 @@
+{
+  "slug": "plugins",
+  "lang": "en",
+  "title": "Plugins",
+  "description": "Twelve plugins for Imprint: from wiki, blog and glossary to date poll and language course, with the sites that use each plugin.",
+  "publishedAt": "2026-12-01",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "hero",
+                "config": {
+                  "title": "Twelve plugins, each switched on with *one line*.",
+                  "subtitle": "The engine knows pages, widgets, themes and history. Everything beyond that is a plugin: a package that a site switches on itself. That keeps the core small and gives a site only what it uses.",
+                  "variant": "open"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 2,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "What a plugin brings",
+                  "markdown": "A plugin hooks in at three points: it brings **content types**, puts **screens and menu items** in the admin and supplies **actions** and public pages. The site picks a plugin's widgets for its own catalogue, just like the standard widgets.\n\nWhat a plugin holds is, as a rule, ordinary content: validated, with version history and with the same access rules as the rest of the site. Plugins do not know about each other; where they work together, the site connects them."
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "specs",
+                "config": {
+                  "title": "In numbers",
+                  "items": [
+                    {
+                      "label": "Plugins",
+                      "value": "12"
+                    },
+                    {
+                      "label": "On a live site",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Lines to switch one on",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "code",
+                "config": {
+                  "language": "typescript",
+                  "filename": "imprint.config.ts",
+                  "code": "// The Paratmos site switches on three plugins.\nexport default defineImprint({\n  plugins: [wikiPlugin(), glossaryPlugin({ indexHref: \"/begrippen\" }), blogPlugin()],\n});"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "plugins",
+                "config": {
+                  "title": "Content",
+                  "intro": "Kinds of content that go beyond a page.",
+                  "items": [
+                    {
+                      "name": "wiki",
+                      "title": "Wikis",
+                      "tagline": "Documentation as a finished bundle, with its own address.",
+                      "markdown": "A wiki is a bundle of folders and pages in a tree, with its own address space on the site. Editors work in a tree studio and put a whole wiki live in one go. A wiki can be public or for members only.",
+                      "brings": [
+                        "Content types: wiki, folder and page, with relation rules",
+                        "Tree studio in the admin",
+                        "A public address per wiki",
+                        "Publishing to live"
+                      ],
+                      "image": "/plugins/wiki.jpg",
+                      "imageAlt": "The Paratmos knowledge base: a wiki with folders and pages.",
+                      "sites": [
+                        {
+                          "name": "MusicBrain"
+                        },
+                        {
+                          "name": "Paratmos",
+                          "url": "https://paratmos.nl/kennisbank"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-wiki"
+                    },
+                    {
+                      "name": "blog",
+                      "title": "Blog",
+                      "tagline": "Posts with an author, a date and tags.",
+                      "markdown": "A post is a blog, a news item or an update, and can belong to a group. The site gets an overview and a page per post.",
+                      "brings": [
+                        "Content type: post",
+                        "Widget with the latest posts of the site, a group or a tag",
+                        "Overviews /blog and /news, a page per post"
+                      ],
+                      "image": "/plugins/blog.jpg",
+                      "imageAlt": "The Paratmos blog overview.",
+                      "sites": [
+                        {
+                          "name": "Paratmos",
+                          "url": "https://paratmos.nl/blog"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-blog",
+                      "tryUrl": "https://demo.imprint-engine.nl/blog"
+                    },
+                    {
+                      "name": "glossary",
+                      "title": "Glossary",
+                      "tagline": "A searchable glossary.",
+                      "markdown": "Every term has a short description, an explanation and tags. Visitors search in a card overview and open a page per term.",
+                      "brings": [
+                        "Content type: term",
+                        "Widget: cards with a search field, optionally limited to one tag",
+                        "A page per term"
+                      ],
+                      "image": "/plugins/glossary.jpg",
+                      "imageAlt": "The Paratmos glossary as cards with a search field.",
+                      "sites": [
+                        {
+                          "name": "Paratmos",
+                          "url": "https://paratmos.nl/begrippen"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-glossary",
+                      "tryUrl": "https://demo.imprint-engine.nl/termen"
+                    },
+                    {
+                      "name": "presentations",
+                      "title": "Presentations",
+                      "tagline": "Slides as content, played on the page.",
+                      "markdown": "A presentation is a series of slides at a fixed size of 1920 by 1080. The widget scales them to the column and plays them with buttons, arrow keys and full screen. Speaker notes are kept separately and never reach the page.",
+                      "brings": [
+                        "Content type: presentation",
+                        "Widget: the player",
+                        "Import from the Slides format"
+                      ],
+                      "sites": [
+                        {
+                          "name": "Omnium"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-presentations"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "plugins",
+                "config": {
+                  "title": "Together",
+                  "intro": "For sites where visitors take part. Groups, calendar and annotations were built and tested for a community platform and do not yet run on a live site; the image with the annotations comes from that test environment.",
+                  "items": [
+                    {
+                      "name": "annotations",
+                      "title": "Annotations",
+                      "tagline": "Respond to a page, or in the margin next to exactly that one sentence.",
+                      "markdown": "Select a passage, choose Annotate, and your note appears in the margin next to the text, with the passage highlighted. Others reply in the same balloon. There is also an ordinary thread of comments below the page.\n\nThe plugin follows the W3C Web Annotation model: an annotation remembers the quote and its surroundings, not a position. If the text changes, it looks the passage up again; if the passage is no longer there, the note is kept under \"on an earlier version of the text\". The site decides per content type who may respond, and moderators can hide a comment.",
+                      "brings": [
+                        "Content type: annotation",
+                        "The margin with balloons, on a narrow screen a list of quotes",
+                        "The thread below a page, with replies",
+                        "Moderation in the admin"
+                      ],
+                      "image": "/plugins/annotations.jpg",
+                      "imageAlt": "A proposal with three highlighted passages; in the margin next to it the notes of two members, one with a reply.",
+                      "sites": [],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-annotations",
+                      "tryUrl": "https://demo.imprint-engine.nl/blog/de-eerste-boerenkool"
+                    },
+                    {
+                      "name": "groups",
+                      "title": "Groups",
+                      "tagline": "Communities with their own page, members and content.",
+                      "markdown": "A group has a page, its own wiki and its own pages. Joining can be open, on request or through an invitation link. Content can be visible to the members of one group only, and members write updates and blogs in their group themselves.",
+                      "brings": [
+                        "Content type: group",
+                        "Widget: groups as cards with a search field",
+                        "A page per group and a management page for members",
+                        "Access per group on every content type"
+                      ],
+                      "sites": [],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-groups",
+                      "tryUrl": "https://demo.imprint-engine.nl/groups"
+                    },
+                    {
+                      "name": "events",
+                      "title": "Calendar",
+                      "tagline": "Events with sign-up.",
+                      "markdown": "An event has a start, an end, a location and links, and can belong to a group. Members sign up with going, maybe or not going; the organiser sees the list.",
+                      "brings": [
+                        "Content type: event",
+                        "Widget with the upcoming events",
+                        "Calendar /events and a page per event",
+                        "Participant list for the organiser"
+                      ],
+                      "sites": [],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-events",
+                      "tryUrl": "https://demo.imprint-engine.nl/events"
+                    },
+                    {
+                      "name": "prikker",
+                      "title": "Date poll",
+                      "tagline": "Find a time together, without advertising.",
+                      "markdown": "An organiser proposes times, participants answer without an account through a link, and the organiser chooses. A poll contains personal data and is therefore stored in the plugin's own tables, not in the content store; after the retention period it is deleted for good.",
+                      "brings": [
+                        "Its own storage with its own migrations",
+                        "Pages for creating, filling in and managing",
+                        "Email with the management link for the organiser",
+                        "Filling in from the address of your calendar"
+                      ],
+                      "image": "/plugins/prikker.jpg",
+                      "imageAlt": "The Agendaas front page, where you start a poll.",
+                      "sites": [
+                        {
+                          "name": "Agendaas",
+                          "url": "https://agendaas.nl"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-prikker"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "plugins",
+                "config": {
+                  "title": "Specialist",
+                  "intro": "Made for a single domain, and so the proof that a plugin may sit far from the core.",
+                  "items": [
+                    {
+                      "name": "planning",
+                      "title": "Planning boards",
+                      "tagline": "A board per product, with phases as columns.",
+                      "markdown": "Cards with an owner, text and references to components. In the admin you drag them between the phases; the widget shows the current board on the page.",
+                      "brings": [
+                        "Content types: board and card, with relation rules",
+                        "Widget: the board",
+                        "Board management in the admin"
+                      ],
+                      "image": "/plugins/planning.jpg",
+                      "imageAlt": "The MusicBrain planning board with phases as columns.",
+                      "sites": [
+                        {
+                          "name": "MusicBrain",
+                          "url": "https://musicbrain.nl/planning"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-planning"
+                    },
+                    {
+                      "name": "patches",
+                      "title": "Patch pool",
+                      "tagline": "Share, listen to and review files from an editor.",
+                      "markdown": "The MusicBrain editor submits a patch through an API. A patch starts as a proposal that only the submitter sees; a moderator reviews it and passes it on to a pool. Visitors browse, listen and open a patch in the editor again.",
+                      "brings": [
+                        "Content type: patch, with pools and a licence",
+                        "API for the editor",
+                        "Pages for browsing and listening",
+                        "Reviewing in the admin"
+                      ],
+                      "image": "/plugins/patches.jpg",
+                      "imageAlt": "The MusicBrain patch pool.",
+                      "sites": [
+                        {
+                          "name": "MusicBrain",
+                          "url": "https://musicbrain.nl/patches"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-patches"
+                    },
+                    {
+                      "name": "taal",
+                      "title": "Language course",
+                      "tagline": "Lessons with dialogue, exercises and audio.",
+                      "markdown": "A lesson has a dialogue with translation, fixed phrases and exercises: listening, choosing, typing, ordering and speaking. The plugin makes the recordings itself with text-to-speech; without a key, the browser's voice reads aloud. Progress is kept in the browser or with the account.",
+                      "brings": [
+                        "Content types: lesson and grammar",
+                        "Widgets: dialogue, exercises and continue",
+                        "A page per lesson and a grammar reference",
+                        "Making audio in the admin"
+                      ],
+                      "image": "/plugins/taal.jpg",
+                      "imageAlt": "A Dutch lesson with dialogue and play buttons.",
+                      "sites": [
+                        {
+                          "name": "Langzaam maar zeker",
+                          "url": "https://taal.imprint-engine.nl/nl/nederlands"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-taal"
+                    },
+                    {
+                      "name": "omnium",
+                      "title": "Omnium register",
+                      "tagline": "Show an external register without copying it.",
+                      "markdown": "The first plugin with an external source instead of its own content types. It reads the Omnium register, read-only and with time travel, and Imprint keeps only the pages and templates that show it. Addresses use stable keys instead of ids.",
+                      "brings": [
+                        "Client for the register",
+                        "Widgets: list and detail",
+                        "Templates per kind of object, editable in the studio"
+                      ],
+                      "sites": [
+                        {
+                          "name": "Inrichting"
+                        }
+                      ],
+                      "source": "https://github.com/MarkWestbroek/imprint-engine/tree/main/packages/plugin-omnium"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Can't find what you are looking for?",
+                  "markdown": "A new plugin is a package alongside the engine; the core does not have to change for it. The code of all plugins is open source under the EUPL-1.2.",
+                  "tone": "accent",
+                  "buttonLabel": "Have a website built",
+                  "buttonUrl": "/en/voor-opdrachtgevers"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

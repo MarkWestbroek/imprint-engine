@@ -7,7 +7,8 @@ import { widgetRegistry } from "@/widgets/registry";
 /**
  * The language training (design/taaltraining/README.md): the lesson package
  * Dutch, for Polish speakers (the default) and for English speakers, and the
- * package Polish for Dutch speakers (`/nl/polski`). The
+ * packages Polish (`/nl/polski`) and Hindi (`/nl/hindi`, in Devanagari with a
+ * romanisation, plugin-taal's schrift.ts) for Dutch speakers. The
  * address is `/<ui>/<pakket>/<les>`: the interface language first, then the
  * language taught; each interface language has its own front page and menu
  * (src/lib/ingang.ts). Runs on Postgres
@@ -18,10 +19,11 @@ export const TAAL = {
   ui: ["pl", "en", "nl"],
   standaardUi: "pl",
   pakket: "nl",
-  // "Check a word" (/pl/nederlands/woorden, /nl/polski/woorden): the word list of the package, made by scripts/woorden-maken*.ts.
+  // "Check a word" (/pl/nederlands/woorden, /nl/polski/woorden, /nl/hindi/woorden): the word list of the package, made by scripts/woorden-maken*.ts.
   // With a picture beside the concrete words (woorden/beelden.json, made by scripts/beelden-maken.ts).
   woorden: async (taal: string) => {
-    const lijst = taal === "nl" ? (await import("./woorden/nl.json")).default : taal === "pl" ? (await import("./woorden/pl.json")).default : null;
+    const lijst =
+      taal === "nl" ? (await import("./woorden/nl.json")).default : taal === "pl" ? (await import("./woorden/pl.json")).default : taal === "hi" ? (await import("./woorden/hi.json")).default : null;
     return lijst ? metBeelden(lijst, (await import("./woorden/beelden.json")).default) : null;
   },
 };

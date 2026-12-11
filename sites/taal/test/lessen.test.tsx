@@ -12,14 +12,19 @@ import { widgetComponents } from "../src/widgets/components";
 import { widgetRegistry } from "../src/widgets/registry";
 import { TAAL } from "../imprint.config";
 import { controleerLinks, leesGrammatica, leesLessen } from "../scripts/lessen-regels";
-import { lidwoord, metBeelden, NederlandseWoordenlijst, PoolseWoordenlijst, zoek } from "@imprint/plugin-taal";
+import { HindiWoordenlijst, lidwoord, metBeelden, NederlandseWoordenlijst, PoolseWoordenlijst, zoek } from "@imprint/plugin-taal";
 import woordenJson from "../woorden/nl.json";
 import poolsJson from "../woorden/pl.json";
 import poolseAanvullingen from "../woorden/pl-aanvullingen.json";
+import hindiJson from "../woorden/hi.json";
+import hindiAanvullingen from "../woorden/hi-aanvullingen.json";
 import beeldenJson from "../woorden/beelden.json";
 import { existsSync } from "node:fs";
 import { Beelden } from "@imprint/plugin-taal/woorden";
 import aanvullingen from "../woorden/nl-aanvullingen.json";
+import { klinktAls, latijn } from "@imprint/plugin-taal/schrift";
+import { controleer } from "../scripts/lessen-regels";
+import { INGANGEN, ingangVoor } from "../src/lib/ingang";
 
 /** The lesson files of this site are valid, and render through the plugin's route and the two widgets. */
 
@@ -34,6 +39,9 @@ const grammatica = alleGrammatica.filter((g) => g.taal === "nl");
 /** … and the package Polish (for Dutch readers). */
 const pools = alleLessen.filter((l) => l.taal === "pl");
 const poolseGrammatica = alleGrammatica.filter((g) => g.taal === "pl");
+/** … and the package Hindi (for Dutch readers), in a script of its own. */
+const hindi = alleLessen.filter((l) => l.taal === "hi");
+const hindiGrammatica = alleGrammatica.filter((g) => g.taal === "hi");
 const fase0 = lessen.filter((l) => l.fase === 0);
 
 /** The lessons as the store would hand them out. */
@@ -140,7 +148,12 @@ describe("taal: the addresses", () => {
     const nederlands = TAAL.ui.length * (1 + lessen.length + 1 + 1) + topics;
     // The Polish package: its lessons and its word list in every language, its grammar for the Dutch reader only.
     const polski = TAAL.ui.length * (1 + pools.length + 1) + 1 + poolseGrammatica.length;
-    assert.equal(paths.length, nederlands + polski);
+    // Hindi: its lessons and its word list in every language, its grammar for the Dutch reader only.
+    const hindiPaden = TAAL.ui.length * (1 + hindi.length + 1) + 1 + hindiGrammatica.length;
+    assert.equal(paths.length, nederlands + polski + hindiPaden);
+    assert.ok(paths.includes("nl/hindi/namaste"));
+    assert.ok(paths.includes("nl/hindi/grammatica/schrift"));
+    assert.ok(paths.includes("nl/hindi/woorden"));
     assert.ok(paths.includes("nl/polski/co-to-jest"));
     assert.ok(paths.includes("nl/polski/grammatica/naamvallen-overzicht"));
     assert.ok(!paths.includes("pl/polski/grammatica"));
@@ -273,6 +286,73 @@ describe("taal: Polish for Dutch readers", () => {
     const topic = await visit("nl/polski/grammatica/accusatief");
     assert.ok(topic && "render" in topic);
     assert.match(await renderHtml(topic.render as ReactElement), /aria-label="Luister: /);
+  });
+});
+
+describe("taal: Hindi for Dutch readers", () => {
+  it("has two phases: twenty lessons in Devanagari, each linked to the grammar", () => {
+    const nummer = (i: number) => `hi-${i < 10 ? 0 : 1}-${String(i + 1).padStart(2, "0")}`;
+    assert.deepEqual(hindi.map((l) => l.id), Array.from({ length: 20 }, (_, i) => nummer(i)));
+    for (const l of hindi) {
+      assert.equal(l.steuntaal, "nl", l.id);
+      assert.equal(oefeningenVoor(l, "nl").length, l.oefeningen.length, l.id);
+      assert.ok(l.situatie.nl && l.patroon.nl, l.id);
+      assert.ok(l.grammatica.length > 0, `${l.id}: no link to the grammar`);
+      // Every line has a romanisation, and a hand one fits its script.
+      for (const r of l.dialoog) assert.ok(latijn(l.uitspraak, r.hi ?? ""), `${l.id}: ${r.hi}`);
+      for (const [dev, rom] of Object.entries(l.uitspraak)) assert.ok(klinktAls(dev, rom), `${l.id}: ${dev} ${rom}`);
+    }
+    assert.ok(hindiGrammatica.length >= 20, `${hindiGrammatica.length} topics`);
+    assert.equal(hindiGrammatica.filter((g) => g.groep === "schrift").length, 2);
+    for (const g of hindiGrammatica) {
+      assert.ok(leesbaar(g, "nl") && !leesbaar(g, "pl"), g.id);
+      assert.ok(hindi.some((l) => l.grammatica.includes(g.id)), `no lesson links to ${g.id}`);
+    }
+  });
+
+  it("refuses a lesson in Latin letters, and a hand romanisation that does not fit", () => {
+    const les = hindi[0]!;
+    const fouten = controleer("hi/fase-0/01-namaste.md", { ...les, brokken: [...les.brokken, "namaste"], uitspraak: { ...les.uitspraak, "राहुल": "Rohan", "पानी": "pānī" } });
+    assert.ok(fouten.some((f) => f.includes("not in the script of hi: namaste")), fouten.join("; "));
+    assert.ok(fouten.some((f) => f.includes("Rohan does not fit")), fouten.join("; "));
+    assert.ok(fouten.some((f) => f.includes("पानी is not a text or word")), fouten.join("; "));
+  });
+
+  it("shows a lesson with its romanisation under every line, and exercises that take Latin letters", async () => {
+    const hit = await visit("nl/hindi/namaste");
+    assert.ok(hit && "render" in hit);
+    assert.deepEqual(hit.item, { type: "les", slug: "hi-0-01" });
+    const html = await renderHtml(hit.render as ReactElement);
+    assert.match(html, /नमस्ते! मेरा नाम राहुल है।/);
+    assert.match(html, /lang="hi-Latn"[^>]*>namaste! merā nām Rāhul hai\./);
+    assert.match(html, /lang="hi-Latn"[^>]*>maiṁ ṭhīk hūṁ<\/span>/, "a chunk with its romanisation");
+    assert.match(html, /Zag je dat\?/);
+    assert.match(html, new RegExp(`1 \/ ${hindi[0]!.oefeningen.length}`));
+    const overzicht = await visit("nl/hindi");
+    assert.ok(overzicht && "render" in overzicht);
+    const lijst = await renderHtml(overzicht.render as ReactElement);
+    assert.match(lijst, /Hindi/);
+    for (const l of hindi) assert.ok(lijst.includes(`href="/nl/hindi/${l.slug}"`), l.slug);
+  });
+
+  it("has a grammar that starts with the script", async () => {
+    const hit = await visit("nl/hindi/grammatica");
+    assert.ok(hit && "render" in hit);
+    const html = await renderHtml(hit.render as ReactElement);
+    assert.match(html, /Schrift en uitspraak/);
+    assert.ok(html.indexOf("Schrift en uitspraak") < html.indexOf("Werkwoorden"), "the script first");
+    assert.match(html, /href="\/nl\/hindi\/grammatica\/schrift"/);
+    assert.equal(await visit("pl/hindi/grammatica"), null, "written for the Dutch reader only");
+  });
+
+  it("opens at /hindi, its own entrance beside the Polish one for the same reader", () => {
+    const hi = INGANGEN.find((i) => i.pakket === "hi")!;
+    assert.equal(hi.start, "/hindi");
+    const menus = { "main-hi": [{ href: "/nl/hindi", label: "Lessen" }] };
+    assert.equal(ingangVoor("/hindi", TAAL.ui, menus).ingang, hi);
+    assert.equal(ingangVoor("/nl/hindi/namaste", TAAL.ui, menus).ingang, hi);
+    assert.equal(ingangVoor("/nl/polski", TAAL.ui, menus).ingang.pakket, "pl");
+    assert.equal(ingangVoor("/nl", TAAL.ui, menus).ingang.pakket, "pl");
   });
 });
 
@@ -448,16 +528,69 @@ describe("taal: check a Polish word", () => {
   });
 });
 
+describe("taal: check a Hindi word", () => {
+  const lijst = HindiWoordenlijst.parse(hindiJson);
+  const nw = (w: string) => lijst.naamwoorden.find((n) => n.w === w);
+  const ww = (w: string) => lijst.werkwoorden.find((v) => v.w === w);
+  const vind = (q: string) => zoek(lijst, q).map((t) => t.woord.w);
+
+  it("has a basic list: about 1500 nouns and 300 verbs, each once", () => {
+    assert.ok(lijst.naamwoorden.length >= 1400 && lijst.naamwoorden.length < 1700, `${lijst.naamwoorden.length} nouns`);
+    assert.ok(lijst.werkwoorden.length >= 280 && lijst.werkwoorden.length < 400, `${lijst.werkwoorden.length} verbs`);
+    assert.equal(new Set(lijst.naamwoorden.map((n) => n.w)).size, lijst.naamwoorden.length);
+    assert.equal(new Set(lijst.werkwoorden.map((v) => v.w)).size, lijst.werkwoorden.length);
+  });
+
+  it("knows the basics right", () => {
+    assert.deepEqual([nw("लड़का")!.g, nw("लड़का")!.ev, nw("लड़का")!.mv], ["m", ["लड़का", "लड़के", "लड़के"], ["लड़के", "लड़कों", "लड़को"]]);
+    assert.deepEqual([nw("किताब")!.g, nw("किताब")!.mv[0]], ["f", "किताबें"]);
+    assert.deepEqual([nw("कार")!.g, nw("कार")!.b], ["f", "car"], "the entry chosen by hand");
+    const karna = ww("करना")!;
+    assert.deepEqual([karna.stam, karna.gewoon[0], karna.vt, karna.gb], ["कर", "करता", ["किया", "किए", "की", "कीं"], ["करो", "कीजिए"]], "the current spelling: किए, कीजिए");
+    assert.deepEqual(ww("जाना")!.vt.slice(0, 3), ["गया", "गए", "गई"]);
+    assert.deepEqual(ww("लेना")!.tk[1], ["लूँगी", "लेगी", "लोगी", "लेंगी"]);
+  });
+
+  it("finds a word by any form, in Devanagari or in Latin letters", () => {
+    assert.equal(vind("घरों")[0], "घर");
+    assert.equal(vind("ghar")[0], "घर");
+    assert.equal(vind("kitab")[0], "किताब");
+    assert.equal(vind("kiya")[0], "करना");
+    assert.equal(vind("गयी")[0], "जाना", "the older spelling too");
+    assert.equal(vind("karenge")[0], "करना");
+    assert.equal(vind("ladka")[0], "लड़का", "without the dot");
+  });
+
+  it("has the words of the lessons, and keeps out what the corrections leave out", () => {
+    for (const w of ["चाय", "दाल", "बाज़ार", "परिवार", "सिरदर्द"]) assert.ok(nw(w), w);
+    for (const w of ["खाना", "पीना", "बोलना", "पढ़ना", "सकना"]) assert.ok(ww(w), w);
+    const alle = new Set([...lijst.naamwoorden.map((n) => n.w), ...lijst.werkwoorden.map((v) => v.w)]);
+    for (const w of hindiAanvullingen.weg) assert.ok(!alle.has(w), w);
+    // A verb form is not a noun: कर (do) is not "hand", दिया (gave) not "lamp".
+    assert.ok(!vind("kar").includes("कर"));
+    assert.equal(vind("दिया")[0], "देना");
+  });
+
+  it("shows the page in Dutch, from the Hindi menu", async () => {
+    const hit = await visit("nl/hindi/woorden");
+    assert.ok(hit && "render" in hit);
+    const html = await renderHtml(hit.render as ReactElement);
+    assert.match(html, /Typ een Hindi zelfstandig naamwoord/);
+    assert.match(html, /placeholder="bijv\. ghar/);
+  });
+});
+
 describe("taal: pictures beside the words", () => {
   const beelden = Beelden.parse(beeldenJson);
-  const lijsten = { nl: NederlandseWoordenlijst.parse(woordenJson), pl: PoolseWoordenlijst.parse(poolsJson) };
-  const perTaal = (taal: "nl" | "pl") => beelden[taal] as Record<string, string[]>;
+  const lijsten = { nl: NederlandseWoordenlijst.parse(woordenJson), pl: PoolseWoordenlijst.parse(poolsJson), hi: HindiWoordenlijst.parse(hindiJson) };
+  const perTaal = (taal: "nl" | "pl" | "hi") => beelden[taal] as Record<string, string[]>;
 
   it("pictures only words of the lists, with a picture on disk for every code", () => {
-    for (const taal of ["nl", "pl"] as const) {
+    for (const taal of ["nl", "pl", "hi"] as const) {
       const woorden = new Set([...lijsten[taal].naamwoorden, ...lijsten[taal].werkwoorden].map((x) => x.w));
       const m = perTaal(taal);
-      assert.ok(Object.keys(m).length > 300, `${taal}: ${Object.keys(m).length} words with a picture`);
+      // Hindi by name and by hand only: fewer, but no loose keyword matches.
+      assert.ok(Object.keys(m).length > (taal === "hi" ? 200 : 300), `${taal}: ${Object.keys(m).length} words with a picture`);
       for (const [w, codes] of Object.entries(m)) {
         assert.ok(woorden.has(w), `${taal}: ${w} is not in the list`);
         for (const c of codes) assert.ok(existsSync(path.join(import.meta.dirname, "..", "public", "beeld", `${c}.svg`)), `${taal} ${w}: no ${c}.svg`);
@@ -471,9 +604,11 @@ describe("taal: pictures beside the words", () => {
     assert.equal(perTaal("nl")["bank"]?.length, 2, "bank: the bank and the sofa");
     assert.equal(perTaal("pl")["zamek"]?.length, 2, "zamek: the castle and the lock");
     assert.ok(perTaal("pl")["jabłko"]?.length);
+    assert.deepEqual([perTaal("hi")["कुत्ता"], perTaal("hi")["चाय"]], [["1f415"], ["1f375"]]);
+    assert.equal(perTaal("hi")["चिंता"], undefined, "no loose keyword match (worry is not 🫦)");
     // 🍖 🍗 🥩 🥓 🍔 🌭 🍣 🍤 🐟 🐠 🦐 🦞 🦀 🦑
     const vleesVis = ["1f356", "1f357", "1f969", "1f953", "1f354", "1f32d", "1f363", "1f364", "1f41f", "1f420", "1f990", "1f99e", "1f980", "1f991"];
-    for (const taal of ["nl", "pl"] as const) for (const [w, codes] of Object.entries(perTaal(taal))) for (const c of codes) assert.ok(!vleesVis.includes(c), `${taal} ${w}: ${c}`);
+    for (const taal of ["nl", "pl", "hi"] as const) for (const [w, codes] of Object.entries(perTaal(taal))) for (const c of codes) assert.ok(!vleesVis.includes(c), `${taal} ${w}: ${c}`);
     // The site hands the pictures to the plugin with the list.
     assert.equal(metBeelden(lijsten.pl, beelden).beelden?.woorden["zamek"]?.length, 2);
   });

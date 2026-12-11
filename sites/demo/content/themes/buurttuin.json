@@ -1,0 +1,17 @@
+{
+  "name": "buurttuin",
+  "label": "Buurttuin",
+  "colors": {
+    "background": "#fdfcf7",
+    "surface": "#f1f4ea",
+    "border": "#d8dfcc",
+    "foreground": "#1f2a1c",
+    "muted": "#586152",
+    "accent": "#2f5d33",
+    "accentStrong": "#1f4223",
+    "accent2": "#8bb04f"
+  },
+  "fonts": { "sans": "", "mono": "" },
+  "layout": { "width": "1100px" },
+  "order": 0
+}

@@ -66,6 +66,8 @@ export const PluginCatalogConfig = z.object({
         sites: z.array(z.object({ name: z.string().min(1), url: z.string().optional() })).default([]),
         /** Where the code is, e.g. the package's folder on GitHub. */
         source: z.string().optional(),
+        /** Where to try it yourself: a place on the demo site (demo.imprint-engine.nl). */
+        tryUrl: z.string().optional(),
       })
     )
     .default([]),

@@ -48,6 +48,32 @@ Sanne, twee Nederlanders in Kraków, met hun buren Marek en Kasia.
   is al voor de Nederlandse lezer geschreven.
 - De herhaling aan het eind heet "(herhaling)".
 
+## Het pakket Hindi
+
+De Hindi-cursus (`lessen/hi/`, `grammatica/hi/`) volgt de regels van het
+pakket Pools: `taal: hi`, `steuntaal: nl`, id `hi-<fase>-<nr>`, uitleg alleen
+in het Nederlands. De hoofdpersoon is Eva, een Nederlandse die in Jaipur
+werkt, met haar collega Rahul en haar buurvrouw.
+
+- Alles wat gezegd wordt (dialoog, brokken, antwoorden, `orden`, `luister`)
+  staat in het Devanagari. De romanisering maakt de site; schrijf haar niet
+  zelf, behalve als uitzondering onder `uitspraak` (een naam met hoofdletter:
+  `"राहुल": "Rāhul"`). `check:lessen` controleert dat die bij het schrift past.
+- In `patroon` en de grammatica: het Hindi vet en daarachter de romanisering
+  cursief, **है** (*hai*). Vet blijft Hindi om te horen; zet geen Nederlands
+  vet.
+- Zeg overal *āp*. Waar het Hindi een andere vorm heeft voor een man en een
+  vrouw, staan beide in `antwoorden`, of zegt de vraag tegen wie
+  ("(tegen een man)").
+- Geen vlees, vis of ei: in India is vegetarisch eten heel gewoon (dal, roti,
+  paneer, samosa's).
+- Fase 1 (lessen 11–20) introduceert per les één tijd of constructie, in deze
+  volgorde: getallen tot 100, gewoonlijk, nu bezig, toekomst, *kā/kī/ke*,
+  verbogen vorm, *kunnen*, **को**, verleden tijd zonder voorwerp, met **ने**.
+  Gebruik een constructie niet vóór de les die haar uitlegt (geen **ने** vóór
+  les 20). De werkwoordsvormen in de spelling van nu: **किए**, **गई**,
+  **कीजिए**, niet **किये**.
+
 ## Methode
 
 - Eerst bruikbaar, dan correct. Elke zin is iets wat je echt zegt of hoort.

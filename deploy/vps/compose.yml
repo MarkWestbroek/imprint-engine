@@ -10,6 +10,8 @@
 #   omnium     → 127.0.0.1:3500      (informatiesite over Omnium)
 #   taal       → 127.0.0.1:3700      (taaltraining; 3600 is de werkplek op Fundament)
 #   pi         → 127.0.0.1:3980      (pi-utrecht.nl)
+#   demo       → 127.0.0.1:3850      (demo.imprint-engine.nl; af en toe leeg, deploy.sh reset demo)
+#   help       → 127.0.0.1:3150      (help.imprint-engine.nl; de handleiding, bij elke build uit docs/handleiding.md)
 #   postgres   → 127.0.0.1:5434      (Omnium gebruikt 5433)
 #   minio      → alleen imprint_net (API :9000); console 127.0.0.1:9011
 #
@@ -50,6 +52,8 @@ services:
       PARATMOS_DB_PASSWORD: ${PARATMOS_DB_PASSWORD:-}
       AGENDAAS_DB_PASSWORD: ${AGENDAAS_DB_PASSWORD:-}
       PI_DB_PASSWORD: ${PI_DB_PASSWORD:-}
+      DEMO_DB_PASSWORD: ${DEMO_DB_PASSWORD:-}
+      HELP_DB_PASSWORD: ${HELP_DB_PASSWORD:-}
     ports:
       - "127.0.0.1:${PG_PORT:-5434}:5432"
     volumes:
@@ -347,6 +351,45 @@ services:
     volumes:
       - pi_assets:/data/assets
       - /srv/imprint-stats/pi:/data/stats:ro
+
+  # demo.imprint-engine.nl (docs/design/editor-demo.md): een verzonnen buurttuin
+  # om de studio en de plugins voor leden te proberen. Af en toe leeg en opnieuw
+  # gevuld (`./deploy.sh reset demo`, met de hand); niet in de backup. Geen
+  # uploads (de bestanden gaan naar /tmp en weg met de container). Een eigen
+  # geheugengrens, zodat een drukke demo de echte sites niet raakt.
+  demo:
+    <<: *site
+    image: imprint/demo:${DEMO_TAG:-latest}
+    build:
+      context: ../..
+      args: { SITE: demo, BUILD_ID: "${BUILD_ID:-dev}", OMNIUM_URL: *omnium_url }
+      network: host
+      secrets: [database_url]
+    mem_limit: 768m
+    environment:
+      DATABASE_URL: postgres://demo:${DEMO_DB_PASSWORD}@postgres:5432/demo
+      SESSION_SECRET: ${DEMO_SESSION_SECRET:-}
+      ASSET_ROOT: /tmp/assets
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-3850}:3000"
+
+  # help.imprint-engine.nl (docs/design/help-site.md): de handleiding voor
+  # redacteuren als wiki. De build importeert docs/handleiding.md in de
+  # database (een versie per gewijzigd hoofdstuk) en rendert elke pagina
+  # vooraf. Geen admin, geen uploads, geen sessies.
+  help:
+    <<: *site
+    image: imprint/help:${HELP_TAG:-latest}
+    build:
+      context: ../..
+      args: { SITE: help, BUILD_ID: "${BUILD_ID:-dev}" }
+      network: host
+      secrets: [database_url]
+    mem_limit: 384m
+    environment:
+      DATABASE_URL: postgres://help:${HELP_DB_PASSWORD}@postgres:5432/help
+    ports:
+      - "127.0.0.1:${HELP_PORT:-3150}:3000"
 
   # Werkboom + devDependencies: migraties, seed en gebruikersbeheer tegen de
   # productiedatabase. Draait alleen op verzoek:

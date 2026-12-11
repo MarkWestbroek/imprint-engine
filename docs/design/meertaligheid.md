@@ -269,6 +269,18 @@ vertaling werken; de routes van een site moeten `lang` ongewijzigd doorgeven
 (niet `lang ?? "en"`), anders opent de admin op een Nederlandse site de
 Engelse versie.
 
+**Welke bronversie een vertaling volgt (11-12-2026).** Eerst was een
+vertaling verouderd als de bron later was opgeslagen dan de vertaling. Dan
+maakte elke opslag van de vertaling, ook een tikfout, haar weer bij. Nu legt
+een record van het kerntype `translation` (sleutel `<type>~<taal>~<slug>`,
+`TranslationSchema`) vast welke `txFrom` van de bron de vertaling volgt. Het
+wordt geschreven als een vertaling ontstaat (formulier en studio) en als de
+redacteur haar nakijkt (*Checked*, `markTranslationCurrent`). Via de store,
+dus met historie: wanneer gemaakt, wanneer nagekeken. Een vertaling zonder
+record (van vóór deze stap) valt terug op de oude vergelijking. Een eigen type
+in plaats van een veld in het item, omdat niet elk vertaalbaar type een veld
+`lang` heeft (het menu) en er dan geen migratie nodig is.
+
 **Nog te doen in stap D.**
 - Het verschil sinds de vertaling tonen (nu alleen een link naar de
   geschiedenis van de bron).
@@ -283,7 +295,16 @@ Engelse versie.
   aanbevolen weg.
 - Widgets van plugins zonder taal (de blog) kennen `pathPrefix` niet en
   linken naar de basistaal; dat klopt, hun routes bestaan alleen daar.
-- De Imprint-site, inrichting en omnium, en als laatste de taaltraining.
+- Inrichting en omnium, en als laatste de taaltraining.
+
+**De Imprint-site (10-12-2026).** Tweede gebruiker van laag 4, en de eerste
+met vaste routes in code. Die routes hebben geen item om te vertalen: elke
+route bestaat als dun bestand per taal en rendert één view met een `locale`,
+met de tekst in een catalogus per pagina (`sites/imprint/src/texts`). De
+pagina's uit de store volgen het patroon van paratmos. De kop staat hier in
+de pagina en niet in een layout, dus de taalkeuze is een servercomponent die
+de vertalingen van de pagina meekrijgt; een client-component is niet nodig.
+Interne links in vertaalde inhoud staan met `/en` in de tekst zelf.
 
 **Wat de taaltraining erbij vraagt** (`sites/taal`, opgegeven door die sessie
 op 20-11-2026). Die site lost het nu lokaal op en gaat als laatste over:

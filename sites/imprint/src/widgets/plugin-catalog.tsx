@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { imgProps, Markdown, resolveMedia, type WidgetContext } from "@imprint/runtime-admin";
+import { widgetTextsFor } from "@/texts/widgets";
 import type { PluginCatalogConfig } from "./registry";
 
 /**
  * Viewer of the `plugins` widget (/plugins): a card per plugin. The card's id
  * is the plugin's name, so the gallery's tags (./showcase.tsx) land on it; a
  * plugin no live site runs yet says so instead of listing sites. A site with
- * a url links straight to where the plugin is at work there.
+ * a url links straight to where the plugin is at work there. The fixed texts
+ * and the link to the gallery follow the page's language (ctx.locale, ctx.pathPrefix).
  */
 export async function PluginCatalogWidget({ config, ctx }: { config: PluginCatalogConfig; ctx: WidgetContext }) {
+  const t = widgetTextsFor(ctx.locale);
   const items = await Promise.all(
     config.items.map(async (item) => ({ ...item, media: item.image ? await resolveMedia(ctx, item.image) : null }))
   );
@@ -21,7 +24,7 @@ export async function PluginCatalogWidget({ config, ctx }: { config: PluginCatal
         {items.map((item) => (
           <article className="plugcat-card" id={item.name} key={item.name}>
             {item.media && (
-              <a className="plugcat-shot" href={item.media.src} aria-label={`${item.title}: het beeld op volle grootte`}>
+              <a className="plugcat-shot" href={item.media.src} aria-label={`${item.title}: ${t.fullSize}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- public/ path or library asset, no loader config */}
                 <img {...imgProps(item.media, "(min-width: 760px) 50vw, 100vw")} alt={item.imageAlt} loading="lazy" />
               </a>
@@ -43,7 +46,7 @@ export async function PluginCatalogWidget({ config, ctx }: { config: PluginCatal
             )}
             <dl className="plugcat-facts">
               <div>
-                <dt>In gebruik op</dt>
+                <dt>{t.inUseOn}</dt>
                 <dd>
                   {item.sites.length ? (
                     <ul className="showcase-tags">
@@ -54,21 +57,30 @@ export async function PluginCatalogWidget({ config, ctx }: { config: PluginCatal
                               {site.name} <ArrowUpRight size={12} aria-hidden="true" />
                             </a>
                           ) : (
-                            <Link href="/gemaakt-met">{site.name}</Link>
+                            <Link href={`${ctx.pathPrefix ?? ""}/gemaakt-met`}>{site.name}</Link>
                           )}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    "nog geen live site"
+                    t.noLiveSite
                   )}
                 </dd>
               </div>
             </dl>
-            {item.source && (
-              <a className="plugcat-source" href={item.source}>
-                Bekijk de code <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+            {(item.tryUrl || item.source) && (
+              <p className="plugcat-links">
+                {item.tryUrl && (
+                  <a className="plugcat-source" href={item.tryUrl}>
+                    {t.tryInDemo} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+                {item.source && (
+                  <a className="plugcat-source" href={item.source}>
+                    {t.viewCode} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+              </p>
             )}
           </article>
         ))}

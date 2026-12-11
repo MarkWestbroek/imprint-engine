@@ -1,0 +1,76 @@
+/*
+ * Afdrukken en "Opslaan als PDF" (de browser maakt de PDF): alleen de inhoud.
+ * Elke site importeert dit na tailwindcss in haar globals.css. Wat niet op
+ * papier hoort, draagt data-print="hide" (header, footer, menu, wikiboom,
+ * reacties, knoppen); data-print="page" begint op een nieuwe bladzijde.
+ * Het thema (ook een donker) wijkt voor zwart op wit; het accent blijft.
+ */
+@media print {
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  /* Members' annotations stay off paper, unless the page asks for them (a wiki's setting: data-print-annotations). */
+  [data-print="annotations"] {
+    display: none !important;
+  }
+
+  :root:has([data-print-annotations]) [data-print="annotations"] {
+    display: block !important;
+  }
+
+  [data-print="page"] {
+    break-before: page;
+  }
+
+  :root,
+  :root[data-theme] {
+    --background: white !important;
+    --foreground: black !important;
+    --color-background: white !important;
+    --color-foreground: black !important;
+    --color-surface: white !important;
+    --color-muted: dimgray !important;
+    --color-line: lightgray !important;
+  }
+
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  img,
+  svg,
+  figure,
+  pre,
+  blockquote,
+  table,
+  tr {
+    break-inside: avoid;
+  }
+
+  /* A link on paper shows where it goes; internal links and anchors don't. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  /* Folded-in text is text too (browsers that know ::details-content). */
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+  }
+}
