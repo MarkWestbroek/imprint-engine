@@ -691,16 +691,17 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       `SchemaForm`, widgethulp uit het widget-contract (§1 "`help` als
       markdown"), de Help-wiki als referentie. Eén ontwerp voor beide tools
       maken. _(ontwerp eerst; M)_
-- [ ] **help.imprint-engine.nl: één generieke help** (Mark, 7 december
-      2026) — een eigen site (imprint) met de redacteurshandleiding als
-      Help-wiki, voor alle imprints; vervangt de losse /help-wiki en lost
-      het punt hieronder op (de wiki wordt de bron). De admin-hulp van het
-      punt hierboven linkt er met "Meer…" naartoe. _(M)_
-- [ ] **Handleiding: één bron kiezen** — de redacteurshandleiding leeft nu
-      twee keer: `docs/handleiding.md` (git, reservekopie) en de Help-wiki
-      (live, bewerkbaar). Dubbel onderhoud loopt uit de pas. Opties: de
-      wiki leidend maken en het md-bestand laten vervallen (of genereren
-      uit de wiki), of andersom een "publiceer docs → wiki"-script. _(S)_
+- [x] **help.imprint-engine.nl: één generieke help** (Mark, 7 december
+      2026; gebouwd 11 december, `sites/help`,
+      [design/help-site.md](design/help-site.md)) — de handleiding als wiki,
+      bij elke build geïmporteerd uit `docs/handleiding.md`; de knop Help in
+      elke admin wijst erheen.
+      - [ ] Live zetten: DNS-record, `.env`, database, Caddy (docs/deploy-vps.md, "De help-site").
+      - [ ] musicbrain.nl/help (de oude Help-wiki, juli): weghalen of
+            doorverwijzen naar help.imprint-engine.nl (Mark beslist).
+      - [ ] Oude adressen bij een hernoemd hoofdstuk (aliaslijst), als het nodig blijkt.
+- [x] **Handleiding: één bron kiezen** — besloten 11 december 2026:
+      `docs/handleiding.md` is leidend, de help-site wordt eruit gegenereerd.
 - [ ] **Documentatie differentiëren** — `docs` is nu één optioneel veld (pagina-slug
       of inline markdown). Het UML liet `Documentation` bewust vaag; board-spec was
       de eerste uitwerking. _(open ontwerp; M)_
@@ -1254,10 +1255,19 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             Twijfels uit fase 1: vrouwen in het meervoud met **हम … घूमे /
             बैठे** (spreektaal) tegenover **हम करती हैं** in de grammatica;
             **बैग** mannelijk; **हेलो**; afdingen met **… में दीजिए न**;
-            **खाना बनाना आता है**; **मैं कल नहीं आ पाया**.
-      - [ ] Hindi: fase 2 en verder (gebiedende wijs uitgebreid, *chāhie*
-            met infinitief, samengestelde werkwoorden, *-kar*), bijvoeglijke
-            naamwoorden in de woordenlijst. **M**
+            **खाना बनाना आता है**; **मैं कल नहीं आ पाया**. Uit fase 2:
+            **दीदी** tegen Eva; **जूस दो न**; **मैंने अभी खाना खा लिया**
+            (vóór de voltooide tijd); **पीनी चाहिए** tegenover **पीना
+            चाहिए**; **इसकी क्या ज़रूरत थी!**; **हम आगरा गए थे** voor 'zijn
+            geweest'; **दिवाली पर बारिश नहीं होती**; **अगर** met toekomende
+            tijd én aanvoegende wijs.
+      - [x] ~~Hindi: fase 2~~ — lessen 21–30 (gebiedende wijs bij **तुम**,
+            *chāhie* met infinitief, moeten, *-kar*, samengestelde
+            werkwoorden, **वाला**, vergelijken, voltooide tijd, aanvoegende
+            wijs, **अगर … तो**), met hun grammatica (11-12).
+      - [ ] Hindi: fase 3 en verder (lijdende vorm, **जो … वह**, indirecte
+            rede, **लगना**/**मिलना**-constructies), bijvoeglijke naamwoorden
+            in de woordenlijst. **M**
       - [x] ~~Hindi: plaatjes bij de woorden~~ — 217 woorden, op de
             CLDR-naam in het Hindi plus ≈150 met de hand (10-12).
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de

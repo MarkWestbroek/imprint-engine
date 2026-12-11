@@ -1,0 +1,12 @@
+{
+  "name": "Imprint Help",
+  "tagline": "De handleiding voor redacteuren",
+  "motto": "publiceren zonder eenheidsworst",
+  "baseUrl": "https://help.imprint-engine.nl",
+  "defaultLocale": "nl",
+  "links": {
+    "github": "https://github.com/MarkWestbroek/imprint-engine"
+  },
+  "aliases": {},
+  "releaseSources": {}
+}

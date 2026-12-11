@@ -11,6 +11,16 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   widgets, rij voor rij tegenover elkaar, en wat in het origineel veranderde
   sinds de gevolgde versie is gemarkeerd. Andere typen tonen hun velden naast
   elkaar. Op de Imprint-site en paratmos.
+- **Hindi fase 2**: lessen 21–30 op bhasha, elk met één nieuwe constructie
+  (gebiedende wijs bij *tum*, *zou moeten*, moeten, *-kar*, samengestelde
+  werkwoorden, *vālā*, vergelijken, voltooide tijd, aanvoegende wijs,
+  *agar … to*) en een grammatica-onderwerp erbij.
+- **help.imprint-engine.nl** (`sites/help`): de handleiding voor redacteuren
+  als eigen imprint, met een pagina per hoofdstuk in mappen, zoeken, een vast
+  adres per kopje en een afdrukversie. De bron blijft `docs/handleiding.md`:
+  de build importeert het bestand in de wiki (alleen gewijzigde hoofdstukken
+  krijgen een nieuwe versie). De knop Help in de admin van elke site wijst
+  erheen.
 - **Vertalingen weten welke bronversie ze volgen**: een nieuwe vertaling
   legt vast van welke versie van het origineel ze komt (kerntype
   `translation`). *Outdated* klopt daardoor altijd: een tikfout in de

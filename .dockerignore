@@ -10,6 +10,8 @@
 backups
 doc
 docs
+# Behalve de handleiding: de build van sites/help importeert hem (docs/design/help-site.md).
+!docs/handleiding.md
 *.log
 # Lokale bouw- en testresten: horen niet in een (openbare) image.
 out
