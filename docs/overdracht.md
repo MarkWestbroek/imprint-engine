@@ -318,6 +318,6 @@ Staan in `CLAUDE.md` en gelden onverkort. De belangrijkste in één adem:
 alles via de `ContentStore` (nooit kale SQL), schema's in
 `packages/content-core/src/schemas.ts`, admin-formulieren komen uit die
 schema's, geen losse hexkleuren (design-tokens in `globals.css`), en bij
-elke wijziging: handleiding + architecture + een regel onder
-`## [Unreleased]` in de changelog. Releasen gaat met
+elke wijziging: handleiding + architecture + een changelog-notitie als
+eigen bestand in `changelog.d/`. Releasen gaat met
 `npm run release -- <versie>`.
