@@ -6,6 +6,14 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Nieuwe site `sites/pi` (pi-utrecht.nl)**: Marks praktijk voor Postural
+  Integration, overgezet van WordPress (pi.markwestbroek.nl). Zeven pagina's in
+  het Nederlands en het Engels (de vijf ontbrekende Engelse vertaald), een
+  nieuwe vormgeving en beeldmerk, een openingswidget met foto, en een
+  contactformulier in plaats van telefoonnummers. Leeftijden in een tekst
+  (`{{leeftijd:1969}}`) rekenen zichzelf bij. De oude adressen onder
+  `over-postural-integration/` sturen door. Op de VPS poort 3980 (compose,
+  Caddy-blok, pg-init, stats); nog niet live.
 - **Agendaas: afspraakpagina** (`/a/afspraakpagina`): anderen plannen een
   afspraak op de vrije plekken van jouw agenda. Je geeft een gepubliceerd
   agenda-adres (alleen bezet/vrij), werktijden en duur op; een bezoeker ziet

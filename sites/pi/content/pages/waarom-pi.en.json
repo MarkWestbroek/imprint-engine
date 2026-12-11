@@ -1,0 +1,56 @@
+{
+  "slug": "waarom-pi",
+  "title": "Why follow a PI process?",
+  "description": "What makes you want to follow a Postural Integration process? Reasons and occasions.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Here I try to answer the question: what makes you want to follow a PI process?\n\nThe most important answer may simply be curiosity: about yourself, about your own possibilities and your own development, and about how PI can help you with that.\n\nThe reasons or occasions for following a process like PI are very diverse. A few examples:\n\n- You recognise that you are stuck in patterns, but you can't get out of them. They stand in the way of your happiness or success, or rather: of meeting your needs.\n- You are tired or listless for no clear reason, or you can't find the cause yourself, let alone remove it.\n- You feel lived rather than living. You don't feel you are at the helm of your own ship; outside forces seem stronger than you.\n- You actually feel quite well, but sense that a deepening or widening is possible. You just can't get there on your own.\n- You are active and busy, and realise that slowing down or softening would be good, but you can't make that change yourself.\n- You have lots of ideas, but can't get them off the ground, and that frustrates your development.\n- You struggle with a negative self-image that works against you. However positive others are about you, it doesn't land.\n- You keep running into the same things in relationships and can't work out why you keep meeting that type of person, showing or provoking that kind of behaviour, or ending up in the same situation. So you start holding relationships off or avoiding them, which isn't what you want either.\n- And so on.\n\nIt may also be that you meet such things in your life and have already wrestled with them seriously, perhaps very seriously, in therapy, and still haven't reached the breaking point where you can say it no longer bothers you. Especially if you haven't yet done a therapy in which deep bodywork goes together with developing responsibility and awareness of body, mind and soul (the bodymind), PI may be just the drop that makes the bucket overflow in a good way. That is because of the integration that, to my mind, is a strong feature and a great strength of PI: all the forces in the client come together, as it were, into one movement."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "How long does it take?",
+                      "href": "/en/traject",
+                      "style": "primary",
+                      "newTab": false
+                    },
+                    {
+                      "label": "Getting acquainted",
+                      "href": "/en/kennismaken",
+                      "style": "secondary",
+                      "newTab": false
+                    }
+                  ],
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lang": "en"
+}

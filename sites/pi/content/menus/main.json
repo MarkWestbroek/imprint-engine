@@ -1,0 +1,29 @@
+{
+  "name": "main",
+  "items": [
+    {
+      "label": "Over PI",
+      "page": "home"
+    },
+    {
+      "label": "Waarom PI",
+      "page": "waarom-pi"
+    },
+    {
+      "label": "Een traject",
+      "page": "traject"
+    },
+    {
+      "label": "Over mij",
+      "page": "over-mij"
+    },
+    {
+      "label": "Kennismaken",
+      "page": "kennismaken"
+    },
+    {
+      "label": "Contact",
+      "page": "contact"
+    }
+  ]
+}

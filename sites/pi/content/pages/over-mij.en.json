@@ -1,0 +1,146 @@
+{
+  "slug": "over-mij",
+  "title": "About me",
+  "description": "Mark Westbroek, Postural Integration therapist in Utrecht: training and background.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "I am Mark Westbroek, {{leeftijd:1969}} years old, and I have four children ({{leeftijd:2000}}, {{leeftijd:2003}}, {{leeftijd:2010}} and {{leeftijd:2021}}).\n\nPersonal growth, freedom, art, creativity and spirituality have always been part of what I put my energy into. Along many roads, bodywork kept crossing my path. I found I had a strong affinity with touch and energy, but also that I could help bring clarity, analytically and with words, during the processes in bodywork groups. I followed a PI process myself with a therapist (now my supervisor), and got a lot out of it that I could not find in other kinds of sessions.\n\nIn 2012 I started the training as a Postural Integration therapist in Ghent, Belgium, and gave my final presentation there in early 2017. From 2016 to mid-2017 I took three motivated practice clients through the whole PI process, and did a series of sessions with several others.\n\nIn late 2018 and early 2019 I added the Advanced Somatics (advanced PI) training, also with Dirk Marivoet in Ghent.\n\nBesides this I work independently as an [architect and analyst](https://www.linkedin.com/in/markwestbroek) in IT, and I take photographs and make music."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "timeline",
+                "config": {
+                  "title": "Therapy and bodywork",
+                  "items": [
+                    {
+                      "date": "1994–",
+                      "title": "Osho meditations",
+                      "markdown": "Dynamic and others.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "1998–2000",
+                      "title": "Stilstaan bij bewegen",
+                      "markdown": "With [Margot Groot](https://stilstaanbijbewegen.nl/) in Amsterdam (influences: Niek Brouw, Mantak Chia's Healing Tao).",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "1998–1999",
+                      "title": "Emotional bodywork and shiatsu",
+                      "markdown": "As a client of Henk Piek and Martha Tingelaar in Winsum (Groningen).",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "1998–1999",
+                      "title": "Haptonomy",
+                      "markdown": "As a client of a haptonomist in Hilversum.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "1999–2002, 2007–2008",
+                      "title": "Haptotherapy",
+                      "markdown": "As a client of haptotherapist Frans van Nieuwmegen in Amsterdam and Warmond.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2002–",
+                      "title": "Meditation",
+                      "markdown": "Surat Shabd Yoga.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2007–2009",
+                      "title": "Bodywork and energy work",
+                      "markdown": "Many sessions and above all groups with [Rita van Rijnsoever](https://www.ritavanrijnsoever.nl), based mainly on Reichian work, Postural and Energetic Integration, sexual grounding, tantra and core energetics.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2007–2009",
+                      "title": "Nonviolent communication",
+                      "markdown": "Several weekends (after Marshall Rosenberg) with [Justine Mol](https://www.justinemol.nl/), and half a year in a practice group.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2007–2009",
+                      "title": "Aikido",
+                      "markdown": "At Aikido Centrum Utrecht (now [Aikidovereniging Domstad](https://aikidoverenigingdomstad.nl/)); two exams, up to 5th kyu.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2008",
+                      "title": "Coaching",
+                      "markdown": "Sessions with Henk van Duin, based on emotional bodywork, neo-Reichian therapy, sexual grounding, mindfulness and aikido.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2009–",
+                      "title": "Postural Integration sessions",
+                      "markdown": "With Fred Scholte in Amsterdam and [Rana Schaap](https://ranaschaap.nl/) in Zeist.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2009–",
+                      "title": "Dance",
+                      "markdown": "Biodanza, 5Rhythms, dance improvisation, contact improvisation, tantric dance, movement medicine, ecstatic dance.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2012–2017",
+                      "title": "Training as a Postural Integration therapist",
+                      "markdown": "With Dirk Marivoet in Ghent ([bodymind-integration.com](https://www.bodymind-integration.com/)).",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2014–",
+                      "title": "Tantra Full Moon workshops",
+                      "markdown": "With Mark Naaborg and Janine Vermeulen ([Wilde Ziel](https://www.wildeziel.nl)), first as a participant and later as an assistant.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2018",
+                      "title": "Alchemy of Leadership (Earth and Fire)",
+                      "markdown": "With [Life Projects](https://lifeprojects.be/nl) / Dirk Oellibrandt.",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2018–2019",
+                      "title": "Advanced Somatics",
+                      "markdown": "With Dirk Marivoet in Ghent ([bodymind-integration.com](https://www.bodymind-integration.com/)).",
+                      "tone": "accent"
+                    },
+                    {
+                      "date": "2025",
+                      "title": "MNRI trainings",
+                      "markdown": "[Masgutova Neurosensorimotor Reflex Integration](https://www.masgutovamethode.nl/): DPRI, Oro-facial 1, Neurotactile.",
+                      "tone": "accent"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lang": "en"
+}

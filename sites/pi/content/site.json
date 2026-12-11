@@ -1,0 +1,21 @@
+{
+  "name": "Postural Integration Utrecht",
+  "tagline": "Lichaamsgerichte therapie",
+  "motto": "Postural Integration® in Utrecht: werken met het lichaam, de adem en het gevoel, als één geheel. Bij Mark Westbroek.",
+  "baseUrl": "https://pi-utrecht.nl",
+  "defaultLocale": "nl",
+  "translations": {
+    "en": {
+      "tagline": "Body-oriented therapy",
+      "motto": "Postural Integration® in Utrecht: working with the body, the breath and the feelings, as one whole. With Mark Westbroek."
+    }
+  },
+  "links": {},
+  "aliases": {
+    "over-postural-integration": "",
+    "over-postural-integration/waarom-een-pi-traject-volgen": "waarom-pi",
+    "over-postural-integration/hoe-lang-duurt-een-traject": "traject",
+    "over-postural-integration/proefclienten": "kennismaken"
+  },
+  "releaseSources": {}
+}

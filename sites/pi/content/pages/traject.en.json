@@ -1,0 +1,73 @@
+{
+  "slug": "traject",
+  "title": "How long does a process take?",
+  "description": "A Postural Integration process: usually ten to thirty sessions of about an hour and a half.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "A PI process is usually not something you do in a few sessions, though every client and every situation is different. In principle we involve and reach the whole body, calmly and at the pace that is right for you. Step by step: from superficial to deep, from top to bottom, left and right, front and back. That usually takes at least ten and more often up to thirty sessions, or more if there is more ‘work’ to do.\n\nA session lasts about an hour and a half. A relatively small part of that is talking and a large part is working with the body, but what has been discussed stays with us throughout the session.\n\nAt first the sessions are about once a week, later somewhat less often.\n\nBecause experiencing it is the best way to know what PI is and what it can do for you, I invite everyone to come and talk first. If you are ready for it, we will try a few elements of PI along the way."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "In short",
+                  "markdown": "- **Length of a session:** about an hour and a half\n- **Number of sessions:** usually ten to thirty\n- **Frequency:** once a week at first, less often later",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Getting acquainted",
+                      "href": "/en/kennismaken",
+                      "style": "primary",
+                      "newTab": false
+                    },
+                    {
+                      "label": "Contact",
+                      "href": "/en/contact",
+                      "style": "secondary",
+                      "newTab": false
+                    }
+                  ],
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lang": "en"
+}

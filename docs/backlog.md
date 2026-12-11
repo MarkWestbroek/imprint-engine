@@ -994,6 +994,21 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 
 ## 6. Deploy & beheer
 
+- [ ] **pi-utrecht.nl live zetten** (11-12-2026): `sites/pi` staat klaar
+      (WordPress-inhoud overgezet, Engels compleet, nieuwe vormgeving).
+      Open: uitrollen op de VPS (runbook in
+      [deploy-vps.md](deploy-vps.md)), SMTP voor het contactformulier, de
+      A-records van `pi-utrecht.nl` en `www` (Mark; `psycholog` niet
+      aanraken), Caddy-blokken aan, teksten nalopen (o.a. de Engelse
+      vertaling) en dan `noindex` eraf. Daarna
+      pi.markwestbroek.nl laten doorsturen en het WordPress opruimen.
+      - [ ] Ontwerpsessie logo: de triple yin-yang van de oude site staat
+            nagetekend in `sites/pi/ontwerp/` (zwart en in de sitekleuren).
+            Het symbool hoort bij het merk Postural Integration® (zie het
+            PIASA-logo); eerst bij ICPIT navragen of het vrij te gebruiken is.
+      - [ ] Geboortemaanden in de admin bij `{{leeftijd:…}}` op *Over mij*
+            (in de repo staan alleen geschatte jaren).
+
 - [ ] **Omnium-site live zetten** (11-10-2026): de site staat op
       omnium.imprint-engine.nl (noindex). Voor livegang: teksten bijstellen,
       plaatshouders invullen (geschiedenis, Paratmos, Mark,

@@ -9,6 +9,7 @@
 #   commonground → 127.0.0.1:3400    (showcase; 3200/3300: volksgebouw/psycholog)
 #   omnium     → 127.0.0.1:3500      (informatiesite over Omnium)
 #   taal       → 127.0.0.1:3700      (taaltraining; 3600 is de werkplek op Fundament)
+#   pi         → 127.0.0.1:3980      (pi-utrecht.nl)
 #   postgres   → 127.0.0.1:5434      (Omnium gebruikt 5433)
 #   minio      → alleen imprint_net (API :9000); console 127.0.0.1:9011
 #
@@ -48,6 +49,7 @@ services:
       MARKWESTBROEK_DB_PASSWORD: ${MARKWESTBROEK_DB_PASSWORD:-}
       PARATMOS_DB_PASSWORD: ${PARATMOS_DB_PASSWORD:-}
       AGENDAAS_DB_PASSWORD: ${AGENDAAS_DB_PASSWORD:-}
+      PI_DB_PASSWORD: ${PI_DB_PASSWORD:-}
     ports:
       - "127.0.0.1:${PG_PORT:-5434}:5432"
     volumes:
@@ -317,6 +319,35 @@ services:
       - agendaas_assets:/data/assets
       - /srv/imprint-stats/agendaas:/data/stats:ro
 
+  # pi-utrecht.nl: Marks praktijk voor Postural Integration (vervangt het WordPress
+  # op pi.markwestbroek.nl). Site, pagina's en menu (NL en EN) via
+  # `./deploy.sh seed pi --only=site,page,menu --lang=nl` (docs/deploy-vps.md).
+  pi:
+    <<: *site
+    image: imprint/pi:${PI_TAG:-latest}
+    build:
+      context: ../..
+      args: { SITE: pi, BUILD_ID: "${BUILD_ID:-dev}", OMNIUM_URL: *omnium_url }
+      network: host
+      secrets: [database_url]
+    environment:
+      STATS_REPORT_DIR: /data/stats
+      DATABASE_URL: postgres://pi:${PI_DB_PASSWORD}@postgres:5432/pi
+      SESSION_SECRET: ${PI_SESSION_SECRET:-}
+      # Het contactformulier (widget contact) mailt naar CONTACT_TO; alleen hier, niet in de image.
+      SMTP_HOST: ${PI_SMTP_HOST:-}
+      SMTP_PORT: ${PI_SMTP_PORT:-465}
+      SMTP_USER: ${PI_SMTP_USER:-}
+      SMTP_PASS: ${PI_SMTP_PASS:-}
+      MAIL_FROM: ${PI_MAIL_FROM:-}
+      CONTACT_TO: ${PI_CONTACT_TO:-}
+      ASSET_ROOT: /data/assets
+    ports:
+      - "127.0.0.1:${PI_PORT:-3980}:3000"
+    volumes:
+      - pi_assets:/data/assets
+      - /srv/imprint-stats/pi:/data/stats:ro
+
   # Werkboom + devDependencies: migraties, seed en gebruikersbeheer tegen de
   # productiedatabase. Draait alleen op verzoek:
   #   docker compose run --rm -e DATABASE_URL=… tools npm run db:migrate:pg
@@ -350,6 +381,7 @@ volumes:
   markwestbroek_assets:
   paratmos_assets:
   agendaas_assets:
+  pi_assets:
 
 networks:
   imprint_net:

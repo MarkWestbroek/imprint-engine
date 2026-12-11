@@ -626,6 +626,49 @@ De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
 Opruimen van verlopen agendazen gebeurt nu bij elke nieuwe agendaas; een
 dagelijkse taak (`PrikkerService.purge()`) volgt in fase 2.
 
+**pi-utrecht.nl** (`pi`, poort 3980; nog niet live): Marks praktijk voor
+Postural Integration, overgezet van het WordPress op pi.markwestbroek.nl. Dat
+WordPress blijft voorlopig staan als reserve; daar verandert niets aan.
+**`psycholog.pi-utrecht.nl` is Ewa's site** (eigen stack, poort 3300, eigen
+A-record en eigen Caddy-blok): bij het omzetten alleen de records van
+`pi-utrecht.nl` en `www` aanraken, niet die van `psycholog` (en geen wildcard
+die eroverheen valt).
+
+1. Klaarzetten op de VPS (de site draait daarna alleen op loopback):
+
+   ```bash
+   cd /srv/imprint/deploy/vps
+   git -C /srv/imprint pull --ff-only
+   ss -ltn | grep -q ':3980 ' && echo "3980 is bezet: zet PI_PORT in .env"
+   printf 'PI_DB_PASSWORD=%s\nPI_SESSION_SECRET=%s\n' \
+   	"$(openssl rand -hex 24)" "$(openssl rand -hex 32)" >> .env   # en SITES aanvullen met pi
+   set -a; . ./.env; set +a
+   docker compose exec -T postgres psql -U postgres -c "CREATE ROLE pi LOGIN PASSWORD '$PI_DB_PASSWORD'" -c "CREATE DATABASE pi OWNER pi"
+   docker compose build tools           # het tools-image moet de nieuwe site kennen
+   ./deploy.sh migrate pi
+   ./deploy.sh seed pi --only=site,page,menu --lang=nl   # pagina's en menu in nl én en
+   ./deploy.sh user pi add <naam> admin
+   SITES=pi ./deploy.sh
+   ```
+
+   Het contactformulier mailt pas als `PI_SMTP_*`, `PI_MAIL_FROM` en
+   `PI_CONTACT_TO` in `.env` staan (dezelfde relay als markwestbroek kan;
+   zie `.env.example`); daarna `docker compose up -d pi`.
+2. Bekijken vóór de DNS om is, via een tunnel vanaf je eigen machine:
+   `ssh -L 3980:127.0.0.1:3980 <vps>` en dan `http://localhost:3980` (ook
+   `/admin`).
+3. Overschakelen: bij de DNS-beheerder van pi-utrecht.nl de A-records van
+   `pi-utrecht.nl` en `www.pi-utrecht.nl` naar het VPS-adres zetten (hetzelfde
+   als `imprint-engine.nl`), **zonder AAAA**. Nu stuurt pi-utrecht.nl door naar
+   pi.markwestbroek.nl; die doorverwijzing (bij de huidige host) moet weg, anders
+   blijft hij winnen. Daarna de blokken `pi-utrecht.nl` en `www.pi-utrecht.nl`
+   uit [Caddyfile.snippet](../deploy/vps/Caddyfile.snippet) erbij en
+   `sudo systemctl reload caddy`. Controleer daarna dat
+   https://psycholog.pi-utrecht.nl/pl nog werkt.
+4. Na de omzetting: `noindex` eraf (`sites/pi/src/app/layout.tsx`) zodra de
+   teksten zijn nagelopen. Later eventueel pi.markwestbroek.nl laten
+   doorsturen naar pi-utrecht.nl en het WordPress opruimen.
+
 **De taaltraining** (`taal`, poort 3700, `taal.imprint-engine.nl`; live sinds
 12 november 2026, zo uitgerold).
 De opnamen gaan vanaf het begin naar een eigen bucket, dus er valt niets te

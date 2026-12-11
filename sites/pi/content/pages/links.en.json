@@ -1,0 +1,27 @@
+{
+  "slug": "links",
+  "title": "Links",
+  "description": "Recommended sites about Postural Integration, the bodymind and connective tissue.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "I can recommend these sites:\n\n- [What is Postural Integration?](https://postural-integration.net/what-is-postural-integration/) on postural-integration.net: information about PI from the European umbrella organisation [ICPIT](https://icpit.org/).\n- [bodymind-integration.com](https://www.bodymind-integration.com/): the site of my trainer in Belgium.\n- [Postural Integration on Wikipedia](https://en.wikipedia.org/wiki/Postural_Integration) (English) and [in Dutch](https://nl.wikipedia.org/wiki/Postural_integration).\n- [Character structure](https://en.wikipedia.org/wiki/Character_structure) on Wikipedia: about the character structures of Reich, Lowen and Pierrakos.\n\nA good article by my teacher about holistic and other ways of looking at body and mind: [Bodymind integration: approaching the person as a whole](https://www.bodymind-integration.com/bodymind-integration-approaching-the-person-as-a-whole/).\n\nInteresting reading (in Dutch): [holistik.nl/bindweefsel-gezond](https://holistik.nl/bindweefsel-gezond/), short basic information about connective tissue, yoga, massage and nutrition. I have no experience myself with yin yoga and its effect on connective tissue, by the way."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lang": "en"
+}
