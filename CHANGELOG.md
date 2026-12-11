@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **musicbrain.nl/help verwijst door naar help.imprint-engine.nl**: elke
+  pagina van de oude Help-wiki naar haar hoofdstuk in de nieuwe handleiding
+  (Caddy).
 - **help.imprint-engine.nl** (`sites/help`): de handleiding voor redacteuren
   als eigen imprint, met een pagina per hoofdstuk in mappen, zoeken, een vast
   adres per kopje en een afdrukversie. De bron blijft `docs/handleiding.md`:
