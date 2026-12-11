@@ -1077,7 +1077,11 @@ async function main() {
   for (const d of docs) await put("page", d.slug, d.data);
   await put("menu", "main", mainMenu);
   // Wikis first, then folders (parents before children, as planned), pages and groups: the relation rules check each reference.
-  for (const w of wikiDocs) await put("wiki", w.slug as string, w);
+  // A wiki keeps what was set in the studio and Pleio does not know (print links, printing comments, …).
+  for (const w of wikiDocs) {
+    const existing = (await store.getItem("wiki", w.slug as string, "en"))?.data as Record<string, unknown> | undefined;
+    await put("wiki", w.slug as string, { ...existing, ...w });
+  }
   for (const f of folders) await put("wiki-folder", f.slug, f);
   for (const p of wikiPageDocs) await put("wiki-page", p.slug, p);
   for (const g of groupDocs) await put("group", g.slug, g);

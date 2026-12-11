@@ -12,6 +12,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   vertaling opslaan maakt haar niet meer bij. Met *Checked* in de melding zegt
   de redacteur dat de vertaling het origineel weer volgt. Aangesloten op de
   Imprint-site en paratmos.
+- **Common Ground: Pleio-import houdt wiki-instellingen vast**: een nieuwe
+  sync zet de afdrukinstellingen van een wiki (afdruklinks, reacties
+  meeprinten) niet meer terug naar de standaard.
 - **Wiki: reacties en kanttekeningen meeprinten**: een vinkje bij *Afdrukken /
   PDF* in de wikistudio. Dan gaan de annotaties van leden mee op papier, onder
   de pagina en in de afdrukversie van een map of de hele wiki; kanttekeningen
