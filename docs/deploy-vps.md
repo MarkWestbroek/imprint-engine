@@ -729,6 +729,27 @@ Leegmaken gaat met de hand, als de demo te vol raakt (geen cron):
 gewone uitrol (`SITES=demo ./deploy.sh`) blijft de inhoud van die dag staan;
 de seed draait alleen bij een reset.
 
+**De help-site** (`help`, poort 3150, help.imprint-engine.nl; ontwerp in
+[design/help-site.md](design/help-site.md)). De build importeert
+`docs/handleiding.md` in de database, dus bijwerken is gewoon
+`SITES=help ./deploy.sh` (na de merge van een wijziging in de handleiding).
+Eenmalig:
+
+```bash
+cd /srv/imprint/deploy/vps
+printf 'HELP_DB_PASSWORD=%s\n' "$(openssl rand -hex 24)" >> .env   # zonder het te tonen
+# SITES in .env aanvullen met help
+set -a; . ./.env; set +a
+docker compose exec -T postgres psql -U postgres -c "CREATE ROLE help LOGIN PASSWORD '$HELP_DB_PASSWORD'" -c "CREATE DATABASE help OWNER help"
+SITES=help ./deploy.sh
+```
+
+Daarna het A-record `help.imprint-engine.nl` naar de VPS, het Caddy-blok uit
+de snippet, het logbestand (`sudo install -m 0644 -o caddy -g caddy /dev/null
+/var/log/caddy/help.log`, anders weigert Caddy de reload) en `sudo systemctl
+reload caddy`. Een nieuwe env-var bij postgres (`HELP_DB_PASSWORD`) laat
+compose die container opnieuw aanmaken: een paar seconden zonder database.
+
 ## Valkuilen
 
 - **`.env`-wachtwoorden in hex**: ze komen in een `postgres://`-URL.

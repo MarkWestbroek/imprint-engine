@@ -1,11 +1,12 @@
 # Imprint — handleiding voor redacteuren
 
-> **Let op:** deze handleiding leeft nu ook als de **Help-wiki** op de site
-> (`/help`, bewerkbaar in de admin onder Content → Wikis). De wiki is de
-> levende versie; dit bestand blijft voorlopig als reservekopie staan.
+> Deze handleiding staat online op **https://help.imprint-engine.nl**, met
+> een pagina per hoofdstuk en een zoekvak. De bron is dit bestand
+> (`docs/handleiding.md` in git): wat hier staat, verschijnt daar bij de
+> volgende uitrol.
 
-Imprint is de publicatiemotor achter MusicBrain en toekomstige merk- en
-productsites. Als redacteur beheer je er de inhoud, structuur en vormgeving
+Imprint is de publicatiemotor achter MusicBrain, imprint-engine.nl en de andere
+sites onder "Per site". Als redacteur beheer je er de inhoud, structuur en vormgeving
 van een site mee zonder in de code te werken. Je bouwt pagina's met widgets,
 beheert productinformatie en wiki's, plant publicaties en kunt altijd naar een
 eerdere versie terug.
@@ -14,13 +15,10 @@ Deze handleiding legt uit wat je in de beheeromgeving kunt doen. Zoek je de
 techniek achter Imprint, lees dan de [architectuur](architecture.md). Een kaart
 van alle documenten staat in het [documentatieoverzicht](README.md).
 
-De eerste imprint draait live: **https://musicbrain.nl**, beheer via
-**https://musicbrain.nl/admin**.
-
-Imprint heeft daarnaast een eigen productsite en eigen contentdatabase. De
-siteconfig komt al uit de ContentStore, maar de pagina-inhoud staat voorlopig
-nog in code en er is nog geen beheeromgeving; redactioneel werken zoals
-hieronder beschreven gebeurt daarom alleen in de MusicBrain-instantie.
+Elke site heeft haar eigen beheeromgeving op `/admin` (bijvoorbeeld
+**https://musicbrain.nl/admin**); de knop **Help** daar opent deze handleiding.
+Wil je eerst rondkijken zonder account, probeer dan de demo op
+**https://demo.imprint-engine.nl/probeer**.
 
 ## Beginnen
 
@@ -1049,6 +1047,29 @@ zonder voorbeeld (bijvoorbeeld de kaart of de video) zegt waarom: hij heeft
 een bestand, het netwerk of inhoud van de site nodig. Een nieuwe widget
 verschijnt na de eerstvolgende uitrol vanzelf; alleen de cijfers in "In
 cijfers" tel je zelf bij.
+
+## help.imprint-engine.nl: deze handleiding
+
+Deze handleiding is zelf een imprint: **https://help.imprint-engine.nl**. Elk
+`##`-hoofdstuk van `docs/handleiding.md` is daar een pagina, in een map
+(Aan de slag, Pagina's en inhoud, Samen, Per site, Voor gevorderden). Een
+pagina houdt haar adres zolang de titel van het hoofdstuk gelijk blijft, dus je
+kunt er gerust naar linken, ook naar een kopje erin
+(`…/inloggen-account#wachtwoord-kwijt`). Linksboven op elke pagina staan de
+afdrukknoppen: de pagina, de map of de hele handleiding als pdf.
+
+Bewerken doe je niet op de site maar in het bestand: wie iets aan Imprint
+verandert, schrijft het hoofdstuk erbij, en bij de volgende uitrol van de
+help-site staat het online. Elke wijziging wordt daar een nieuwe versie van de
+pagina, zodat ook de handleiding haar geschiedenis heeft.
+
+- **Een nieuw hoofdstuk** komt vanzelf online. Zonder regel in `FOLDERS`
+  (`sites/help/scripts/handleiding.ts`) staat het in de map *Overig*; zet het
+  daar in de juiste map.
+- **Een titel wijzigen** geeft de pagina een nieuw adres; pas dan ook de regel
+  in `FOLDERS` aan (een test wijst je erop).
+- **Een hoofdstuk weghalen** haalt de pagina van de site; haar geschiedenis
+  blijft bewaard.
 
 ## demo.imprint-engine.nl: de demo
 

@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **help.imprint-engine.nl** (`sites/help`): de handleiding voor redacteuren
+  als eigen imprint, met een pagina per hoofdstuk in mappen, zoeken, een vast
+  adres per kopje en een afdrukversie. De bron blijft `docs/handleiding.md`:
+  de build importeert het bestand in de wiki (alleen gewijzigde hoofdstukken
+  krijgen een nieuwe versie). De knop Help in de admin van elke site wijst
+  erheen.
 - **Een deel van een wiki als PDF**: `/<wiki>/print/<map>` zet één map met
   alles eronder in één afdrukdocument, voor een wiki die als geheel te groot
   is. Boven een wikipagina staat per map waar ze in zit een link "Deel: …",
