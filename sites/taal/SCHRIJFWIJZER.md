@@ -79,6 +79,12 @@ werkt, met haar collega Rahul en haar buurvrouw.
   **बैठ जाइए**), **वाला**, vergelijken (**से बड़ा**, **सबसे**), de voltooide
   tijd (**गई हूँ**, **खाया है**), de aanvoegende wijs (**चलें?**,
   **आऊँ?**) en **अगर … तो**.
+- Fase 3 (lessen 31–40) brengt de constructies waarmee je vertelt en
+  meningen geeft: **लगना** (vinden, voelen, duren), **मिलना** (krijgen,
+  ontmoeten), vroeger (**करती थी**), **के बाद** en **से पहले**, **कि**
+  (**मुझे लगता है कि …**, zei dat), **जो … वह**, **चुकना** (al gedaan),
+  de lijdende vorm (**बोली जाती है**), laten doen (**बनवाना**) en het
+  onwerkelijke **अगर … होता, तो …**.
 
 ## Methode
 

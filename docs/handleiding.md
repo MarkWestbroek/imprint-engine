@@ -789,8 +789,11 @@ vorm, *kunnen* en **को**. Fase 2 (lessen 21–30) maakt het praten rijker: d
 gebiedende wijs bij **तुम** en **मत**, *zou moeten* (**चाहिए** met een
 infinitief), moeten (**है**, **पड़ना**), *-kar* (nadat), samengestelde
 werkwoorden (**बैठ जाइए**), **वाला**, vergelijken, de voltooide tijd, de
-aanvoegende wijs (**चलें?**) en **अगर … तो**. Elke les linkt naar zijn
-grammatica.
+aanvoegende wijs (**चलें?**) en **अगर … तो**. Fase 3 (lessen 31–40) leert
+vertellen en een mening geven: **लगना** (vinden, voelen, duren), **मिलना**,
+vroeger (**करती थी**), **के बाद** en **से पहले**, **कि**, **जो … वह**,
+**चुकना**, de lijdende vorm, laten doen (**सिलवाना**) en het onwerkelijke
+**अगर … होता**. Elke les linkt naar zijn grammatica.
 
 **Zoek een woord in het Hindi** (`/nl/hindi/woorden`, menu *Woorden*). Typ
 een zelfstandig naamwoord of werkwoord, in het Devanagari of gewoon in

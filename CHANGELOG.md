@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Hindi fase 3**: lessen 31–40 op bhasha om te vertellen en een mening te
+  geven (*lagnā*, *milnā*, vroeger, *ke bād*/*se pahle*, *ki*, *jo … vah*,
+  *chuknā*, lijdende vorm, laten doen, onwerkelijk *agar … hotā*), elk met
+  een grammatica-onderwerp.
 - **musicbrain.nl/help verwijst door naar help.imprint-engine.nl**: elke
   pagina van de oude Help-wiki naar haar hoofdstuk in de nieuwe handleiding
   (Caddy).
