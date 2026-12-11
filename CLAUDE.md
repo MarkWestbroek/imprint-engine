@@ -57,16 +57,19 @@
 - Documentatie hoort bij elke wijziging, gescheiden naar publiek:
   **functioneel** (wat kan de redacteur ermee) in `docs/handleiding.md`,
   **technisch** (hoe zit het in elkaar) in `docs/architecture.md` (mermaid),
-  plus een regel onder `## [Unreleased]` in `CHANGELOG.md`. Open punten
+  plus een changelog-notitie: een eigen bestand in `changelog.d/`
+  (`<datum>-<onderwerp>.md`), niet in `CHANGELOG.md` zelf. Open punten
   staan in `docs/backlog.md`; streep af/vul aan als er iets af of bij komt.
   De stand van de engine-revisie staat in §12 van
   `docs/design/engine-instance-plugin-architectuur.md`: werk die tabel bij
   bij elke afgeronde stap.
 - Versies: semver via git-tags (pre-1.0: minor = capability, patch = fix);
   alle `package.json`-versies (root en elke workspace) lopen gelijk met de tag. Zet bij elke
-  noemenswaardige wijziging een regel onder `## [Unreleased]` in
+  noemenswaardige wijziging een bestand in `changelog.d/` (zie de README
+  daar): elke branch een eigen bestand, dus geen merge-conflicten in
   `CHANGELOG.md`. Releasen = `npm run release -- <versie>` (bumpt versies,
-  verplaatst de changelog-notities, commit + tag); zie `docs/releasing.md`.
+  zet `changelog.d/` en `[Unreleased]` onder de nieuwe versiekop, commit +
+  tag; `--dry-run` laat de sectie vooraf zien); zie `docs/releasing.md`.
 - Productie is de VPS (Plesk is vervallen): één container-image per site uit
   de root-`Dockerfile` (build-arg `SITE`), alleen Postgres, Caddy ervoor;
   alles in `deploy/vps/`, runbook in `docs/deploy-vps.md`. De SSG-build leest

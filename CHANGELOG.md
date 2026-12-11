@@ -3,7 +3,9 @@
 Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [Keep a Changelog](https://keepachangelog.com/); versies volgen semver
 (pre-1.0: **minor** = nieuwe capability, **patch** = fix). Zie
-[docs/releasing.md](docs/releasing.md) voor het release-ritueel.
+[docs/releasing.md](docs/releasing.md) voor het release-ritueel. Nieuwe
+notities komen niet hier maar als eigen bestand in
+[changelog.d/](changelog.d/README.md); de release zet ze hieronder.
 
 ## [Unreleased]
 - **pi-utrecht.nl: vertalingen nakijken en naast elkaar**: de admin van de
