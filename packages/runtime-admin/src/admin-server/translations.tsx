@@ -84,6 +84,14 @@ export function LanguageTabs({
             </Link>
           )
         )}
+        {state.versions.filter((v) => v.item).length > 1 && (
+          <Link
+            href={`/admin/${type}/compare/${slug}${current !== state.source?.lang ? `?lang=${current}` : ""}`}
+            className="ml-auto text-xs text-muted underline-offset-2 hover:text-foreground hover:underline"
+          >
+            Side by side
+          </Link>
+        )}
       </nav>
       {!here && state.source && (
         <p role="status" className="mt-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">

@@ -10,6 +10,11 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   geven (*lagnā*, *milnā*, vroeger, *ke bād*/*se pahle*, *ki*, *jo … vah*,
   *chuknā*, lijdende vorm, laten doen, onwerkelijk *agar … hotā*), elk met
   een grammatica-onderwerp.
+- **Vertaling naast het origineel**: *Side by side* naast de taaltabs zet
+  het origineel en de vertaling naast elkaar. Een pagina staat er met de echte
+  widgets, rij voor rij tegenover elkaar, en wat in het origineel veranderde
+  sinds de gevolgde versie is gemarkeerd. Andere typen tonen hun velden naast
+  elkaar. Op de Imprint-site en paratmos.
 - **musicbrain.nl/help verwijst door naar help.imprint-engine.nl**: elke
   pagina van de oude Help-wiki naar haar hoofdstuk in de nieuwe handleiding
   (Caddy).
