@@ -1667,6 +1667,13 @@ pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
 
+Welke bronversie een vertaling volgt, staat in een eigen kerntype `translation`
+(`content-core` `TranslationSchema`, sleutel `translationKey(type, slug, taal)`).
+De admin schrijft het bij een nieuwe vertaling (`saveItem`, `savePageDraft`) en
+bij *Checked* (`markTranslationCurrent`, een optionele actie die alleen een
+meertalige site aansluit); `isOutdated(vertaling, bron, record)` vergelijkt
+met die versie.
+
 De site is tweetalig (design/meertaligheid.md laag 4): Nederlands zonder
 prefix, Engels onder `/en` met dezelfde slugs. Elke vaste route is een dun
 routebestand per taal (`app/over/page.tsx`, `app/en/over/page.tsx`) dat

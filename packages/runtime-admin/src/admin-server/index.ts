@@ -74,6 +74,7 @@ export {
 export { changeOwnPassword, createUser, deleteUser, resetPassword, setRole } from "./users";
 export {
   deleteItem,
+  markTranslationCurrent,
   parseType,
   restoreVersion,
   saveItem,
