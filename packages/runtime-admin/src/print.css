@@ -10,6 +10,15 @@
     display: none !important;
   }
 
+  /* Members' annotations stay off paper, unless the page asks for them (a wiki's setting: data-print-annotations). */
+  [data-print="annotations"] {
+    display: none !important;
+  }
+
+  :root:has([data-print-annotations]) [data-print="annotations"] {
+    display: block !important;
+  }
+
   [data-print="page"] {
     break-before: page;
   }

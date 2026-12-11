@@ -569,6 +569,13 @@ bij **Afdrukken / PDF**:
 Afdrukken via het menu van de browser (Ctrl+P) blijft altijd mogelijk; de
 instelling gaat over de knoppen en de samengestelde documenten.
 
+Reacties en kanttekeningen van leden blijven normaal van het papier. Vink je
+bij dezelfde instelling **Reacties en kanttekeningen meeprinten** aan, dan
+gaan ze mee: onder de pagina, en in de afdrukversie van een map of de hele
+wiki onder elke pagina die ze heeft. Een kanttekening staat dan met de
+passage waar ze bij hoort, want op papier is er geen kantlijn. Knoppen en
+het invulveld vallen weg, en je ziet alleen wat je mag lezen.
+
 Op papier vallen menu, voettekst, de wikiboom, reacties en knoppen weg, en het
 thema wijkt voor zwart op wit. Een link naar buiten krijgt zijn adres erachter.
 Dat geldt voor elke pagina van elke site: ook zonder knop geeft Ctrl+P (of
