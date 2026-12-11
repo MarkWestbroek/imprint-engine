@@ -2613,6 +2613,30 @@ flowchart LR
   datums in de seed tellen vanaf vandaag en reiken zo'n drie maanden vooruit;
   Mark reset met de hand als de demo te vol raakt (geen cron). De demo gaat niet mee in `backup.sh`.
 
+Een elfde site, `sites/help`, is **help.imprint-engine.nl** (poort 3150;
+ontwerp in [design/help-site.md](design/help-site.md)): de handleiding voor
+redacteuren als wiki, zonder admin. De bron is `docs/handleiding.md`; de
+build importeert hem.
+
+```mermaid
+flowchart LR
+  MD["docs/handleiding.md"] -->|"npm run build = import-handleiding.ts && next build"| P["parseHandleiding()<br/>## → pagina, FOLDERS → map,<br/>links → GitHub / #anker"]
+  P -->|"putItem alleen bij verschil,<br/>deleteItem wat verdween"| DB[(Postgres help)]
+  DB -->|wikiPlugin publicRoute, SSG| S["/handleiding/&lt;map&gt;/&lt;pagina&gt;"]
+  DB -->|SearchPage over wiki-page| Z["/zoeken"]
+```
+
+- **De build schrijft.** `npm run build` draait eerst `scripts/import-handleiding.ts`;
+  op de VPS heeft de build de database (BuildKit-secret), in CI niet: dan slaat
+  de import over. Het script schrijft via de store, alleen waar de
+  gevalideerde data verschilt van de huidige versie.
+- **Puur deel apart.** `scripts/handleiding.ts` (`parseHandleiding`) kent geen
+  store of bestanden; de tests draaien het op het echte bestand: elk hoofdstuk
+  een pagina, geen verouderde regel in `FOLDERS`, geen relatieve links, en
+  dezelfde kopje-ids als de `Markdown` van de engine (die `headingId` niet
+  exporteert; de site heeft dezelfde regel).
+- **Een lege widget-registry**: de site bouwt geen pagina's uit widgets.
+
 ## 8. Tests: contractsuite en karakterisatie
 
 `npm test` draait in elke workspace diens eigen `test`-script (`npm run test
