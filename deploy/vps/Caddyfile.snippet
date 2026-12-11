@@ -33,6 +33,25 @@ musicbrain.nl {
 	request_body {
 		max_size 50MB
 	}
+	# De oude Help-wiki (juli 2026) is vervangen door help.imprint-engine.nl
+	# (11 december 2026): elke oude pagina naar haar hoofdstuk daar, de rest
+	# naar de voorpagina. route houdt de volgorde: de eerste redir die past.
+	@oudehelp path /help /help/*
+	route @oudehelp {
+		redir /help/aan-de-slag/help-de-admin-in-het-kort https://help.imprint-engine.nl/handleiding/aan-de-slag/de-admin-in-het-kort permanent
+		redir /help/aan-de-slag/help-het-belangrijkste-principe-niets-is-ooit-weg https://help.imprint-engine.nl/handleiding/aan-de-slag/het-belangrijkste-principe-niets-is-ooit-weg permanent
+		redir /help/aan-de-slag/help-inloggen-account https://help.imprint-engine.nl/handleiding/aan-de-slag/inloggen-account permanent
+		redir /help/aan-de-slag/help-over-deze-handleiding https://help.imprint-engine.nl/handleiding/aan-de-slag/over-deze-handleiding permanent
+		redir /help/help-content-bewerken/help-contenttypen https://help.imprint-engine.nl/handleiding/pagina-s-en-inhoud/contenttypen permanent
+		redir /help/help-content-bewerken/help-de-widget-catalogus https://help.imprint-engine.nl/handleiding/pagina-s-en-inhoud/de-widget-catalogus permanent
+		redir /help/help-content-bewerken/help-pagina-s-maken-in-de-studio https://help.imprint-engine.nl/handleiding/pagina-s-en-inhoud/pagina-s-maken-in-de-studio permanent
+		redir /help/help-content-bewerken/help-planning-borden https://help.imprint-engine.nl/handleiding/pagina-s-en-inhoud/planning-borden permanent
+		redir /help/help-content-bewerken/help-vaste-pagina-s-vs-content-pagina-s https://help.imprint-engine.nl/handleiding/pagina-s-en-inhoud/vaste-pagina-s-vs-content-pagina-s permanent
+		redir /help/help-content-bewerken/help-wiki-s-bewerken https://help.imprint-engine.nl/handleiding/pagina-s-en-inhoud/wiki-s-bewerken permanent
+		redir /help/help-gevorderd/help-voor-gevorderden https://help.imprint-engine.nl/handleiding/gevorderd/voor-gevorderden permanent
+		redir /help/help-vormgeving/help-thema-s https://help.imprint-engine.nl/handleiding/pagina-s-en-inhoud/thema-s permanent
+		redir * https://help.imprint-engine.nl/ permanent
+	}
 	reverse_proxy 127.0.0.1:3000
 }
 

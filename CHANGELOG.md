@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **musicbrain.nl/help verwijst door naar help.imprint-engine.nl**: elke
+  pagina van de oude Help-wiki naar haar hoofdstuk in de nieuwe handleiding
+  (Caddy).
 - **Hindi fase 2**: lessen 21–30 op bhasha, elk met één nieuwe constructie
   (gebiedende wijs bij *tum*, *zou moeten*, moeten, *-kar*, samengestelde
   werkwoorden, *vālā*, vergelijken, voltooide tijd, aanvoegende wijs,
