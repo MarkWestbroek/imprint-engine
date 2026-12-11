@@ -281,6 +281,17 @@ record (van vóór deze stap) valt terug op de oude vergelijking. Een eigen type
 in plaats van een veld in het item, omdat niet elk vertaalbaar type een veld
 `lang` heeft (het menu) en er dan geen migratie nodig is.
 
+**Naast elkaar (11-12-2026).** `/admin/<type>/compare/<slug>?lang=en` zet het
+origineel en de vertaling naast elkaar (`CompareScreen`, `compare-state.ts`).
+Een pagina wordt twee keer gerenderd met de viewers van de site, elk met een
+`WidgetContext` in de eigen taal. Hebben beide dezelfde opbouw (aantal rijen en
+vakken), dan staan de rijen paarsgewijs naast elkaar en loopt een lange pagina
+vanzelf gelijk; anders twee losse kolommen. De rijen, titel en tekst van het
+origineel die verschillen van de gevolgde versie (`translation`-record,
+`followedVersion`) krijgen een markering. Andere typen tonen hun velden naast
+elkaar. Ewa (psycholog.pi-utrecht.nl) deed dit met de ruwe Markdown van de bron
+naast de editor, zonder uitlijning en zonder te zien wat veranderde.
+
 **Nog te doen in stap D.**
 - Het verschil sinds de vertaling tonen (nu alleen een link naar de
   geschiedenis van de bron).

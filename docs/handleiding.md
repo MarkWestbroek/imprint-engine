@@ -252,6 +252,14 @@ zien, inclusief header en footer.
   Klopt de vertaling weer met het origineel, klik dan in de melding op
   **Checked: follows the nl version of …**. Onder de tabbladen staat steeds
   welke versie van het origineel de vertaling volgt.
+- **Naast elkaar**: heeft een item een vertaling, dan staat rechts naast de
+  taaltabs **Side by side**. Dat opent het origineel en de vertaling naast
+  elkaar, om de vertaling na te kijken. Een pagina staat er met de echte
+  widgets, rij voor rij tegenover elkaar, zodat ook een lange pagina gelijk
+  loopt. Is de opbouw van de vertaling anders, dan staan de twee kolommen los.
+  Wat er in het origineel veranderd is sinds de versie die de vertaling volgt,
+  heeft een gekleurde streep. Een menu of product toont zijn velden naast
+  elkaar. Bewerken doe je via *Edit nl* en *Edit en* bovenaan.
 - **Taal**: een nieuwe pagina krijgt de taal van de site. Het veld **lang** in
   de instellingen is een keuzelijst met de talen die de site heeft. Staat een
   pagina in een taal die de site niet heeft, dan zegt een melding bovenaan dat,

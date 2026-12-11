@@ -10,6 +10,7 @@ export { AdminGate } from "./gate";
 export { DashboardScreen } from "./dashboard";
 export { ListScreen } from "./list";
 export { ItemEditScreen } from "./item-edit";
+export { CompareScreen } from "./compare";
 export { HistoryScreen } from "./history";
 export { adminMenu } from "./menu";
 export { PluginScreen } from "./plugin-screen";
