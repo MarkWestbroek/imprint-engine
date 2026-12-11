@@ -246,10 +246,14 @@ zien, inclusief header en footer.
   Nederlandse versie, als concept, en er is niets opgeslagen tot je op Save
   drukt. Vertaal de tekst, haal *draft* weg en sla op. `en ✓` opent een
   vertaling die er al is.
-- **Verouderde vertaling**: wordt de Nederlandse versie gewijzigd nadat de
-  vertaling is opgeslagen, dan staat er *outdated* in de lijst en een melding
-  boven de vertaling, met een link naar wat er veranderd is. Sla de vertaling
-  opnieuw op als ze weer klopt.
+- **Verouderde vertaling**: een vertaling onthoudt van welke versie van de
+  Nederlandse pagina ze is gemaakt. Wordt de Nederlandse versie daarna
+  gewijzigd, dan staat er *outdated* in de lijst en een melding boven de
+  vertaling, met een link naar wat er veranderd is. Alleen opslaan haalt dat
+  niet weg: een tikfout in de vertaling verbeteren maakt haar nog niet bij.
+  Klopt de vertaling weer met het origineel, klik dan in de melding op
+  **Checked: follows the nl version of …**. Onder de tabbladen staat steeds
+  welke versie van het origineel de vertaling volgt.
 - **Taal**: een nieuwe pagina krijgt de taal van de site. Het veld **lang** in
   de instellingen is een keuzelijst met de talen die de site heeft. Staat een
   pagina in een taal die de site niet heeft, dan zegt een melding bovenaan dat,

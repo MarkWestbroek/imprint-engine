@@ -44,7 +44,7 @@ export async function PageStudioScreen({
   previewAs,
 }: {
   admin: AdminContext;
-  actions: Pick<AdminActions, "studio">;
+  actions: Pick<AdminActions, "studio" | "markTranslationCurrent">;
   slug?: string;
   /** Absent = the site's base language. */
   lang?: string;
@@ -148,7 +148,7 @@ export async function PageStudioScreen({
       {/* data-wide: the admin shell lifts its reading-width cap for the studio */}
       <div data-wide="">
       <StudioTopBar isNew={!slug} />
-      {slug && translations && <LanguageTabs type="page" slug={slug} current={lang} state={translations} />}
+      {slug && translations && <LanguageTabs type="page" slug={slug} current={lang} state={translations} markCurrent={actions.markTranslationCurrent} />}
       {!locales.includes(pageLang) && (
         <p role="alert" className="mb-4 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
           <span className="font-semibold">Language:</span> this page is stored as <code>{pageLang}</code>, and this site

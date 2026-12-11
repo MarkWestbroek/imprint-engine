@@ -16,6 +16,8 @@ import {
   ReleaseSchema,
   SiteConfigSchema,
   ThemeSchema,
+  TranslationSchema,
+  translationKey,
 } from "./schemas";
 
 /**
@@ -171,6 +173,14 @@ export const coreContentTypeDefinitions: ContentTypeDefinition[] = [
     domain: "site",
     emptyData: () => ({ rules: [] }),
     slugOf: () => "relations",
+  },
+  {
+    // Bookkeeping of translations (which source version they follow); written by the admin, never edited by hand.
+    name: "translation",
+    schema: TranslationSchema,
+    label: "Translations",
+    domain: "site",
+    slugOf: (d) => translationKey(String(d.type ?? ""), String(d.item ?? ""), String(d.lang ?? "")),
   },
 ];
 
