@@ -113,6 +113,27 @@ demo.imprint-engine.nl {
 	reverse_proxy 127.0.0.1:3850
 }
 
+# De handleiding (docs/design/help-site.md), uit docs/handleiding.md.
+help.imprint-engine.nl {
+	import veilig
+	log {
+		output file /var/log/caddy/help.log {
+			roll_size 50MiB
+			roll_keep 5
+			roll_keep_for 720h
+			mode 0644
+		}
+		format filter {
+			request>remote_ip ip_mask 24 48
+			request>client_ip ip_mask 24 48
+			request>headers>Cookie delete
+			request>headers>Authorization delete
+			resp_headers>Set-Cookie delete
+		}
+	}
+	reverse_proxy 127.0.0.1:3150
+}
+
 # Informatiesite over Omnium (Nederlands); concept, nog op noindex.
 omnium.imprint-engine.nl {
 	import veilig
