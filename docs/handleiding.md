@@ -237,7 +237,9 @@ zien, inclusief header en footer.
   vier pagina's uit de admin (*Gemaakt met*, *Plugins*, *Widgets*,
   *Techniek*) vertaal je daar met het tabblad `en`; de startpagina,
   *Mogelijkheden*, *Over* en *Website laten bouwen* zijn code en worden door
-  de ontwikkelaar in beide talen bijgehouden.
+  de ontwikkelaar in beide talen bijgehouden. De Omnium-site
+  (omnium.imprint-engine.nl) is ook tweetalig; daar komen alle pagina's uit de
+  admin en vertaal je elke pagina met het tabblad `en`.
 - **Een vertaling maken**: in de lijst staat bij elk item de kolom
   *Translations*, en boven het formulier en in de studio staan tabbladen per
   taal. `+ en` opent het item in het Engels: je begint met een kopie van de

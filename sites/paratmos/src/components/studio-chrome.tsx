@@ -13,7 +13,7 @@ export async function StudioChrome({ children, locale = SITE.defaultLocale }: { 
   const chrome = (
     <div className="relative isolate">
       <div className="pointer-events-none select-none">
-        <SiteHeader nav={menuToNav(menu)} locale={locale} />
+        <SiteHeader nav={menuToNav(menu, locale === SITE.defaultLocale ? "" : `/${locale}`)} locale={locale} />
       </div>
       <main className="pm-main">
         <article className="pm-container pm-page">{children}</article>

@@ -25,7 +25,7 @@ export default async function EnglishLayout({ children }: Readonly<{ children: R
   const languages = <LanguageChoice languages={LANGUAGES} defaultLocale={SITE.defaultLocale} pages={await pagesPerLanguage()} label={languageLabel(LOCALE)} />;
   return (
     <div lang={LOCALE}>
-      <SiteHeader nav={menuToNav(menu)} locale={LOCALE} languages={languages} />
+      <SiteHeader nav={menuToNav(menu, `/${LOCALE}`)} locale={LOCALE} languages={languages} />
       <main className="pm-main">
         <article className="pm-container pm-page">{children}</article>
       </main>

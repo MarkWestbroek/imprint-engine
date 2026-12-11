@@ -306,7 +306,8 @@ naast de editor, zonder uitlijning en zonder te zien wat veranderde.
   aanbevolen weg.
 - Widgets van plugins zonder taal (de blog) kennen `pathPrefix` niet en
   linken naar de basistaal; dat klopt, hun routes bestaan alleen daar.
-- Inrichting en omnium, en als laatste de taaltraining.
+- Inrichting (voorlopig alleen Nederlands, besloten 11-12-2026), en als laatste
+  de taaltraining.
 
 **De Imprint-site (10-12-2026).** Tweede gebruiker van laag 4, en de eerste
 met vaste routes in code. Die routes hebben geen item om te vertalen: elke
@@ -316,6 +317,16 @@ pagina's uit de store volgen het patroon van paratmos. De kop staat hier in
 de pagina en niet in een layout, dus de taalkeuze is een servercomponent die
 de vertalingen van de pagina meekrijgt; een client-component is niet nodig.
 Interne links in vertaalde inhoud staan met `/en` in de tekst zelf.
+
+**De Omnium-site (11-12-2026).** Derde gebruiker, en een kopie van het
+patroon van paratmos: alle pagina's komen uit de store, Engels onder `(en)/en`
+in `<div lang="en">`, taalkeuze als client-component. De bestaande rijen
+stonden al als `nl`, dus `relabel-lang` was niet nodig. De vertaling is één
+keer met een script in de store gezet (pagina's, menu, `translations.en` van de
+site), met per pagina een `translation`-record naar de Nederlandse versie
+waarvan hij is gemaakt. `menuToNav(menu, prefix)` zet `/en` voor de
+paginaverwijzingen van het Engelse menu; paratmos linkte daar tot nu toe naar
+de Nederlandse pagina's en is meteen meegenomen.
 
 **Wat de taaltraining erbij vraagt** (`sites/taal`, opgegeven door die sessie
 op 20-11-2026). Die site lost het nu lokaal op en gaat als laatste over:
