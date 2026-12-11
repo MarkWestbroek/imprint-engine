@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **pi-utrecht.nl: vertalingen nakijken en naast elkaar**: de admin van de
+  tweetalige pi-site krijgt de knop *Checked* en het scherm *Side by side*,
+  net als de Imprint-site en paratmos. De site is live sinds 11 december.
 - **Nieuwe site `sites/pi` (pi-utrecht.nl)**: Marks praktijk voor Postural
   Integration, overgezet van WordPress (pi.markwestbroek.nl). Zeven pagina's in
   het Nederlands en het Engels (de vijf ontbrekende Engelse vertaald), een

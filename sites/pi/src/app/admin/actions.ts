@@ -27,6 +27,11 @@ export async function deleteItemAction(formData: FormData): Promise<void> {
   return actions.deleteItem(admin, formData);
 }
 
+/** A translation says what its source says again (design/meertaligheid.md layer 4). */
+export async function markTranslationCurrentAction(formData: FormData): Promise<void> {
+  return actions.markTranslationCurrent(admin, formData);
+}
+
 export async function restoreVersionAction(formData: FormData): Promise<void> {
   return actions.restoreVersion(admin, formData);
 }

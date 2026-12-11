@@ -1017,14 +1017,13 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 
 ## 6. Deploy & beheer
 
-- [ ] **pi-utrecht.nl live zetten** (11-12-2026): `sites/pi` staat klaar
-      (WordPress-inhoud overgezet, Engels compleet, nieuwe vormgeving).
-      Open: uitrollen op de VPS (runbook in
-      [deploy-vps.md](deploy-vps.md)), SMTP voor het contactformulier, de
-      A-records van `pi-utrecht.nl` en `www` (Mark; `psycholog` niet
-      aanraken), Caddy-blokken aan, teksten nalopen (o.a. de Engelse
-      vertaling) en dan `noindex` eraf. Daarna
-      pi.markwestbroek.nl laten doorsturen en het WordPress opruimen.
+- [ ] **pi-utrecht.nl** (`sites/pi`): **live sinds 11-12-2026** op de VPS
+      (uitgerold, DNS om, Caddy-blokken aan, HTTPS; nog `noindex`). Open:
+      SMTP voor het contactformulier (`PI_SMTP_*`, `PI_MAIL_FROM`,
+      `PI_CONTACT_TO`), teksten nalopen (o.a. de Engelse vertaling) en dan
+      `noindex` eraf; in de DNS `webmail.pi-utrecht.nl` op
+      `mail.pi-utrecht.nl` zetten (de CNAME wees naar de apex, nu de VPS).
+      Daarna pi.markwestbroek.nl laten doorsturen en het WordPress opruimen.
       - [ ] Ontwerpsessie logo: de triple yin-yang van de oude site staat
             nagetekend in `sites/pi/ontwerp/` (zwart en in de sitekleuren).
             Het symbool hoort bij het merk Postural Integration® (zie het

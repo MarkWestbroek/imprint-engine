@@ -627,7 +627,8 @@ De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
 Opruimen van verlopen agendazen gebeurt nu bij elke nieuwe agendaas; een
 dagelijkse taak (`PrikkerService.purge()`) volgt in fase 2.
 
-**pi-utrecht.nl** (`pi`, poort 3980; nog niet live): Marks praktijk voor
+**pi-utrecht.nl** (`pi`, poort 3980; live sinds 11 december 2026, zo uitgerold;
+nog `noindex`, het contactformulier wacht op SMTP): Marks praktijk voor
 Postural Integration, overgezet van het WordPress op pi.markwestbroek.nl. Dat
 WordPress blijft voorlopig staan als reserve; daar verandert niets aan.
 **`psycholog.pi-utrecht.nl` is Ewa's site** (eigen stack, poort 3300, eigen
@@ -665,7 +666,10 @@ die eroverheen valt).
    blijft hij winnen. Daarna de blokken `pi-utrecht.nl` en `www.pi-utrecht.nl`
    uit [Caddyfile.snippet](../deploy/vps/Caddyfile.snippet) erbij en
    `sudo systemctl reload caddy`. Controleer daarna dat
-   https://psycholog.pi-utrecht.nl/pl nog werkt.
+   https://psycholog.pi-utrecht.nl/pl nog werkt. Laat in de DNS de wildcard en
+   de mailrecords staan (die wijzen naar de oude host), maar zet
+   `webmail.pi-utrecht.nl` op `mail.pi-utrecht.nl`: als CNAME naar de apex
+   verhuist hij anders mee naar de VPS.
 4. Na de omzetting: `noindex` eraf (`sites/pi/src/app/layout.tsx`) zodra de
    teksten zijn nagelopen. Later eventueel pi.markwestbroek.nl laten
    doorsturen naar pi-utrecht.nl en het WordPress opruimen.
