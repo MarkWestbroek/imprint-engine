@@ -1277,14 +1277,23 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             (vóór de voltooide tijd); **पीनी चाहिए** tegenover **पीना
             चाहिए**; **इसकी क्या ज़रूरत थी!**; **हम आगरा गए थे** voor 'zijn
             geweest'; **दिवाली पर बारिश नहीं होती**; **अगर** met toekomende
-            tijd én aanvoegende wijs.
+            tijd én aanvoegende wijs. Uit fase 3: Rahul met **वह**/**उसने**
+            in plaats van beleefd **वे**/**उन्होंने** (les 35); **ठंड लग रही
+            है**; **टिकट** mannelijk; **दवा लेने के बाद एक घंटे तक**; **जो
+            मीठा खाता है, वह ख़ुश रहता है** (verzonnen spreuk); **जो मिठाई
+            बची है, वह उसे दे दूँ?**; **फ़ोटो** en **पैंट** vrouwelijk,
+            **ब्लाउज़** mannelijk; **अगर आप … आतीं, तो … खातीं**.
       - [x] ~~Hindi: fase 2~~ — lessen 21–30 (gebiedende wijs bij **तुम**,
             *chāhie* met infinitief, moeten, *-kar*, samengestelde
             werkwoorden, **वाला**, vergelijken, voltooide tijd, aanvoegende
             wijs, **अगर … तो**), met hun grammatica (11-12).
-      - [ ] Hindi: fase 3 en verder (lijdende vorm, **जो … वह**, indirecte
-            rede, **लगना**/**मिलना**-constructies), bijvoeglijke naamwoorden
-            in de woordenlijst. **M**
+      - [x] ~~Hindi: fase 3~~ — lessen 31–40 (**लगना**, **मिलना**, vroeger,
+            **के बाद**/**से पहले**, **कि**, **जो … वह**, **चुकना**, lijdende
+            vorm, laten doen, onwerkelijk **अगर … होता**), met hun grammatica
+            (11-12).
+      - [ ] Hindi: verder dan fase 3 (deelwoorden **करते हुए**, **-ने देना**,
+            **लगना** als beginnen, register en **तू**), bijvoeglijke
+            naamwoorden in de woordenlijst. **M**
       - [x] ~~Hindi: plaatjes bij de woorden~~ — 217 woorden, op de
             CLDR-naam in het Hindi plus ≈150 met de hand (10-12).
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de
