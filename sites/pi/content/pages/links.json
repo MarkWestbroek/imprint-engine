@@ -1,0 +1,26 @@
+{
+  "slug": "links",
+  "title": "Links",
+  "description": "Aanbevolen sites over Postural Integration, bodymind en bindweefsel.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Deze sites kan ik aanbevelen:\n\n- [What is Postural Integration?](https://postural-integration.net/what-is-postural-integration/) op postural-integration.net: informatie over PI van de Europese koepelorganisatie [ICPIT](https://icpit.org/).\n- [bodymind-integration.com](https://www.bodymind-integration.com/): de site van mijn opleider in België.\n- [Postural integration op Wikipedia](https://nl.wikipedia.org/wiki/Postural_integration) (Nederlands) en [in het Engels](https://en.wikipedia.org/wiki/Postural_Integration).\n- [Character structure](https://en.wikipedia.org/wiki/Character_structure) (Wikipedia, Engels): over de karakterstructuren van Reich, Lowen en Pierrakos.\n\nEen goed artikel van mijn docent over een holistische en andere manieren om naar lichaam en geest te kijken: [De mens benaderen als geheel: bodymind integration](https://www.bodymind-integration.com/nl/bodymind-integration-de-mens-benaderen-als-geheel/).\n\nInteressant om te lezen: [holistik.nl/bindweefsel-gezond](https://holistik.nl/bindweefsel-gezond/), korte basisinformatie over bindweefsel, yoga, massage en voeding. Met yin-yoga en het effect daarvan op het bindweefsel heb ik zelf overigens geen ervaring."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

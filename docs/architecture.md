@@ -2512,6 +2512,24 @@ flowchart LR
 - De woonwagen is een sectie (`/woonwagen`) van dezelfde instantie;
   `woonwagen.markwestbroek.nl` is alleen een doorverwijzing in Caddy.
 
+Een tiende site, `sites/pi`, is de **praktijksite voor Postural Integration**
+(poort 3980, pi-utrecht.nl; nog niet live), overgezet van WordPress. Het
+kleinste meertalige patroon: geen plugins, alleen pagina's en menu in `nl` en
+`en` (dezelfde lagen als paratmos: `(site)` en `(en)/en`, `lib/locale.ts`).
+Twee site-eigen keuzes: `menuToNav(menu, locale)` zet het `/en`-voorvoegsel
+voor de Engelse menuregels, en de widget `text` krijgt een eigen viewer zonder
+`WidgetFrame` (open tekst op de pagina). Oude WordPress-adressen lopen via
+`aliases` in de siteconfig; de catch-all kijkt eerst naar de hele slug, dan
+naar het eerste segment.
+
+```mermaid
+flowchart LR
+    U["/over-postural-integration/…"] -->|alias, 308| N["/traject, /waarom-pi, /kennismaken"]
+    NL["/&lt;slug&gt;"] --> S[(store: page nl)]
+    EN["/en/&lt;slug&gt;"] --> SE[(store: page en, exactLang)]
+    SE -.->|ontbreekt| NL
+```
+
 Een negende site, `sites/agendaas`, is **Agendaas** (poort 3950, agendaas.nl;
 nog niet live): de zelfstandige prikker. Eén plugin aan (`prikkerPlugin()`, onder
 `/prik`), pagina's en menu uit de store, en de huisstijl van AGENDAAS-DESIGN

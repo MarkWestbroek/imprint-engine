@@ -1,0 +1,55 @@
+{
+  "slug": "waarom-pi",
+  "title": "Waarom een PI-traject volgen?",
+  "description": "Wat maakt dat je een Postural Integration-traject zou willen volgen? Redenen en aanleidingen.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Ik probeer hier een antwoord te geven op de vraag: wat maakt dat je een PI-traject zou willen volgen?\n\nHet belangrijkste antwoord is misschien gewoon nieuwsgierigheid: naar jezelf, naar je eigen mogelijkheden en je eigen ontwikkeling, en naar hoe PI je daarbij kan helpen.\n\nDe redenen of aanleidingen om een traject als PI te volgen zijn heel divers. Een paar voorbeelden:\n\n- Je herkent dat je vastzit in patronen, maar je komt er niet uit. Het staat je geluk of succes, of beter: het vervullen van je behoeften, in de weg.\n- Je bent moe of futloos zonder duidelijke oorzaak, of je kunt de oorzaak niet zelf vinden, laat staan wegnemen.\n- Je voelt je ‘geleefd’ in plaats van zelf te leven. Je hebt niet het gevoel aan het stuur van je eigen schip te staan; externe factoren lijken sterker dan jijzelf.\n- Je voelt je eigenlijk best goed, maar hebt het idee dat er een verdieping of verruiming mogelijk is. Alleen kom je daar zelf niet aan.\n- Je bent actief en veel bezig, en beseft dat vertragen of verzachten goed zou zijn, maar die verandering krijg je zelf niet voor elkaar.\n- Je hebt veel ideeën, maar krijgt ze niet van de grond, en dat frustreert je ontwikkeling.\n- Je kampt met een negatief zelfbeeld dat je tegenwerkt. Hoe positief anderen ook over je zijn, het komt niet aan.\n- Je komt in relaties steeds dezelfde dingen tegen en kunt niet thuisbrengen waarom je steeds dat type mens ontmoet, dat soort gedrag hebt of uitlokt, of in dezelfde situatie belandt. Daardoor ga je relaties afhouden of vermijden, en dat wil je ook weer niet.\n- En zo voort.\n\nHet kan ook zijn dat je zulke dingen in je leven tegenkomt en er al serieus, misschien serieus veel, in therapie mee hebt gestoeid, en toch het breekpunt nog niet hebt bereikt waarop je kunt zeggen dat het je niet meer dwarszit. Vooral als je nog geen therapie hebt gedaan waarin diep lichamelijk werk samengaat met het ontwikkelen van verantwoordelijkheid en bewustwording van lichaam, geest en ziel (de bodymind), kan PI net de druppel zijn die de emmer in goede zin doet overlopen. Dat komt door de integratie die volgens mij een sterk kenmerk en een grote kracht van PI is: alle krachten in de cliënt gaan als het ware samen tot één beweging."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Hoe lang duurt een traject?",
+                      "href": "/traject",
+                      "style": "primary",
+                      "newTab": false
+                    },
+                    {
+                      "label": "Kennismaken",
+                      "href": "/kennismaken",
+                      "style": "secondary",
+                      "newTab": false
+                    }
+                  ],
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

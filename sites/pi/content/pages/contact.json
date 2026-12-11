@@ -1,0 +1,43 @@
+{
+  "slug": "contact",
+  "title": "Contact",
+  "description": "Neem contact op met Mark Westbroek voor een kennismaking of een afspraak voor Postural Integration in Utrecht.",
+  "publishedAt": "2026-12-11",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Wil je kennismaken, een afspraak maken of iets vragen? Stuur een bericht, dan neem ik contact met je op. Je vindt me ook op [Facebook](https://www.facebook.com/MarkWestbroek)."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "contact",
+                "config": {
+                  "title": "Stuur een bericht",
+                  "anker": "bericht",
+                  "taal": "nl"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

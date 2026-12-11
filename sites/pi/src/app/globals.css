@@ -1,0 +1,137 @@
+@import "tailwindcss";
+/*
+ * Engine-packages leveren de renderer en de standaardwidgets, met classes die
+ * buiten deze site-map staan; Tailwind moet ze dus expliciet scannen.
+ */
+@source "../../../../packages/runtime-admin/src";
+@source "../../../../packages/widgets-standard/src";
+
+/*
+ * Huisstijl van pi-utrecht.nl: rustig en warm, als een behandelruimte met
+ * daglicht. Papier en zand als ondergrond, warme inkt voor tekst, klei als
+ * accent; salie en oker alleen in het beeldmerk en voor lijnen.
+ *
+ *   Inkt    #2B2420   tekst en koppen (14,4 op papier)
+ *   Klei    #B9653F   beeldmerk, lijnen, markeringen (niet voor kleine tekst)
+ *   Salie   #7D8C6A   beeldmerk, lijnen
+ *   Oker    #C9A36A   beeldmerk
+ *   Papier  #FBF8F3   achtergrond
+ *   Zand    #F2EADF   vlakken
+ *
+ * `--accent` is klei, donkerder (5,9 op papier): links en knoppen met witte
+ * tekst. Koppen in Lora, lopende tekst in Nunito Sans.
+ */
+:root {
+	--pi-inkt: #2b2420;
+	--pi-klei: #b9653f;
+	--pi-salie: #7d8c6a;
+	--pi-oker: #c9a36a;
+	--pi-papier: #fbf8f3;
+	--pi-zand: #f2eadf;
+
+	--background: var(--pi-papier);
+	--surface: var(--pi-zand);
+	--border: #e2d6c6;
+	--foreground: var(--pi-inkt);
+	--muted: #6b5e55;
+	--accent: #9a4a2b;
+	--accent-strong: #6f3218;
+	--accent-2: var(--pi-salie);
+	--pi-width: 1100px;
+	--pi-text: 42rem;
+	color-scheme: light;
+}
+
+/* Tokencontract van de standaardwidgets (architecture.md §3). */
+@theme inline {
+	--color-background: var(--background);
+	--color-surface: var(--surface);
+	--color-line: var(--border);
+	--color-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-accent-strong: var(--accent-strong);
+	--color-accent-2: var(--accent-2);
+}
+
+/* In Tailwinds base-laag, zodat utilities (zoals de tekstkleur van widgetknoppen) winnen. */
+@layer base {
+	* { box-sizing: border-box; }
+	html { scroll-behavior: smooth; overflow-x: clip; }
+	body {
+		margin: 0;
+		background: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-sans), system-ui, sans-serif;
+		font-size: 18px;
+		line-height: 1.7;
+		-webkit-font-smoothing: antialiased;
+	}
+	h1, h2, h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500; }
+	a { color: inherit; text-decoration: none; }
+	:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+.pi-container { max-width: var(--pi-width); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+
+/* Kop: beeldmerk met naam en plaats, het menu rechts. */
+.pi-header { background: var(--background); border-bottom: 1px solid var(--border); }
+.pi-header-row { min-height: 84px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px; padding-top: 10px; padding-bottom: 10px; }
+.pi-logo { display: inline-flex; align-items: center; gap: 12px; color: var(--pi-inkt); }
+.pi-logo svg { width: 44px; height: 44px; flex: none; }
+.pi-logo-tekst { display: flex; flex-direction: column; line-height: 1.15; }
+.pi-logo-naam { font-family: var(--font-display), Georgia, serif; font-size: 21px; font-weight: 600; }
+.pi-logo-plaats { font-size: 13px; letter-spacing: .06em; color: var(--muted); }
+.pi-header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; }
+.pi-nav { display: flex; flex-wrap: wrap; gap: 2px 24px; font-size: 16px; color: var(--muted); }
+.pi-nav a { padding: 10px 0; }
+.pi-nav a:hover, .pi-nav a.is-active { color: var(--foreground); }
+.pi-nav a.is-active { text-decoration: underline; text-decoration-color: var(--pi-klei); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+/* De taalkeuze: NL · EN, de huidige taal omlijnd. */
+.pi-lang { display: flex; align-items: center; gap: 2px; font-size: 13px; letter-spacing: .06em; }
+.pi-lang > * { padding: 3px 8px; border: 1px solid transparent; border-radius: 999px; color: var(--muted); }
+.pi-lang > [aria-current] { border-color: var(--border); color: var(--foreground); font-weight: 700; }
+.pi-lang a:hover { color: var(--foreground); border-color: var(--border); }
+.pi-lang a[data-untranslated] { opacity: .7; }
+
+/* Voet. */
+.pi-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
+.pi-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; }
+.pi-footer-merk { display: inline-flex; align-items: center; gap: 10px; }
+.pi-footer-mark { width: 26px; height: 26px; flex: none; }
+.pi-footer-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.pi-footer a:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+
+/* De pagina: de widgets doen de opmaak, hier alleen ruimte en leesbaarheid. */
+.pi-main { padding: 48px 0 104px; }
+.pi-page h1 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.2; letter-spacing: -.005em; margin: 8px 0 28px; text-wrap: balance; }
+.pi-page h2 { font-size: clamp(22px, 2.2vw, 26px); line-height: 1.25; }
+
+.markdown { line-height: 1.75; max-width: var(--pi-text); }
+.markdown > * + * { margin-top: 1.05em; }
+.markdown > :first-child { margin-top: 0; }
+.markdown h2 { margin-top: 1.8em; }
+.markdown h3 { font-size: 21px; margin-top: 1.5em; }
+.markdown a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.markdown a:hover { color: var(--accent-strong); }
+.markdown ul { list-style: disc; padding-left: 1.3em; }
+.markdown ol { list-style: decimal; padding-left: 1.3em; }
+.markdown li + li { margin-top: .45em; }
+.markdown li::marker { color: var(--pi-klei); }
+.markdown blockquote { border-left: 3px solid var(--pi-salie); padding-left: 18px; color: var(--muted); font-style: italic; }
+.markdown em { font-style: italic; }
+
+/* ── De opening (src/components/opening.tsx): foto over de volle breedte, daaronder de band ── */
+/* Tegen de kop aan: de 48px lucht van de pagina en 32px (mt-8) van de renderer eraf. */
+.op { margin: -80px calc(50% - 50vw) 48px; }
+.op-beeld { display: block; width: 100%; height: clamp(200px, 26vw, 460px); object-fit: cover; object-position: 50% 40%; }
+.op-band { background: var(--surface); border-bottom: 1px solid var(--border); }
+.op-tekst { padding-top: clamp(32px, 5vw, 56px); padding-bottom: clamp(36px, 5vw, 60px); }
+.pi-page h1.op-kop { margin: 0; max-width: 16em; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+.op-sub { margin: 16px 0 0; max-width: 34em; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.op-knop { display: inline-block; margin-top: 26px; padding: 11px 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; }
+.op-knop:hover { background: var(--accent-strong); }
+
+/* Lopende tekst (de viewer van `text` in src/widgets/components.tsx): open op de pagina. */
+.pi-tekst > h2 { margin: 0 0 16px; }

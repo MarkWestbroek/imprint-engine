@@ -97,6 +97,7 @@ De sites:
 | `commonground` | community-showcase met groepen, evenementen en annotaties |
 | `taal` | taaltraining |
 | `agendaas` | datumprikker |
+| `pi` | praktijksite (Postural Integration), tweetalig |
 | `omnium` | informatiesite met presentaties |
 | `inrichting` | wizard en overzichten voor de inrichting van e-diensten |
 
