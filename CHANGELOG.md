@@ -14,6 +14,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   (`{{leeftijd:1969}}`) rekenen zichzelf bij. De oude adressen onder
   `over-postural-integration/` sturen door. Op de VPS poort 3980 (compose,
   Caddy-blok, pg-init, stats); nog niet live.
+- **musicbrain.nl/help verwijst door naar help.imprint-engine.nl**: elke
+  pagina van de oude Help-wiki naar haar hoofdstuk in de nieuwe handleiding
+  (Caddy).
 - **Hindi fase 2**: lessen 21–30 op bhasha, elk met één nieuwe constructie
   (gebiedende wijs bij *tum*, *zou moeten*, moeten, *-kar*, samengestelde
   werkwoorden, *vālā*, vergelijken, voltooide tijd, aanvoegende wijs,

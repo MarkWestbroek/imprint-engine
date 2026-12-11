@@ -696,9 +696,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       [design/help-site.md](design/help-site.md)) — de handleiding als wiki,
       bij elke build geïmporteerd uit `docs/handleiding.md`; de knop Help in
       elke admin wijst erheen.
-      - [ ] Live zetten: DNS-record, `.env`, database, Caddy (docs/deploy-vps.md, "De help-site").
-      - [ ] musicbrain.nl/help (de oude Help-wiki, juli): weghalen of
-            doorverwijzen naar help.imprint-engine.nl (Mark beslist).
+      - [x] Live zetten: DNS-record, `.env`, database, Caddy (11 december 2026).
+      - [x] musicbrain.nl/help (de oude Help-wiki, juli): doorverwijzing in
+            Caddy naar help.imprint-engine.nl, per pagina naar het eigen
+            hoofdstuk (Mark, 11 december 2026). De wiki-content blijft in de
+            database van MusicBrain staan.
       - [ ] Oude adressen bij een hernoemd hoofdstuk (aliaslijst), als het nodig blijkt.
 - [x] **Handleiding: één bron kiezen** — besloten 11 december 2026:
       `docs/handleiding.md` is leidend, de help-site wordt eruit gegenereerd.

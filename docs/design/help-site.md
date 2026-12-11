@@ -54,11 +54,16 @@ Niets extra: het hoofdstuk in `docs/handleiding.md` schrijven, zoals al
 afgesproken. Alleen bij een nieuw hoofdstuk één regel in `FOLDERS` als het niet
 in *Overig* hoort, en bij een hernoemd hoofdstuk die regel aanpassen.
 
+## musicbrain.nl/help
+
+De oude Help-wiki op musicbrain.nl/help verwijst sinds 11 december 2026 door
+(Caddy, `deploy/vps/Caddyfile.snippet`): elke oude pagina naar haar hoofdstuk
+op help.imprint-engine.nl, andere adressen onder `/help` naar de voorpagina.
+Caddy vangt het af voordat MusicBrain het verzoek ziet; de wiki-content blijft
+in de database staan, met haar historie.
+
 ## Niet gedaan (nog)
 
-- **musicbrain.nl/help**: de oude wiki staat er nog. De knop Help in de admin
-  van elke site wijst nu naar help.imprint-engine.nl; de oude wiki kan weg of
-  een doorverwijzing worden (Mark beslist).
 - **Oude adressen bij een nieuwe titel**: een hernoemd hoofdstuk krijgt een
   nieuw adres; het oude geeft 404 (met zoekvak). Een aliaslijst kan later.
 - **Contextuele hulp** in de admin (veldhulp, "Meer…"-links naar een pagina):
