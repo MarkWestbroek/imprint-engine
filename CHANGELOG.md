@@ -12,6 +12,24 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
   de build importeert het bestand in de wiki (alleen gewijzigde hoofdstukken
   krijgen een nieuwe versie). De knop Help in de admin van elke site wijst
   erheen.
+- **Vertalingen weten welke bronversie ze volgen**: een nieuwe vertaling
+  legt vast van welke versie van het origineel ze komt (kerntype
+  `translation`). *Outdated* klopt daardoor altijd: een tikfout in de
+  vertaling opslaan maakt haar niet meer bij. Met *Checked* in de melding zegt
+  de redacteur dat de vertaling het origineel weer volgt. Aangesloten op de
+  Imprint-site en paratmos.
+- **Common Ground: Pleio-import houdt wiki-instellingen vast**: een nieuwe
+  sync zet de afdrukinstellingen van een wiki (afdruklinks, reacties
+  meeprinten) niet meer terug naar de standaard.
+- **Wiki: reacties en kanttekeningen meeprinten**: een vinkje bij *Afdrukken /
+  PDF* in de wikistudio. Dan gaan de annotaties van leden mee op papier, onder
+  de pagina en in de afdrukversie van een map of de hele wiki; kanttekeningen
+  met hun passage, zonder knoppen. Een site hangt ze in de afdrukversie via
+  `itemExtra` van de publieke route (commonground doet dat).
+- **Wiki: afdrukken instellen per wiki**: de instelling *Afdrukken / PDF* in
+  de wikistudio kiest welke links er boven een pagina staan (alles, kort,
+  alleen de pagina, uit). De links staan nu van klein naar groot: de pagina,
+  de eigen map, de map daarboven, de hele wiki.
 - **Een deel van een wiki als PDF**: `/<wiki>/print/<map>` zet één map met
   alles eronder in één afdrukdocument, voor een wiki die als geheel te groot
   is. Boven een wikipagina staat per map waar ze in zit een link "Deel: …",

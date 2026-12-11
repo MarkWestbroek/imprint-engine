@@ -33,6 +33,7 @@ export function WikiPrintView({
   backHref,
   printHref,
   part,
+  extra,
 }: {
   wiki: Wiki;
   folders: WikiFolder[];
@@ -42,13 +43,15 @@ export function WikiPrintView({
   printHref: string;
   /** Only this folder and what is below it. */
   part?: WikiFolder;
+  /** What the site hangs under each page (its annotations), when the wiki's setting says so. */
+  extra?: (item: { type: string; slug: string }) => ReactNode;
 }) {
   const book = bookOrder(folders, pages, part?.slug);
   const intro = part ? introOf(part, pages) : null;
   // A wiki in one top folder (one big chapter) breaks pages at the level below it.
   const chapter = book.filter((e) => e.depth === 0).length === 1 ? 1 : 0;
   return (
-    <div className="mx-auto max-w-[var(--wiki-article-width,48rem)]">
+    <div data-print-annotations={extra ? "" : undefined} className="mx-auto max-w-[var(--wiki-article-width,48rem)]">
       <div data-print="hide" className="mb-8 flex items-center justify-between gap-4 rounded-md border border-line bg-surface px-4 py-3 text-sm">
         <span className="flex items-center gap-4">
           <Link href={backHref} className="text-muted hover:text-foreground hover:underline">
@@ -77,6 +80,7 @@ export function WikiPrintView({
           <Markdown>{intro.body}</Markdown>
         </div>
       )}
+      {intro && extra?.({ type: "wiki-page", slug: intro.slug })}
 
       {book.length > 0 && (
         <nav aria-label="Inhoud" className="mt-8">
@@ -118,6 +122,7 @@ export function WikiPrintView({
                   <Markdown>{e.intro.body}</Markdown>
                 </div>
               )}
+              {e.intro && extra?.({ type: "wiki-page", slug: e.intro.slug })}
             </section>
           );
         }
@@ -129,6 +134,7 @@ export function WikiPrintView({
             <div className="mt-4">
               <Markdown>{e.page.body}</Markdown>
             </div>
+            {extra?.({ type: "wiki-page", slug: e.page.slug })}
           </section>
         );
       })}

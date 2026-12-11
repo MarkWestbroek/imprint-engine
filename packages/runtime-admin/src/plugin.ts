@@ -52,6 +52,12 @@ export type PublicRouteContext = {
    * reference is static, the call happens in the browser.
    */
   call?: PluginCall;
+  /**
+   * What the site hangs under one item inside a render of many (the
+   * annotation thread of each page in a wiki's print version). The site
+   * connects the plugins here: the wiki does not know the annotations.
+   */
+  itemExtra?: (item: { type: string; slug: string }) => ReactNode;
 };
 
 export type PublicRouteResult =

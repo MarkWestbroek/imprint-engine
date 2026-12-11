@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { AdminContext } from "../admin-context";
 import type { AdminActions } from "./actions";
+import { translationKey } from "@imprint/content-core";
+import { translationRecords } from "./translation-record";
 import { isOutdated, isTranslatable } from "./translations";
 
 function title(data: unknown, slug: string): string {
@@ -25,6 +27,7 @@ export async function ListScreen({
   const translatable = isTranslatable(admin, type);
   const { locales, defaultLocale } = admin.imprint;
   const version = (slug: string, lang: string) => items.find((i) => i.slug === slug && i.lang === lang) ?? null;
+  const follows = translatable ? await translationRecords(admin.imprint.writableStore!) : new Map();
 
   return (
     <div>
@@ -57,7 +60,7 @@ export async function ListScreen({
               <td className="py-2.5 pr-4 font-mono text-xs text-muted">{item.slug}</td>
               <td className="py-2.5 pr-4 text-muted">
                 {item.lang}
-                {translatable && isOutdated(item, version(item.slug, defaultLocale)) && (
+                {translatable && isOutdated(item, version(item.slug, defaultLocale), follows.get(translationKey(type, item.slug, item.lang))) && (
                   <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-xs" title={`The ${defaultLocale} version was changed after this translation`}>
                     outdated
                   </span>

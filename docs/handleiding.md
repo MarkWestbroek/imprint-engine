@@ -244,10 +244,14 @@ zien, inclusief header en footer.
   Nederlandse versie, als concept, en er is niets opgeslagen tot je op Save
   drukt. Vertaal de tekst, haal *draft* weg en sla op. `en ✓` opent een
   vertaling die er al is.
-- **Verouderde vertaling**: wordt de Nederlandse versie gewijzigd nadat de
-  vertaling is opgeslagen, dan staat er *outdated* in de lijst en een melding
-  boven de vertaling, met een link naar wat er veranderd is. Sla de vertaling
-  opnieuw op als ze weer klopt.
+- **Verouderde vertaling**: een vertaling onthoudt van welke versie van de
+  Nederlandse pagina ze is gemaakt. Wordt de Nederlandse versie daarna
+  gewijzigd, dan staat er *outdated* in de lijst en een melding boven de
+  vertaling, met een link naar wat er veranderd is. Alleen opslaan haalt dat
+  niet weg: een tikfout in de vertaling verbeteren maakt haar nog niet bij.
+  Klopt de vertaling weer met het origineel, klik dan in de melding op
+  **Checked: follows the nl version of …**. Onder de tabbladen staat steeds
+  welke versie van het origineel de vertaling volgt.
 - **Taal**: een nieuwe pagina krijgt de taal van de site. Het veld **lang** in
   de instellingen is een keuzelijst met de talen die de site heeft. Staat een
   pagina in een taal die de site niet heeft, dan zegt een melding bovenaan dat,
@@ -549,12 +553,30 @@ de boom, elk hoofdstuk op een nieuwe bladzijde. Je ziet en drukt alleen af wat
 je mag lezen: een beperkte pagina komt er alleen in als je ingelogd bent.
 
 Is de hele wiki te groot, dan druk je **een deel** af: één map met alles wat
-eronder hangt (`/<wiki>/print/<map>`). Boven een wikipagina staat daarvoor per
-map waar de pagina in zit een link **Deel: <mapnaam>**, van de bovenste map
-tot de map van de pagina zelf. In de afdrukversie van de hele wiki staat in
+eronder hangt (`/<wiki>/print/<map>`). Boven een wikipagina staan de links van
+klein naar groot: de pagina, dan **Deel: <mapnaam>** voor de map waar ze in
+zit, de map daarboven enzovoort, en als laatste de hele wiki. In de afdrukversie van de hele wiki staat in
 de inhoudsopgave achter elke map **alleen dit deel**. Het document van een
 deel heeft de map als titel, begint met de inleiding van die map en heeft
 een eigen inhoudsopgave.
+
+Welke links er staan, stel je per wiki in: open de wiki in de studio en kies
+bij **Afdrukken / PDF**:
+
+- *pagina, elke map erboven, hele wiki* (standaard);
+- *pagina, de eigen map, hele wiki*: korter, alleen de map waar de pagina in zit;
+- *alleen de pagina*: geen afdrukversie van mappen of de hele wiki;
+- *uit*: geen knoppen en geen afdrukversie.
+
+Afdrukken via het menu van de browser (Ctrl+P) blijft altijd mogelijk; de
+instelling gaat over de knoppen en de samengestelde documenten.
+
+Reacties en kanttekeningen van leden blijven normaal van het papier. Vink je
+bij dezelfde instelling **Reacties en kanttekeningen meeprinten** aan, dan
+gaan ze mee: onder de pagina, en in de afdrukversie van een map of de hele
+wiki onder elke pagina die ze heeft. Een kanttekening staat dan met de
+passage waar ze bij hoort, want op papier is er geen kantlijn. Knoppen en
+het invulveld vallen weg, en je ziet alleen wat je mag lezen.
 
 Op papier vallen menu, voettekst, de wikiboom, reacties en knoppen weg, en het
 thema wijkt voor zwart op wit. Een link naar buiten krijgt zijn adres erachter.

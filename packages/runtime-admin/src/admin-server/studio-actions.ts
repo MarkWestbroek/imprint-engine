@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { recordTranslation } from "./translation-record";
 import type { StudioResult } from "../admin/types";
 import type { AdminContext } from "../admin-context";
 import { applyOp, type DraftOp } from "../studio/layout-ops";
@@ -67,6 +68,9 @@ export async function savePageDraft(
 
   const newLang = typeof draft.meta.lang === "string" ? draft.meta.lang : lang;
   try {
+    // A new translation follows the version of the source it was copied from.
+    const newTranslation =
+      newLang !== admin.imprint.defaultLocale && admin.imprint.locales.length > 1 && !(await store.getItem("page", newSlug, newLang));
     await store.putItem("page", newSlug, data, {
       lang: newLang,
       by: k.session.name,
@@ -76,6 +80,7 @@ export async function savePageDraft(
     // Another language in the form relabels the page: the version under the old
     // language ends (its history stays), so the page does not exist twice.
     if (slug && slug === newSlug && newLang !== lang) await store.deleteItem("page", slug, lang);
+    if (newTranslation) await recordTranslation(store, "page", newSlug, newLang, admin.imprint.defaultLocale, k.session.name);
   } catch (err) {
     return { ok: false, error: saveError(err) };
   }

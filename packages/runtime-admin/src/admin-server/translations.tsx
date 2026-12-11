@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { LANGUAGE_TYPES, type ContentRecord, type ContentType } from "@imprint/content-core";
+import { LANGUAGE_TYPES, type ContentRecord, type ContentType, type Translation } from "@imprint/content-core";
 import type { AdminContext } from "../admin-context";
+import { translationRecord } from "./translation-record";
 import { isOutdated } from "./translation-state";
 
 export { isOutdated, translationStart } from "./translation-state";
@@ -19,8 +20,8 @@ export function isTranslatable(admin: AdminContext, type: ContentType): boolean 
 }
 
 export type TranslationState = {
-  /** The site's languages, each with the current version of the item in it (or none). */
-  versions: { locale: string; item: ContentRecord | null }[];
+  /** The site's languages, each with the current version of the item in it (or none), and the source version it follows. */
+  versions: { locale: string; item: ContentRecord | null; follows: Translation | null }[];
   /** The version a new translation starts from: the base language's, else the first there is. */
   source: ContentRecord | null;
 };
@@ -29,7 +30,11 @@ export type TranslationState = {
 export async function translationState(admin: AdminContext, type: ContentType, slug: string): Promise<TranslationState> {
   const store = admin.imprint.writableStore!;
   const versions = await Promise.all(
-    admin.imprint.locales.map(async (locale) => ({ locale, item: await store.getItem(type, slug, locale) }))
+    admin.imprint.locales.map(async (locale) => ({
+      locale,
+      item: await store.getItem(type, slug, locale),
+      follows: await translationRecord(store, type, slug, locale),
+    }))
   );
   const source = versions.find((v) => v.locale === admin.imprint.defaultLocale)?.item ?? versions.find((v) => v.item)?.item ?? null;
   return { versions, source };
@@ -47,13 +52,18 @@ export function LanguageTabs({
   slug,
   current,
   state,
+  markCurrent,
 }: {
   type: string;
   slug: string;
   current: string;
   state: TranslationState;
+  /** The site's action "this translation follows the source again"; without it, no button. */
+  markCurrent?: (formData: FormData) => Promise<void>;
 }) {
-  const here = state.versions.find((v) => v.locale === current)?.item ?? null;
+  const own = state.versions.find((v) => v.locale === current);
+  const here = own?.item ?? null;
+  const follows = own?.follows ?? null;
   return (
     <div className="mb-4">
       <nav aria-label="Languages" className="flex flex-wrap items-center gap-2 text-sm">
@@ -70,7 +80,7 @@ export function LanguageTabs({
               className="rounded-md border border-line px-3 py-1 text-muted hover:border-accent hover:text-foreground"
             >
               {item ? locale : `+ ${locale}`}
-              {isOutdated(item, state.source) && " ⚠"}
+              {isOutdated(item, state.source, state.versions.find((v) => v.locale === locale)?.follows) && " ⚠"}
             </Link>
           )
         )}
@@ -82,14 +92,35 @@ export function LanguageTabs({
           Nothing is saved until you save.
         </p>
       )}
-      {isOutdated(here, state.source) && state.source && here && (
-        <p role="status" className="mt-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
-          <span className="font-semibold">Outdated:</span> the <code>{state.source.lang}</code> version was changed on{" "}
-          {when(state.source.txFrom)}, after this translation ({when(here.txFrom)}).{" "}
-          <Link href={`/admin/${type}/history/${slug}?lang=${state.source.lang}`} className="underline">
-            See what changed
-          </Link>
-          . Saving this translation marks it as up to date.
+      {isOutdated(here, state.source, follows) && state.source && here && (
+        <div role="status" className="mt-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
+          <p>
+            <span className="font-semibold">Outdated:</span> the <code>{state.source.lang}</code> version was changed on{" "}
+            {when(state.source.txFrom)}, after the version this translation follows (
+            {when(follows ? new Date(follows.source.version) : here.txFrom)}).{" "}
+            <Link href={`/admin/${type}/history/${slug}?lang=${state.source.lang}`} className="underline">
+              See what changed
+            </Link>
+            .{" "}
+            {markCurrent
+              ? "Saving the translation does not change this: when it says what the source says again, mark it below."
+              : "Saving this translation marks it as up to date."}
+          </p>
+          {markCurrent && (
+            <form action={markCurrent} className="mt-2">
+              <input type="hidden" name="type" value={type} />
+              <input type="hidden" name="slug" value={slug} />
+              <input type="hidden" name="lang" value={current} />
+              <button type="submit" className="rounded-md border border-line px-3 py-1 text-xs font-semibold hover:border-accent">
+                Checked: follows the {state.source.lang} version of {when(state.source.txFrom)}
+              </button>
+            </form>
+          )}
+        </div>
+      )}
+      {follows && here && state.source && !isOutdated(here, state.source, follows) && (
+        <p className="mt-2 text-xs text-muted">
+          Follows the <code>{follows.source.lang}</code> version of {when(new Date(follows.source.version))}.
         </p>
       )}
     </div>

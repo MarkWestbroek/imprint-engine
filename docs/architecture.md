@@ -1190,7 +1190,14 @@ niet van elkaar afwijken.
   [plugin-wiki](../packages/plugin-wiki/src/index.ts) (drie typen, boomstudio,
   acties incl. publiceren, publieke route, `WikiView`; `/<wiki>/print` is de
   hele wiki als één afdrukdocument en `/<wiki>/print/<map>` één map met wat
-  eronder hangt (`bookOrder(folders, pages, from)`), `bookOrder` in `book.ts` zet de boom in
+  eronder hangt (`bookOrder(folders, pages, from)`); `Wiki.print` (all, short,
+  page, off) bepaalt welke links er boven een pagina staan (`printLinks`) en of
+  er een afdrukversie is. `Wiki.printAnnotations` zet `data-print-annotations`
+  op de pagina; `print.css` toont dan wat `data-print="annotations"` draagt (de
+  draad van plugin-annotations). In de afdrukversie hangt de wiki onder elke
+  pagina `PublicRouteContext.itemExtra(item)`: de site verbindt daar de plugins
+  (commonground geeft een alleen-lezen draad, `printOnly`), de wiki kent de
+  annotaties niet. `bookOrder` in `book.ts` zet de boom in
   leesvolgorde) en
   [plugin-glossary](../packages/plugin-glossary/src/index.ts) (type `term`
   met samenvatting, tekst en tags; de widget `glossary` — kaarten met een
@@ -1659,6 +1666,13 @@ routes (`/`, `/mogelijkheden`, `/over`, `/voor-opdrachtgevers`) zijn code; alle 
 pagina's komen uit de contentstore en lopen door dezelfde engine-renderer als
 MusicBrain, met een eigen selectie van acht standaardwidgets. Dat was het
 exitcriterium van Fase 2. Een admin heeft de site nog niet (Fase 3).
+
+Welke bronversie een vertaling volgt, staat in een eigen kerntype `translation`
+(`content-core` `TranslationSchema`, sleutel `translationKey(type, slug, taal)`).
+De admin schrijft het bij een nieuwe vertaling (`saveItem`, `savePageDraft`) en
+bij *Checked* (`markTranslationCurrent`, een optionele actie die alleen een
+meertalige site aansluit); `isOutdated(vertaling, bron, record)` vergelijkt
+met die versie.
 
 De site is tweetalig (design/meertaligheid.md laag 4): Nederlands zonder
 prefix, Engels onder `/en` met dezelfde slugs. Elke vaste route is een dun

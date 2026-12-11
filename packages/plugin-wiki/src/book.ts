@@ -1,4 +1,4 @@
-import type { WikiFolder, WikiPage } from "./schemas";
+import type { WikiFolder, WikiPage, WikiPrint } from "./schemas";
 
 /**
  * The wiki as one book, for the print version (`/<wiki>/print`): every folder
@@ -31,6 +31,27 @@ export function folderPath(slug: string, folders: WikiFolder[]): WikiFolder[] {
     cursor = cursor.parent ? bySlug.get(cursor.parent) : undefined;
   }
   return path;
+}
+
+/**
+ * The print links above a page, in reading order from small to large: this
+ * page, then the folders it is in from the nearest up (all of them, or only
+ * its own with "short"), then the whole wiki. What a wiki offers is its
+ * setting (`Wiki.print`).
+ */
+export function printLinks(
+  mode: WikiPrint,
+  current: WikiPage | null,
+  folders: WikiFolder[],
+  hasPages: boolean
+): { page: boolean; parts: WikiFolder[]; whole: boolean } {
+  const parts = mode === "all" || mode === "short";
+  const path = current && parts ? folderPath(current.folder, folders).reverse() : [];
+  return {
+    page: !!current && mode !== "off",
+    parts: mode === "short" ? path.slice(0, 1) : path,
+    whole: parts && hasPages,
+  };
 }
 
 export function bookOrder(folders: WikiFolder[], pages: WikiPage[], from = ""): BookEntry[] {
