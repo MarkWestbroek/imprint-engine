@@ -6,6 +6,9 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **pi-utrecht.nl: vertalingen nakijken en naast elkaar**: de admin van de
+  tweetalige pi-site krijgt de knop *Checked* en het scherm *Side by side*,
+  net als de Imprint-site en paratmos. De site is live sinds 11 december.
 - **Hindi fase 3**: lessen 31–40 op bhasha om te vertellen en een mening te
   geven (*lagnā*, *milnā*, vroeger, *ke bād*/*se pahle*, *ki*, *jo … vah*,
   *chuknā*, lijdende vorm, laten doen, onwerkelijk *agar … hotā*), elk met
