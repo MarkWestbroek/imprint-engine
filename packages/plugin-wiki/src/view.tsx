@@ -163,7 +163,8 @@ export function WikiView({
       </aside>
 
       {/* 48rem by default for readable lines; a site can widen it with --wiki-article-width. */}
-      <article className="min-w-0 max-w-[var(--wiki-article-width,48rem)]">
+      {/* data-print-annotations: the annotations under the page print too (the wiki's setting, runtime-admin/print.css). */}
+      <article data-print-annotations={wiki.printAnnotations ? "" : undefined} className="min-w-0 max-w-[var(--wiki-article-width,48rem)]">
         {(showPage || showWhole) && (
           <div data-print="hide" className="mb-3 flex flex-wrap items-baseline justify-end gap-x-4 gap-y-1">
             {showPage && <PrintButton label="Deze pagina afdrukken / PDF" />}

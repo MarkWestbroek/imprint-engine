@@ -29,6 +29,8 @@ export const WikiFieldsSchema = z.object({
    * "off" = no links and no print version. Ctrl+P keeps working in the browser.
    */
   print: z.enum(["all", "short", "page", "off"]).default("all"),
+  /** Members' annotations (comments, notes in the margin) go along on paper and in the print version. */
+  printAnnotations: z.boolean().default(false),
 });
 
 export type WikiPrint = Wiki["print"];

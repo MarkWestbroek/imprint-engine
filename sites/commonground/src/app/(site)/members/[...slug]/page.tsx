@@ -4,7 +4,7 @@ import { pluginPublicRoute, readOpts } from "@imprint/runtime-admin";
 import { subjectFor } from "@imprint/runtime-admin/admin-server";
 import { PageView } from "@/components/page-view";
 import { ItemTools } from "@/components/item-tools";
-import { Thread } from "@/components/thread";
+import { printThread, Thread } from "@/components/thread";
 import { admin } from "@/lib/admin";
 import { imprint } from "@/lib/content";
 import { pluginAction } from "@/app/admin/actions";
@@ -35,7 +35,7 @@ export default async function MembersPage({ params }: Props) {
   const subject = await subjectFor(admin, session);
 
   // A plugin may claim the URL (a wiki, a term, a group); it decides with the PDP for this subject.
-  const hit = await pluginPublicRoute({ imprint, slug, members: true, session, subject, call: pluginAction });
+  const hit = await pluginPublicRoute({ imprint, slug, members: true, session, subject, call: pluginAction, itemExtra: printThread(`/members/${joined}`) });
   if (hit) {
     if ("redirect" in hit) notFound();
     return (

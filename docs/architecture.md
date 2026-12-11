@@ -1192,7 +1192,12 @@ niet van elkaar afwijken.
   hele wiki als één afdrukdocument en `/<wiki>/print/<map>` één map met wat
   eronder hangt (`bookOrder(folders, pages, from)`); `Wiki.print` (all, short,
   page, off) bepaalt welke links er boven een pagina staan (`printLinks`) en of
-  er een afdrukversie is. `bookOrder` in `book.ts` zet de boom in
+  er een afdrukversie is. `Wiki.printAnnotations` zet `data-print-annotations`
+  op de pagina; `print.css` toont dan wat `data-print="annotations"` draagt (de
+  draad van plugin-annotations). In de afdrukversie hangt de wiki onder elke
+  pagina `PublicRouteContext.itemExtra(item)`: de site verbindt daar de plugins
+  (commonground geeft een alleen-lezen draad, `printOnly`), de wiki kent de
+  annotaties niet. `bookOrder` in `book.ts` zet de boom in
   leesvolgorde) en
   [plugin-glossary](../packages/plugin-glossary/src/index.ts) (type `term`
   met samenvatting, tekst en tags; de widget `glossary` — kaarten met een

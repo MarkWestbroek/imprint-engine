@@ -530,6 +530,10 @@ export function WikiStudio({
                   <option value="off">uit: geen knoppen</option>
                 </select>
               </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={data.printAnnotations === true} onChange={(e) => setField("printAnnotations", e.target.checked)} />
+                Reacties en kanttekeningen meeprinten
+              </label>
             </>
           )}
 

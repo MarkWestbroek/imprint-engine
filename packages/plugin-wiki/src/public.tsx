@@ -16,7 +16,7 @@ import { getWiki, getWikiTree } from "./wiki";
  */
 
 const PRINT = "print";
-export async function wikiPublicRoute({ imprint, slug, members, session, subject: given }: PublicRouteContext): Promise<PublicRouteResult | null> {
+export async function wikiPublicRoute({ imprint, slug, members, session, subject: given, itemExtra }: PublicRouteContext): Promise<PublicRouteResult | null> {
   const store = imprint.writableStore;
   if (!store || slug.length === 0) return null;
   const wiki = await getWiki(store, slug[0]);
@@ -32,7 +32,7 @@ export async function wikiPublicRoute({ imprint, slug, members, session, subject
   const printing = printFree && ((slug.length === 2 && wanted === PRINT) || !!part);
   const base = members ? `/members/${wiki.slug}` : `/${wiki.slug}`;
   const printView = (pages: typeof tree.pages): PublicRouteResult => ({
-    render: <WikiPrintView wiki={wiki} folders={tree.folders} pages={pages} backHref={base} printHref={`${base}/${PRINT}`} part={part} />,
+    render: <WikiPrintView wiki={wiki} folders={tree.folders} pages={pages} backHref={base} printHref={`${base}/${PRINT}`} part={part} extra={wiki.printAnnotations ? itemExtra : undefined} />,
     metadata: { title: `${part ? `${part.title} — ` : ""}${wiki.title} — afdrukversie`, description: wiki.description },
   });
 

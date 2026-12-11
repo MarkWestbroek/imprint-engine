@@ -6,6 +6,11 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Wiki: reacties en kanttekeningen meeprinten**: een vinkje bij *Afdrukken /
+  PDF* in de wikistudio. Dan gaan de annotaties van leden mee op papier, onder
+  de pagina en in de afdrukversie van een map of de hele wiki; kanttekeningen
+  met hun passage, zonder knoppen. Een site hangt ze in de afdrukversie via
+  `itemExtra` van de publieke route (commonground doet dat).
 - **Wiki: afdrukken instellen per wiki**: de instelling *Afdrukken / PDF* in
   de wikistudio kiest welke links er boven een pagina staan (alles, kort,
   alleen de pagina, uit). De links staan nu van klein naar groot: de pagina,
