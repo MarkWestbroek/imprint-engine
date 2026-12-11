@@ -1,9 +1,9 @@
 /**
  * Ages that keep themselves up to date: a page writes `{{leeftijd:1969}}`,
  * `{{leeftijd:1969-03}}` or `{{leeftijd:1969-03-15}}` in its markdown, and the
- * text viewer shows the age on the day of the visit. A plain module: the
- * server renders the age at build time, the browser recomputes it
- * (src/components/leeftijd.tsx).
+ * text viewer shows the age. Worked out on the server only, so a birth date
+ * never appears in the page; the pages revalidate once a day
+ * (`revalidate` in the page routes), which keeps the age current.
  *
  * With only a year the birthday counts as 1 January, with a month as the
  * first of that month: a year alone can be one too high for part of the year.

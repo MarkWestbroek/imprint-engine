@@ -6,6 +6,12 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **pi-utrecht.nl: geboortedata blijven privé**: `{{leeftijd:…}}` wordt
+  alleen nog op de server uitgerekend. Eerder kreeg een client-component de
+  geboortedatum mee, waardoor die in de broncode van de pagina stond. De
+  pagina's van pi worden nu dagelijks opnieuw gerenderd (`revalidate`), zodat
+  de leeftijd zonder rebuild meeloopt. Een test bewaakt dat er geen datum in de
+  HTML komt.
 - **pi-utrecht.nl: vertalingen nakijken en naast elkaar**: de admin van de
   tweetalige pi-site krijgt de knop *Checked* en het scherm *Side by side*,
   net als de Imprint-site en paratmos. De site is live sinds 11 december.

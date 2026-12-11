@@ -5,6 +5,9 @@ import { isInternal, PageView } from "@/components/page-view";
 import { store } from "@/lib/content";
 import { pageMetadata, pageReadOptions, SITE } from "@/lib/locale";
 
+// Once a day a fresh render: ages from {{leeftijd:…}} move on without a rebuild (lib/leeftijd.ts).
+export const revalidate = 86400;
+
 /**
  * Every page from the store (Postgres with DATABASE_URL, content/ without),
  * rendered through the engine renderer with this site's widgets. `home` is

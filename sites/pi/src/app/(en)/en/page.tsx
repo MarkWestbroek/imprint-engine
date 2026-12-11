@@ -4,6 +4,9 @@ import { PageView } from "@/components/page-view";
 import { store } from "@/lib/content";
 import { pageMetadata, pageReadOptions } from "@/lib/locale";
 
+// Once a day a fresh render: ages from {{leeftijd:…}} move on without a rebuild (lib/leeftijd.ts).
+export const revalidate = 86400;
+
 /** The English start page: the English version of `home`, else the Dutch one. */
 const LOCALE = "en";
 

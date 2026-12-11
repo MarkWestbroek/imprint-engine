@@ -4,15 +4,19 @@ import { Markdown } from "@imprint/runtime-admin";
 import { contactAction } from "@/app/contact-action";
 import { ContactForm } from "@/components/contact-form";
 import { Opening, type OpeningProps } from "@/components/opening";
-import { Leeftijd } from "@/components/leeftijd";
 import type { ContactTaal } from "@/lib/contact-teksten";
 import { LEEFTIJD_CODE, leeftijd, leeftijdNaarCode } from "@/lib/leeftijd";
 
-/** Inline code `leeftijd:1969` (from `{{leeftijd:1969}}`) becomes an age that stays up to date; other code stays code. */
+/**
+ * Inline code `leeftijd:1969` (from `{{leeftijd:1969}}`) becomes an age, worked out here on the
+ * server: only the number reaches the page, never the date (a client component would get the date
+ * as a prop, in the page source). The pages revalidate daily, so the age moves on by itself.
+ * Other inline code stays code.
+ */
 const tekstOnderdelen = {
   code: ({ children }: { children?: React.ReactNode }) => {
     const m = typeof children === "string" ? LEEFTIJD_CODE.exec(children) : null;
-    return m ? <Leeftijd geboren={m[1]!} opServer={leeftijd(m[1]!, new Date())} /> : <code>{children}</code>;
+    return m ? <>{leeftijd(m[1]!, new Date())}</> : <code>{children}</code>;
   },
 };
 
