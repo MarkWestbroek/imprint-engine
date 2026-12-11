@@ -517,6 +517,19 @@ export function WikiStudio({
                   ))}
                 </select>
               </label>
+              <label className="block">
+                <span className={labelCls}>Afdrukken / PDF</span>
+                <select
+                  className={`${inputCls} mt-1 w-72`}
+                  value={String(data.print ?? "all")}
+                  onChange={(e) => setField("print", e.target.value)}
+                >
+                  <option value="all">pagina, elke map erboven, hele wiki</option>
+                  <option value="short">pagina, de eigen map, hele wiki</option>
+                  <option value="page">alleen de pagina</option>
+                  <option value="off">uit: geen knoppen</option>
+                </select>
+              </label>
             </>
           )}
 

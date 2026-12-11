@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Wiki, WikiFolder, WikiPage } from "./schemas";
 import { Markdown, PrintButton } from "@imprint/runtime-admin";
-import { folderPath, introOf } from "./book";
+import { introOf, printLinks } from "./book";
+import type { WikiPrint } from "./schemas";
 import { wikiPageHref } from "./href";
 import { TreeToggle } from "./tree-toggle";
 
@@ -119,6 +120,7 @@ export function WikiView({
   pages,
   current,
   printHref,
+  print = "all",
 }: {
   wiki: Wiki;
   folders: WikiFolder[];
@@ -126,9 +128,15 @@ export function WikiView({
   current: WikiPage | null;
   /** The whole wiki as one document to print (`/<wiki>/print`); without it, no link. A folder's part is `<printHref>/<folder slug>`. */
   printHref?: string;
+  /** The wiki's print setting (`Wiki.print`): which links stand above a page. */
+  print?: WikiPrint;
 }) {
   // The folders the page is in, top first: each can be printed as a part of the wiki.
-  const parts = current && printHref ? folderPath(current.folder, folders) : [];
+  // This page, the folders it is in from the nearest up, the whole wiki (book.ts).
+  const links = printLinks(printHref ? print : current ? "page" : "off", current, folders, pages.length > 0);
+  const parts = links.parts;
+  const showPage = links.page;
+  const showWhole = links.whole;
   const hasFolders = folders.some((f) => folders.some((c) => c.parent === f.slug) || pages.some((p) => p.folder === f.slug));
   return (
     <div className="grid gap-8 md:grid-cols-[260px_1fr] print:block">
@@ -156,9 +164,9 @@ export function WikiView({
 
       {/* 48rem by default for readable lines; a site can widen it with --wiki-article-width. */}
       <article className="min-w-0 max-w-[var(--wiki-article-width,48rem)]">
-        {(current || (printHref && pages.length > 0)) && (
+        {(showPage || showWhole) && (
           <div data-print="hide" className="mb-3 flex flex-wrap items-baseline justify-end gap-x-4 gap-y-1">
-            {current && <PrintButton label="Deze pagina afdrukken / PDF" />}
+            {showPage && <PrintButton label="Deze pagina afdrukken / PDF" />}
             {parts.map((f) => (
               <Link
                 key={f.slug}
@@ -169,8 +177,8 @@ export function WikiView({
                 Deel: {f.title}
               </Link>
             ))}
-            {printHref && pages.length > 0 && (
-              <Link href={printHref} className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline">
+            {showWhole && (
+              <Link href={printHref!} className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline">
                 Hele wiki afdrukken / PDF
               </Link>
             )}

@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Wiki: afdrukken instellen per wiki**: de instelling *Afdrukken / PDF* in
+  de wikistudio kiest welke links er boven een pagina staan (alles, kort,
+  alleen de pagina, uit). De links staan nu van klein naar groot: de pagina,
+  de eigen map, de map daarboven, de hele wiki.
 - **Een deel van een wiki als PDF**: `/<wiki>/print/<map>` zet één map met
   alles eronder in één afdrukdocument, voor een wiki die als geheel te groot
   is. Boven een wikipagina staat per map waar ze in zit een link "Deel: …",

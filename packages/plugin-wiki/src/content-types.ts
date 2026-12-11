@@ -12,7 +12,7 @@ export const wikiContentTypes: ContentTypeDefinition[] = [
     label: "Wikis",
     flags: ["listable", "editable", "ingestable", "overview"],
     domain: "wiki",
-    emptyData: () => ({ slug: "", lang: "en", title: "", description: "", access: "public", order: 0 }),
+    emptyData: () => ({ slug: "", lang: "en", title: "", description: "", access: "public", order: 0, print: "all" }),
   },
   {
     name: "wiki-folder",
