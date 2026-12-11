@@ -290,9 +290,9 @@ describe("taal: Polish for Dutch readers", () => {
 });
 
 describe("taal: Hindi for Dutch readers", () => {
-  it("has two phases: twenty lessons in Devanagari, each linked to the grammar", () => {
-    const nummer = (i: number) => `hi-${i < 10 ? 0 : 1}-${String(i + 1).padStart(2, "0")}`;
-    assert.deepEqual(hindi.map((l) => l.id), Array.from({ length: 20 }, (_, i) => nummer(i)));
+  it("has three phases: thirty lessons in Devanagari, each linked to the grammar", () => {
+    const nummer = (i: number) => `hi-${Math.floor(i / 10)}-${String(i + 1).padStart(2, "0")}`;
+    assert.deepEqual(hindi.map((l) => l.id), Array.from({ length: 30 }, (_, i) => nummer(i)));
     for (const l of hindi) {
       assert.equal(l.steuntaal, "nl", l.id);
       assert.equal(oefeningenVoor(l, "nl").length, l.oefeningen.length, l.id);
@@ -302,7 +302,7 @@ describe("taal: Hindi for Dutch readers", () => {
       for (const r of l.dialoog) assert.ok(latijn(l.uitspraak, r.hi ?? ""), `${l.id}: ${r.hi}`);
       for (const [dev, rom] of Object.entries(l.uitspraak)) assert.ok(klinktAls(dev, rom), `${l.id}: ${dev} ${rom}`);
     }
-    assert.ok(hindiGrammatica.length >= 20, `${hindiGrammatica.length} topics`);
+    assert.ok(hindiGrammatica.length >= 29, `${hindiGrammatica.length} topics`);
     assert.equal(hindiGrammatica.filter((g) => g.groep === "schrift").length, 2);
     for (const g of hindiGrammatica) {
       assert.ok(leesbaar(g, "nl") && !leesbaar(g, "pl"), g.id);

@@ -1254,10 +1254,19 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             Twijfels uit fase 1: vrouwen in het meervoud met **हम … घूमे /
             बैठे** (spreektaal) tegenover **हम करती हैं** in de grammatica;
             **बैग** mannelijk; **हेलो**; afdingen met **… में दीजिए न**;
-            **खाना बनाना आता है**; **मैं कल नहीं आ पाया**.
-      - [ ] Hindi: fase 2 en verder (gebiedende wijs uitgebreid, *chāhie*
-            met infinitief, samengestelde werkwoorden, *-kar*), bijvoeglijke
-            naamwoorden in de woordenlijst. **M**
+            **खाना बनाना आता है**; **मैं कल नहीं आ पाया**. Uit fase 2:
+            **दीदी** tegen Eva; **जूस दो न**; **मैंने अभी खाना खा लिया**
+            (vóór de voltooide tijd); **पीनी चाहिए** tegenover **पीना
+            चाहिए**; **इसकी क्या ज़रूरत थी!**; **हम आगरा गए थे** voor 'zijn
+            geweest'; **दिवाली पर बारिश नहीं होती**; **अगर** met toekomende
+            tijd én aanvoegende wijs.
+      - [x] ~~Hindi: fase 2~~ — lessen 21–30 (gebiedende wijs bij **तुम**,
+            *chāhie* met infinitief, moeten, *-kar*, samengestelde
+            werkwoorden, **वाला**, vergelijken, voltooide tijd, aanvoegende
+            wijs, **अगर … तो**), met hun grammatica (11-12).
+      - [ ] Hindi: fase 3 en verder (lijdende vorm, **जो … वह**, indirecte
+            rede, **लगना**/**मिलना**-constructies), bijvoeglijke naamwoorden
+            in de woordenlijst. **M**
       - [x] ~~Hindi: plaatjes bij de woorden~~ — 217 woorden, op de
             CLDR-naam in het Hindi plus ≈150 met de hand (10-12).
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de

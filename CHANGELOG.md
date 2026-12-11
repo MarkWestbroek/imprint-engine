@@ -6,6 +6,10 @@ Alle noemenswaardige wijzigingen aan de Imprint-engine. Formaat volgt losjes
 [docs/releasing.md](docs/releasing.md) voor het release-ritueel.
 
 ## [Unreleased]
+- **Hindi fase 2**: lessen 21–30 op bhasha, elk met één nieuwe constructie
+  (gebiedende wijs bij *tum*, *zou moeten*, moeten, *-kar*, samengestelde
+  werkwoorden, *vālā*, vergelijken, voltooide tijd, aanvoegende wijs,
+  *agar … to*) en een grammatica-onderwerp erbij.
 - **Common Ground: Pleio-import houdt wiki-instellingen vast**: een nieuwe
   sync zet de afdrukinstellingen van een wiki (afdruklinks, reacties
   meeprinten) niet meer terug naar de standaard.
