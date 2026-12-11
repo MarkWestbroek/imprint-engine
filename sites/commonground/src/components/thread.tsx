@@ -11,4 +11,8 @@ export function Thread({ type, slug, path, printOnly }: { type: string; slug: st
 }
 
 /** The annotations under each page of a print version (a wiki as one document), read-only: `itemExtra` of a public route. */
-export const printThread = (path: string) => (item: { type: string; slug: string }) => <Thread type={item.type} slug={item.slug} path={path} printOnly />;
+export function printThread(path: string) {
+  return function PrintThread(item: { type: string; slug: string }) {
+    return <Thread type={item.type} slug={item.slug} path={path} printOnly />;
+  };
+}
