@@ -17,8 +17,8 @@ export default defineImprint({
     contentDir: path.join(process.cwd(), "content"),
   },
   widgets: widgetRegistry,
-  // Written in Dutch (design/meertaligheid.md layer 1); the fixed texts follow. English joins `locales` with the translation.
-  locales: ["nl"],
+  // Dutch is the base language; English lives under /en with the same slugs (design/meertaligheid.md layer 4).
+  locales: ["nl", "en"],
   defaultLocale: "nl",
   // Slide decks (Content → Presentations), shown with the widget `presentation`.
   plugins: [presentationsPlugin()],

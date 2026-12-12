@@ -14,29 +14,68 @@ import { NavLinks } from "@/components/nav-links";
 export type NavItem = { href: string; label: string; children: string[] };
 
 type MenuItem = Menu["items"][number];
-const hrefOf = (item: MenuItem) => (item.page !== undefined ? `/${item.page === "home" ? "" : item.page}` : (item.url ?? "/"));
+/** A page reference gets the language's prefix ("/en"); a free URL is left as it is. */
+const hrefOf = (prefix: string) => (item: MenuItem) =>
+  item.page !== undefined ? `${prefix}/${item.page === "home" ? "" : item.page}`.replace(/(.)\/$/, "$1") : (item.url ?? "/");
 
-export function menuToNav(menu: Menu | null): NavItem[] {
+/** The menu as links; `prefix` is the language's path prefix ("/en"), empty for the base language. */
+export function menuToNav(menu: Menu | null, prefix = ""): NavItem[] {
+  const href = hrefOf(prefix);
   return (menu?.items ?? []).map((item) => ({
-    href: hrefOf(item),
+    href: href(item),
     label: item.label,
-    children: (item.children ?? []).map(hrefOf),
+    children: (item.children ?? []).map(href),
   }));
 }
 
-export function SiteHeader({ nav }: { nav: NavItem[] }) {
+/** The words of the header and footer per language (the site's own fixed texts). */
+const TEKSTEN = {
+  nl: {
+    home: "Omnium, naar home",
+    menu: "Hoofdmenu",
+    openen: "Menu openen",
+    taal: "Taal",
+    regel: "Een modelwerkbank voor één canoniek model en een bitemporeel register. Proof of concept, in actieve ontwikkeling.",
+    initiatief: "Een initiatief van Paratmos",
+    gemaakt: "gemaakt met",
+  },
+  en: {
+    home: "Omnium, to the home page",
+    menu: "Main menu",
+    openen: "Open the menu",
+    taal: "Language",
+    regel: "A modelling workbench for one canonical model and a bitemporal register. Proof of concept, under active development.",
+    initiatief: "An initiative of Paratmos",
+    gemaakt: "made with",
+  },
+} as const;
+const tekstenVoor = (locale: string) => TEKSTEN[locale === "en" ? "en" : "nl"];
+
+/** The label of the language choice, for the layouts. */
+export const languageLabel = (locale: string) => tekstenVoor(locale).taal;
+
+/** The start page of a language: "/" for Dutch, "/en" for English. */
+const homeOf = (locale: string) => (locale === "nl" ? "/" : `/${locale}`);
+
+/**
+ * The header: the mark (to the start page of this language), the menu of this
+ * language, and the language choice (handed in, so the studio can leave it out).
+ */
+export function SiteHeader({ nav, locale = "nl", languages }: { nav: NavItem[]; locale?: string; languages?: React.ReactNode }) {
+  const t = tekstenVoor(locale);
   return (
     <header data-print="hide" className="om-header">
       <div className="om-container om-header-row">
-        <Link className="om-brand" href="/" aria-label="Omnium, naar home">
+        <Link className="om-brand" href={homeOf(locale)} aria-label={t.home}>
           <OmniumMark className="om-mark" />
           <span>Omnium</span>
         </Link>
-        <nav aria-label="Hoofdmenu" className="om-nav">
+        <nav aria-label={t.menu} className="om-nav">
           <NavLinks nav={nav} />
         </nav>
+        {languages}
         <details className="om-mobile-menu">
-          <summary aria-label="Menu openen">
+          <summary aria-label={t.openen}>
             <MenuIcon size={22} />
           </summary>
           <div>
@@ -48,17 +87,18 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "nl" }: { locale?: string }) {
+  const t = tekstenVoor(locale);
   return (
     <footer data-print="hide" className="om-footer">
       <div className="om-container om-footer-row">
-        <Link className="om-brand" href="/">
+        <Link className="om-brand" href={homeOf(locale)}>
           <OmniumMark className="om-mark" />
           <span>Omnium</span>
         </Link>
-        <p>Een modelwerkbank voor één canoniek model en een bitemporeel register. Proof of concept, in actieve ontwikkeling.</p>
+        <p>{t.regel}</p>
         <p className="om-footer-small">
-          Een initiatief van Paratmos · <Link href="/privacy">Privacy</Link> · gemaakt met{" "}
+          {t.initiatief} · <Link href={locale === "nl" ? "/privacy" : `/${locale}/privacy`}>Privacy</Link> · {t.gemaakt}{" "}
           <a href="https://imprint-engine.nl">Imprint</a>
         </p>
       </div>

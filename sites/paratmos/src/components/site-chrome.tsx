@@ -13,13 +13,17 @@ import { NavLinks } from "@/components/nav-links";
 export type NavItem = { href: string; label: string; children: string[] };
 
 type MenuItem = Menu["items"][number];
-const hrefOf = (item: MenuItem) => (item.page !== undefined ? `/${item.page === "home" ? "" : item.page}` : (item.url ?? "/"));
+/** A page reference gets the language's prefix ("/en"); a free URL is left as it is. */
+const hrefOf = (prefix: string) => (item: MenuItem) =>
+  item.page !== undefined ? `${prefix}/${item.page === "home" ? "" : item.page}`.replace(/(.)\/$/, "$1") : (item.url ?? "/");
 
-export function menuToNav(menu: Menu | null): NavItem[] {
+/** The menu as links; `prefix` is the language's path prefix ("/en"), empty for the base language. */
+export function menuToNav(menu: Menu | null, prefix = ""): NavItem[] {
+  const href = hrefOf(prefix);
   return (menu?.items ?? []).map((item) => ({
-    href: hrefOf(item),
+    href: href(item),
     label: item.label,
-    children: (item.children ?? []).map(hrefOf),
+    children: (item.children ?? []).map(href),
   }));
 }
 

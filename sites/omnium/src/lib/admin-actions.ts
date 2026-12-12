@@ -5,6 +5,7 @@ import {
   deleteTaglistAction,
   editTagAction,
   loginAction,
+  markTranslationCurrentAction,
   logoutAction,
   restoreVersionAction,
   saveAssetAction,
@@ -30,6 +31,7 @@ export const adminActions: AdminActions = {
   saveItem: saveItemAction,
   deleteItem: deleteItemAction,
   restoreVersion: restoreVersionAction,
+  markTranslationCurrent: markTranslationCurrentAction,
   saveRelations: saveRelationsAction,
   users: {
     createUser: createUserAction,
