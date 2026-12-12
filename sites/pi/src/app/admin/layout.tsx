@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 /** The shared admin (@imprint/runtime-admin) with this site's context; see lib/admin.ts. */
 export default function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <AdminGate admin={admin} actions={adminActions} helpHref="https://imprint-engine.nl">
+    <AdminGate admin={admin} actions={adminActions} helpHref="https://help.imprint-engine.nl">
       {children}
     </AdminGate>
   );
