@@ -1,7 +1,21 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { laadCatalogus, laadUpl, opTitel, uplStatus, vanProduct, zoekUpl, type CatalogusProduct, type Grondslag, type UplProduct } from "./diensten-bronnen";
-import { leesConfigFromEnv, studioLink, StudioLezer, verschilGroepen, VoorstelFout, type VerschilRegel, type Views } from "./voorstel";
+import { BeslistabelView, fromBron } from "./beslistabel";
+import {
+  beschrijvingVan,
+  elementenInDiagram,
+  elementLabel,
+  leesConfigFromEnv,
+  studioLink,
+  StudioLezer,
+  verschilGroepen,
+  vindElement,
+  VoorstelFout,
+  type Profielen,
+  type VerschilRegel,
+  type Views,
+} from "./voorstel";
 
 /**
  * The two pages of the dienstenmodule (Fundament docs/ai-modelvoorstel-uit-pdc.md): choose a
@@ -71,10 +85,18 @@ function GrondslagRegel({ g }: { g: Grondslag }) {
       <dl className="mt-1 grid grid-cols-[9rem_1fr] gap-x-3 gap-y-0.5 text-xs">
         <dt className="text-muted">Link</dt>
         <dd>{g.url ? <A href={g.url} extern>{BRON[g.bron]}</A> : <span className="text-muted">De UPL geeft geen link.</span>}</dd>
-        <dt className="text-muted">BWB-nummer</dt>
-        <dd>{g.bwb ?? <span className="text-muted">{g.bron === "eu" ? "niet van toepassing (EU-recht)" : "staat niet in de link"}</span>}</dd>
-        <dt className="text-muted">Artikel</dt>
-        <dd>{g.artikel ?? <span className="text-muted">geen artikel bekend</span>}</dd>
+        {g.bwb ? (
+          <>
+            <dt className="text-muted">BWB-nummer</dt>
+            <dd>{g.bwb}</dd>
+          </>
+        ) : null}
+        {g.artikel ? (
+          <>
+            <dt className="text-muted">Artikel</dt>
+            <dd>{g.artikel}</dd>
+          </>
+        ) : null}
         <dt className="text-muted">Begrip (IRI)</dt>
         <dd className="break-all">{g.iri ?? <span className="text-muted">—</span>}</dd>
       </dl>
@@ -121,7 +143,7 @@ function Grondslagen({ p }: { p: UplProduct }) {
   return (
     <Blok
       titel="Grondslag volgens de UPL"
-      uitleg="Wat de landelijke productenlijst als grondslag noemt. Dat is niet altijd alle wetgeving: uitwerkingen in een regeling of verordening ontbreken vaak. Alle grondslagen staan hier in de volgorde van de lijst, met en zonder link."
+      uitleg="Wat de landelijke productenlijst als grondslag noemt. Dat is niet altijd alle wetgeving: uitwerkingen in een regeling of verordening ontbreken vaak. Alle grondslagen staan hier in de volgorde van de lijst, met en zonder link. BWB-nummer en artikel staan er alleen als de link ze noemt."
     >
       {p.grondslagen.length ? (
         <ul className="space-y-3">
@@ -240,6 +262,10 @@ export async function PdcKiezen({ basis, voorstelHref, zoek, alleLagen, upl, gem
           Kies het product of de dienst waarvoor een e-dienst ingericht moet worden. De keuze komt uit de landelijke lijst van productnamen (UPL); daar staat ook de
           wettelijke grondslag bij. Vul eventueel een gemeente in om haar eigen beschrijving te zien.
         </p>
+        <p className="max-w-prose text-xs text-muted">
+          Bronnen op deze pagina: de <A href="https://standaarden.overheid.nl/upl" extern>Uniforme Productnamenlijst</A> en de{" "}
+          <A href="https://www.overheid.nl/" extern>Samenwerkende Catalogi</A> van overheid.nl, niet het Omnium-register. Ze worden een dag bewaard.
+        </p>
       </header>
 
       <form method="get" action={basis} className="flex flex-wrap items-end gap-3 rounded-xl border border-line bg-surface p-4 text-sm">
@@ -321,7 +347,7 @@ export type VoorstelProps = {
 
 const STATUS: Record<string, string> = { nieuw: "nieuw", gewijzigd: "gewijzigd", weg: "verwijderd", conflict: "conflict", main: "alleen in het hoofdproject gewijzigd" };
 
-function Verschillen({ titel, uitleg, regels, project }: { titel: string; uitleg: string; regels: VerschilRegel[]; project: string }) {
+function Verschillen({ titel, uitleg, regels, project, modellen }: { titel: string; uitleg: string; regels: VerschilRegel[]; project: string; modellen: Profielen }) {
   if (!regels.length) return null;
   return (
     <div className="space-y-2">
@@ -350,8 +376,12 @@ function Verschillen({ titel, uitleg, regels, project }: { titel: string; uitleg
               <td className="py-1.5 pr-3">{STATUS[r.status] ?? r.status}</td>
               <td className="py-1.5 pr-3">
                 <A href={studioLink({ project, element: r.id })} extern>
-                  {r.naam}
+                  {elementLabel(modellen, r.profielId, r.id, r.naam)}
                 </A>
+                {(() => {
+                  const b = beschrijvingVan(vindElement(modellen, r.profielId, r.id));
+                  return b ? <p className="mt-0.5 text-xs text-muted whitespace-pre-line">{b}</p> : null;
+                })()}
               </td>
               <td className="py-1.5 pr-3 text-muted">{[r.soort, r.type].filter(Boolean).join(" · ")}</td>
               <td className="py-1.5 text-muted">{r.velden?.join(", ") ?? ""}</td>
@@ -401,7 +431,7 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
     return (
       <div className="space-y-6">
         {kop}
-        <Melding>Deze site heeft geen account voor de Studio (OMNIUM_REGISTER_URL en OMNIUM_STUDIO_TOKEN of OMNIUM_SCHRIJF_TOKEN).</Melding>
+        <Melding>Geen toegang: deze site heeft geen leesaccount voor de Studio (OMNIUM_REGISTER_URL met OMNIUM_STUDIO_TOKEN of OMNIUM_REGISTER_TOKEN).</Melding>
       </div>
     );
   }
@@ -418,6 +448,22 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
   }
   const v: Views = views.value;
   const gekozen = v.weergaven.find((w) => w.id === diagram) ?? v.weergaven[0];
+  // The profiles of the diagrams and of the differences, replayed on the server: names, arrows, descriptions, decision tables.
+  const profielIds = [
+    ...new Set([...v.weergaven.map((w) => w.profiel), ...(vergelijking.status === "fulfilled" ? (vergelijking.value.verschillen ?? []).map((x) => x.profielId) : [])].filter((x): x is string => Boolean(x))),
+  ];
+  const gelezen = await Promise.allSettled(profielIds.map((p) => l.model(project, p)));
+  const modellen: Profielen = {};
+  gelezen.forEach((r, i) => {
+    if (r.status === "fulfilled") modellen[profielIds[i]!] = r.value;
+  });
+  const modelFout = gelezen.find((r) => r.status === "rejected");
+  const inDiagram = gekozen ? elementenInDiagram(modellen[gekozen.profiel], gekozen.id) : [];
+  // Decision tables: those drawn in this diagram, and those the proposal adds or changes.
+  const tabellen = fromBron({ profielen: modellen });
+  const getoond = new Set(inDiagram.map((e) => e.id));
+  if (vergelijking.status === "fulfilled") for (const x of vergelijking.value.verschillen ?? []) if (x.status !== "weg" && x.status !== "main") getoond.add(x.id);
+  const relevant = tabellen.filter((t) => t.id && getoond.has(t.id));
   const achter = (v.laatste_volgnummer ?? 0) - (v.tot_volgnummer ?? 0);
   return (
     <div className="space-y-6">
@@ -432,7 +478,10 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
         </a>
       </div>
       {achter > 0 ? (
-        <Melding>De plaatjes lopen {achter} wijziging{achter > 1 ? "en" : ""} achter op de Studio: ze worden getekend uit de laatst opgeslagen stand. De lijst met verschillen is wel actueel.</Melding>
+        <Melding>
+          De plaatjes lopen {achter} wijziging{achter > 1 ? "en" : ""} achter op de Studio: ze worden getekend uit de laatst opgeslagen stand. De lijst met verschillen, de
+          beschrijvingen en de beslistabellen zijn wel actueel. Bijwerken: open de branch in de Studio en deel daar een diagram als plaatje; de Studio slaat dan eerst de stand op.
+        </Melding>
       ) : null}
 
       <Blok titel="Diagrammen">
@@ -459,11 +508,43 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
                 </figcaption>
               </figure>
             ) : null}
+            {inDiagram.some((e) => beschrijvingVan(e)) ? (
+              <div className="space-y-2">
+                <h3 className="text-sm font-semibold">Beschrijvingen in dit diagram</h3>
+                <dl className="space-y-2 text-sm">
+                  {inDiagram
+                    .filter((e) => beschrijvingVan(e))
+                    .map((e) => (
+                      <div key={e.id}>
+                        <dt className="font-medium">
+                          {e.naam || e.id} <span className="font-normal text-muted">{e.elementType || e.type}</span>
+                        </dt>
+                        <dd className="whitespace-pre-line text-muted">{beschrijvingVan(e)}</dd>
+                      </div>
+                    ))}
+                </dl>
+              </div>
+            ) : null}
+            {modelFout ? <p className="text-xs text-muted">Niet alle onderdelen van het model zijn te lezen: {fout(modelFout)}</p> : null}
           </>
         ) : (
           <p className="text-muted">Deze branch heeft (nog) geen diagrammen.</p>
         )}
       </Blok>
+
+      {relevant.length ? (
+        <Blok titel="Beslistabellen" uitleg="De regels van de beslissingen in dit diagram en van de beslissingen die het voorstel toevoegt of wijzigt. Het verschil met het hoofdproject zegt niet welke regels veranderden; hier staat de tabel zoals hij nu in de branch staat.">
+          {relevant.map((t) => {
+            const b = beschrijvingVan(vindElement(modellen, null, t.id!));
+            return (
+              <div key={t.id} className="space-y-2 border-b border-line/60 pb-4 last:border-0 last:pb-0">
+                <BeslistabelView tabel={t} href={studioLink({ project, element: t.id })} />
+                {b ? <p className="whitespace-pre-line text-xs text-muted">{b}</p> : null}
+              </div>
+            );
+          })}
+        </Blok>
+      ) : null}
 
       <Blok titel="Verschillen met het hoofdproject">
         {vergelijking.status === "rejected" ? (
@@ -481,18 +562,18 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
                     .join(" · ")}
                 </p>
                 {leeg ? <p className="text-muted">Geen verschillen met het hoofdproject.</p> : null}
-                <Verschillen titel="In het voorstel" uitleg="Wat het voorstel toevoegt, wijzigt of weghaalt in zijn eigen deel van het model." regels={g.inMap} project={project} />
+                <Verschillen titel="In het voorstel" uitleg="Wat het voorstel toevoegt, wijzigt of weghaalt in zijn eigen deel van het model." regels={g.inMap} project={project} modellen={modellen} />
                 <Verschillen
                   titel="Buiten het eigen deel"
                   uitleg="Wijzigingen buiten het deel van het model waarvoor de branch is gemaakt. Bij samenvoegen vraagt de Studio daar een aparte keuze voor."
                   regels={g.buitenMap}
-                  project={project}
+                  project={project} modellen={modellen}
                 />
                 <Verschillen
                   titel="Alleen in het hoofdproject gewijzigd"
                   uitleg="Het hoofdproject is sinds het afsplitsen veranderd; dat komt mee als de branch wordt bijgewerkt."
                   regels={g.opMain}
-                  project={project}
+                  project={project} modellen={modellen}
                 />
               </>
             );
