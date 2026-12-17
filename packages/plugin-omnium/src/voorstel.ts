@@ -6,8 +6,13 @@
  *   /api/studio/projecten/:id/diagram.svg   one diagram as SVG (?profiel=&diagram=), drawn from the snapshot
  *   /api/studio/projecten/:id/vergelijk     the branch against its parent (needs read access on both)
  *
- * The drawing is made from the server's snapshot; ops after it are not in the picture yet
- * (`X-Omnium-Achterstand`, and views.json's laatste_volgnummer > tot_volgnummer). The page says so.
+ *   /api/studio/projecten/:id/model/:p      one profile, replayed on the server (current)
+ *   POST /api/render/svg                    draws what the caller sends (public: reads no data)
+ *
+ * diagram.svg and views.json come from the server's snapshot, which can lag behind the ops log
+ * (a diagram made since is missing there, 404). So a diagram is drawn from the replayed model
+ * through /api/render/svg, and the list of diagrams also takes the diagrams of the replayed
+ * profiles. Only when replaying fails does the page fall back to the snapshot, and says so.
  * Merging stays with the modeller in the Studio (Mark's decision): nothing here writes.
  *
  * The account: the site's reader (inrichting.imprint, role lezer): OMNIUM_STUDIO_TOKEN, else the
@@ -74,6 +79,7 @@ export class VoorstelFout extends Error {
 }
 
 const ID = /^[A-Za-z0-9_-]{1,80}$/;
+const RENDER_MAX = 5 << 20;
 
 export class StudioLezer {
   constructor(private readonly cfg: LeesConfig) {}
@@ -116,6 +122,41 @@ export class StudioLezer {
   model = async (project: string, profiel: string): Promise<Profiel> => {
     if (!ID.test(project)) throw new VoorstelFout("Ongeldig project-id.");
     return (await (await this.get(`/projecten/${project}/model/${encodeURIComponent(profiel)}`, "application/json")).json()) as Profiel;
+  };
+
+  /**
+   * Draw one diagram of a replayed profile (POST /api/render/svg, public: it draws only what is
+   * sent, so no token goes along). At most 5 MB per request.
+   */
+  renderSvg = async (profielId: string, diagram: string, prof: Profiel, naam = "voorstel"): Promise<string> => {
+    const body = JSON.stringify({
+      taal: "studio",
+      profiel: profielId,
+      diagram: diagramSleutel(prof, diagram) ?? diagram,
+      model: { project: { naam }, profielen: { [profielId]: { elements: prof.elements ?? {}, diagrams: prof.diagrams ?? {} } } },
+    });
+    if (body.length > RENDER_MAX) throw new VoorstelFout("Het model is te groot om in één keer te tekenen.");
+    const res = await (this.cfg.fetch ?? fetch)(`${this.cfg.baseUrl}/api/render/svg`, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "image/svg+xml" },
+      body,
+      cache: "no-store",
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!res.ok) throw new VoorstelFout(`Tekenen mislukte (${res.status}).`, res.status);
+    return res.text();
+  };
+
+  /** A diagram from the current state (model + render); from the snapshot when that fails. */
+  diagramActueel = async (project: string, profielId: string, diagram: string): Promise<{ svg: string; bron: "model" | "snapshot"; achterstand: number }> => {
+    try {
+      const prof = await this.model(project, profielId);
+      if (!diagramSleutel(prof, diagram)) throw new VoorstelFout("Dit diagram staat niet in het nagespeelde model.");
+      return { svg: await this.renderSvg(profielId, diagram, prof), bron: "model", achterstand: 0 };
+    } catch {
+      const { svg, achterstand } = await this.diagramSvg(project, profielId, diagram);
+      return { svg, bron: "snapshot", achterstand };
+    }
   };
 
   /** One diagram as SVG text, and how many ops the drawing runs behind. */
@@ -177,10 +218,39 @@ export function beschrijvingVan(el: ModelElement | undefined): string | undefine
   return undefined;
 }
 
+/** A diagram id without a "profiel::" prefix. */
+const kortId = (id: string) => (id.includes("::") ? id.slice(id.lastIndexOf("::") + 2) : id);
+
+/** The key under which a diagram is stored in a profile (by key, by its id, with or without prefix). */
+export function diagramSleutel(prof: Profiel | undefined, diagram: string): string | undefined {
+  const ds = prof?.diagrams ?? {};
+  const k = kortId(diagram);
+  if (ds[diagram]) return diagram;
+  if (ds[k]) return k;
+  return Object.entries(ds).find(([, d]) => d.id === diagram || d.id === k)?.[0];
+}
+
+/**
+ * All diagrams of the branch: those in views.json (the snapshot) and those of the replayed
+ * profiles (current, also the ones made since). One per profile and id; the model's name wins.
+ */
+export function alleWeergaven(snapshot: Weergave[], modellen: Profielen): Weergave[] {
+  const uit = new Map<string, Weergave>();
+  for (const w of snapshot) uit.set(`${w.profiel}::${kortId(w.id)}`, w);
+  for (const [profiel, prof] of Object.entries(modellen)) {
+    for (const [sleutel, d] of Object.entries(prof.diagrams ?? {})) {
+      const id = d.id || sleutel;
+      const k = `${profiel}::${kortId(id)}`;
+      uit.set(k, { id: uit.get(k)?.id ?? id, naam: d.naam || uit.get(k)?.naam || id, profiel });
+    }
+  }
+  return [...uit.values()].sort((a, b) => a.profiel.localeCompare(b.profiel) || a.naam.localeCompare(b.naam, "nl"));
+}
+
 /** The elements drawn in one diagram of a profile, without the arrows, in drawing order. */
 export function elementenInDiagram(prof: Profiel | undefined, diagram: string): ModelElement[] {
-  const kort = diagram.includes("::") ? diagram.slice(diagram.lastIndexOf("::") + 2) : diagram;
-  const d = prof?.diagrams?.[diagram] ?? prof?.diagrams?.[kort] ?? Object.values(prof?.diagrams ?? {}).find((x) => x.id === diagram || x.id === kort);
+  const sleutel = diagramSleutel(prof, diagram);
+  const d = sleutel ? prof?.diagrams?.[sleutel] : undefined;
   const ids = (d?.nodes ?? []).map((n) => n.elementId || n.id).filter((x): x is string => Boolean(x));
   const uit: ModelElement[] = [];
   for (const id of new Set(ids)) {

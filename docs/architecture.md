@@ -1861,7 +1861,15 @@ flowchart LR
     `OMNIUM_STUDIO_TOKEN`, anders `OMNIUM_REGISTER_TOKEN`), nooit met het
     schrijfaccount. Het model wordt op de server nagespeeld en is dus actueel.
     Daaruit komen de namen ("A → B" voor een pijl), de beschrijvingen en de
-    beslistabellen (`fromBron`). `verschilGroepen`
+    beslistabellen (`fromBron`).
+  - Een diagram wordt getekend uit dat nagespeelde model, via
+    `POST /api/render/svg`. Die route is openbaar, tekent alleen wat je
+    meestuurt en krijgt dus geen token. `diagram.svg` en `views.json`
+    lezen de snapshot, die kan achterlopen; een nieuw diagram geeft daar 404.
+    De diagramlijst neemt daarom ook de diagrammen van de nagespeelde
+    profielen mee (`alleWeergaven`). Alleen als naspelen mislukt, valt de
+    route terug op `diagram.svg` (header `x-omnium-bron: snapshot`) en
+    meldt de pagina dat. `verschilGroepen`
     deelt de verschillen in zoals de MCP-tool. `studioLink` maakt de deep
     link; de host is `OMNIUM_STUDIO_URL`.
   - `diensten-view.tsx` bevat de twee pagina's.

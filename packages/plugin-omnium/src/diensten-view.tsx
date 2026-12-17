@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { laadCatalogus, laadUpl, opTitel, uplStatus, vanProduct, zoekUpl, type CatalogusProduct, type Grondslag, type UplProduct } from "./diensten-bronnen";
 import { BeslistabelView, fromBron } from "./beslistabel";
 import {
+  alleWeergaven,
   beschrijvingVan,
   elementenInDiagram,
   elementLabel,
@@ -447,7 +448,6 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
     );
   }
   const v: Views = views.value;
-  const gekozen = v.weergaven.find((w) => w.id === diagram) ?? v.weergaven[0];
   // The profiles of the diagrams and of the differences, replayed on the server: names, arrows, descriptions, decision tables.
   const profielIds = [
     ...new Set([...v.weergaven.map((w) => w.profiel), ...(vergelijking.status === "fulfilled" ? (vergelijking.value.verschillen ?? []).map((x) => x.profielId) : [])].filter((x): x is string => Boolean(x))),
@@ -458,13 +458,19 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
     if (r.status === "fulfilled") modellen[profielIds[i]!] = r.value;
   });
   const modelFout = gelezen.find((r) => r.status === "rejected");
+  // The diagrams: the snapshot's and the replayed profiles' (a diagram made since is only in the latter).
+  const weergaven = alleWeergaven(v.weergaven, modellen);
+  const kort = (id: string) => (id.includes("::") ? id.slice(id.lastIndexOf("::") + 2) : id);
+  const gekozen = (diagram ? weergaven.find((w) => w.id === diagram || kort(w.id) === kort(diagram)) : undefined) ?? weergaven[0];
+  // Drawn from the replayed model; from the snapshot only when that profile could not be replayed.
+  const uitSnapshot = gekozen ? !modellen[gekozen.profiel] : false;
   const inDiagram = gekozen ? elementenInDiagram(modellen[gekozen.profiel], gekozen.id) : [];
   // Decision tables: those drawn in this diagram, and those the proposal adds or changes.
   const tabellen = fromBron({ profielen: modellen });
   const getoond = new Set(inDiagram.map((e) => e.id));
   if (vergelijking.status === "fulfilled") for (const x of vergelijking.value.verschillen ?? []) if (x.status !== "weg" && x.status !== "main") getoond.add(x.id);
   const relevant = tabellen.filter((t) => t.id && getoond.has(t.id));
-  const achter = (v.laatste_volgnummer ?? 0) - (v.tot_volgnummer ?? 0);
+  const achter = Math.max(0, (v.laatste_volgnummer ?? 0) - (v.tot_volgnummer ?? 0));
   return (
     <div className="space-y-6">
       {kop}
@@ -477,21 +483,22 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
           Open in de Studio
         </a>
       </div>
-      {achter > 0 ? (
+      {uitSnapshot ? (
         <Melding>
-          De plaatjes lopen {achter} wijziging{achter > 1 ? "en" : ""} achter op de Studio: ze worden getekend uit de laatst opgeslagen stand. De lijst met verschillen, de
-          beschrijvingen en de beslistabellen zijn wel actueel. Bijwerken: open de branch in de Studio en deel daar een diagram als plaatje; de Studio slaat dan eerst de stand op.
+          Dit plaatje komt uit de laatst opgeslagen stand, omdat het actuele model niet te lezen was{achter ? `; die stand loopt ${achter} wijziging${achter > 1 ? "en" : ""} achter` : ""}. Bijwerken: open de
+          branch in de Studio en deel daar een diagram als plaatje; de Studio slaat dan eerst de stand op.
         </Melding>
       ) : null}
 
       <Blok titel="Diagrammen">
-        {v.weergaven.length ? (
+        {weergaven.length ? (
           <>
             <nav className="flex flex-wrap gap-2 text-sm" aria-label="Diagrammen">
-              {v.weergaven.map((w) => (
+              {weergaven.map((w) => (
                 <Link
                   key={`${w.profiel}:${w.id}`}
                   href={zoekHref(basis, { project, diagram: w.id })}
+                  title={w.profiel}
                   aria-current={w === gekozen ? "page" : undefined}
                   className={`rounded-md border px-3 py-1 ${w === gekozen ? "border-accent font-medium" : "border-line"}`}
                 >
