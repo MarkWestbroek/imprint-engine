@@ -1870,7 +1870,17 @@ flowchart LR
     profielen mee (`alleWeergaven`). Alleen als naspelen mislukt, valt de
     route terug op `diagram.svg` (header `x-omnium-bron: snapshot`) en
     meldt de pagina dat. `verschilGroepen`
-    deelt de verschillen in zoals de MCP-tool. `studioLink` maakt de deep
+    deelt de verschillen in zoals de MCP-tool; sinds studio 0.68 geeft
+    `vergelijk` ook `van`/`naar` (pijlen, kruisverbanden) en per
+    beslistabel `regels {nieuw, gewijzigd, weg}` (`verschilNaam`,
+    `regelsTekst`).
+  - Herkomst van een regel: een kruisverband (`soort` "komt voort uit") van
+    een regel (`deel.soort = "regel"`) naar bijvoorbeeld een wetsartikel met
+    `data.url`. De nagespeelde profielen hebben geen kruisverbanden. Daarom
+    neemt `huidigeVerbanden` die van de opgeslagen snapshot
+    (`GET /projecten/:id`, `inhoud.kruisverbanden`), plus de wijzigingen van
+    de branch uit `vergelijk` (id `<profiel>::<element>#regel:<id>##…`).
+    `herkomstPerRegel` maakt daar per beslissing en regel een lijst van. `studioLink` maakt de deep
     link; de host is `OMNIUM_STUDIO_URL`.
   - `diensten-view.tsx` bevat de twee pagina's.
   - Een diagram komt via de site-route `/diensten/voorstel/diagram` als
