@@ -10,9 +10,11 @@
  * (`X-Omnium-Achterstand`, and views.json's laatste_volgnummer > tot_volgnummer). The page says so.
  * Merging stays with the modeller in the Studio (Mark's decision): nothing here writes.
  *
- * The account: OMNIUM_STUDIO_TOKEN (a reader), else the site's writer account
- * (OMNIUM_SCHRIJF_TOKEN). Studio projects are private, so that account needs read access on the
- * branch and on its parent project. Server only: the token never reaches the browser.
+ * The account: the site's reader (inrichting.imprint, role lezer): OMNIUM_STUDIO_TOKEN, else the
+ * register's read token OMNIUM_REGISTER_TOKEN (same account). Never the writer account: these
+ * pages only read. Studio projects are private, so the reader needs `lezen` on the branch and on
+ * its parent project (a branch copies its parent's access when it is made). Server only: the
+ * token never reaches the browser.
  */
 
 export const STUDIO_URL = "https://omnium.fundament.common-ground-lab.nl/viz/react/studio";
@@ -22,7 +24,7 @@ export type LeesConfig = { baseUrl: string; token: string; fetch?: typeof fetch 
 /** The read account from the environment; null when the site has none. */
 export function leesConfigFromEnv(): LeesConfig | null {
   const baseUrl = process.env.OMNIUM_REGISTER_URL;
-  const token = process.env.OMNIUM_STUDIO_TOKEN || process.env.OMNIUM_SCHRIJF_TOKEN;
+  const token = process.env.OMNIUM_STUDIO_TOKEN || process.env.OMNIUM_REGISTER_TOKEN;
   return baseUrl && token ? { baseUrl: baseUrl.replace(/\/+$/, ""), token } : null;
 }
 
@@ -110,6 +112,12 @@ export class StudioLezer {
     return (await (await this.get(`/projecten/${project}/vergelijk`, "application/json")).json()) as Vergelijking;
   };
 
+  /** The materialised profile (replayed on the server, so current): its elements and diagrams. */
+  model = async (project: string, profiel: string): Promise<Profiel> => {
+    if (!ID.test(project)) throw new VoorstelFout("Ongeldig project-id.");
+    return (await (await this.get(`/projecten/${project}/model/${encodeURIComponent(profiel)}`, "application/json")).json()) as Profiel;
+  };
+
   /** One diagram as SVG text, and how many ops the drawing runs behind. */
   diagramSvg = async (project: string, profiel: string, diagram: string): Promise<{ svg: string; achterstand: number }> => {
     if (!ID.test(project)) throw new VoorstelFout("Ongeldig project-id.");
@@ -117,6 +125,69 @@ export class StudioLezer {
     const res = await this.get(`/projecten/${project}/diagram.svg?${q}`, "image/svg+xml");
     return { svg: await res.text(), achterstand: Number(res.headers.get("x-omnium-achterstand") ?? 0) || 0 };
   };
+}
+
+/** An element of a Studio profile; a relation (an arrow) has a source and a target. */
+export type ModelElement = {
+  id?: string;
+  naam?: string;
+  elementType?: string;
+  type?: string;
+  source?: string | { id?: string };
+  target?: string | { id?: string };
+  data?: Record<string, unknown>;
+};
+export type Profiel = {
+  elements?: Record<string, ModelElement>;
+  diagrams?: Record<string, { id?: string; naam?: string; nodes?: { elementId?: string; id?: string }[] }>;
+  laatsteVolgnummer?: number;
+};
+/** The profiles read so far, by profile id. */
+export type Profielen = Record<string, Profiel>;
+
+const eind = (e: ModelElement["source"]) => (typeof e === "string" ? e : e?.id);
+
+/** An element by id: in its own profile first, else in any. */
+export function vindElement(p: Profielen, profielId: string | null | undefined, id: string): ModelElement | undefined {
+  const eigen = profielId ? p[profielId]?.elements : undefined;
+  const direct = eigen?.[id] ?? Object.values(eigen ?? {}).find((e) => e.id === id);
+  if (direct) return direct;
+  for (const prof of Object.values(p)) {
+    const e = prof.elements?.[id] ?? Object.values(prof.elements ?? {}).find((x) => x.id === id);
+    if (e) return e;
+  }
+  return undefined;
+}
+
+/** What to call an element: an arrow is "A → B" from the names of its ends; else its name; else its id. */
+export function elementLabel(p: Profielen, profielId: string | null | undefined, id: string, fallback?: string): string {
+  const el = vindElement(p, profielId, id);
+  const naamVan = (x: string | undefined) => (x ? (vindElement(p, profielId, x)?.naam || x) : "?");
+  if (el && (el.source || el.target)) return `${naamVan(eind(el.source))} → ${naamVan(eind(el.target))}`;
+  return el?.naam || fallback || id;
+}
+
+/** The description of an element (where the agent will put its assumptions). */
+export function beschrijvingVan(el: ModelElement | undefined): string | undefined {
+  const d = el?.data ?? {};
+  for (const k of ["beschrijving", "omschrijving", "toelichting"]) {
+    const v = d[k];
+    if (typeof v === "string" && v.trim()) return v.trim();
+  }
+  return undefined;
+}
+
+/** The elements drawn in one diagram of a profile, without the arrows, in drawing order. */
+export function elementenInDiagram(prof: Profiel | undefined, diagram: string): ModelElement[] {
+  const kort = diagram.includes("::") ? diagram.slice(diagram.lastIndexOf("::") + 2) : diagram;
+  const d = prof?.diagrams?.[diagram] ?? prof?.diagrams?.[kort] ?? Object.values(prof?.diagrams ?? {}).find((x) => x.id === diagram || x.id === kort);
+  const ids = (d?.nodes ?? []).map((n) => n.elementId || n.id).filter((x): x is string => Boolean(x));
+  const uit: ModelElement[] = [];
+  for (const id of new Set(ids)) {
+    const el = prof?.elements?.[id] ?? Object.values(prof?.elements ?? {}).find((e) => e.id === id);
+    if (el && !el.source && !el.target) uit.push(el);
+  }
+  return uit;
 }
 
 export type VerschilRegel = { sleutel: string; soort: string; type?: string; profielId: string | null; id: string; naam: string; status: string; velden?: string[] };

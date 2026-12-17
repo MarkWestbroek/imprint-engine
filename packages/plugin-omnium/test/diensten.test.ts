@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { catalogusUrl, csvVelden, laadUpl, leesGrondslag, opTitel, parseCatalogi, parseUpl, uplStatus, vanProduct, zoekUpl } from "../src/diensten-bronnen";
-import { StudioLezer, studioLink, verschilGroepen, VoorstelFout } from "../src/voorstel";
+import { fromBron } from "../src/beslistabel";
+import { beschrijvingVan, elementenInDiagram, elementLabel, leesConfigFromEnv, StudioLezer, studioLink, verschilGroepen, VoorstelFout, type Profielen } from "../src/voorstel";
 
 const FIX = path.resolve(import.meta.dirname, "fixture/diensten");
 const upl = parseUpl(readFileSync(path.join(FIX, "upl.csv"), "utf8"));
@@ -139,5 +140,58 @@ describe("dienstenmodule: a modelvoorstel", () => {
     assert.equal(calls[0]!.auth, "Bearer geheim");
     await assert.rejects(l.vergelijk("p-1"), (e: unknown) => e instanceof VoorstelFout && e.status === 403 && /mag dit project/.test(e.message));
     await assert.rejects(l.views("../x"), VoorstelFout);
+  });
+
+  const modellen: Profielen = {
+    dmnDrd05: {
+      elements: {
+        mcp_vergunning_toekennen: {
+          id: "mcp_vergunning_toekennen",
+          naam: "Vergunning toekennen",
+          elementType: "decision",
+          data: {
+            beschrijving: "Testinhoud: de regels zijn verzonnen.",
+            vraag: "Krijgt de aanvrager een vergunning?",
+            beslistabel: { hitPolicy: "FIRST", inputs: [{ id: "i1", label: "Ingezetene" }], outputs: [{ id: "o1", label: "Toekennen" }], rules: [{ id: "r1", inputEntries: { i1: "true" }, outputEntries: { o1: "\"ja\"" } }] },
+          },
+        },
+        invoer: { id: "invoer", naam: "Ingezetene van de zone", elementType: "inputData" },
+        pijl: { id: "pijl", elementType: "informationRequirement", source: "invoer", target: "mcp_vergunning_toekennen" },
+      },
+      diagrams: { mcp_diagram_x: { id: "mcp_diagram_x", naam: "Toekennen", nodes: [{ elementId: "invoer" }, { elementId: "mcp_vergunning_toekennen" }, { elementId: "pijl" }] } },
+    },
+  };
+
+  it("names an arrow after its two ends, and an element by its name", () => {
+    assert.equal(elementLabel(modellen, "dmnDrd05", "pijl"), "Ingezetene van de zone → Vergunning toekennen");
+    assert.equal(elementLabel(modellen, null, "invoer"), "Ingezetene van de zone");
+    assert.equal(elementLabel(modellen, "dmnDrd05", "weg-id", "Oude naam"), "Oude naam");
+  });
+
+  it("reads descriptions and the elements of one diagram, without arrows", () => {
+    assert.equal(beschrijvingVan(modellen.dmnDrd05!.elements!.mcp_vergunning_toekennen), "Testinhoud: de regels zijn verzonnen.");
+    assert.equal(beschrijvingVan(modellen.dmnDrd05!.elements!.invoer), undefined);
+    assert.deepEqual(elementenInDiagram(modellen.dmnDrd05, "dmnDrd05::mcp_diagram_x").map((e) => e.id), ["invoer", "mcp_vergunning_toekennen"]);
+  });
+
+  it("finds the decision table in a materialised profile", () => {
+    const [t] = fromBron({ profielen: modellen });
+    assert.equal(t!.id, "mcp_vergunning_toekennen");
+    assert.deepEqual(t!.rules.map((r) => [r.in, r.out]), [[["true"], ["\"ja\""]]]);
+  });
+
+  it("reads with the read account only, never the writer", () => {
+    const oud = { ...process.env };
+    try {
+      process.env.OMNIUM_REGISTER_URL = "https://api/";
+      delete process.env.OMNIUM_STUDIO_TOKEN;
+      delete process.env.OMNIUM_REGISTER_TOKEN;
+      process.env.OMNIUM_SCHRIJF_TOKEN = "schrijver";
+      assert.equal(leesConfigFromEnv(), null);
+      process.env.OMNIUM_REGISTER_TOKEN = "lezer";
+      assert.deepEqual(leesConfigFromEnv(), { baseUrl: "https://api", token: "lezer" });
+    } finally {
+      process.env = oud;
+    }
   });
 });

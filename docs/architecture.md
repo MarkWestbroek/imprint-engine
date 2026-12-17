@@ -1856,8 +1856,12 @@ flowchart LR
     opgehaald en een dag bewaard. Combineren met de productnaam kan die
     zoekdienst niet, dus filtert de plugin zelf op de UPL-URI of de titel.
   - `voorstel.ts` (`StudioLezer`) leest een branch: `views.json`,
-    `diagram.svg` en `vergelijk` van de Studio-API, met
-    `OMNIUM_STUDIO_TOKEN`, anders het schrijfaccount. `verschilGroepen`
+    `diagram.svg`, `vergelijk` en `model/<profiel>` van de Studio-API.
+    Dat gaat met het leesaccount van de site (`inrichting.imprint`:
+    `OMNIUM_STUDIO_TOKEN`, anders `OMNIUM_REGISTER_TOKEN`), nooit met het
+    schrijfaccount. Het model wordt op de server nagespeeld en is dus actueel.
+    Daaruit komen de namen ("A → B" voor een pijl), de beschrijvingen en de
+    beslistabellen (`fromBron`). `verschilGroepen`
     deelt de verschillen in zoals de MCP-tool. `studioLink` maakt de deep
     link; de host is `OMNIUM_STUDIO_URL`.
   - `diensten-view.tsx` bevat de twee pagina's.

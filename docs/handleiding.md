@@ -1507,7 +1507,8 @@ vinkje ook de rest. Klik je een product aan, dan zie je:
   BWB-nummer en het artikel als die in de link staan, en het begrip (IRI) uit
   de waardelijst. Een grondslag zonder link of zonder artikel staat er ook,
   in de volgorde van de lijst. EU-recht heeft geen BWB-nummer, maar is wel een
-  wettelijke grondslag. De UPL noemt niet altijd alle wetgeving: een regeling
+  wettelijke grondslag. BWB-nummer en artikel staan er alleen als de link ze
+  noemt. De UPL noemt niet altijd alle wetgeving: een regeling
   of verordening die het uitwerkt, ontbreekt vaak.
 
 Vul je een gemeente in, dan zie je wat die gemeente zelf over het product
@@ -1520,15 +1521,21 @@ adres (`?upl=…&gemeente=…`); er wordt nog niets opgeslagen.
 **Voorstel bekijken.** Vul het project-id van een branch in (of volg een link
 met `?project=`). Je ziet:
 
-- de diagrammen van het voorstel als plaatje;
+- de diagrammen van het voorstel als plaatje, met daaronder de beschrijvingen
+  van wat erin staat (daar zet de agent ook zijn aannames);
+- de **beslistabellen**: de regels van de beslissingen in het diagram en van
+  de beslissingen die het voorstel toevoegt of wijzigt. Het verschil zegt niet
+  welke regels veranderden; de tabel staat er zoals hij nu in de branch staat;
 - de verschillen met het hoofdproject: wat het voorstel toevoegt, wijzigt of
   weghaalt; wat buiten zijn eigen deel valt; wat alleen in het hoofdproject
-  veranderde;
+  veranderde. Een pijl heet hier "A → B";
 - een knop **Open in de Studio**. Elke naam in de lijst opent dat element in
   de Studio.
 
 De plaatjes komen uit de laatst opgeslagen stand van de branch. Loopt die
-achter, dan staat er hoeveel wijzigingen. Samenvoegen doet de modelleur in de
+achter, dan staat er hoeveel wijzigingen. Bijwerken: open de branch in de
+Studio en deel daar een diagram als plaatje; de Studio slaat dan eerst de stand
+op. Samenvoegen doet de modelleur in de
 Studio, niet hier. Mag de site het project niet lezen, dan staat dat er.
 
 ## Berichten schrijven als lid
