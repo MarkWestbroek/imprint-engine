@@ -430,6 +430,14 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [x] Leestoken, grants, uitrol (5-11): de site draait op
             https://inrichting.fundament.common-ground-lab.nl; FUNDAMENT
             gemeld dat de bucket *Bound* is.
+      - [ ] **Dienstenmodule** (17-12, leiding INRICHTEN_VIZ; Fundament
+            docs/ai-modelvoorstel-uit-pdc.md):
+            - [x] Product kiezen (UPL + Samenwerkende Catalogi) en voorstel
+                  bekijken (branch: diagrammen, verschillen, deep link).
+            - [ ] Leesrecht van het site-account op het proefproject en de
+                  branch (geregeld via Mark); daarna uitrollen.
+            - [ ] Een voorstel laten maken (de agent): wacht op de keuze
+                  worker of run in Omnium.
 
 
 - [ ] **Engine en instanties werkelijk scheiden** — voer het

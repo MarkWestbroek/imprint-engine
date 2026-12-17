@@ -1491,6 +1491,46 @@ Staat er **Voorbeeld** bovenaan, dan is de scan niet van nu: een opgenomen
 scan of een afleiding uit het register. Dat gebeurt alleen als de live scan
 niet antwoordt; de melding daarboven zegt dan waarom.
 
+### Diensten: product kiezen en voorstel bekijken
+
+Onder **Diensten** in de kopregel staan twee schermen voor de dienstenmodule.
+Daarin maakt een AI-agent later bij een product een modelvoorstel. Allebei
+alleen lezen.
+
+**Product of dienst kiezen.** Je zoekt in de landelijke lijst van
+productnamen (UPL). Standaard zie je alleen wat een gemeente aanbiedt; met het
+vinkje ook de rest. Klik je een product aan, dan zie je:
+
+- wie het aanbiedt, voor wie, en of het een aanvraag, melding of verplichting
+  is;
+- de **grondslag volgens de UPL**: per grondslag de omschrijving, de link, het
+  BWB-nummer en het artikel als die in de link staan, en het begrip (IRI) uit
+  de waardelijst. Een grondslag zonder link of zonder artikel staat er ook,
+  in de volgorde van de lijst. EU-recht heeft geen BWB-nummer, maar is wel een
+  wettelijke grondslag. De UPL noemt niet altijd alle wetgeving: een regeling
+  of verordening die het uitwerkt, ontbreekt vaak.
+
+Vul je een gemeente in, dan zie je wat die gemeente zelf over het product
+publiceert (Samenwerkende Catalogi), in drie groepen: beschrijvingen die naar
+dit UPL-product verwijzen, beschrijvingen met een UPL-naam die niet meer
+bestaat (verouderd), en beschrijvingen zonder UPL-koppeling met de productnaam
+in de titel. Veel gemeenten koppelen weinig aan de UPL. De keuze staat in het
+adres (`?upl=…&gemeente=…`); er wordt nog niets opgeslagen.
+
+**Voorstel bekijken.** Vul het project-id van een branch in (of volg een link
+met `?project=`). Je ziet:
+
+- de diagrammen van het voorstel als plaatje;
+- de verschillen met het hoofdproject: wat het voorstel toevoegt, wijzigt of
+  weghaalt; wat buiten zijn eigen deel valt; wat alleen in het hoofdproject
+  veranderde;
+- een knop **Open in de Studio**. Elke naam in de lijst opent dat element in
+  de Studio.
+
+De plaatjes komen uit de laatst opgeslagen stand van de branch. Loopt die
+achter, dan staat er hoeveel wijzigingen. Samenvoegen doet de modelleur in de
+Studio, niet hier. Mag de site het project niet lezen, dan staat dat er.
+
 ## Berichten schrijven als lid
 
 Als lid van een community schrijf je op de community-pagina een **update**
