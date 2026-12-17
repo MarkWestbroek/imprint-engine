@@ -1532,10 +1532,10 @@ met `?project=`). Je ziet:
 - een knop **Open in de Studio**. Elke naam in de lijst opent dat element in
   de Studio.
 
-De plaatjes komen uit de laatst opgeslagen stand van de branch. Loopt die
-achter, dan staat er hoeveel wijzigingen. Bijwerken: open de branch in de
-Studio en deel daar een diagram als plaatje; de Studio slaat dan eerst de stand
-op. Samenvoegen doet de modelleur in de
+De plaatjes tonen de actuele stand van de branch, ook diagrammen die net zijn
+gemaakt. Lukt dat een keer niet, dan komt het plaatje uit de laatst opgeslagen
+stand en staat dat erbij. Bijwerken: open de branch in de Studio en deel daar
+een diagram als plaatje; de Studio slaat dan eerst de stand op. Samenvoegen doet de modelleur in de
 Studio, niet hier. Mag de site het project niet lezen, dan staat dat er.
 
 ## Berichten schrijven als lid

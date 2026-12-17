@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { catalogusUrl, csvVelden, laadUpl, leesGrondslag, opTitel, parseCatalogi, parseUpl, uplStatus, vanProduct, zoekUpl } from "../src/diensten-bronnen";
 import { fromBron } from "../src/beslistabel";
-import { beschrijvingVan, elementenInDiagram, elementLabel, leesConfigFromEnv, StudioLezer, studioLink, verschilGroepen, VoorstelFout, type Profielen } from "../src/voorstel";
+import { alleWeergaven, beschrijvingVan, diagramSleutel, elementenInDiagram, elementLabel, leesConfigFromEnv, StudioLezer, studioLink, verschilGroepen, VoorstelFout, type Profielen } from "../src/voorstel";
 
 const FIX = path.resolve(import.meta.dirname, "fixture/diensten");
 const upl = parseUpl(readFileSync(path.join(FIX, "upl.csv"), "utf8"));
@@ -193,5 +193,36 @@ describe("dienstenmodule: a modelvoorstel", () => {
     } finally {
       process.env = oud;
     }
+  });
+
+  it("lists the diagrams of the snapshot and of the replayed profiles, once each", () => {
+    const w = alleWeergaven([{ id: "dmnDrd05::mcp_diagram_x", naam: "oud", profiel: "dmnDrd05" }, { id: "wet", naam: "Wetsartikelen", profiel: "uml" }], modellen);
+    assert.deepEqual(w.map((x) => [x.profiel, x.naam]), [["dmnDrd05", "Toekennen"], ["uml", "Wetsartikelen"]]);
+    assert.equal(diagramSleutel(modellen.dmnDrd05, "dmnDrd05::mcp_diagram_x"), "mcp_diagram_x");
+    assert.equal(diagramSleutel(modellen.dmnDrd05, "bestaat-niet"), undefined);
+  });
+
+  it("draws from the replayed model without a token, and falls back to the snapshot", async () => {
+    const calls: { url: string; method: string; auth: string | null; body?: string }[] = [];
+    let renderOk = true;
+    const f = (async (url: string | URL, init?: RequestInit) => {
+      const u = String(url);
+      calls.push({ url: u, method: init?.method ?? "GET", auth: new Headers(init?.headers).get("authorization"), body: init?.body as string | undefined });
+      if (u.endsWith("/model/dmnDrd05")) return Response.json(modellen.dmnDrd05);
+      if (u.endsWith("/api/render/svg")) return renderOk ? new Response("<svg>actueel</svg>") : new Response("", { status: 502 });
+      return new Response("<svg>snapshot</svg>", { headers: { "x-omnium-achterstand": "2" } });
+    }) as typeof fetch;
+    const l = new StudioLezer({ baseUrl: "https://api", token: "lezer", fetch: f });
+    assert.deepEqual(await l.diagramActueel("p-1", "dmnDrd05", "dmnDrd05::mcp_diagram_x"), { svg: "<svg>actueel</svg>", bron: "model", achterstand: 0 });
+    const render = calls.find((c) => c.url.endsWith("/api/render/svg"))!;
+    assert.equal(render.method, "POST");
+    assert.equal(render.auth, null, "the public render route gets no token");
+    const body = JSON.parse(render.body!);
+    assert.equal(body.taal, "studio");
+    assert.equal(body.diagram, "mcp_diagram_x");
+    assert.ok(body.model.profielen.dmnDrd05.elements.mcp_vergunning_toekennen);
+    assert.equal(calls.find((c) => c.url.endsWith("/model/dmnDrd05"))!.auth, "Bearer lezer");
+    renderOk = false;
+    assert.deepEqual(await l.diagramActueel("p-1", "dmnDrd05", "mcp_diagram_x"), { svg: "<svg>snapshot</svg>", bron: "snapshot", achterstand: 2 });
   });
 });
