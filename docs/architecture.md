@@ -1846,6 +1846,24 @@ flowchart LR
   `omniumPage({ path, viewers, ctx })` geeft de render, of null voor een 404.
 - Tests (`npm test --workspace=@imprint/plugin-omnium`) draaien tegen een
   synthetische fixture in `/full`-vorm.
+- **Dienstenmodule** (Fundament `docs/ai-modelvoorstel-uit-pdc.md`). Twee
+  schermen in de site onder `/diensten`, achter de login; de logica staat in
+  de plugin.
+  - `diensten-bronnen.ts` leest de open bronnen. De UPL is één CSV, een dag
+    gecachet; per product alle grondslagen, met het BWB-nummer en het artikel
+    alleen als ze in de jci-link staan. De Samenwerkende Catalogi (SRU,
+    `overheid.authority="<gemeente>"`) worden per gemeente in één verzoek
+    opgehaald en een dag bewaard. Combineren met de productnaam kan die
+    zoekdienst niet, dus filtert de plugin zelf op de UPL-URI of de titel.
+  - `voorstel.ts` (`StudioLezer`) leest een branch: `views.json`,
+    `diagram.svg` en `vergelijk` van de Studio-API, met
+    `OMNIUM_STUDIO_TOKEN`, anders het schrijfaccount. `verschilGroepen`
+    deelt de verschillen in zoals de MCP-tool. `studioLink` maakt de deep
+    link; de host is `OMNIUM_STUDIO_URL`.
+  - `diensten-view.tsx` bevat de twee pagina's.
+  - Een diagram komt via de site-route `/diensten/voorstel/diagram` als
+    `<img>`, met een sandbox-CSP. Het token blijft op de server en externe
+    SVG komt nooit in de DOM.
 - **Materiële tijd**: `/full` geeft van een materieel gegevenselement alle
   voorkomens terug, elk met `aanvang` en `einde`. Een uitrol heeft zo een hub
   "bezig" met een einde en een hub "geslaagd" die daar begint. `Inrichting`

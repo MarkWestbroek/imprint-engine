@@ -15,7 +15,10 @@
     "./werkplaats-opslaan": "./src/werkplaats-opslaan.ts",
     "./koppeling-opslaan": "./src/koppeling-opslaan.ts",
     "./koppeling-register": "./src/koppeling-register.ts",
-    "./component-opname": "./src/component-opname.ts"
+    "./component-opname": "./src/component-opname.ts",
+    "./diensten": "./src/diensten-view.tsx",
+    "./diensten-bronnen": "./src/diensten-bronnen.ts",
+    "./voorstel": "./src/voorstel.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

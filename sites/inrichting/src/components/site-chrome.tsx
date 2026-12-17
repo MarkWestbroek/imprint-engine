@@ -26,9 +26,11 @@ export function menuToNav(menu: Menu | null): NavItem[] {
 
 /** The omgevingswizard (plugin-omnium): a tool, not a page, so not in the editable menu — but it takes part in marking the active item. */
 const WIZARD: NavItem = { href: "/inrichting/omgevingswizard", label: "Omgeving inrichten", children: [] };
+/** The dienstenmodule (choose a PDC-item, look at a modelvoorstel): also a tool, so also fixed here. */
+const DIENSTEN: NavItem = { href: "/diensten", label: "Diensten", children: ["/diensten/voorstel"] };
 
 export function SiteHeader({ nav, user }: { nav: NavItem[]; user?: string }) {
-  const items = [...nav, WIZARD];
+  const items = [...nav, WIZARD, DIENSTEN];
   return (
     <header data-print="hide" className="ir-header">
       <div className="ir-container ir-header-row">

@@ -1,0 +1,143 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { catalogusUrl, csvVelden, laadUpl, leesGrondslag, opTitel, parseCatalogi, parseUpl, uplStatus, vanProduct, zoekUpl } from "../src/diensten-bronnen";
+import { StudioLezer, studioLink, verschilGroepen, VoorstelFout } from "../src/voorstel";
+
+const FIX = path.resolve(import.meta.dirname, "fixture/diensten");
+const upl = parseUpl(readFileSync(path.join(FIX, "upl.csv"), "utf8"));
+const product = (naam: string) => upl.find((p) => p.naam === naam)!;
+
+describe("dienstenmodule: the UPL", () => {
+  it("reads quoted CSV fields", () => {
+    assert.deepEqual(csvVelden('a,"b, c","d ""e"""'), ["a", "b, c", 'd "e"']);
+  });
+
+  it("takes the BWB number and the article from a jci link, never more", () => {
+    const g = product("parkeervergunning").grondslagen;
+    assert.equal(g.length, 1);
+    assert.deepEqual(g[0], {
+      iri: "http://standaarden.overheid.nl/owms/terms/Gemw_art_225",
+      label: "Artikel 225 Gemeentewet",
+      url: "https://wetten.overheid.nl/jci1.3:c:BWBR0005416&titeldeel=IV&hoofdstuk=XV&paragraaf=3&artikel=225",
+      bron: "wetten",
+      bwb: "BWBR0005416",
+      artikel: "225",
+    });
+  });
+
+  it("keeps every ground in list order, with and without a link", () => {
+    const g = product("evenementenvergunning").grondslagen;
+    assert.ok(g.length >= 2);
+    assert.ok(g.some((x) => x.url) && g.some((x) => !x.url), "one with and one without a link");
+  });
+
+  it("a municipal bye-law is a concept, not an article", () => {
+    const [g] = product("parkeervergunning deelvervoer").grondslagen;
+    assert.equal(g!.iri, "http://standaarden.overheid.nl/owms/terms/gem_vo");
+    assert.equal(g!.bron, "geen");
+    assert.equal(g!.bwb, undefined);
+    assert.equal(g!.artikel, undefined);
+  });
+
+  it("EU law and the Staatscourant keep their link, without a BWB number", () => {
+    const eu = upl.flatMap((p) => p.grondslagen).find((g) => g.bron === "eu");
+    const sc = upl.flatMap((p) => p.grondslagen).find((g) => g.bron === "bekendmakingen");
+    assert.ok(eu?.url && !eu.bwb);
+    assert.ok(sc?.url && !sc.bwb);
+    assert.equal(leesGrondslag("", "x", "geen url").bron, "anders");
+  });
+
+  it("a product without a ground has none, and says which layers offer it", () => {
+    const p = product("aanleunwoning");
+    assert.deepEqual(p.grondslagen, []);
+    assert.deepEqual(p.lagen, ["Gemeente"]);
+    assert.deepEqual(product("parkeervergunning").sdg, ["N1", "D1"]);
+  });
+
+  it("searches on every word, exact name first, optionally only municipal products", () => {
+    assert.equal(zoekUpl(upl, "parkeervergunning", { gemeentelijk: true })[0]!.naam, "parkeervergunning");
+    assert.ok(zoekUpl(upl, "vergunning parkeer").length >= 2);
+    const alleen = zoekUpl(upl, "chemische", { gemeentelijk: true });
+    assert.equal(alleen.length, 0);
+    assert.equal(zoekUpl(upl, "chemische").length, 1);
+  });
+
+  it("fetches the list once a day and forgets a failure", async () => {
+    let n = 0;
+    const csv = readFileSync(path.join(FIX, "upl.csv"), "utf8");
+    const f = (async () => (++n === 1 ? new Response("", { status: 503 }) : new Response(csv))) as typeof fetch;
+    await assert.rejects(laadUpl({ fetch: f, nu: 1e15 }));
+    assert.equal((await laadUpl({ fetch: f, nu: 1e15 })).length, upl.length);
+    await laadUpl({ fetch: f, nu: 1e15 + 1000 });
+    assert.equal(n, 2);
+  });
+});
+
+describe("dienstenmodule: the Samenwerkende Catalogi", () => {
+  const { producten, aantal } = parseCatalogi(readFileSync(path.join(FIX, "catalogi.xml"), "utf8"));
+  const bekend = new Set(upl.map((p) => p.uri));
+
+  it("reads title, gemeente, summary and the UPL product a description names", () => {
+    assert.equal(aantal, 3);
+    assert.equal(producten.length, 3);
+    for (const p of producten) assert.ok(p.titel && p.gemeente && p.url);
+  });
+
+  it("tells a current, an outdated and a missing UPL link apart", () => {
+    assert.deepEqual(producten.map((p) => uplStatus(p, bekend)).sort(), ["actueel", "geen", "verouderd"]);
+    assert.equal(vanProduct(producten, "http://standaarden.overheid.nl/owms/terms/parkeervergunning").length, 1);
+  });
+
+  it("finds descriptions without a UPL link on their title", () => {
+    const hits = opTitel(producten, "parkeervergunning");
+    assert.ok(hits.length >= 1);
+    assert.ok(hits.every((p) => !p.upl && /parkeervergunning/i.test(p.titel)));
+    assert.equal(opTitel(producten, "paspoort").length, 0);
+  });
+
+  it("asks for all products of one gemeente, without anything of ours in the request", () => {
+    const u = new URL(catalogusUrl("Den Helder"));
+    assert.equal(u.hostname, "zoekdienst.overheid.nl");
+    assert.equal(u.searchParams.get("query"), 'overheid.authority="Den Helder"');
+    assert.equal(u.searchParams.get("x-connection"), "sc");
+  });
+});
+
+describe("dienstenmodule: a modelvoorstel", () => {
+  it("groups the differences as the MCP tool does", () => {
+    const g = verschilGroepen({
+      telling: { nieuw: 1, gewijzigd: 1, main: 1 },
+      verschillen: [
+        { soort: "element", elementType: "Activiteit", profielId: "bpmn", id: "a", naam: "Aanvraag toetsen", status: "nieuw", inScope: true },
+        { soort: "element", id: "b", status: "gewijzigd", inScope: false, velden: ["naam"] },
+        { soort: "diagram", id: "c", naam: "Wetsartikelen", status: "main" },
+      ],
+    });
+    assert.deepEqual(g.inMap.map((x) => x.naam), ["Aanvraag toetsen"]);
+    assert.deepEqual(g.buitenMap.map((x) => [x.naam, x.velden]), [["b", ["naam"]]]);
+    assert.deepEqual(g.opMain.map((x) => x.sleutel), ["diagram::c"]);
+  });
+
+  it("builds the Studio deep link with only the parts given", () => {
+    assert.equal(studioLink({}, "https://s/studio"), "https://s/studio");
+    assert.equal(studioLink({ project: "p", element: "e" }, "https://s/studio"), "https://s/studio?project=p&element=e");
+  });
+
+  it("reads with the site's account and says plainly when it may not", async () => {
+    const calls: { url: string; auth: string | null }[] = [];
+    const f = (async (url: string | URL, init?: RequestInit) => {
+      calls.push({ url: String(url), auth: new Headers(init?.headers).get("authorization") });
+      return String(url).endsWith("/vergelijk")
+        ? Response.json({ error: "x" }, { status: 403 })
+        : new Response("<svg/>", { headers: { "x-omnium-achterstand": "3" } });
+    }) as typeof fetch;
+    const l = new StudioLezer({ baseUrl: "https://api", token: "geheim", fetch: f });
+    assert.deepEqual(await l.diagramSvg("p-1", "bpmn", "d 1"), { svg: "<svg/>", achterstand: 3 });
+    assert.equal(calls[0]!.url, "https://api/api/studio/projecten/p-1/diagram.svg?profiel=bpmn&diagram=d+1");
+    assert.equal(calls[0]!.auth, "Bearer geheim");
+    await assert.rejects(l.vergelijk("p-1"), (e: unknown) => e instanceof VoorstelFout && e.status === 403 && /mag dit project/.test(e.message));
+    await assert.rejects(l.views("../x"), VoorstelFout);
+  });
+});
