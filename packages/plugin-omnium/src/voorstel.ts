@@ -57,6 +57,11 @@ export type Verschil = {
   status: string;
   velden?: string[];
   inScope?: boolean;
+  /** An arrow or a kruisverband: the names of its two ends (studio 0.68). */
+  van?: string;
+  naar?: string;
+  /** A decision table: how many rules are new, changed or gone (studio 0.68). */
+  regels?: { nieuw?: number; gewijzigd?: number; weg?: number };
 };
 
 export type Vergelijking = {
@@ -122,6 +127,16 @@ export class StudioLezer {
   model = async (project: string, profiel: string): Promise<Profiel> => {
     if (!ID.test(project)) throw new VoorstelFout("Ongeldig project-id.");
     return (await (await this.get(`/projecten/${project}/model/${encodeURIComponent(profiel)}`, "application/json")).json()) as Profiel;
+  };
+
+  /**
+   * The kruisverbanden of the stored snapshot (GET /projecten/:id, inhoud.kruisverbanden). The
+   * replayed profiles do not carry them; what changed since comes from vergelijk.
+   */
+  kruisverbanden = async (project: string): Promise<Kruisverband[]> => {
+    if (!ID.test(project)) throw new VoorstelFout("Ongeldig project-id.");
+    const p = (await (await this.get(`/projecten/${project}`, "application/json")).json()) as { inhoud?: { kruisverbanden?: unknown } };
+    return Array.isArray(p.inhoud?.kruisverbanden) ? (p.inhoud!.kruisverbanden as Kruisverband[]) : [];
   };
 
   /**
@@ -260,7 +275,19 @@ export function elementenInDiagram(prof: Profiel | undefined, diagram: string): 
   return uit;
 }
 
-export type VerschilRegel = { sleutel: string; soort: string; type?: string; profielId: string | null; id: string; naam: string; status: string; velden?: string[] };
+export type VerschilRegel = {
+  sleutel: string;
+  soort: string;
+  type?: string;
+  profielId: string | null;
+  id: string;
+  naam: string;
+  status: string;
+  velden?: string[];
+  van?: string;
+  naar?: string;
+  regels?: Verschil["regels"];
+};
 
 /**
  * The differences in three groups, as Omnium's MCP tool does (vergelijkOverzicht): in the
@@ -277,6 +304,9 @@ export function verschilGroepen(v: Vergelijking): { telling: Record<string, numb
     naam: x.naam || x.id,
     status: x.status,
     ...(x.velden?.length ? { velden: x.velden } : {}),
+    ...(x.van ? { van: x.van } : {}),
+    ...(x.naar ? { naar: x.naar } : {}),
+    ...(x.regels ? { regels: x.regels } : {}),
   });
   const alle = Array.isArray(v.verschillen) ? v.verschillen : [];
   return {
@@ -285,6 +315,102 @@ export function verschilGroepen(v: Vergelijking): { telling: Record<string, numb
     buitenMap: alle.filter((x) => x.status !== "main" && !x.inScope).map(kort),
     opMain: alle.filter((x) => x.status === "main").map(kort),
   };
+}
+
+/**
+ * What to call a difference: a kruisverband "A komt voort uit B", an arrow "naam: A → B" (with the
+ * names the Studio gives since 0.68, else from the models), anything else by its name.
+ */
+export function verschilNaam(r: VerschilRegel, modellen: Profielen): string {
+  if (r.van && r.naar) return r.soort === "kruisverband" ? `${r.van} ${r.naam !== r.id ? r.naam : "→"} ${r.naar}` : `${r.naam && r.naam !== r.id ? `${r.naam}: ` : ""}${r.van} → ${r.naar}`;
+  return elementLabel(modellen, r.profielId, r.id, r.naam);
+}
+
+/** "4 regels nieuw, 1 gewijzigd" for a decision table; undefined when nothing is counted. */
+export function regelsTekst(regels: Verschil["regels"]): string | undefined {
+  const delen = (["nieuw", "gewijzigd", "weg"] as const).filter((k) => (regels?.[k] ?? 0) > 0).map((k) => `${regels![k]} ${k === "weg" ? "verwijderd" : k}`);
+  return delen.length ? `regels: ${delen.join(", ")}` : undefined;
+}
+
+// ── Kruisverbanden: where a rule comes from ────────────────────────────────────────────────
+
+/** One end of a kruisverband: an element, optionally a part of it (a rule or a column of a decision table). */
+export type Uiteinde = { profielId: string; elementId: string; deel?: { soort: string; id: string; naam?: string } };
+/** A kruisverband as the Studio stores it. */
+export type Kruisverband = { id?: string; rij?: Uiteinde; kolom?: Uiteinde; soort?: string; omgekeerd?: boolean };
+/** A kruisverband with both ends; `hint` the names vergelijk gives, for an element no model was read for. */
+export type Verband = { a: Uiteinde; b: Uiteinde; soort: string; hint?: [string | undefined, string | undefined]; status?: string };
+/** What a rule comes from: the element at the other end, e.g. a law article, with its link. */
+export type Herkomst = { profielId: string; elementId: string; naam: string; url?: string; soort: string; status?: string };
+
+/** "profiel::element" or "profiel::element#regel:rule_1" as an end; undefined when it does not parse. */
+export function leesUiteinde(s: string): Uiteinde | undefined {
+  const i = s.indexOf("::");
+  if (i <= 0) return undefined;
+  const rest = s.slice(i + 2);
+  const j = rest.indexOf("#");
+  const elementId = j < 0 ? rest : rest.slice(0, j);
+  if (!elementId) return undefined;
+  const uit: Uiteinde = { profielId: s.slice(0, i), elementId };
+  if (j >= 0) {
+    const d = rest.slice(j + 1);
+    const k = d.indexOf(":");
+    if (k > 0) uit.deel = { soort: d.slice(0, k), id: d.slice(k + 1) };
+  }
+  return uit;
+}
+
+const uiteindeSleutel = (u: Uiteinde) => `${u.profielId}::${u.elementId}${u.deel ? `#${u.deel.soort}:${u.deel.id}` : ""}`;
+const verbandSleutel = (a: Uiteinde, b: Uiteinde) => [uiteindeSleutel(a), uiteindeSleutel(b)].sort().join("##");
+
+/**
+ * The kruisverbanden of the branch as it is now: those of the stored snapshot, plus what vergelijk
+ * says the branch adds or changes, minus what it removes. Only-on-the-parent changes do not count:
+ * they are not in the branch yet.
+ */
+export function huidigeVerbanden(snapshot: Kruisverband[], v: Vergelijking | undefined): Verband[] {
+  const uit = new Map<string, Verband>();
+  for (const l of snapshot) {
+    if (!l?.rij?.elementId || !l.kolom?.elementId) continue;
+    uit.set(verbandSleutel(l.rij, l.kolom), { a: l.rij, b: l.kolom, soort: l.soort || "verband" });
+  }
+  for (const x of v?.verschillen ?? []) {
+    if (x.soort !== "kruisverband" || x.status === "main") continue;
+    const [pa, pb, ...meer] = x.id.split("##");
+    const a = pa ? leesUiteinde(pa) : undefined;
+    const b = pb ? leesUiteinde(pb) : undefined;
+    if (!a || !b || meer.length) continue;
+    const k = verbandSleutel(a, b);
+    if (x.status === "weg") uit.delete(k);
+    else uit.set(k, { a, b, soort: x.naam || uit.get(k)?.soort || "verband", hint: [x.van, x.naar], status: x.status });
+  }
+  return [...uit.values()];
+}
+
+/** The profiles the ends of these kruisverbanden live in (to read names and links from). */
+export const verbandProfielen = (vs: Verband[]): string[] => [...new Set(vs.flatMap((v) => [v.a.profielId, v.b.profielId]))];
+
+/**
+ * Per decision (element id) and rule id: what the rule comes from. A rule linked to nothing has no
+ * entry; the page says so.
+ */
+export function herkomstPerRegel(vs: Verband[], modellen: Profielen): Map<string, Map<string, Herkomst[]>> {
+  const uit = new Map<string, Map<string, Herkomst[]>>();
+  for (const v of vs) {
+    for (const [regel, ander, hint] of [
+      [v.a, v.b, v.hint?.[1]],
+      [v.b, v.a, v.hint?.[0]],
+    ] as const) {
+      if (regel.deel?.soort !== "regel") continue;
+      const el = vindElement(modellen, ander.profielId, ander.elementId);
+      const url = typeof el?.data?.url === "string" && /^https?:\/\//.test(el.data.url) ? el.data.url : undefined;
+      const h: Herkomst = { profielId: ander.profielId, elementId: ander.elementId, naam: el?.naam || hint || ander.elementId, soort: v.soort, ...(url ? { url } : {}), ...(v.status ? { status: v.status } : {}) };
+      const perRegel = uit.get(regel.elementId) ?? new Map<string, Herkomst[]>();
+      perRegel.set(regel.deel.id, [...(perRegel.get(regel.deel.id) ?? []), h]);
+      uit.set(regel.elementId, perRegel);
+    }
+  }
+  return uit;
 }
 
 /** The deep link into the Studio; every part optional, the host a setting (OMNIUM_STUDIO_URL). */

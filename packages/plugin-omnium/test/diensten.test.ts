@@ -4,7 +4,25 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { catalogusUrl, csvVelden, laadUpl, leesGrondslag, opTitel, parseCatalogi, parseUpl, uplStatus, vanProduct, zoekUpl } from "../src/diensten-bronnen";
 import { fromBron } from "../src/beslistabel";
-import { alleWeergaven, beschrijvingVan, diagramSleutel, elementenInDiagram, elementLabel, leesConfigFromEnv, StudioLezer, studioLink, verschilGroepen, VoorstelFout, type Profielen } from "../src/voorstel";
+import {
+  alleWeergaven,
+  beschrijvingVan,
+  diagramSleutel,
+  elementenInDiagram,
+  elementLabel,
+  herkomstPerRegel,
+  huidigeVerbanden,
+  leesConfigFromEnv,
+  leesUiteinde,
+  regelsTekst,
+  StudioLezer,
+  studioLink,
+  verbandProfielen,
+  verschilGroepen,
+  verschilNaam,
+  VoorstelFout,
+  type Profielen,
+} from "../src/voorstel";
 
 const FIX = path.resolve(import.meta.dirname, "fixture/diensten");
 const upl = parseUpl(readFileSync(path.join(FIX, "upl.csv"), "utf8"));
@@ -224,5 +242,68 @@ describe("dienstenmodule: a modelvoorstel", () => {
     assert.equal(calls.find((c) => c.url.endsWith("/model/dmnDrd05"))!.auth, "Bearer lezer");
     renderOk = false;
     assert.deepEqual(await l.diagramActueel("p-1", "dmnDrd05", "mcp_diagram_x"), { svg: "<svg>snapshot</svg>", bron: "snapshot", achterstand: 2 });
+  });
+
+  describe("where a rule comes from (kruisverbanden)", () => {
+    const wet: Profielen = {
+      archimate05: {
+        elements: {
+          art_1: { id: "art_1", naam: "Wet art. 1", elementType: "constraint", data: { url: "https://wetten.overheid.nl/jci1.3:c:BWBR0000001&artikel=1" } },
+          art_2: { id: "art_2", naam: "Wet art. 2", elementType: "constraint", data: { url: "javascript:alert(1)" } },
+        },
+      },
+    };
+    const id = (regel: string, art: string) => `dmnDrd05::besluit#regel:${regel}##archimate05::${art}`;
+
+    it("reads an end with and without a part", () => {
+      assert.deepEqual(leesUiteinde("dmnDrd05::besluit#regel:rule_1"), { profielId: "dmnDrd05", elementId: "besluit", deel: { soort: "regel", id: "rule_1" } });
+      assert.deepEqual(leesUiteinde("archimate05::art_1"), { profielId: "archimate05", elementId: "art_1" });
+      assert.equal(leesUiteinde("zonder-profiel"), undefined);
+    });
+
+    it("takes the snapshot's links, adds the branch's own, drops removed ones and ignores changes only on the parent", () => {
+      const snapshot = [
+        { id: "k1", rij: { profielId: "dmnDrd05", elementId: "besluit", deel: { soort: "regel", id: "r1" } }, kolom: { profielId: "archimate05", elementId: "art_1" }, soort: "komt voort uit" },
+        { id: "k2", rij: { profielId: "dmnDrd05", elementId: "besluit", deel: { soort: "regel", id: "r3" } }, kolom: { profielId: "archimate05", elementId: "art_1" }, soort: "komt voort uit" },
+      ];
+      const vs = huidigeVerbanden(snapshot, {
+        verschillen: [
+          { soort: "kruisverband", id: id("r2", "art_2"), naam: "komt voort uit", van: "Besluit (regel 2)", naar: "Wet art. 2", status: "nieuw" },
+          { soort: "kruisverband", id: id("r3", "art_1"), naam: "komt voort uit", status: "weg" },
+          { soort: "kruisverband", id: id("r4", "art_1"), naam: "komt voort uit", status: "main" },
+        ],
+      });
+      assert.deepEqual(vs.map((v) => v.a.deel?.id).sort(), ["r1", "r2"]);
+      assert.deepEqual(verbandProfielen(vs).sort(), ["archimate05", "dmnDrd05"]);
+      const h = herkomstPerRegel(vs, wet).get("besluit")!;
+      assert.deepEqual(h.get("r1"), [{ profielId: "archimate05", elementId: "art_1", naam: "Wet art. 1", soort: "komt voort uit", url: "https://wetten.overheid.nl/jci1.3:c:BWBR0000001&artikel=1" }]);
+      // Only http(s) becomes a link.
+      assert.equal(h.get("r2")![0]!.url, undefined);
+      assert.equal(h.get("r2")![0]!.status, "nieuw");
+      assert.equal(h.has("r3"), false);
+    });
+
+    it("falls back to the name vergelijk gives when the article's profile was not read", () => {
+      const vs = huidigeVerbanden([], { verschillen: [{ soort: "kruisverband", id: id("r1", "art_9"), naam: "komt voort uit", van: "Besluit", naar: "Wet art. 9", status: "nieuw" }] });
+      assert.equal(herkomstPerRegel(vs, {}).get("besluit")!.get("r1")![0]!.naam, "Wet art. 9");
+    });
+
+    it("names arrows and kruisverbanden in the differences, and counts changed rules", () => {
+      const r = { sleutel: "s", soort: "kruisverband", profielId: null, id: id("r1", "art_1"), naam: "komt voort uit", status: "nieuw", van: "Besluit (regel 1)", naar: "Wet art. 1" };
+      assert.equal(verschilNaam(r, {}), "Besluit (regel 1) komt voort uit Wet art. 1");
+      assert.equal(verschilNaam({ ...r, soort: "element", naam: "", van: "invoer", naar: "besluit" }, {}), "invoer → besluit");
+      assert.equal(verschilNaam({ ...r, soort: "element", naam: "", id: "pijl", van: undefined, naar: undefined, profielId: "dmnDrd05" }, modellen), "Ingezetene van de zone → Vergunning toekennen");
+      assert.equal(regelsTekst({ nieuw: 4, gewijzigd: 0, weg: 1 }), "regels: 4 nieuw, 1 verwijderd");
+      assert.equal(regelsTekst({ nieuw: 0 }), undefined);
+      assert.equal(regelsTekst(undefined), undefined);
+    });
+
+    it("reads the snapshot's kruisverbanden with the read account", async () => {
+      const f = (async (url: string | URL) =>
+        String(url).endsWith("/projecten/p-1") ? Response.json({ inhoud: { kruisverbanden: [{ id: "k" }] } }) : Response.json({ inhoud: {} })) as typeof fetch;
+      const l = new StudioLezer({ baseUrl: "https://api", token: "lezer", fetch: f });
+      assert.deepEqual(await l.kruisverbanden("p-1"), [{ id: "k" }]);
+      assert.deepEqual(await l.kruisverbanden("p-2"), []);
+    });
   });
 });

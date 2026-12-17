@@ -1524,11 +1524,16 @@ met `?project=`). Je ziet:
 - de diagrammen van het voorstel als plaatje, met daaronder de beschrijvingen
   van wat erin staat (daar zet de agent ook zijn aannames);
 - de **beslistabellen**: de regels van de beslissingen in het diagram en van
-  de beslissingen die het voorstel toevoegt of wijzigt. Het verschil zegt niet
-  welke regels veranderden; de tabel staat er zoals hij nu in de branch staat;
+  de beslissingen die het voorstel toevoegt of wijzigt, zoals ze nu in de
+  branch staan. De kolom **Komt voort uit** zegt per regel waar hij vandaan
+  komt, meestal een wetsartikel; de naam linkt naar de wettekst. Heeft een
+  regel geen verwijzing, dan staat er *geen verwijzing*. Onder de tabel staat
+  hoeveel regels nieuw, gewijzigd of weg zijn ten opzichte van het
+  hoofdproject (welke precies, zegt het verschil niet);
 - de verschillen met het hoofdproject: wat het voorstel toevoegt, wijzigt of
   weghaalt; wat buiten zijn eigen deel valt; wat alleen in het hoofdproject
-  veranderde. Een pijl heet hier "A → B";
+  veranderde. Een pijl heet hier "A → B", een verwijzing "regel komt voort uit
+  artikel";
 - een knop **Open in de Studio**. Elke naam in de lijst opent dat element in
   de Studio.
 

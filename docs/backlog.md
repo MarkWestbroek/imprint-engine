@@ -434,8 +434,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             docs/ai-modelvoorstel-uit-pdc.md):
             - [x] Product kiezen (UPL + Samenwerkende Catalogi) en voorstel
                   bekijken (branch: diagrammen, verschillen, deep link).
-            - [ ] Leesrecht van het site-account op het proefproject en de
-                  branch (geregeld via Mark); daarna uitrollen.
+            - [x] Leesrecht van het site-account op het proefproject en de
+                  branch (17-12, OMNIUM-UI). Uitrollen wacht op Mark.
+            - [x] Per beslisregel waar hij vandaan komt (wetsartikel), en
+                  pijlen/verwijzingen bij naam in de verschillen.
+            - [ ] Verwijzingen ook als lijnen in het diagram (Mark: "later").
             - [ ] Een voorstel laten maken (de agent): wacht op de keuze
                   worker of run in Omnium.
 

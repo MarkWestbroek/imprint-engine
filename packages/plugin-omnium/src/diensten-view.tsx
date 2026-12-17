@@ -1,18 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { laadCatalogus, laadUpl, opTitel, uplStatus, vanProduct, zoekUpl, type CatalogusProduct, type Grondslag, type UplProduct } from "./diensten-bronnen";
-import { BeslistabelView, fromBron } from "./beslistabel";
+import { BeslistabelView, fromBron, type Beslistabel } from "./beslistabel";
 import {
   alleWeergaven,
   beschrijvingVan,
   elementenInDiagram,
-  elementLabel,
+  herkomstPerRegel,
+  huidigeVerbanden,
   leesConfigFromEnv,
+  regelsTekst,
   studioLink,
   StudioLezer,
+  verbandProfielen,
   verschilGroepen,
+  verschilNaam,
   vindElement,
   VoorstelFout,
+  type Herkomst,
   type Profielen,
   type VerschilRegel,
   type Views,
@@ -368,7 +373,7 @@ function Verschillen({ titel, uitleg, regels, project, modellen }: { titel: stri
             <th className="py-1 pr-3 font-normal">Wat</th>
             <th className="py-1 pr-3 font-normal">Naam</th>
             <th className="py-1 pr-3 font-normal">Soort</th>
-            <th className="py-1 font-normal">Gewijzigde velden</th>
+            <th className="py-1 font-normal">Wat is gewijzigd</th>
           </tr>
         </thead>
         <tbody>
@@ -376,22 +381,51 @@ function Verschillen({ titel, uitleg, regels, project, modellen }: { titel: stri
             <tr key={r.sleutel} className="border-t border-line/60 align-top">
               <td className="py-1.5 pr-3">{STATUS[r.status] ?? r.status}</td>
               <td className="py-1.5 pr-3">
-                <A href={studioLink({ project, element: r.id })} extern>
-                  {elementLabel(modellen, r.profielId, r.id, r.naam)}
-                </A>
+                {r.soort === "kruisverband" ? (
+                  verschilNaam(r, modellen)
+                ) : (
+                  <A href={studioLink({ project, element: r.id })} extern>
+                    {verschilNaam(r, modellen)}
+                  </A>
+                )}
                 {(() => {
                   const b = beschrijvingVan(vindElement(modellen, r.profielId, r.id));
                   return b ? <p className="mt-0.5 text-xs text-muted whitespace-pre-line">{b}</p> : null;
                 })()}
               </td>
               <td className="py-1.5 pr-3 text-muted">{[r.soort, r.type].filter(Boolean).join(" · ")}</td>
-              <td className="py-1.5 text-muted">{r.velden?.join(", ") ?? ""}</td>
+              <td className="py-1.5 text-muted">{[r.velden?.join(", "), regelsTekst(r.regels)].filter(Boolean).join("; ")}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
   );
+}
+
+/** Where one rule comes from: each linked element (a law article links to its text), or that there is none. */
+function HerkomstCel({ herkomst }: { herkomst?: Herkomst[] }) {
+  if (!herkomst?.length) return <span className="text-muted italic">geen verwijzing</span>;
+  return (
+    <ul className="space-y-1">
+      {herkomst.map((h) => (
+        <li key={`${h.profielId}:${h.elementId}`}>
+          {h.url ? <A href={h.url} extern>{h.naam}</A> : h.naam}
+          {h.soort !== "komt voort uit" ? <span className="text-xs text-muted"> ({h.soort})</span> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Kruisverbanden on rules that are no longer in the table: worth a line, they point at nothing now. */
+function losseVerwijzingen(t: Beslistabel, perRegel: Map<string, Herkomst[]> | undefined): string | undefined {
+  if (!perRegel) return undefined;
+  const ids = new Set(t.rules.map((r) => r.id).filter(Boolean));
+  const los = [...perRegel.entries()].filter(([id]) => !ids.has(id));
+  if (!los.length) return undefined;
+  const n = los.reduce((s, [, h]) => s + h.length, 0);
+  return `${n} verwijzing${n > 1 ? "en" : ""} hoort bij een regel die niet meer in de tabel staat: ${[...new Set(los.flatMap(([, h]) => h.map((x) => x.naam)))].join(", ")}.`;
 }
 
 function KiesProject({ basis, project }: { basis: string; project?: string }) {
@@ -436,7 +470,7 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
       </div>
     );
   }
-  const [views, vergelijking] = await Promise.allSettled([l.views(project), l.vergelijk(project)]);
+  const [views, vergelijking, opgeslagen] = await Promise.allSettled([l.views(project), l.vergelijk(project), l.kruisverbanden(project)]);
   const fout = (r: PromiseSettledResult<unknown>) => (r.status === "rejected" ? (r.reason instanceof VoorstelFout || r.reason instanceof Error ? r.reason.message : "onbekende fout") : undefined);
   if (views.status === "rejected") {
     return (
@@ -448,9 +482,15 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
     );
   }
   const v: Views = views.value;
-  // The profiles of the diagrams and of the differences, replayed on the server: names, arrows, descriptions, decision tables.
+  // Kruisverbanden (where a rule comes from): the snapshot's, with the branch's own changes on top.
+  const verbanden = huidigeVerbanden(opgeslagen.status === "fulfilled" ? opgeslagen.value : [], vergelijking.status === "fulfilled" ? vergelijking.value : undefined);
+  // The profiles of the diagrams, the differences and the kruisverbanden, replayed on the server: names, arrows, descriptions, decision tables, links.
   const profielIds = [
-    ...new Set([...v.weergaven.map((w) => w.profiel), ...(vergelijking.status === "fulfilled" ? (vergelijking.value.verschillen ?? []).map((x) => x.profielId) : [])].filter((x): x is string => Boolean(x))),
+    ...new Set(
+      [...v.weergaven.map((w) => w.profiel), ...(vergelijking.status === "fulfilled" ? (vergelijking.value.verschillen ?? []).map((x) => x.profielId) : []), ...verbandProfielen(verbanden)].filter(
+        (x): x is string => Boolean(x)
+      )
+    ),
   ];
   const gelezen = await Promise.allSettled(profielIds.map((p) => l.model(project, p)));
   const modellen: Profielen = {};
@@ -470,6 +510,8 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
   const getoond = new Set(inDiagram.map((e) => e.id));
   if (vergelijking.status === "fulfilled") for (const x of vergelijking.value.verschillen ?? []) if (x.status !== "weg" && x.status !== "main") getoond.add(x.id);
   const relevant = tabellen.filter((t) => t.id && getoond.has(t.id));
+  const herkomst = herkomstPerRegel(verbanden, modellen);
+  const regelTelling = new Map((vergelijking.status === "fulfilled" ? vergelijking.value.verschillen ?? [] : []).filter((x) => x.regels).map((x) => [x.id, x.regels] as const));
   const achter = Math.max(0, (v.laatste_volgnummer ?? 0) - (v.tot_volgnummer ?? 0));
   return (
     <div className="space-y-6">
@@ -540,16 +582,25 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
       </Blok>
 
       {relevant.length ? (
-        <Blok titel="Beslistabellen" uitleg="De regels van de beslissingen in dit diagram en van de beslissingen die het voorstel toevoegt of wijzigt. Het verschil met het hoofdproject zegt niet welke regels veranderden; hier staat de tabel zoals hij nu in de branch staat.">
+        <Blok
+          titel="Beslistabellen"
+          uitleg="De regels van de beslissingen in dit diagram en van de beslissingen die het voorstel toevoegt of wijzigt, zoals ze nu in de branch staan. Per regel staat waar hij vandaan komt, bijvoorbeeld een wetsartikel. Het verschil met het hoofdproject telt hoeveel regels nieuw, gewijzigd of weg zijn, maar zegt niet welke."
+        >
           {relevant.map((t) => {
             const b = beschrijvingVan(vindElement(modellen, null, t.id!));
+            const telling = regelsTekst(regelTelling.get(t.id!));
+            const perRegel = herkomst.get(t.id!);
+            const los = losseVerwijzingen(t, perRegel);
             return (
               <div key={t.id} className="space-y-2 border-b border-line/60 pb-4 last:border-0 last:pb-0">
-                <BeslistabelView tabel={t} href={studioLink({ project, element: t.id })} />
+                <BeslistabelView tabel={t} href={studioLink({ project, element: t.id })} extra={{ kop: "Komt voort uit", cel: (r) => <HerkomstCel herkomst={r.id ? perRegel?.get(r.id) : undefined} /> }} />
+                {telling ? <p className="text-xs text-muted">Ten opzichte van het hoofdproject: {telling}.</p> : null}
+                {los ? <p className="text-xs text-muted">{los}</p> : null}
                 {b ? <p className="whitespace-pre-line text-xs text-muted">{b}</p> : null}
               </div>
             );
           })}
+          {opgeslagen.status === "rejected" ? <p className="text-xs text-muted">Verwijzingen die de branch van het hoofdproject meekreeg, zijn niet te lezen: {fout(opgeslagen)} Alleen die van het voorstel zelf staan erbij.</p> : null}
         </Blok>
       ) : null}
 

@@ -141,7 +141,10 @@ function Th({ children, className = "" }: { children: ReactNode; className?: str
   return <th className={`py-2 pr-4 align-bottom font-medium ${className}`}>{children}</th>;
 }
 
-export function BeslistabelView({ tabel, href }: { tabel: Beslistabel; href?: string }) {
+/** An extra column after the toelichting, e.g. where each rule comes from (dienstenmodule). */
+export type ExtraKolom = { kop: string; cel: (regel: Regel, n: number) => ReactNode };
+
+export function BeslistabelView({ tabel, href, extra }: { tabel: Beslistabel; href?: string; extra?: ExtraKolom }) {
   const hp = tabel.hitPolicy?.toUpperCase();
   return (
     <section className="space-y-3">
@@ -174,6 +177,7 @@ export function BeslistabelView({ tabel, href }: { tabel: Beslistabel; href?: st
                 </Th>
               ))}
               <Th>Toelichting</Th>
+              {extra ? <Th>{extra.kop}</Th> : null}
             </tr>
           </thead>
           <tbody>
@@ -187,6 +191,7 @@ export function BeslistabelView({ tabel, href }: { tabel: Beslistabel; href?: st
                   <td key={`o${m}`} className={`py-2 pr-4 ${m === 0 ? "border-l-2 border-line pl-4" : ""}`}><Entry v={r.out[m] ?? ""} /></td>
                 ))}
                 <td className="py-2 pr-4">{r.toelichting}</td>
+                {extra ? <td className="py-2 pr-4">{extra.cel(r, n)}</td> : null}
               </tr>
             ))}
           </tbody>
