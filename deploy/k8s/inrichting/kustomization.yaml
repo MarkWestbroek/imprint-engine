@@ -8,7 +8,7 @@ namespace: tnt-cg--inrichting
 resources:
   - ../base
 images:
-  - { name: imprint-site, newName: docker.io/markwestbroek/imprint-inrichting, newTag: "0.16.0-4f6c918" }
+  - { name: imprint-site, newName: docker.io/markwestbroek/imprint-inrichting, newTag: "0.16.0-ca2ef92" }
 configMapGenerator:
   - name: imprint-config
     options: { disableNameSuffixHash: true }
