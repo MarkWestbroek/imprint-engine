@@ -438,7 +438,8 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
                   branch (17-12, OMNIUM-UI). Uitrollen wacht op Mark.
             - [x] Per beslisregel waar hij vandaan komt (wetsartikel), en
                   pijlen/verwijzingen bij naam in de verschillen.
-            - [ ] Verwijzingen ook als lijnen in het diagram (Mark: "later").
+            - [x] Verwijzingen ook als lijnen in het diagram: kennisbronnen
+                  met een stippellijn naar de beslissing (18-12).
             - [ ] Een voorstel laten maken (de agent): wacht op de keuze
                   worker of run in Omnium.
 

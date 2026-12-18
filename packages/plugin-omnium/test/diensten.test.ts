@@ -14,6 +14,7 @@ import {
   huidigeVerbanden,
   leesConfigFromEnv,
   leesUiteinde,
+  metVerwijzingen,
   regelsTekst,
   StudioLezer,
   studioLink,
@@ -296,6 +297,36 @@ describe("dienstenmodule: a modelvoorstel", () => {
       assert.equal(regelsTekst({ nieuw: 4, gewijzigd: 0, weg: 1 }), "regels: 4 nieuw, 1 verwijderd");
       assert.equal(regelsTekst({ nieuw: 0 }), undefined);
       assert.equal(regelsTekst(undefined), undefined);
+    });
+
+    it("draws the references of a decision's rules as knowledge sources beside the diagram", () => {
+      const drd = {
+        elements: {
+          besluit: { id: "besluit", naam: "Besluit", elementType: "decision", data: { beslistabel: { rules: [{ id: "r1" }, { id: "r2" }, { id: "r3" }] } } },
+          invoer: { id: "invoer", naam: "Invoer", elementType: "inputData" },
+        },
+        diagrams: {
+          d1: { id: "d1", nodes: [ { elementId: "besluit", position: { x: 300, y: 60 }, size: { width: 160, height: 70 } }, { elementId: "invoer", position: { x: 60, y: 260 }, size: { width: 160, height: 70 } } ] },
+        },
+      };
+      const vs = huidigeVerbanden(
+        [1, 3].map((n) => ({ rij: { profielId: "dmnDrd05", elementId: "besluit", deel: { soort: "regel", id: `r${n}` } }, kolom: { profielId: "archimate05", elementId: "art_1" }, soort: "komt voort uit" })),
+        { verschillen: [{ soort: "kruisverband", id: id("weg", "art_2"), naam: "komt voort uit", status: "nieuw" }] }
+      );
+      const { profiel, aantal } = metVerwijzingen(drd, "d1", herkomstPerRegel(vs, wet));
+      // One source per article; the reference to a rule no longer in the table is left out.
+      assert.equal(aantal, 1);
+      const ks = profiel.elements!["imprint-verwijzing-1"]!;
+      assert.equal(ks.naam, "Wet art. 1 (regels 1, 3)");
+      assert.equal(ks.elementType, "knowledgeSource");
+      assert.deepEqual(profiel.elements!["imprint-verwijzing-1-lijn"], { id: "imprint-verwijzing-1-lijn", naam: "", elementType: "authReq", source: "imprint-verwijzing-1", target: "besluit", data: {} });
+      const node = profiel.diagrams!.d1!.nodes!.at(-1)!;
+      assert.deepEqual(node.position, { x: 580, y: 60 });
+      // The model read is left alone.
+      assert.equal(drd.diagrams.d1.nodes.length, 2);
+      assert.equal("imprint-verwijzing-1" in drd.elements, false);
+      assert.equal(metVerwijzingen(drd, "d1", new Map()).aantal, 0);
+      assert.equal(metVerwijzingen(drd, "onbekend", herkomstPerRegel(vs, wet)).aantal, 0);
     });
 
     it("reads the snapshot's kruisverbanden with the read account", async () => {

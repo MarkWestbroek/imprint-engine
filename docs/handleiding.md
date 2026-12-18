@@ -1522,7 +1522,11 @@ adres (`?upl=…&gemeente=…`); er wordt nog niets opgeslagen.
 met `?project=`). Je ziet:
 
 - de diagrammen van het voorstel als plaatje, met daaronder de beschrijvingen
-  van wat erin staat (daar zet de agent ook zijn aannames);
+  van wat erin staat (daar zet de agent ook zijn aannames). In een
+  beslissingsdiagram staan rechts de verwijzingen van de regels als gele
+  kennisbronnen, met een stippellijn naar hun beslissing, bijvoorbeeld
+  "Gemeentewet art. 225 (regels 1, 3)". Die tekent alleen deze pagina erbij:
+  in de Studio staan ze niet als element in het diagram;
 - de **beslistabellen**: de regels van de beslissingen in het diagram en van
   de beslissingen die het voorstel toevoegt of wijzigt, zoals ze nu in de
   branch staan. De kolom **Komt voort uit** zegt per regel waar hij vandaan
