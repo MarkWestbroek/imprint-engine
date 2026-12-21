@@ -554,6 +554,12 @@ export async function Voorstel({ basis, diagramHref, project, diagram, lezer }: 
                 <img src={diagramHref(project, gekozen.profiel, gekozen.id)} alt={`Diagram ${gekozen.naam}`} className="max-w-full rounded-lg border border-line bg-white" />
                 <figcaption className="text-xs text-muted">
                   {gekozen.naam} · <A href={studioLink({ project, diagram: gekozen.id })} extern>dit diagram in de Studio</A>
+                  {!uitSnapshot && inDiagram.some((e) => e.elementType === "decision" && e.id && herkomst.get(e.id)?.size) ? (
+                    <span className="block">
+                      Rechts staan de verwijzingen van de regels als kennisbronnen, met een stippellijn naar hun beslissing; tussen haakjes de regels die ernaar verwijzen.
+                      Ze zijn alleen hier getekend: in de Studio staan ze niet als element in dit diagram.
+                    </span>
+                  ) : null}
                 </figcaption>
               </figure>
             ) : null}

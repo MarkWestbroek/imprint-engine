@@ -162,11 +162,40 @@ export class StudioLezer {
     return res.text();
   };
 
-  /** A diagram from the current state (model + render); from the snapshot when that fails. */
-  diagramActueel = async (project: string, profielId: string, diagram: string): Promise<{ svg: string; bron: "model" | "snapshot"; achterstand: number }> => {
+  /**
+   * Where the rules of the decisions come from (the kruisverbanden as they are in the branch now),
+   * with the names and links of the other ends. Empty when that cannot be read: the diagram is
+   * then drawn without them.
+   */
+  herkomst = async (project: string, profielId: string, prof: Profiel): Promise<Map<string, Map<string, Herkomst[]>>> => {
+    try {
+      const [opgeslagen, vergelijking] = await Promise.allSettled([this.kruisverbanden(project), this.vergelijk(project)]);
+      const vs = huidigeVerbanden(opgeslagen.status === "fulfilled" ? opgeslagen.value : [], vergelijking.status === "fulfilled" ? vergelijking.value : undefined);
+      if (!vs.length) return new Map();
+      const modellen: Profielen = { [profielId]: prof };
+      const anderen = verbandProfielen(vs).filter((p) => p !== profielId);
+      const gelezen = await Promise.allSettled(anderen.map((p) => this.model(project, p)));
+      gelezen.forEach((r, i) => {
+        if (r.status === "fulfilled") modellen[anderen[i]!] = r.value;
+      });
+      return herkomstPerRegel(vs, modellen);
+    } catch {
+      return new Map();
+    }
+  };
+
+  /**
+   * A diagram from the current state (model + render); from the snapshot when that fails. A
+   * decision diagram gets the references of its rules as knowledge sources (see metVerwijzingen).
+   */
+  diagramActueel = async (project: string, profielId: string, diagram: string): Promise<{ svg: string; bron: "model" | "snapshot"; achterstand: number; verwijzingen?: number }> => {
     try {
       const prof = await this.model(project, profielId);
       if (!diagramSleutel(prof, diagram)) throw new VoorstelFout("Dit diagram staat niet in het nagespeelde model.");
+      if (elementenInDiagram(prof, diagram).some((e) => e.elementType === "decision")) {
+        const { profiel, aantal } = metVerwijzingen(prof, diagram, await this.herkomst(project, profielId, prof));
+        if (aantal) return { svg: await this.renderSvg(profielId, diagram, profiel), bron: "model", achterstand: 0, verwijzingen: aantal };
+      }
       return { svg: await this.renderSvg(profielId, diagram, prof), bron: "model", achterstand: 0 };
     } catch {
       const { svg, achterstand } = await this.diagramSvg(project, profielId, diagram);
@@ -195,7 +224,10 @@ export type ModelElement = {
 };
 export type Profiel = {
   elements?: Record<string, ModelElement>;
-  diagrams?: Record<string, { id?: string; naam?: string; nodes?: { elementId?: string; id?: string }[] }>;
+  diagrams?: Record<
+    string,
+    { id?: string; naam?: string; nodes?: { elementId?: string; id?: string; position?: { x: number; y: number }; size?: { width: number; height: number } }[] }
+  >;
   laatsteVolgnummer?: number;
 };
 /** The profiles read so far, by profile id. */
@@ -411,6 +443,59 @@ export function herkomstPerRegel(vs: Verband[], modellen: Profielen): Map<string
     }
   }
   return uit;
+}
+
+const KS_BREED = 200;
+const KS_HOOG = 70;
+
+/**
+ * A copy of a decision diagram with the references of its rules drawn in, the DMN way: per decision
+ * and referenced element (e.g. a law article) one knowledge source, named after it with the rules
+ * that refer to it ("Gemeentewet art. 225 (regels 1, 3)"), joined to the decision by an authority
+ * requirement (dashed, with a dot). They are placed in a column to the right of the diagram. Only
+ * for drawing: these elements are not in the model, and the copy is never written back.
+ */
+export function metVerwijzingen(prof: Profiel, diagram: string, herkomst: Map<string, Map<string, Herkomst[]>>): { profiel: Profiel; aantal: number } {
+  const sleutel = diagramSleutel(prof, diagram);
+  const d = sleutel ? prof.diagrams?.[sleutel] : undefined;
+  if (!sleutel || !d) return { profiel: prof, aantal: 0 };
+  const nodes = d.nodes ?? [];
+  const elements = { ...(prof.elements ?? {}) };
+  const nieuw: NonNullable<typeof d.nodes> = [];
+  const rechts = Math.max(0, ...nodes.map((n) => (n.position?.x ?? 0) + (n.size?.width ?? 160)));
+  const boven = Math.min(...nodes.map((n) => n.position?.y ?? 0), Infinity);
+  for (const besluit of elementenInDiagram(prof, diagram)) {
+    if (besluit.elementType !== "decision" || !besluit.id) continue;
+    const perRegel = herkomst.get(besluit.id);
+    if (!perRegel?.size) continue;
+    // Rules are numbered as the table shows them; a rule no longer in the table keeps its id.
+    const regels = (besluit.data?.beslistabel as { rules?: { id?: string }[] } | undefined)?.rules ?? [];
+    const nummer = (id: string) => {
+      const i = regels.findIndex((r) => r.id === id);
+      return i >= 0 ? i + 1 : undefined;
+    };
+    const perBron = new Map<string, { h: Herkomst; nummers: number[] }>();
+    for (const [regel, hs] of perRegel) {
+      const n = nummer(regel);
+      if (n === undefined) continue; // a reference to a rule that is gone: the page lists it, the drawing does not
+      for (const h of hs) {
+        const k = `${h.profielId}::${h.elementId}`;
+        const b = perBron.get(k) ?? { h, nummers: [] };
+        if (!b.nummers.includes(n)) b.nummers.push(n);
+        perBron.set(k, b);
+      }
+    }
+    for (const { h, nummers } of [...perBron.values()].sort((a, b) => Math.min(...a.nummers) - Math.min(...b.nummers))) {
+      nummers.sort((a, b) => a - b);
+      const i = nieuw.length;
+      const ks = `imprint-verwijzing-${i + 1}`;
+      elements[ks] = { id: ks, naam: `${h.naam} (regel${nummers.length > 1 ? "s" : ""} ${nummers.join(", ")})`, elementType: "knowledgeSource", data: {} };
+      elements[`${ks}-lijn`] = { id: `${ks}-lijn`, naam: "", elementType: "authReq", source: ks, target: besluit.id, data: {} };
+      nieuw.push({ elementId: ks, position: { x: rechts + 120, y: (Number.isFinite(boven) ? boven : 0) + i * (KS_HOOG + 30) }, size: { width: KS_BREED, height: KS_HOOG } });
+    }
+  }
+  if (!nieuw.length) return { profiel: prof, aantal: 0 };
+  return { profiel: { ...prof, elements, diagrams: { ...prof.diagrams, [sleutel]: { ...d, nodes: [...nodes, ...nieuw] } } }, aantal: nieuw.length };
 }
 
 /** The deep link into the Studio; every part optional, the host a setting (OMNIUM_STUDIO_URL). */

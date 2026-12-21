@@ -1880,7 +1880,13 @@ flowchart LR
     neemt `huidigeVerbanden` die van de opgeslagen snapshot
     (`GET /projecten/:id`, `inhoud.kruisverbanden`), plus de wijzigingen van
     de branch uit `vergelijk` (id `<profiel>::<element>#regel:<id>##…`).
-    `herkomstPerRegel` maakt daar per beslissing en regel een lijst van. `studioLink` maakt de deep
+    `herkomstPerRegel` maakt daar per beslissing en regel een lijst van.
+    In het plaatje van een beslissingsdiagram tekent `metVerwijzingen` ze
+    als DMN-kennisbronnen (`knowledgeSource`) met een authority requirement
+    (`authReq`) naar de beslissing, één per beslissing en artikel, in een
+    kolom rechts. Dat gebeurt op een kopie van het nagespeelde profiel die
+    alleen naar `POST /api/render/svg` gaat; het model blijft ongemoeid.
+    Lukt het lezen van de verwijzingen niet, dan komt het diagram zonder. `studioLink` maakt de deep
     link; de host is `OMNIUM_STUDIO_URL`.
   - `diensten-view.tsx` bevat de twee pagina's.
   - Een diagram komt via de site-route `/diensten/voorstel/diagram` als
