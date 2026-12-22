@@ -285,7 +285,54 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [ ] Rookproef op de Imprint-site (Postgres) met Marks eigen login.
 - [ ] **Foto-verkoop (plugin)** — winkel/betaling bovenop de bibliotheek:
       aankoop = permissie op het origineel, levering via ondertekende URL.
-      Vraag van een collega-fotograaf. _(L; na de bibliotheek)_
+      Vraag van een collega-fotograaf. Betalen zelf komt uit de betaalplugin
+      hieronder. _(L; na de bibliotheek en de betaalplugin)_
+- [ ] **Betaalplugin met Mollie (`plugin-betalingen`)** — een site laat
+      bezoekers online betalen, zonder account. Eerst tickets voor
+      evenementen, later foto's. Gevraagd door Mark, 22-12-2026. _(L)_
+      - **Waarom Mollie:** geen maandkosten, alles via één API. Klanten zitten
+        in NL, BE, LU, DE en BG, allemaal euro: iDEAL/Wero, Bancontact,
+        kaarten en PayPal. Tarieven op 22-12-2026: iDEAL/Wero NL € 0,32,
+        Bancontact 1,40% + € 0,25, Europese consumentenkaart 1,80% + € 0,25.
+        Stripe is het alternatief (iets goedkoper, wereldwijd). Mollie komt
+        daarom achter een kleine interface: betaling maken, status opvragen,
+        terugbetalen.
+      - **Eigen account per site:** het geld gaat rechtstreeks naar wie
+        verkoopt; Imprint houdt nooit geld van een ander vast. De sleutel
+        staat in de env van de site (`MOLLIE_API_KEY`), nooit in content of
+        git. Zonder sleutel is er geen betaalknop.
+      - **Opslag:** eigen tabellen via `storage`, zoals `plugin-prikker`:
+        bestelling, regels, betaling. Geen content, want het zijn
+        persoonsgegevens met een bewaartermijn. Bedragen in hele centen; prijs
+        en omschrijving worden bij het bestellen vastgelegd.
+      - **Verloop:** bestellen → betaling bij Mollie → bezoeker betaalt daar →
+        terug naar de bedankpagina → mail met bevestiging. De prijs komt altijd
+        van de server. Alleen de status die de server zelf bij Mollie opvraagt
+        telt; de terugkeer van de bezoeker bewijst niets.
+      - **Webhook:** Mollie stuurt alleen een id. De route haalt daarmee de
+        betaling op, vergelijkt bedrag en bestelling, en mag dezelfde melding
+        vaker krijgen zonder dubbel te leveren of te mailen.
+      - [ ] Stap 1, basis: pakket, tabellen, Mollie-koppeling, webhook,
+            bestel- en bedankpagina, mail. Tests met een nagebootste Mollie;
+            daarna een proef met een testsleutel.
+      - [ ] Stap 2, tickets: ticketsoorten op een evenement (naam, prijs,
+            aantal). Het maximum telt onbetaalde bestellingen kort mee, zodat
+            er niet te veel wordt verkocht. Ticket met QR-code in de mail.
+            `ticketLink` blijft voor verkoop elders, zoals Hipsy.
+      - [ ] Stap 3, beheer: scherm met bestellingen, terugbetalen (ook deels),
+            export voor de boekhouding, inchecken aan de deur.
+      - [ ] Stap 4, foto-verkoop hierop aansluiten.
+      - **Niet in de eerste versie:** abonnementen, winkelmand over meerdere
+        evenementen, andere munten dan de euro, geld verdelen over meerdere
+        verkopers.
+      - **Uitzoeken vóór livegang:** btw-tarief en factuur per verkoper en
+        land, bewaartermijn, verkoopvoorwaarden en annuleren, en welke
+        rechtsvormen en landen Mollie als verkoper toelaat.
+      - **Besloten (Mark, 22-12-2026):** de eerste site is een nieuwe, die nog
+        gemaakt moet worden. Het liefst heeft die organisatie een eigen
+        Mollie-account en ontvangt ze het geld zelf.
+      - **Beslissen (Mark):** betaalt de verkoper of de bezoeker de
+        transactiekosten?
 - [ ] **Chrome-varianten** — de grove pagina-indeling (logo-positie,
       header/footer-variant) parameteriseren per site, als server-side laag
       naast de client-side thema-tokens (zie architecture.md §3c). _(M)_
