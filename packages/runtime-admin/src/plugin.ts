@@ -52,6 +52,10 @@ export type PublicRouteContext = {
    * reference is static, the call happens in the browser.
    */
   call?: PluginCall;
+  /** The language of the fixed texts on this side of the site; absent = the site's `uiLocale`. */
+  locale?: string;
+  /** Before the addresses on this side of the site ("/en"), as `WidgetContext.pathPrefix`. */
+  pathPrefix?: string;
   /**
    * What the site hangs under one item inside a render of many (the
    * annotation thread of each page in a wiki's print version). The site

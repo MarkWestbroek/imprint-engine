@@ -1228,8 +1228,12 @@ niet van elkaar afwijken.
   `/blog/<slug>`; de groepspagina leest de berichten van haar groep alleen
   op typenaam, zonder import van de plugin) en
   [plugin-events](../packages/plugin-events/src/index.ts) (type `event` met
-  ISO-tijden en `Europe/Amsterdam`-weergave, `repeat` als tekst; widget
-  `events`; routes `/events` en `/events/<slug>`; "komend" wordt bij het
+  ISO-tijden, getoond in de `timeZone` van het evenement (standaard
+  `Europe/Amsterdam`), `repeat` als tekst; widgets `events` en
+  `events-map` (`placesOf` maakt per plek één punt uit `coordinates`, het
+  tekenen doet `MapIsland` uit `@imprint/widgets-standard/map`); vaste
+  teksten in vijf talen in `src/messages.ts`: de site geeft `locale` en
+  `pathPrefix` mee aan `pluginPublicRoute`, anders geldt `uiLocale`; routes `/events` en `/events/<slug>`; "komend" wordt bij het
   renderen bepaald, dus een vooraf gerenderde pagina toont de stand van zijn
   laatste build — backlog: dagelijkse herbouw; stap b: de acties
   `status/attend/withdraw/attendees`, `AttendButton` als client-eiland op de

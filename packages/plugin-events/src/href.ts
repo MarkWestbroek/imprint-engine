@@ -3,8 +3,9 @@
 /** The URL space the plugin claims: `/events` (the agenda) and `/events/<slug>`. */
 export const EVENTS_PREFIX = "events";
 
-export const eventsHref = () => `/${EVENTS_PREFIX}`;
-export const eventHref = (slug: string) => `/${EVENTS_PREFIX}/${slug}`;
+/** `prefix`: what goes before an address on this side of the site ("/nl"), as `WidgetContext.pathPrefix`. */
+export const eventsHref = (prefix = "") => `${prefix}/${EVENTS_PREFIX}`;
+export const eventHref = (slug: string, prefix = "") => `${prefix}/${EVENTS_PREFIX}/${slug}`;
 
 /** Title → slug: lower case, diacritics off, the rest to hyphens. */
 export function eventSlug(title: string): string {
@@ -18,13 +19,27 @@ export function eventSlug(title: string): string {
   );
 }
 
-const TZ = "Europe/Amsterdam";
+/** The zone of an event that names none. */
+export const DEFAULT_ZONE = "Europe/Amsterdam";
+
+/** Whether the runtime knows this time zone name. */
+export function isTimeZone(name: string): boolean {
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: name });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** "en" alone would give American dates and a 12-hour clock; the agenda is European. */
+const tag = (locale: string) => (locale === "en" ? "en-GB" : locale);
 
 /**
  * A local time as typed in a form (`2026-11-30T15:00`) with the zone's offset
- * of that day (`2026-11-30T15:00+01:00`); the events are held in Dutch time.
+ * of that day (`2026-11-30T15:00+01:00`); Dutch time, unless the event has its own zone.
  */
-export function withZone(local: string, timeZone = TZ): string {
+export function withZone(local: string, timeZone = DEFAULT_ZONE): string {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local)) return local;
   const asUtc = new Date(`${local}:00Z`);
   if (Number.isNaN(asUtc.getTime())) return local;
@@ -33,33 +48,34 @@ export function withZone(local: string, timeZone = TZ): string {
   return `${local}${offset}`;
 }
 
-/** "maandag 30 november 2026" */
-export function formatDay(iso: string, locale = "nl-NL"): string {
+/** "maandag 30 november 2026"; without `year`: "maandag 30 november". */
+export function formatDay(iso: string, locale = "nl", timeZone = DEFAULT_ZONE, year = true): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: TZ });
+  return d.toLocaleDateString(tag(locale), { weekday: "long", day: "numeric", month: "long", ...(year ? { year: "numeric" as const } : {}), timeZone: timeZone || DEFAULT_ZONE });
 }
 
 /** "15:00" */
-export function formatTime(iso: string, locale = "nl-NL"): string {
+export function formatTime(iso: string, locale = "nl", timeZone = DEFAULT_ZONE): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+  return d.toLocaleTimeString(tag(locale), { hour: "2-digit", minute: "2-digit", timeZone: timeZone || DEFAULT_ZONE });
 }
 
 /** "maandag 30 november 2026, 15:00–16:00" (or across days: "… 15:00 – dinsdag 1 december 2026, 12:00"). */
-export function formatWhen(start: string, end?: string, locale = "nl-NL"): string {
-  const from = `${formatDay(start, locale)}, ${formatTime(start, locale)}`;
+export function formatWhen(start: string, end?: string, locale = "nl", timeZone = DEFAULT_ZONE): string {
+  const from = `${formatDay(start, locale, timeZone)}, ${formatTime(start, locale, timeZone)}`;
   if (!end) return from;
-  const sameDay = formatDay(start, locale) === formatDay(end, locale);
-  return sameDay ? `${from}–${formatTime(end, locale)}` : `${from} – ${formatDay(end, locale)}, ${formatTime(end, locale)}`;
+  const until = formatTime(end, locale, timeZone);
+  const lastDay = formatDay(end, locale, timeZone);
+  return formatDay(start, locale, timeZone) === lastDay ? `${from}–${until}` : `${from} – ${lastDay}, ${until}`;
 }
 
 /** "november 2026", for grouping an agenda by month. */
-export function formatMonth(iso: string, locale = "nl-NL"): string {
+export function formatMonth(iso: string, locale = "nl", timeZone = DEFAULT_ZONE): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: TZ });
+  return d.toLocaleDateString(tag(locale), { month: "long", year: "numeric", timeZone: timeZone || DEFAULT_ZONE });
 }
 
 /** Over when its end (or, without one, its start) has passed. */

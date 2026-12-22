@@ -682,6 +682,19 @@ andere sites, met een paar dingen van commonground.nl:
   agenda staat op `/events` (komend per maand, daaronder "Eerder"), elk
   evenement op `/events/<slug>`, en een community-pagina toont haar komende
   evenementen. De widget **Agenda** zet de eerstvolgende op een pagina.
+  **Op de kaart:** vul bij een evenement *coordinates* in als
+  "breedtegraad, lengtegraad", bijvoorbeeld `42.6977, 23.3219` (in Google
+  Maps: rechtsklik op de plek en klik op de getallen om ze te kopiëren). Dan
+  staat het op een kaart boven de agenda en op zijn eigen pagina. Meer
+  evenementen op één plek delen een punt; een klik toont datum en link. De
+  widget **Agenda on a map** zet dezelfde kaart op een andere pagina, als je
+  wilt ook met wat geweest is. De kaartbeelden komen van OpenStreetMap: de
+  browser van de bezoeker haalt ze daar op.
+  **Tijd ter plaatse:** in een andere tijdzone vul je *timeZone* in (zoals
+  `Europe/Sofia`); de site toont dan de tijd zoals de klok daar staat. Het
+  begin schrijf je met het verschil van die plek: `2027-05-08T19:00+03:00`.
+  **Talen:** de vaste teksten zijn er in Engels, Nederlands, Frans, Duits en
+  Bulgaars. Titel en beschrijving verschijnen zoals je ze invult.
   Staat bij een evenement **Aanmelding** aan (het vinkje *rsvp* in de
   admin, eventueel met een maximum), dan kiezen ingelogde leden met een
   bevestigd adres *ik kom / misschien / ik kom niet*; de pagina telt mee,
