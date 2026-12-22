@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { messagesFor } from "@imprint/content-core/messages";
 import type { AdminContext } from "@imprint/runtime-admin";
 import { attendees } from "./actions";
 import { getEvent } from "./events";
 import { eventHref, formatWhen } from "./href";
-
-const LABEL: Record<string, string> = { attending: "komt", maybe: "misschien", not: "komt niet" };
+import { messages } from "./messages";
 
 /**
  * `/events/<slug>/attendees`: who signed up, for the organiser (the site's
@@ -17,6 +17,9 @@ export async function EventAttendeesScreen({ admin, slug }: { admin: AdminContex
   const event = store ? await getEvent(store, slug) : null;
   const list = event ? await attendees(admin, slug) : null;
   if (!event || !list) return null;
+  const locale = admin.imprint.uiLocale;
+  const t = messagesFor(messages, locale);
+  const count = (status: string) => list.filter((a) => a.status === status).length;
   const coming = list.filter((a) => a.status !== "not");
   const addresses = coming.map((a) => a.email).filter((e): e is string => !!e);
   return (
@@ -24,12 +27,11 @@ export async function EventAttendeesScreen({ admin, slug }: { admin: AdminContex
       <Link href={eventHref(slug)} className="text-sm text-muted hover:underline">
         ← {event.title}
       </Link>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight">Aanmeldingen: {event.title}</h1>
-      <p className="mt-1 text-muted">{formatWhen(event.start, event.end)}</p>
+      <h1 className="mt-4 text-3xl font-semibold tracking-tight">{t.attendeesOf(event.title)}</h1>
+      <p className="mt-1 text-muted">{formatWhen(event.start, event.end, locale, event.timeZone)}</p>
       <p className="mt-4 text-sm">
-        {list.filter((a) => a.status === "attending").length} komen · {list.filter((a) => a.status === "maybe").length} misschien ·{" "}
-        {list.filter((a) => a.status === "not").length} komen niet
-        {event.maxAttendees !== undefined && ` · maximaal ${event.maxAttendees}`}
+        {t.attending(count("attending"))} · {t.maybe(count("maybe"))} · {t.notComing(count("not"))}
+        {event.maxAttendees !== undefined && ` · ${t.maximum(event.maxAttendees)}`}
       </p>
       {addresses.length > 0 && (
         <p className="mt-3">
@@ -37,7 +39,7 @@ export async function EventAttendeesScreen({ admin, slug }: { admin: AdminContex
             href={`mailto:?bcc=${encodeURIComponent(addresses.join(","))}&subject=${encodeURIComponent(event.title)}`}
             className="inline-block rounded-md bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-strong"
           >
-            Mail iedereen die (misschien) komt ({addresses.length})
+            {t.mailAll(addresses.length)}
           </a>
         </p>
       )}
@@ -49,17 +51,16 @@ export async function EventAttendeesScreen({ admin, slug }: { admin: AdminContex
               {a.email && <span className="ml-2 text-sm text-muted">{a.email}</span>}
             </span>
             <span className="text-sm">
-              {LABEL[a.status] ?? a.status}
-              <span className="ml-2 text-muted">sinds {a.since}</span>
+              {t.answers[a.status]}
+              <span className="ml-2 text-muted">
+                {t.since} {a.since}
+              </span>
             </span>
           </li>
         ))}
-        {list.length === 0 && <li className="px-4 py-3 text-sm text-muted">Nog geen aanmeldingen.</li>}
+        {list.length === 0 && <li className="px-4 py-3 text-sm text-muted">{t.noAttendees}</li>}
       </ul>
-      <p className="mt-4 text-xs text-muted">
-        De leden gaven bij het aanmelden toestemming dat de organisatie naam en e-mailadres ziet voor dit evenement. Gebruik ze
-        alleen daarvoor.
-      </p>
+      <p className="mt-4 text-xs text-muted">{t.consentNote}</p>
     </article>
   );
 }

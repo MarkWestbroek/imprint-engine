@@ -17,7 +17,14 @@ const MapInner = dynamic(() => import("./map-inner"), {
   ),
 });
 
-export type MapIslandProps = Pick<MapConfig, "center" | "zoom" | "height" | "markers">;
+/** A marker of the widget, or one a plugin fills: `links` are listed in the popup (the events at a place). */
+export type MapMarker = MapConfig["markers"][number] & { links?: { label: string; href: string; detail?: string }[] };
+
+export type MapIslandProps = Pick<MapConfig, "center" | "zoom" | "height"> & {
+  markers: MapMarker[];
+  /** The texts of the zoom buttons; absent = Leaflet's English. */
+  labels?: { zoomIn: string; zoomOut: string };
+};
 
 export function MapIsland(props: MapIslandProps) {
   return (

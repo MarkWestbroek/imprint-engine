@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { Access, Locale, assetSrc } from "@imprint/content-core";
+import { DEFAULT_ZONE, isTimeZone } from "./href";
+import { parseCoordinates } from "./places";
 
 /**
  * An event in the agenda (design/communities.md §4.5, step a): when, where,
@@ -25,6 +27,16 @@ export const EventSchema = z.object({
   address: z.string().default(""),
   /** A map or venue link. */
   locationLink: z.string().default(""),
+  /** Where it is on the map: "latitude, longitude", as a map site copies it ("42.6977, 23.3219"); empty = not on the map. */
+  coordinates: z
+    .string()
+    .refine((v) => v.trim() === "" || parseCoordinates(v) !== null, "Use \"latitude, longitude\", for example 52.0907, 5.1214")
+    .default(""),
+  /** The time zone of the place (IANA name, "Europe/Sofia"): the times are shown as the clock there says. */
+  timeZone: z
+    .string()
+    .refine((v) => v === "" || isTimeZone(v), "Use a time zone name, for example Europe/Sofia")
+    .default(DEFAULT_ZONE),
   /** The event's own page elsewhere (the organiser's site). */
   externalLink: z.string().default(""),
   ticketLink: z.string().default(""),

@@ -1,5 +1,5 @@
 import { itemsOf, plain, type ContentTypeDefinition } from "@imprint/content-core";
-import { eventHref } from "./href";
+import { DEFAULT_ZONE, eventHref } from "./href";
 import { EventSchema, type Event } from "./schemas";
 
 /** The plugin's content type: events, edited with the generic form in the admin. */
@@ -34,6 +34,8 @@ export const eventsContentTypes: ContentTypeDefinition[] = [
       location: "",
       address: "",
       locationLink: "",
+      coordinates: "",
+      timeZone: DEFAULT_ZONE,
       externalLink: "",
       ticketLink: "",
       online: false,

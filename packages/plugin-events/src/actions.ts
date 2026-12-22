@@ -2,6 +2,7 @@ import type { Attendance, AttendanceStatus } from "@imprint/content-core/user-st
 import type { AdminContext, AdminSession } from "@imprint/runtime-admin";
 import { getEvent } from "./events";
 import { isPast } from "./href";
+import { messages, type AttendError } from "./messages";
 import type { Event } from "./schemas";
 
 /**
@@ -12,7 +13,10 @@ import type { Event } from "./schemas";
  * address — the privacy text stands next to the buttons.
  */
 
-export type ActionResult = { ok: boolean; error?: string };
+/** `code`: why it was refused, for the button to say in the visitor's language; `error` is the Dutch text. */
+export type ActionResult = { ok: boolean; error?: string; code?: AttendError };
+
+const refuse = (code: AttendError): ActionResult => ({ ok: false, code, error: messages.nl.errors[code] });
 
 export type AttendStatus = {
   signedIn: boolean;
@@ -79,18 +83,18 @@ export async function status(admin: AdminContext, slug: string): Promise<AttendS
 
 export async function attend(admin: AdminContext, slug: string, answer: AttendanceStatus): Promise<ActionResult> {
   const ctx = await context(admin, slug);
-  if (!ctx) return { ok: false, error: "Onbekend evenement." };
-  if (!ctx.session) return { ok: false, error: "Log eerst in." };
+  if (!ctx) return refuse("unknown-event");
+  if (!ctx.session) return refuse("login");
   const user = await ctx.users.get(ctx.session.name);
-  if (!user) return { ok: false, error: "Onbekende gebruiker." };
-  if (!isStaff(ctx.session) && !user.emailVerified) return { ok: false, error: "Bevestig eerst je e-mailadres." };
-  if (!ctx.event.rsvp) return { ok: false, error: "Voor dit evenement is geen aanmelding." };
-  if (isPast(ctx.event)) return { ok: false, error: "Dit evenement is al geweest." };
+  if (!user) return refuse("unknown-user");
+  if (!isStaff(ctx.session) && !user.emailVerified) return refuse("verify");
+  if (!ctx.event.rsvp) return refuse("no-signup");
+  if (isPast(ctx.event)) return refuse("past");
   if (answer === "attending" && ctx.event.maxAttendees !== undefined) {
     const all = await ctx.users.attendeesOf(slug);
     const mine = all.find((a) => a.userName === user.name);
     if (mine?.status !== "attending" && count(all).attending >= ctx.event.maxAttendees) {
-      return { ok: false, error: "Vol: het maximum aantal deelnemers is bereikt. Je kunt wel 'misschien' kiezen." };
+      return refuse("full");
     }
   }
   await ctx.users.attend(slug, user.name, answer);
@@ -99,7 +103,7 @@ export async function attend(admin: AdminContext, slug: string, answer: Attendan
 
 export async function withdraw(admin: AdminContext, slug: string): Promise<ActionResult> {
   const ctx = await context(admin, slug);
-  if (!ctx?.session) return { ok: false, error: "Log eerst in." };
+  if (!ctx?.session) return refuse("login");
   await ctx.users.withdraw(slug, ctx.session.name);
   return { ok: true };
 }

@@ -130,6 +130,15 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       Lightroom-provider loopt sinds 0.8.1 de echte share-API af en is
       geverifieerd met Marks "@2020 Street"-album (11 foto's).
 - [x] ~~**interactieve kaart**~~ — gedaan in 0.8.0 (Leaflet/OSM).
+- [x] ~~**agenda op de kaart, in vijf talen**~~ — gedaan 22-12-2026
+      (`plugin-events`: widget `events-map`, kaart op `/events` en per
+      evenement, tijdzone per evenement, teksten en/nl/fr/de/bg).
+      - [ ] Frans, Duits en Bulgaars laten nalezen door een moedertaalspreker.
+      - [ ] Titel en beschrijving van een evenement per taal.
+      - [ ] De formulieren waarmee leden een evenement plannen zijn nog
+            Nederlands; de zoekpagina en standaardwidgets kennen nog geen
+            Frans, Duits en Bulgaars.
+      - [ ] Kleur van de punten uit het thema van de site.
 - [x] ~~**kanban-bord**~~ — gedaan in 0.8.0.
 - [x] ~~**`downloads`**~~ — gedaan in 0.9.0 (W7).
 - [x] ~~**`posts` / nieuws-feed**~~ — gedaan in 0.9.0 (W6-deel; RSS staat nog open).

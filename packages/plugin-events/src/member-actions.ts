@@ -3,7 +3,7 @@ import { permit, type WritableContentStore } from "@imprint/content-core";
 import { itemChanged, type AdminContext } from "@imprint/runtime-admin";
 import { notifyGroup, subjectFor } from "@imprint/runtime-admin/admin-server";
 import { getEvent, listEvents } from "./events";
-import { eventHref, eventSlug, eventsHref, isPast, withZone } from "./href";
+import { DEFAULT_ZONE, eventHref, eventSlug, eventsHref, isPast, withZone } from "./href";
 import type { Event } from "./schemas";
 
 /**
@@ -17,7 +17,7 @@ import type { Event } from "./schemas";
 
 export type ActionResult = { ok: boolean; error?: string; slug?: string };
 
-/** What the form holds. Times as the member types them: local, `YYYY-MM-DDTHH:MM`, read as Europe/Amsterdam. */
+/** What the form holds. Times as the member types them: local, `YYYY-MM-DDTHH:MM`, read in the event's own zone (a new event: Europe/Amsterdam). */
 export type EventInput = {
   title: string;
   start: string;
@@ -46,7 +46,7 @@ function touched(group: string, slug: string) {
   for (const path of [eventsHref(), eventHref(slug), `/groups/${group}`, `/members/groups/${group}`]) revalidatePath(path);
 }
 
-function parse(input: EventInput): { error: string } | { title: string; start: string; end: string; location: string; body: string } {
+function parse(input: EventInput, zone = DEFAULT_ZONE): { error: string } | { title: string; start: string; end: string; location: string; body: string } {
   const title = String(input?.title ?? "").trim();
   if (title.length < 2 || title.length > 160) return { error: "Geef een titel van 2 tot 160 tekens." };
   if (!LOCAL.test(String(input?.start ?? ""))) return { error: "Kies een begintijd." };
@@ -54,7 +54,7 @@ function parse(input: EventInput): { error: string } | { title: string; start: s
   if (input.end && input.end < input.start) return { error: "Het einde ligt voor het begin." };
   const body = String(input?.body ?? "").trim();
   if (body.length > 20000) return { error: "De beschrijving is te lang (hooguit 20.000 tekens)." };
-  return { title, start: withZone(input.start), end: input.end ? withZone(input.end) : "", location: String(input?.location ?? "").trim().slice(0, 200), body };
+  return { title, start: withZone(input.start, zone), end: input.end ? withZone(input.end, zone) : "", location: String(input?.location ?? "").trim().slice(0, 200), body };
 }
 
 /** For the group's page: may this visitor plan here, and the events only members see (the page itself shows the public ones). */
@@ -121,7 +121,7 @@ export async function eventInput(admin: AdminContext, slug: string): Promise<Eve
   const got = await own(admin, slug);
   if (!got?.rights.canEdit) return null;
   const { event } = got;
-  const local = (iso: string) => (iso ? new Date(iso).toLocaleString("sv-SE", { timeZone: "Europe/Amsterdam" }).replace(" ", "T").slice(0, 16) : "");
+  const local = (iso: string) => (iso ? new Date(iso).toLocaleString("sv-SE", { timeZone: event.timeZone || DEFAULT_ZONE }).replace(" ", "T").slice(0, 16) : "");
   return { title: event.title, start: local(event.start), end: local(event.end), location: event.location, online: event.online, rsvp: event.rsvp, body: event.body, membersOnly: event.access !== "public" };
 }
 
@@ -129,7 +129,7 @@ export async function editEvent(admin: AdminContext, slug: string, input: EventI
   const got = await own(admin, slug);
   if (!got) return { ok: false, error: "Log eerst in." };
   if (!got.rights.canEdit) return { ok: false, error: "Je kunt alleen je eigen evenementen bewerken." };
-  const parsed = parse(input);
+  const parsed = parse(input, got.event.timeZone || DEFAULT_ZONE);
   if ("error" in parsed) return { ok: false, error: parsed.error };
   const { event, store, name } = got;
   await store.putItem("event", slug, { ...event, ...parsed, online: !!input.online, rsvp: !!input.rsvp, access: input.membersOnly ? `group:${event.group}` : "public" }, { lang: "en", by: name });
