@@ -328,8 +328,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - **Uitzoeken vóór livegang:** btw-tarief en factuur per verkoper en
         land, bewaartermijn, verkoopvoorwaarden en annuleren, en welke
         rechtsvormen en landen Mollie als verkoper toelaat.
-      - **Beslissen (Mark):** welke site is de eerste, wie ontvangt het geld,
-        en betaalt de verkoper of de bezoeker de transactiekosten?
+      - **Besloten (Mark, 22-12-2026):** de eerste site is een nieuwe, die nog
+        gemaakt moet worden. Het liefst heeft die organisatie een eigen
+        Mollie-account en ontvangt ze het geld zelf.
+      - **Beslissen (Mark):** betaalt de verkoper of de bezoeker de
+        transactiekosten?
 - [ ] **Chrome-varianten** — de grove pagina-indeling (logo-positie,
       header/footer-variant) parameteriseren per site, als server-side laag
       naast de client-side thema-tokens (zie architecture.md §3c). _(M)_
