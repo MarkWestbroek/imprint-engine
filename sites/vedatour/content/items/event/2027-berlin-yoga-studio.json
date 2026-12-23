@@ -7,5 +7,8 @@
   "timeToCome": true,
   "location": "Berlin, Germany",
   "coordinates": "52.5200, 13.4050",
-  "timeZone": "Europe/Berlin"
+  "timeZone": "Europe/Berlin",
+  "tags": [
+    "germany"
+  ]
 }

@@ -2610,7 +2610,8 @@ flowchart LR
 ```
 
 Een elfde site, `sites/vedatour`, is de **toursite van Vedaji** (poort 3990,
-vedatour.org; nog `noindex`): zes talen, met Engels als basistaal, en één
+vedatour.org; nog `noindex`; de pagina's per land zijn gewone pagina's met
+`events-map` en `events` gefilterd op de tag van het land): zes talen, met Engels als basistaal, en één
 plugin (`eventsPlugin()`). Anders dan paratmos en pi, met een map per taal,
 bedient hier **één route** alle talen: `(site)/[[...slug]]`. `addressOf`
 (`lib/locale.ts`) haalt met `splitLocalePath` de taal uit het adres; de layout

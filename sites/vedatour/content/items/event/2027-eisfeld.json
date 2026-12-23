@@ -7,5 +7,8 @@
   "timeToCome": true,
   "location": "Eisfeld, Germany",
   "coordinates": "50.4256, 10.9069",
-  "timeZone": "Europe/Berlin"
+  "timeZone": "Europe/Berlin",
+  "tags": [
+    "germany"
+  ]
 }

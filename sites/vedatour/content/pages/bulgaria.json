@@ -1,0 +1,99 @@
+{
+  "slug": "bulgaria",
+  "title": "Vedaji in Bulgaria",
+  "description": "Vedaji visits Bulgaria in March and April 2027. See where and when.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji will be in Bulgaria in March and April 2027. Where and on which days is not planned in detail yet. As soon as a meeting is set, it will be on the map and in the list on this page."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Where we meet",
+                  "tag": "bulgaria"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "When we meet",
+                  "tag": "bulgaria",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "No meetings are planned here yet."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Do you know a good place?",
+                  "markdown": "We are still looking for places for a meeting in Bulgaria: a yoga studio, a hall, a church or a living room. If you know or have one, we would love to hear from you: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "The whole tour",
+                      "href": "/",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

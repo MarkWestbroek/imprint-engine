@@ -6,6 +6,7 @@ import { EventList } from "./event-list";
 import { EventsMap } from "./events-map";
 import { listEvents } from "./events";
 import { eventsHref } from "./href";
+import { placesOf } from "./places";
 import { EVENTS_LOCALE, messages } from "./messages";
 
 /**
@@ -23,6 +24,8 @@ export const EventsConfig = z.object({
   /** Show what is over instead of what is coming. */
   past: z.boolean().default(false),
   showMore: z.boolean().default(true),
+  /** What the block says when there are no events, instead of the standard line. */
+  emptyText: z.string().optional(),
 });
 export type EventsConfig = z.infer<typeof EventsConfig>;
 
@@ -36,7 +39,11 @@ export async function EventsWidget({ config, ctx }: { config: EventsConfig; ctx:
   return (
     <section>
       {config.title && <h2 className="mb-2 text-2xl font-semibold tracking-tight">{config.title}</h2>}
-      <EventList events={events.slice(0, config.limit)} byMonth={false} locale={locale} prefix={ctx.pathPrefix} />
+      {events.length === 0 && config.emptyText ? (
+        <p className="text-muted">{config.emptyText}</p>
+      ) : (
+        <EventList events={events.slice(0, config.limit)} byMonth={false} locale={locale} prefix={ctx.pathPrefix} />
+      )}
       {config.showMore && (
         <p className="mt-3 text-sm">
           <Link href={eventsHref(ctx.pathPrefix)} className="font-semibold text-accent hover:underline">
@@ -68,6 +75,8 @@ export async function EventsMapWidget({ config, ctx }: { config: EventsMapConfig
     tag: config.tag || undefined,
     when: config.past ? undefined : "upcoming",
   });
+  // No event with coordinates: no map, and then no heading above an empty space either.
+  if (placesOf(events).length === 0) return null;
   return (
     <section>
       {config.title && <h2 className="mb-2 text-2xl font-semibold tracking-tight">{config.title}</h2>}

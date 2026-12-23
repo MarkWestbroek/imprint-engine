@@ -1,0 +1,99 @@
+{
+  "slug": "germany",
+  "title": "Vedaji in Germany",
+  "description": "Vedaji visits Germany in April and May 2027. See where and when.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji is in Germany in April and May 2027, from Cologne to Berlin. The places are on the map, and the dates are in the list below."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Where we meet",
+                  "tag": "germany"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "When we meet",
+                  "tag": "germany",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "No meetings are planned here yet."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Do you know a good place?",
+                  "markdown": "We are still looking for places for a meeting in Germany: a yoga studio, a hall, a church or a living room. If you know or have one, we would love to hear from you: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "The whole tour",
+                      "href": "/",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -87,6 +87,12 @@
 .vt-opening { position: relative; overflow: hidden; margin: -76px calc(50% - 50vw) 20px; background: var(--vt-night); color: var(--vt-paper); }
 .vt-opening-sun { position: absolute; right: max(-120px, calc(50% - 760px)); bottom: 0; width: min(860px, 130vw); color: var(--vt-saffron); opacity: .34; }
 .vt-opening-text { position: relative; padding-top: clamp(52px, 9vw, 112px); padding-bottom: clamp(56px, 9vw, 120px); }
+.vt-opening-with-image { display: grid; gap: 28px; align-items: center; }
+.vt-opening-image { width: clamp(150px, 38vw, 200px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 50%; border: 3px solid var(--vt-saffron); }
+@media (min-width: 860px) {
+  .vt-opening-with-image { grid-template-columns: 1fr auto; gap: 56px; }
+  .vt-opening-image { order: 2; width: clamp(260px, 26vw, 340px); }
+}
 .vt-eyebrow { margin: 0 0 14px; color: var(--vt-saffron); font-weight: 600; }
 .vt-page .vt-opening h1 { max-width: 13em; margin: 0; font-size: clamp(42px, 7vw, 78px); line-height: 1.02; }
 .vt-lead { max-width: 33em; margin: 22px 0 0; font-size: clamp(18px, 1.9vw, 21px); line-height: 1.55; }

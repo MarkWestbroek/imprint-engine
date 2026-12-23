@@ -1,4 +1,4 @@
-import { Markdown, type WidgetViewers } from "@imprint/runtime-admin";
+import { imgProps, Markdown, resolveMedia, type WidgetViewers } from "@imprint/runtime-admin";
 import { eventsViewers } from "@imprint/plugin-events";
 import { standardViewers } from "@imprint/widgets-standard/viewers";
 import { Opening, type OpeningProps } from "@/components/opening";
@@ -31,5 +31,10 @@ export const widgetComponents: WidgetViewers = {
   testimonial: standardViewers.testimonial,
   embed: standardViewers.embed,
   ...eventsViewers,
-  opening: ({ config }) => <Opening {...(config as OpeningProps)} />,
+  opening: async ({ config, ctx }) => {
+    const { image, ...props } = config as OpeningProps & { image?: string };
+    // A library asset becomes its public URL with its scaled copies and alt text.
+    const media = image ? await resolveMedia(ctx, image) : null;
+    return <Opening {...props} portrait={media ? { ...imgProps(media, "(min-width: 860px) 340px, 200px"), alt: media.alt ?? "" } : null} />;
+  },
 };

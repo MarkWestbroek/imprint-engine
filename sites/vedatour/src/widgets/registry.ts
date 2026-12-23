@@ -1,4 +1,4 @@
-import { WidgetTypeRegistry, type WidgetTypeDef } from "@imprint/content-core";
+import { assetSrc, WidgetTypeRegistry, type WidgetTypeDef } from "@imprint/content-core";
 import { eventsWidgets } from "@imprint/plugin-events";
 import { standardWidgets } from "@imprint/widgets-standard/schemas";
 import { z } from "zod";
@@ -8,13 +8,16 @@ const opening = {
   name: "opening",
   label: "Opening (home page)",
   version: "1.0.0",
-  help: "The top of the home page: the heading (the page's title), a line above it, one sentence and one button, on a dark band.",
+  help: "The top of the home page: the heading (the page's title), a line above it, one sentence and one button, on a dark band, with an optional portrait.",
   configSchema: z.object({
     eyebrow: z.string().optional(),
     heading: z.string().min(1),
     text: z.string().optional(),
     buttonLabel: z.string().optional(),
     buttonUrl: z.string().optional(),
+    /** A portrait beside the text, from the media library (or a URL). */
+    image: assetSrc().optional(),
+    imageAlt: z.string().optional(),
   }),
 };
 
