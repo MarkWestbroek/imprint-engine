@@ -1,0 +1,90 @@
+{
+  "slug": "home",
+  "title": "Satsang and kirtan with Vedaji",
+  "description": "Vedaji travels through Germany in spring 2027. See where and when, on the map and in the agenda.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "opening",
+                "config": {
+                  "eyebrow": "Tour in Europe, spring 2027",
+                  "heading": "Satsang and kirtan with Vedaji",
+                  "text": "A week of singing, silence and conversation, from Cologne to Berlin. The meetings are in English.",
+                  "buttonLabel": "See all dates",
+                  "buttonUrl": "/events"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "The dates may still change",
+                  "markdown": "This is the first version of the programme. Times, venues and how to join will follow here. More places may be added.",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Where we meet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "When we meet",
+                  "limit": 10
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "What to expect",
+                  "markdown": "**Satsang** is sitting together around a talk, questions and silence. **Kirtan** is singing together: one voice sings a line and everyone repeats it. You do not need any experience, and you do not need to know the words."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

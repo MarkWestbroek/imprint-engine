@@ -34,11 +34,11 @@ export function EventList({
           <ul className="divide-y divide-line">
             {list.map((e) => (
               <li key={e.slug} className="flex gap-4 py-3">
-                <time dateTime={e.start} className="w-28 shrink-0 text-sm text-muted">
+                <time dateTime={e.timeToCome ? e.start.slice(0, 10) : e.start} className="w-28 shrink-0 text-sm text-muted">
                   {formatDay(e.start, locale, e.timeZone, false)}
                   <br />
-                  {formatTime(e.start, locale, e.timeZone)}
-                  {e.end && `–${formatTime(e.end, locale, e.timeZone)}`}
+                  {e.timeToCome ? t.timeToCome : formatTime(e.start, locale, e.timeZone)}
+                  {!e.timeToCome && e.end && `–${formatTime(e.end, locale, e.timeZone)}`}
                 </time>
                 <div className="min-w-0">
                   <Link href={eventHref(e.slug, prefix)} className="font-semibold text-accent hover:underline">

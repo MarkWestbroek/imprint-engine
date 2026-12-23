@@ -1,9 +1,10 @@
 import { messagesFor } from "@imprint/content-core/messages";
 import { MapIsland } from "@imprint/widgets-standard/map";
-import { eventHref, formatWhen } from "./href";
+import { eventHref } from "./href";
 import { EVENTS_LOCALE, messages } from "./messages";
 import { placesOf } from "./places";
 import type { Event } from "./schemas";
+import { eventWhen } from "./when";
 
 /**
  * Events on a map: a marker per place, and in its popup the events there with
@@ -37,7 +38,7 @@ export function EventsMap({
           lat: p.lat,
           lng: p.lng,
           label: p.events[0]!.location || undefined,
-          links: p.events.map((e) => ({ label: e.title, href: eventHref(e.slug, prefix), detail: formatWhen(e.start, e.end, locale, e.timeZone) })),
+          links: p.events.map((e) => ({ label: e.title, href: eventHref(e.slug, prefix), detail: eventWhen(e, locale) })),
         }))}
       />
     </div>

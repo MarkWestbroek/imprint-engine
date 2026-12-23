@@ -1,0 +1,42 @@
+{
+  "slug": "vedaji",
+  "title": "About Vedaji",
+  "description": "Who Vedaji is: spiritual teacher, formerly head of a monastery in India, now based in Atlanta.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji is a spiritual teacher. After years as the head of a monastery in India, Vedaji now lives in Atlanta, in the United States, and travels to give satsang and kirtan.\n\nVedaji developed the Chitta Cleanse Technique, a form of meditation, and founded Food4Lives and the Mindful Seva Institute."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Read and listen",
+                  "markdown": "- [chittacleanse.com](https://www.chittacleanse.com/), Vedaji's own site\n- [Vedaji on YouTube](https://www.youtube.com/@vedaji)\n- [Vedaji on Instagram](https://www.instagram.com/vedathemonk/)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

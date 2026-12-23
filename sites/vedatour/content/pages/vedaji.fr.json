@@ -1,0 +1,43 @@
+{
+  "slug": "vedaji",
+  "lang": "fr",
+  "title": "À propos de Vedaji",
+  "description": "Qui est Vedaji : guide spirituel, autrefois à la tête d'un monastère en Inde, aujourd'hui installé à Atlanta.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji est un guide spirituel. Après des années à la tête d'un monastère en Inde, Vedaji vit aujourd'hui à Atlanta, aux États-Unis, et voyage pour proposer des satsangs et des kirtans.\n\nVedaji a développé la Chitta Cleanse Technique, une forme de méditation, et a fondé Food4Lives et le Mindful Seva Institute."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Lire et écouter",
+                  "markdown": "- [chittacleanse.com](https://www.chittacleanse.com/), le site de Vedaji (en anglais)\n- [Vedaji sur YouTube](https://www.youtube.com/@vedaji)\n- [Vedaji sur Instagram](https://www.instagram.com/vedathemonk/)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

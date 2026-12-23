@@ -1,0 +1,28 @@
+{
+  "name": "Veda Tour",
+  "tagline": "Satsang and kirtan with Vedaji",
+  "motto": "Vedaji travels through Germany in spring 2027. See where and when, on the map and in the agenda.",
+  "baseUrl": "https://vedatour.org",
+  "defaultLocale": "en",
+  "translations": {
+    "nl": {
+      "tagline": "Satsang en kirtan met Vedaji",
+      "motto": "Vedaji reist in het voorjaar van 2027 door Duitsland. Bekijk waar en wanneer, op de kaart en in de agenda."
+    },
+    "fr": {
+      "tagline": "Satsang et kirtan avec Vedaji",
+      "motto": "Au printemps 2027, Vedaji voyage à travers l'Allemagne. Voyez où et quand, sur la carte et dans l'agenda."
+    },
+    "de": {
+      "tagline": "Satsang und Kirtan mit Vedaji",
+      "motto": "Vedaji reist im Frühjahr 2027 durch Deutschland. Hier steht, wo und wann, auf der Karte und im Kalender."
+    },
+    "bg": {
+      "tagline": "Сатсанг и киртан с Ведаджи",
+      "motto": "През пролетта на 2027 г. Ведаджи пътува из Германия. Вижте къде и кога, на картата и в програмата."
+    }
+  },
+  "links": {},
+  "aliases": {},
+  "releaseSources": {}
+}

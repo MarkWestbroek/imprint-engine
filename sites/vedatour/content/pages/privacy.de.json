@@ -1,0 +1,27 @@
+{
+  "slug": "privacy",
+  "lang": "de",
+  "title": "Datenschutz",
+  "description": "Was diese Website über dich speichert und was nicht.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Diese Website hat keine Werbung, keine Tracking-Cookies und keine Konten für Besucher.\n\n**Besuche.** Der Webserver führt ein Protokoll der Besuche mit gekürzten IP-Adressen, höchstens 30 Tage lang. Wir nutzen es, um Besuche zu zählen und Störungen zu finden.\n\n**Die Karte.** Die Kartenbilder kommen von OpenStreetMap. Wenn du eine Seite mit einer Karte öffnest, lädt dein Browser sie von dort, und OpenStreetMap sieht deine IP-Adresse. Lies die [Datenschutzerklärung von OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy) (Englisch)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

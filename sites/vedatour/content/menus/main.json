@@ -1,0 +1,17 @@
+{
+  "name": "main",
+  "items": [
+    {
+      "label": "Tour",
+      "page": "home"
+    },
+    {
+      "label": "Agenda",
+      "url": "/events"
+    },
+    {
+      "label": "About Vedaji",
+      "page": "vedaji"
+    }
+  ]
+}

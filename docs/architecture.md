@@ -2583,6 +2583,28 @@ flowchart LR
     SE -.->|ontbreekt| NL
 ```
 
+Een elfde site, `sites/vedatour`, is de **toursite van Vedaji** (poort 3990,
+vedatour.org; nog `noindex`): vijf talen, met Engels als basistaal, en één
+plugin (`eventsPlugin()`). Anders dan paratmos en pi, met een map per taal,
+bedient hier **één route** alle talen: `(site)/[[...slug]]`. `addressOf`
+(`lib/locale.ts`) haalt met `splitLocalePath` de taal uit het adres; de layout
+staat in dezelfde map, krijgt dus ook de `slug` en kiest er menu, taalkeuze en
+`lang` bij, zonder client-component. Een taal erbij is een regel in
+`imprint.config.ts` plus teksten. De agenda bestaat in elke taal
+(`pluginPublicRoute` met `locale` en `pathPrefix`), een pagina zonder
+vertaling gaat naar de basistaal. `revalidate = 3600`, omdat "komend" bij het
+renderen wordt bepaald. Evenementen kent de root-seed niet; die komen met
+`scripts/put-content.ts` door de store.
+
+```mermaid
+flowchart LR
+    U["/nl/events, /vedaji, …"] --> A[addressOf: taal + slug]
+    A --> P{plugin-events?}
+    P -->|ja| E[agenda en kaart in die taal]
+    P -->|nee| S[(store: page in die taal)]
+    S -.->|geen vertaling| B[zelfde pagina, basistaal]
+```
+
 Een negende site, `sites/agendaas`, is **Agendaas** (poort 3950, agendaas.nl;
 nog niet live): de zelfstandige prikker. Eén plugin aan (`prikkerPlugin()`, onder
 `/prik`), pagina's en menu uit de store, en de huisstijl van AGENDAAS-DESIGN

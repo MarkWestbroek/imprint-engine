@@ -1,0 +1,43 @@
+{
+  "slug": "vedaji",
+  "lang": "de",
+  "title": "Über Vedaji",
+  "description": "Wer Vedaji ist: spiritueller Lehrer, früher Leiter eines Klosters in Indien, heute in Atlanta zu Hause.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji ist spiritueller Lehrer. Nach Jahren als Leiter eines Klosters in Indien lebt Vedaji heute in Atlanta in den USA und reist, um Satsang und Kirtan zu geben.\n\nVedaji hat die Chitta Cleanse Technique entwickelt, eine Form der Meditation, und Food4Lives sowie das Mindful Seva Institute gegründet."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Lesen und hören",
+                  "markdown": "- [chittacleanse.com](https://www.chittacleanse.com/), Vedajis eigene Website (Englisch)\n- [Vedaji auf YouTube](https://www.youtube.com/@vedaji)\n- [Vedaji auf Instagram](https://www.instagram.com/vedathemonk/)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "vedaji",
+  "lang": "nl",
+  "title": "Over Vedaji",
+  "description": "Wie Vedaji is: spiritueel leraar, voorheen hoofd van een klooster in India, nu wonend in Atlanta.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji is spiritueel leraar. Na jaren als hoofd van een klooster in India woont Vedaji nu in Atlanta, in de Verenigde Staten, en reist rond om satsang en kirtan te geven.\n\nVedaji ontwikkelde de Chitta Cleanse Technique, een vorm van meditatie, en richtte Food4Lives en het Mindful Seva Institute op."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Lezen en luisteren",
+                  "markdown": "- [chittacleanse.com](https://www.chittacleanse.com/), de eigen site van Vedaji (Engels)\n- [Vedaji op YouTube](https://www.youtube.com/@vedaji)\n- [Vedaji op Instagram](https://www.instagram.com/vedathemonk/)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

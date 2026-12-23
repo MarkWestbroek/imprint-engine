@@ -22,6 +22,8 @@ export const EventSchema = z.object({
   start: z.string().regex(ISO_DATETIME),
   /** End, same form; empty = no end given. */
   end: z.string().regex(ISO_DATETIME).or(z.literal("")).default(""),
+  /** The day is known, the time not yet: the agenda shows the day and "time to be announced"; the time in start and end is not shown. */
+  timeToCome: z.boolean().default(false),
   /** Place as written ("Utrecht, Jaarbeurs", "Teams"). */
   location: z.string().default(""),
   address: z.string().default(""),

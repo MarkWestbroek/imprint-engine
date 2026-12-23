@@ -1,0 +1,27 @@
+{
+  "slug": "privacy",
+  "lang": "nl",
+  "title": "Privacy",
+  "description": "Wat deze site wel en niet over je bewaart.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Deze site heeft geen advertenties, geen volgcookies en geen accounts voor bezoekers.\n\n**Bezoek.** De webserver houdt een logboek van bezoeken bij, met ingekorte IP-adressen, voor hooguit 30 dagen. We gebruiken het om bezoek te tellen en storingen te vinden.\n\n**De kaart.** De kaartbeelden komen van OpenStreetMap. Open je een pagina met een kaart, dan haalt je browser ze daar op en ziet OpenStreetMap je IP-adres. Lees het [privacybeleid van OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy) (Engels)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

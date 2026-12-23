@@ -1085,6 +1085,13 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 
 ## 6. Deploy & beheer
 
+- [ ] **vedatour.org** (`sites/vedatour`, 23-12-2026): eerste schets van de
+      toursite, `noindex`. Open: data, tijden en plaatsen bevestigen; hoe je je
+      aanmeldt (tickets of donatie, zie de betaalplugin); organisatie en
+      contact op de site; foto's met toestemming; teksten in Frans, Duits en
+      Bulgaars laten nalezen; daarna `noindex` eraf.
+      - [ ] Titel en beschrijving van een evenement per taal (nu Engels).
+      - [ ] Kleur van de kaartpunten uit het thema.
 - [ ] **pi-utrecht.nl** (`sites/pi`): **live sinds 11-12-2026** op de VPS
       (uitgerold, DNS om, Caddy-blokken aan, HTTPS; nog `noindex`). Open:
       SMTP voor het contactformulier (`PI_SMTP_*`, `PI_MAIL_FROM`,
