@@ -18,9 +18,9 @@ export default defineImprint({
   },
   widgets: widgetRegistry,
   // English is the base language (the meetings are in English), without a prefix; the others live
-  // under /nl, /fr, /de and /bg with the same slugs (design/meertaligheid.md layer 4). Another
+  // under /nl, /fr, /de, /bg and /es with the same slugs (design/meertaligheid.md layer 4). Another
   // language: add it here, its texts in src/lib/texts.ts, and its pages and menu in the admin.
-  locales: ["en", "nl", "fr", "de", "bg"],
+  locales: ["en", "nl", "fr", "de", "bg", "es"],
   defaultLocale: "en",
   // Tickets on the page of a meeting, paid at Mollie (docs/design/betalingen.md). Without a key nothing is for sale.
   plugins: [eventsPlugin(), betalingenPlugin({ mollieApiKey: process.env.MOLLIE_API_KEY, baseUrl: process.env.PAYMENTS_BASE_URL })],

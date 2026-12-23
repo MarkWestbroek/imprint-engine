@@ -26,14 +26,15 @@ test("an event shows the clock of its own place, not the Dutch one", () => {
   assert.equal(withZone("2027-04-10T19:00", "Europe/Sofia"), "2027-04-10T19:00+03:00");
 });
 
-test("the agenda in five languages, with the addresses of that side of the site", () => {
-  assert.deepEqual(catalogLocales(messages), ["en", "nl", "fr", "de", "bg"]);
+test("the agenda in six languages, with the addresses of that side of the site", () => {
+  assert.deepEqual(catalogLocales(messages), ["en", "nl", "fr", "de", "bg", "es"]);
   const expected: Record<string, [string, string]> = {
     en: ["10 April", "also online"],
     nl: ["zaterdag 10 april", "ook online"],
     fr: ["samedi 10 avril", "aussi en ligne"],
     de: ["Samstag, 10. April", "auch online"],
     bg: ["събота, 10 април", "и онлайн"],
+    es: ["sábado, 10 de abril", "también en línea"],
   };
   for (const [locale, [day, online]] of Object.entries(expected)) {
     const prefix = locale === "en" ? "" : `/${locale}`;

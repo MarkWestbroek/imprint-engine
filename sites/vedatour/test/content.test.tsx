@@ -13,7 +13,7 @@ import { widgetRegistry } from "../src/widgets/registry";
 /** The starting content is valid, complete in every language, and its internal links lead somewhere. */
 
 const CONTENT = path.resolve(import.meta.dirname, "../content");
-const LOCALES = ["en", "nl", "fr", "de", "bg"]; // as imprint.config.ts
+const LOCALES = ["en", "nl", "fr", "de", "bg", "es"]; // as imprint.config.ts
 const store = new FileContentStore(CONTENT, { widgets: widgetRegistry, defaultLocale: "en", locales: LOCALES });
 const inLang = (locale: string) => localeReadOptions(locale, "en");
 const events = readdirSync(path.join(CONTENT, "items/event")).map((f) => ({
