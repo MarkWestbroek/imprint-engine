@@ -247,8 +247,17 @@ zien, inclusief header en footer.
   de ontwikkelaar in beide talen bijgehouden. De Omnium-site
   (omnium.imprint-engine.nl) is ook tweetalig; daar komen alle pagina's uit de
   admin en vertaal je elke pagina met het tabblad `en`.
+- **De lijst op een site in meer talen**: elke pagina staat er één keer in,
+  in de taal die je boven de lijst kiest bij **Language**. Standaard is dat
+  de basistaal van de site. Achter de pagina staan haar andere talen: `nl ✓`
+  is er, `nl ⚠` loopt achter op de basistaal en `+ es` is er nog niet. Een
+  klik op de titel of op *Edit* opent de pagina in de gekozen taal, een klik
+  op een taal erachter opent die taalversie. Heeft een pagina de gekozen taal
+  nog niet, dan staat de titel er grijs met *no … version yet* en heet de
+  knop *Translate*. *Delete nl* verwijdert alleen die taalversie. **All
+  versions** toont de oude lijst, met een regel per taalversie.
 - **Een vertaling maken**: in de lijst staat bij elk item de kolom
-  *Translations*, en boven het formulier en in de studio staan tabbladen per
+  *Other languages*, en boven het formulier en in de studio staan tabbladen per
   taal. `+ en` opent het item in het Engels: je begint met een kopie van de
   Nederlandse versie, als concept, en er is niets opgeslagen tot je op Save
   drukt. Vertaal de tekst, haal *draft* weg en sla op. `en ✓` opent een

@@ -151,8 +151,11 @@ async function main() {
     }
 
     // composed pages (widget layouts)
-    for (const file of await listFiles(path.join(CONTENT_DIR, "pages"), ".json")) {
-      const doc = PageDocSchema.parse(inBaseLang(await json(file)));
+    // The base language first: a translation written before its source would look outdated in the admin.
+    const docs = [];
+    for (const file of await listFiles(path.join(CONTENT_DIR, "pages"), ".json")) docs.push(PageDocSchema.parse(inBaseLang(await json(file))));
+    docs.sort((x, y) => Number(x.lang !== baseLang) - Number(y.lang !== baseLang));
+    for (const doc of docs) {
       if (!(await mag("page", doc.slug, doc.lang))) continue;
       await store.putItem("page", doc.slug, doc, { lang: doc.lang, by });
       console.log(`page      ✓ ${doc.slug} (${doc.lang}, layout)`);

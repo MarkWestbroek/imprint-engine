@@ -1092,6 +1092,13 @@ flowchart TD
   een kopie van de basistaal, als concept; pas Save schrijft. `isOutdated`
   vergelijkt de `txFrom` van vertaling en bron. Er komt geen server action
   bij, dus de routebestanden van de sites veranderen niet.
+- **De lijst** (`ListScreen` → `admin/item-list.tsx`, client): de server
+  geeft alle huidige versies mee met per versie of ze achterloopt; de client
+  leest de gekozen taal uit `?lang=` (`useSearchParams`, dus ook hier geen
+  wijziging in de routebestanden) en `listRows` (`admin/list-rows.ts`, puur)
+  maakt er één rij per slug van, of met `lang=all` één rij per versie. De
+  seed schrijft de basistaal eerst, anders lijkt een vertaling die vóór haar
+  bron is geschreven verouderd.
 
 Dezelfde store is ook als **JSON-API** ontsloten (`/api/content/...`, zie de
 README): één catch-all route handler die de `ContentStore` aanroept, met
