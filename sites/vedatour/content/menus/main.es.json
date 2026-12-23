@@ -1,0 +1,18 @@
+{
+  "name": "main",
+  "lang": "es",
+  "items": [
+    {
+      "label": "Gira",
+      "page": "home"
+    },
+    {
+      "label": "Agenda",
+      "url": "/events"
+    },
+    {
+      "label": "Sobre Vedaji",
+      "page": "vedaji"
+    }
+  ]
+}

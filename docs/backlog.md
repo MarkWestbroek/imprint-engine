@@ -133,7 +133,7 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [x] ~~**agenda op de kaart, in vijf talen**~~ — gedaan 22-12-2026
       (`plugin-events`: widget `events-map`, kaart op `/events` en per
       evenement, tijdzone per evenement, teksten en/nl/fr/de/bg).
-      - [ ] Frans, Duits en Bulgaars laten nalezen door een moedertaalspreker.
+      - [ ] Frans, Duits, Bulgaars en Spaans (erbij sinds 23-12-2026) laten nalezen door een moedertaalspreker.
       - [ ] Titel en beschrijving van een evenement per taal.
       - [ ] De formulieren waarmee leden een evenement plannen zijn nog
             Nederlands; de zoekpagina en standaardwidgets kennen nog geen

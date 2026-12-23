@@ -1235,7 +1235,7 @@ niet van elkaar afwijken.
   `Europe/Amsterdam`), `repeat` als tekst; widgets `events` en
   `events-map` (`placesOf` maakt per plek één punt uit `coordinates`, het
   tekenen doet `MapIsland` uit `@imprint/widgets-standard/map`); vaste
-  teksten in vijf talen in `src/messages.ts`: de site geeft `locale` en
+  teksten in zes talen in `src/messages.ts`: de site geeft `locale` en
   `pathPrefix` mee aan `pluginPublicRoute`, anders geldt `uiLocale`; routes `/events` en `/events/<slug>`; "komend" wordt bij het
   renderen bepaald, dus een vooraf gerenderde pagina toont de stand van zijn
   laatste build — backlog: dagelijkse herbouw; stap b: de acties
@@ -2594,7 +2594,7 @@ flowchart LR
 ```
 
 Een elfde site, `sites/vedatour`, is de **toursite van Vedaji** (poort 3990,
-vedatour.org; nog `noindex`): vijf talen, met Engels als basistaal, en één
+vedatour.org; nog `noindex`): zes talen, met Engels als basistaal, en één
 plugin (`eventsPlugin()`). Anders dan paratmos en pi, met een map per taal,
 bedient hier **één route** alle talen: `(site)/[[...slug]]`. `addressOf`
 (`lib/locale.ts`) haalt met `splitLocalePath` de taal uit het adres; de layout

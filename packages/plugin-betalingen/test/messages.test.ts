@@ -8,7 +8,7 @@ import type { Order } from "../src/store";
 const order = { ref: "ABCD2345", title: "Evening", locale: "en", buyerName: "Anna", buyerEmail: "anna@example.org", totalCents: 5000, test: false } as Order;
 
 test("the mail says what was bought, in every language, with a QR code per ticket", () => {
-  assert.deepEqual(catalogLocales(paymentTexts), ["en", "nl", "fr", "de", "bg"]);
+  assert.deepEqual(catalogLocales(paymentTexts), ["en", "nl", "fr", "de", "bg", "es"]);
   for (const locale of catalogLocales(paymentTexts)) {
     const mail = ticketsMail({
       site: "Veda Tour",

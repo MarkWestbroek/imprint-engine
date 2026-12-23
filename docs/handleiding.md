@@ -698,8 +698,8 @@ andere sites, met een paar dingen van commonground.nl:
   Zonder *address* laat de kaart op de pagina van het evenement de stad zien,
   met adres de straat. Komt iemand thuis bij een ander samen, laat het adres
   dan leeg en neem de coördinaten van het centrum.
-  **Talen:** de vaste teksten zijn er in Engels, Nederlands, Frans, Duits en
-  Bulgaars. Titel en beschrijving verschijnen zoals je ze invult.
+  **Talen:** de vaste teksten zijn er in Engels, Nederlands, Frans, Duits,
+  Bulgaars en Spaans. Titel en beschrijving verschijnen zoals je ze invult.
   **Tickets verkopen** (als je site de betaalplugin heeft): voeg onder
   *tickets* per soort een rij toe met *code* (kleine letters, bijvoorbeeld
   `regular`), *name*, *price* in euro's (`25` of `25.00`; `0` is gratis) en

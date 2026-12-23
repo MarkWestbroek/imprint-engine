@@ -1,0 +1,27 @@
+{
+  "slug": "privacy",
+  "lang": "es",
+  "title": "Privacidad",
+  "description": "Qué guarda este sitio sobre ti y qué no.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Este sitio no tiene publicidad, ni cookies de seguimiento, ni cuentas para visitantes.\n\n**Visitas.** El servidor web guarda un registro de las visitas, con direcciones IP acortadas, durante 30 días como máximo. Lo usamos para contar visitas y encontrar fallos.\n\n**El mapa.** Las imágenes del mapa vienen de OpenStreetMap. Cuando abres una página con un mapa, tu navegador las descarga de allí, así que OpenStreetMap ve tu dirección IP. Lee la [política de privacidad de OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
