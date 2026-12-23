@@ -711,8 +711,14 @@ andere sites, met een paar dingen van commonground.nl:
   *code* niet meer als er al verkocht is, want daarop telt de site; naam en
   prijs mag je wel wijzigen (al gekochte tickets blijven zoals ze waren). Staat
   er "testmodus" bij, dan gaat er geen echt geld om en zijn de tickets niet
-  geldig. Verkoop je ergens anders, gebruik dan *ticketLink*. Een overzicht van
-  bestellingen is er nog niet; betalingen zie je in je Mollie-account.
+  geldig. Verkoop je ergens anders, gebruik dan *ticketLink*.
+  **Bestellingen bekijken:** onder **Tickets → Orders** in de admin staat per
+  evenement hoeveel kaarten er betaald zijn en wat er is ontvangen, en
+  daaronder elke bestelling met datum, bestelnummer, naam, e-mailadres en
+  status. *Tickets* bij een betaalde bestelling opent de pagina met de
+  QR-codes, handig als een koper de mail kwijt is. Proefaankopen staan apart
+  onder *Test orders*. Het scherm is er voor redacteuren en beheerders, niet
+  voor lezers. Terugbetalen doe je in je Mollie-account.
   Staat bij een evenement **Aanmelding** aan (het vinkje *rsvp* in de
   admin, eventueel met een maximum), dan kiezen ingelogde leden met een
   bevestigd adres *ik kom / misschien / ik kom niet*; de pagina telt mee,

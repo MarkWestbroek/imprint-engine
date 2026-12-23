@@ -1,7 +1,7 @@
-import { and, asc, eq, gt, isNull, lt, ne, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, gt, isNull, lt, ne, or, sql } from "drizzle-orm";
 import type { PgDb } from "@imprint/content-core/db-store.pg";
 import { orderLines, orders, payments, tickets } from "./db-schema.pg";
-import { fits, type Limits, type NewOrder, type Order, type OrderLine, type OrderStatus, type PaymentRow, type PaymentStore, type Ticket } from "./store";
+import { fits, foldSales, type ItemSales, type OrderRow, type Limits, type NewOrder, type Order, type OrderLine, type OrderStatus, type PaymentRow, type PaymentStore, type Ticket } from "./store";
 
 type Tx = Parameters<Parameters<PgDb["transaction"]>[0]>[0];
 const asOrder = (r: typeof orders.$inferSelect | undefined): Order | null => (r ? (r as Order) : null);
@@ -109,5 +109,36 @@ export class PgPaymentStore implements PaymentStore {
 
   async purgeUnpaid(before: Date) {
     return (await this.db.delete(orders).where(and(ne(orders.status, "paid"), lt(orders.createdAt, before))).returning({ id: orders.id })).length;
+  }
+
+  async listOrders(test: boolean, limit: number): Promise<OrderRow[]> {
+    const rows = await this.db.select().from(orders).where(eq(orders.test, test)).orderBy(desc(orders.createdAt), desc(orders.id)).limit(limit);
+    if (rows.length === 0) return [];
+    const { orderId, code, name, unitCents, quantity } = orderLines;
+    const lines = await this.db
+      .select({ orderId, code, name, unitCents, quantity })
+      .from(orderLines)
+      .where(inArray(orderId, rows.map((r) => r.id)))
+      .orderBy(asc(orderLines.id));
+    return rows.map((r) => ({ ...asOrder(r)!, lines: lines.filter((l) => l.orderId === r.id).map(({ orderId: _, ...line }) => line) }));
+  }
+
+  async sales(test: boolean): Promise<ItemSales[]> {
+    const rows = await this.db
+      .select({
+        kind: orders.kind,
+        item: orders.item,
+        title: sql<string>`max(${orders.title})`,
+        code: orderLines.code,
+        name: sql<string>`max(${orderLines.name})`,
+        sold: sql<string>`sum(${orderLines.quantity})`,
+        cents: sql<string>`sum(${orderLines.quantity} * ${orderLines.unitCents})`,
+      })
+      .from(orderLines)
+      .innerJoin(orders, eq(orders.id, orderLines.orderId))
+      .where(and(eq(orders.status, "paid"), eq(orders.test, test)))
+      .groupBy(orders.kind, orders.item, orderLines.code)
+      .orderBy(orders.kind, orders.item, orderLines.code);
+    return foldSales(rows.map((r) => ({ ...r, sold: Number(r.sold), cents: Number(r.cents) })));
   }
 }

@@ -1,5 +1,6 @@
 import { definePlugin, type ImprintPlugin, type PluginAction } from "@imprint/runtime-admin";
 import { paymentActions } from "./actions";
+import { paymentsScreen } from "./admin-screen";
 import { demoTickets } from "./demo-tickets";
 import { eventTickets } from "./event-tickets";
 import { mollieProvider } from "./mollie";
@@ -27,11 +28,14 @@ export function betalingenPlugin(
   const provider = opts.provider ?? (opts.mollieApiKey ? mollieProvider(opts.mollieApiKey) : null);
   // The trial purchase never exists next to real money.
   const sources = [...(opts.sources ?? [eventTickets()]), ...(provider?.test ? [demoTickets()] : [])];
+  const actions = paymentActions({ provider, sources, baseUrl: opts.baseUrl });
   return definePlugin({
     name: PAYMENTS,
     version: "0.1.0",
     storage: paymentsStorage,
-    actions: paymentActions({ provider, sources, baseUrl: opts.baseUrl }) as unknown as Record<string, PluginAction>,
+    menu: [{ group: "content", section: "Tickets", items: [{ href: `/admin/${PAYMENTS}`, label: "Orders" }] }],
+    screen: paymentsScreen(actions.overview),
+    actions: actions as unknown as Record<string, PluginAction>,
     publicRoute: paymentsPublicRoute,
   });
 }
