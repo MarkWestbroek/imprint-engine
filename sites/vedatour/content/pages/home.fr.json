@@ -1,0 +1,91 @@
+{
+  "slug": "home",
+  "lang": "fr",
+  "title": "Satsang et kirtan avec Vedaji",
+  "description": "Au printemps 2027, Vedaji voyage à travers l'Allemagne. Voyez où et quand, sur la carte et dans l'agenda.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "opening",
+                "config": {
+                  "eyebrow": "Tournée en Europe, printemps 2027",
+                  "heading": "Satsang et kirtan avec Vedaji",
+                  "text": "Une semaine de chant, de silence et d'échange, de Cologne à Berlin. Les rencontres se déroulent en anglais.",
+                  "buttonLabel": "Voir toutes les dates",
+                  "buttonUrl": "/fr/events"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Les dates peuvent encore changer",
+                  "markdown": "Ceci est la première version du programme. Les horaires, les lieux et les modalités de participation seront publiés ici. D'autres villes pourront s'ajouter.",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Où nous nous retrouvons"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Quand nous nous retrouvons",
+                  "limit": 10
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "À quoi s'attendre",
+                  "markdown": "Le **satsang**, c'est s'asseoir ensemble autour d'une parole, de questions et du silence. Le **kirtan**, c'est chanter ensemble : une voix chante une phrase et tout le monde la reprend. Aucune expérience n'est nécessaire, et il n'est pas nécessaire de connaître les paroles."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

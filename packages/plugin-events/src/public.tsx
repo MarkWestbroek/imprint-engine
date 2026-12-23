@@ -5,9 +5,10 @@ import { AttendButton } from "./attend-button";
 import { EventList } from "./event-list";
 import { getEvent, listEvents } from "./events";
 import { EventsMap } from "./events-map";
-import { EVENTS_PREFIX, eventHref, eventSummary, eventsHref, formatWhen, isPast } from "./href";
+import { EVENTS_PREFIX, eventHref, eventSummary, eventsHref, isPast } from "./href";
 import { messages } from "./messages";
 import type { Event } from "./schemas";
+import { eventWhen } from "./when";
 import { mediaSrc } from "@imprint/runtime-admin/media-ref";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -42,7 +43,7 @@ function EventView({ event, call, locale, prefix }: { event: Event; call?: Plugi
       <h1 className="text-3xl font-semibold tracking-tight">{event.title}</h1>
       <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 rounded-md border border-line bg-surface p-5 text-[15px]">
         <Row label={t.when}>
-          <time dateTime={event.start}>{formatWhen(event.start, event.end, locale, event.timeZone)}</time>
+          <time dateTime={event.timeToCome ? event.start.slice(0, 10) : event.start}>{eventWhen(event, locale)}</time>
           {event.repeat && <span className="block text-muted">{event.repeat}</span>}
         </Row>
         {(event.location || event.address || event.online) && (
@@ -94,9 +95,10 @@ function EventView({ event, call, locale, prefix }: { event: Event; call?: Plugi
       <div className="markdown mt-6" data-annotation-field="body">
         <Markdown>{event.body || event.summary}</Markdown>
       </div>
+      {/* Without an address the point only says which town. */}
       {event.coordinates && (
         <div className="mt-6">
-          <EventsMap events={[event]} locale={locale} prefix={prefix} height={280} zoom={14} />
+          <EventsMap events={[event]} locale={locale} prefix={prefix} height={280} zoom={event.address ? 14 : 9} />
         </div>
       )}
       {event.tags.length > 0 && (

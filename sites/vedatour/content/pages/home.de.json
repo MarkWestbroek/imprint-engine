@@ -1,0 +1,91 @@
+{
+  "slug": "home",
+  "lang": "de",
+  "title": "Satsang und Kirtan mit Vedaji",
+  "description": "Vedaji reist im Frühjahr 2027 durch Deutschland. Hier steht, wo und wann, auf der Karte und im Kalender.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "opening",
+                "config": {
+                  "eyebrow": "Tour in Europa, Frühjahr 2027",
+                  "heading": "Satsang und Kirtan mit Vedaji",
+                  "text": "Eine Woche mit Singen, Stille und Gespräch, von Köln bis Berlin. Die Treffen finden auf Englisch statt.",
+                  "buttonLabel": "Alle Termine ansehen",
+                  "buttonUrl": "/de/events"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Die Termine können sich noch ändern",
+                  "markdown": "Dies ist die erste Fassung des Programms. Uhrzeiten, Orte und wie du teilnehmen kannst, folgen hier. Es können noch weitere Orte dazukommen.",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Wo wir uns treffen"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Wann wir uns treffen",
+                  "limit": 10
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Was dich erwartet",
+                  "markdown": "**Satsang** heißt zusammensitzen, mit einem Vortrag, Fragen und Stille. **Kirtan** heißt gemeinsam singen: Eine Stimme singt eine Zeile vor, und alle wiederholen sie. Du brauchst keine Erfahrung und musst die Worte nicht kennen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

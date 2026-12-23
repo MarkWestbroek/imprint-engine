@@ -3,10 +3,11 @@ import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { catalogLocales } from "@imprint/content-core/messages";
 import { EventList } from "../src/event-list";
-import { eventHref, formatDay, formatWhen, withZone } from "../src/href";
+import { eventHref, formatDay, formatWhen, isPast, withZone } from "../src/href";
 import { messages } from "../src/messages";
 import { parseCoordinates, placesOf } from "../src/places";
 import { EventSchema } from "../src/schemas";
+import { eventWhen } from "../src/when";
 
 const sofia = EventSchema.parse({
   slug: "sofia",
@@ -67,4 +68,19 @@ test("one marker per place; events without coordinates are not on the map", () =
 test("an event from before these fields still parses, in Dutch time and off the map", () => {
   const old = EventSchema.parse({ slug: "a", title: "A", start: "2026-11-30T15:00+01:00" });
   assert.deepEqual([old.coordinates, old.timeZone], ["", "Europe/Amsterdam"]);
+});
+
+test("a day without a time yet: the day and 'time to be announced', never the stored time", () => {
+  const tour = EventSchema.parse({ ...sofia, start: "2027-04-10T00:00+03:00", end: "", timeToCome: true });
+  assert.match(eventWhen(tour, "en"), /^Saturday,? 10 April 2027 \(time to be announced\)$/);
+  assert.equal(eventWhen(tour, "nl"), "zaterdag 10 april 2027 (tijd volgt)");
+  assert.equal(eventWhen(sofia, "nl"), formatWhen(sofia.start, sofia.end, "nl", sofia.timeZone));
+  for (const locale of catalogLocales(messages)) {
+    const html = renderToStaticMarkup(<EventList events={[tour]} locale={locale} />);
+    assert.ok(html.includes(messages[locale as keyof typeof messages].timeToCome), locale);
+    assert.ok(!html.includes("00:00"), locale);
+  }
+  // Coming until the day itself is over.
+  assert.equal(isPast(tour, new Date("2027-04-10T18:00+03:00")), false);
+  assert.equal(isPast(tour, new Date("2027-04-11T01:00+03:00")), true);
 });

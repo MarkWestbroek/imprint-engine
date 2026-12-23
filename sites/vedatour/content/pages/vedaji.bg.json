@@ -1,0 +1,43 @@
+{
+  "slug": "vedaji",
+  "lang": "bg",
+  "title": "За Ведаджи",
+  "description": "Кой е Ведаджи: духовен учител, бивш ръководител на манастир в Индия, който сега живее в Атланта.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Ведаджи е духовен учител. След години начело на манастир в Индия Ведаджи сега живее в Атланта, САЩ, и пътува, за да води сатсанг и киртан.\n\nВедаджи е създател на Chitta Cleanse Technique, форма на медитация, и основател на Food4Lives и Mindful Seva Institute."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Четете и слушайте",
+                  "markdown": "- [chittacleanse.com](https://www.chittacleanse.com/), сайтът на Ведаджи (на английски)\n- [Ведаджи в YouTube](https://www.youtube.com/@vedaji)\n- [Ведаджи в Instagram](https://www.instagram.com/vedathemonk/)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

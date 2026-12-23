@@ -10,6 +10,7 @@
 #   omnium     → 127.0.0.1:3500      (informatiesite over Omnium)
 #   taal       → 127.0.0.1:3700      (taaltraining; 3600 is de werkplek op Fundament)
 #   pi         → 127.0.0.1:3980      (pi-utrecht.nl)
+#   vedatour   → 127.0.0.1:3990      (vedatour.org)
 #   demo       → 127.0.0.1:3850      (demo.imprint-engine.nl; af en toe leeg, deploy.sh reset demo)
 #   help       → 127.0.0.1:3150      (help.imprint-engine.nl; de handleiding, bij elke build uit docs/handleiding.md)
 #   postgres   → 127.0.0.1:5434      (Omnium gebruikt 5433)
@@ -52,6 +53,7 @@ services:
       PARATMOS_DB_PASSWORD: ${PARATMOS_DB_PASSWORD:-}
       AGENDAAS_DB_PASSWORD: ${AGENDAAS_DB_PASSWORD:-}
       PI_DB_PASSWORD: ${PI_DB_PASSWORD:-}
+      VEDATOUR_DB_PASSWORD: ${VEDATOUR_DB_PASSWORD:-}
       DEMO_DB_PASSWORD: ${DEMO_DB_PASSWORD:-}
       HELP_DB_PASSWORD: ${HELP_DB_PASSWORD:-}
     ports:
@@ -352,6 +354,28 @@ services:
       - pi_assets:/data/assets
       - /srv/imprint-stats/pi:/data/stats:ro
 
+  # vedatour.org: de tour van Vedaji. Site, pagina's en menu (vijf talen) via
+  # `./deploy.sh seed vedatour --only=site,page,menu --lang=en`, de bijeenkomsten
+  # via `put:content` (docs/deploy-vps.md).
+  vedatour:
+    <<: *site
+    image: imprint/vedatour:${VEDATOUR_TAG:-latest}
+    build:
+      context: ../..
+      args: { SITE: vedatour, BUILD_ID: "${BUILD_ID:-dev}", OMNIUM_URL: *omnium_url }
+      network: host
+      secrets: [database_url]
+    environment:
+      STATS_REPORT_DIR: /data/stats
+      DATABASE_URL: postgres://vedatour:${VEDATOUR_DB_PASSWORD}@postgres:5432/vedatour
+      SESSION_SECRET: ${VEDATOUR_SESSION_SECRET:-}
+      ASSET_ROOT: /data/assets
+    ports:
+      - "127.0.0.1:${VEDATOUR_PORT:-3990}:3000"
+    volumes:
+      - vedatour_assets:/data/assets
+      - /srv/imprint-stats/vedatour:/data/stats:ro
+
   # demo.imprint-engine.nl (docs/design/editor-demo.md): een verzonnen buurttuin
   # om de studio en de plugins voor leden te proberen. Af en toe leeg en opnieuw
   # gevuld (`./deploy.sh reset demo`, met de hand); niet in de backup. Geen
@@ -425,6 +449,7 @@ volumes:
   paratmos_assets:
   agendaas_assets:
   pi_assets:
+  vedatour_assets:
 
 networks:
   imprint_net:

@@ -78,10 +78,11 @@ export function formatMonth(iso: string, locale = "nl", timeZone = DEFAULT_ZONE)
   return d.toLocaleDateString(tag(locale), { month: "long", year: "numeric", timeZone: timeZone || DEFAULT_ZONE });
 }
 
-/** Over when its end (or, without one, its start) has passed. */
-export function isPast(event: { start: string; end: string }, now = new Date()): boolean {
+/** Over when its end (or, without one, its start) has passed; with the time still to come, a day later. */
+export function isPast(event: { start: string; end: string; timeToCome?: boolean }, now = new Date()): boolean {
   const last = new Date(event.end || event.start);
-  return !Number.isNaN(last.getTime()) && last.getTime() < now.getTime();
+  const slack = event.timeToCome ? 24 * 60 * 60 * 1000 : 0;
+  return !Number.isNaN(last.getTime()) && last.getTime() + slack < now.getTime();
 }
 
 /** The list text without Markdown, cut at a word. */

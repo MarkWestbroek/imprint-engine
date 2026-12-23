@@ -437,6 +437,36 @@ www.pi-utrecht.nl {
 	redir https://pi-utrecht.nl{uri} permanent
 }
 
+# vedatour.org: de tour van Vedaji. Pas aanzetten als de A-records van
+# vedatour.org (en www) naar de VPS wijzen, geen AAAA. Het logboek met
+# ingekorte IP-adressen en 30 dagen (720h) staat zo in de privacytekst van de site.
+vedatour.org {
+	import veilig
+	log {
+		output file /var/log/caddy/vedatour.log {
+			roll_size 50MiB
+			roll_keep 5
+			roll_keep_for 720h
+			mode 0644
+		}
+		format filter {
+			request>remote_ip ip_mask 24 48
+			request>client_ip ip_mask 24 48
+			request>headers>Cookie delete
+			request>headers>Authorization delete
+			resp_headers>Set-Cookie delete
+			request>uri query {
+				delete token
+			}
+		}
+	}
+	reverse_proxy 127.0.0.1:3990
+}
+
+www.vedatour.org {
+	redir https://vedatour.org{uri} permanent
+}
+
 # Het tijdelijke adres uit het plan (nog geen A-record); wijst door naar agendaas.nl.
 afspraak.imprint-engine.nl {
 	redir https://agendaas.nl{uri} 302

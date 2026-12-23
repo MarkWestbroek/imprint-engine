@@ -11,6 +11,7 @@ export type EventsMessages = {
   event: string;
   over: string;
   when: string;
+  timeToCome: string;
   where: string;
   place: string;
   alsoOnline: string;
@@ -61,6 +62,7 @@ export const messages = {
     event: "Event",
     over: "past",
     when: "When",
+    timeToCome: "time to be announced",
     where: "Where",
     place: "location",
     alsoOnline: "You can also join online",
@@ -112,6 +114,7 @@ export const messages = {
     event: "Evenement",
     over: "geweest",
     when: "Wanneer",
+    timeToCome: "tijd volgt",
     where: "Waar",
     place: "locatie",
     alsoOnline: "Ook online bij te wonen",
@@ -163,6 +166,7 @@ export const messages = {
     event: "Événement",
     over: "passé",
     when: "Quand",
+    timeToCome: "horaire à confirmer",
     where: "Où",
     place: "lieu",
     alsoOnline: "Participation en ligne possible",
@@ -214,6 +218,7 @@ export const messages = {
     event: "Veranstaltung",
     over: "vorbei",
     when: "Wann",
+    timeToCome: "Uhrzeit folgt",
     where: "Wo",
     place: "Ort",
     alsoOnline: "Teilnahme auch online möglich",
@@ -265,6 +270,7 @@ export const messages = {
     event: "Събитие",
     over: "отминало",
     when: "Кога",
+    timeToCome: "часът ще бъде обявен",
     where: "Къде",
     place: "място",
     alsoOnline: "Възможно е и онлайн участие",

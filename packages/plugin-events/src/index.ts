@@ -59,6 +59,7 @@ export { EventTools, GroupAgendaTools } from "./event-tools";
 export { memberEventActions, type EventInput, type EventRights, type GroupAgenda } from "./member-actions";
 export { EventSchema, type Event } from "./schemas";
 export { EventsConfig, EventsMapConfig, type EventsConfig as EventsWidgetConfig } from "./widget";
+export { eventWhen } from "./when";
 export { EventsMap } from "./events-map";
 export { parseCoordinates, placesOf } from "./places";
 export { getEvent, listEvents } from "./events";

@@ -31,6 +31,7 @@ export const eventsContentTypes: ContentTypeDefinition[] = [
       body: "",
       start: new Date().toISOString().slice(0, 16) + "+01:00",
       end: "",
+      timeToCome: false,
       location: "",
       address: "",
       locationLink: "",

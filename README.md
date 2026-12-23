@@ -98,6 +98,7 @@ De sites:
 | `taal` | taaltraining |
 | `agendaas` | datumprikker |
 | `pi` | praktijksite (Postural Integration), tweetalig |
+| `vedatour` | toursite met agenda en kaart, vijf talen |
 | `omnium` | informatiesite met presentaties |
 | `inrichting` | wizard en overzichten voor de inrichting van e-diensten |
 

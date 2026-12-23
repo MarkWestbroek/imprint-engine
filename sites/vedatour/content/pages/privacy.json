@@ -1,0 +1,26 @@
+{
+  "slug": "privacy",
+  "title": "Privacy",
+  "description": "What this site does and does not keep about you.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "This site has no advertising, no tracking cookies and no accounts for visitors.\n\n**Visits.** The web server keeps a log of visits, with shortened IP addresses, for at most 30 days. We use it to count visits and to find faults.\n\n**The map.** The map images come from OpenStreetMap. When you open a page with a map, your browser fetches them there, so OpenStreetMap sees your IP address. Read the [privacy policy of OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

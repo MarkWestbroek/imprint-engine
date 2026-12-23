@@ -693,6 +693,11 @@ andere sites, met een paar dingen van commonground.nl:
   **Tijd ter plaatse:** in een andere tijdzone vul je *timeZone* in (zoals
   `Europe/Sofia`); de site toont dan de tijd zoals de klok daar staat. Het
   begin schrijf je met het verschil van die plek: `2027-05-08T19:00+03:00`.
+  **Tijd nog niet bekend:** zet *timeToCome* aan. De site toont dan alleen de
+  dag met "tijd volgt"; de tijd die je bij het begin invult, ziet niemand.
+  Zonder *address* laat de kaart op de pagina van het evenement de stad zien,
+  met adres de straat. Komt iemand thuis bij een ander samen, laat het adres
+  dan leeg en neem de coördinaten van het centrum.
   **Talen:** de vaste teksten zijn er in Engels, Nederlands, Frans, Duits en
   Bulgaars. Titel en beschrijving verschijnen zoals je ze invult.
   Staat bij een evenement **Aanmelding** aan (het vinkje *rsvp* in de

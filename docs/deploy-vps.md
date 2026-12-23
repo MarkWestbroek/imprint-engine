@@ -627,6 +627,19 @@ De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
 Opruimen van verlopen agendazen gebeurt nu bij elke nieuwe agendaas; een
 dagelijkse taak (`PrikkerService.purge()`) volgt in fase 2.
 
+**vedatour.org** (`vedatour`, poort 3990; `noindex`): de tour van Vedaji, in
+vijf talen. Zelfde stappen als pi hieronder, met `vedatour` / `VEDATOUR_*`,
+`--lang=en` bij de seed, en na de seed ook de bijeenkomsten (de root-seed kent
+geen evenementen):
+
+```bash
+docker compose run --rm -T -e DATABASE_URL="postgres://vedatour:$VEDATOUR_DB_PASSWORD@postgres:5432/vedatour" \
+	tools npm run put:content --workspace=vedatour -- event
+```
+
+DNS bij mijn.host: A-records voor `vedatour.org` en `www` naar het VPS-adres;
+de AAAA-records van de parkeerpagina weg, anders mislukt het certificaat.
+
 **pi-utrecht.nl** (`pi`, poort 3980; live sinds 11 december 2026, zo uitgerold;
 nog `noindex`, het contactformulier wacht op SMTP): Marks praktijk voor
 Postural Integration, overgezet van het WordPress op pi.markwestbroek.nl. Dat

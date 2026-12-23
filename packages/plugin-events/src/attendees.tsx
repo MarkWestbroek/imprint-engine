@@ -3,7 +3,8 @@ import { messagesFor } from "@imprint/content-core/messages";
 import type { AdminContext } from "@imprint/runtime-admin";
 import { attendees } from "./actions";
 import { getEvent } from "./events";
-import { eventHref, formatWhen } from "./href";
+import { eventHref } from "./href";
+import { eventWhen } from "./when";
 import { messages } from "./messages";
 
 /**
@@ -28,7 +29,7 @@ export async function EventAttendeesScreen({ admin, slug }: { admin: AdminContex
         ← {event.title}
       </Link>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight">{t.attendeesOf(event.title)}</h1>
-      <p className="mt-1 text-muted">{formatWhen(event.start, event.end, locale, event.timeZone)}</p>
+      <p className="mt-1 text-muted">{eventWhen(event, locale)}</p>
       <p className="mt-4 text-sm">
         {t.attending(count("attending"))} · {t.maybe(count("maybe"))} · {t.notComing(count("not"))}
         {event.maxAttendees !== undefined && ` · ${t.maximum(event.maxAttendees)}`}
