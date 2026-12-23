@@ -639,6 +639,8 @@ docker compose run --rm -T -e DATABASE_URL="postgres://vedatour:$VEDATOUR_DB_PAS
 
 DNS bij mijn.host: A-records voor `vedatour.org` en `www` naar het VPS-adres;
 de AAAA-records van de parkeerpagina weg, anders mislukt het certificaat.
+Let op bij elke nieuwe site: de Dockerfile kopieert `public/`, dus die map moet
+bestaan (desnoods met alleen `.gitkeep`).
 
 **pi-utrecht.nl** (`pi`, poort 3980; live sinds 11 december 2026, zo uitgerold;
 nog `noindex`, het contactformulier wacht op SMTP): Marks praktijk voor
