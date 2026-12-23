@@ -8,6 +8,7 @@ import {
   useState,
   useTransition,
 } from "react";
+import { localInputToIso } from "./local-time";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { LayoutRow } from "@imprint/content-core";
@@ -188,7 +189,7 @@ export function StudioTopBar({ isNew }: { isNew: boolean }) {
 
   const save = () =>
     startTransition(async () => {
-      const result = await actions.savePageDraft(slug, lang, { validFrom, validTo });
+      const result = await actions.savePageDraft(slug, lang, { validFrom: localInputToIso(validFrom), validTo: localInputToIso(validTo) });
       if (result.ok && result.slug) {
         setMessage({ ok: true, text: "Saved ✓" });
         if (result.slug !== slug || (result.lang && result.lang !== lang)) {
@@ -235,7 +236,7 @@ export function StudioTopBar({ isNew }: { isNew: boolean }) {
       )}
       <span className="ml-auto flex items-center gap-2 text-xs text-muted">
         <label>
-          valid from{" "}
+          <span title="In your own time zone">valid from</span>{" "}
           <input
             type="datetime-local"
             value={validFrom}

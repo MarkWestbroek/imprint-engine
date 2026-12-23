@@ -121,6 +121,13 @@ wanneer, en een **Restore**-knop. Terugrollen is dus altijd veilig.
 Onder **Validity** kun je publicatie plannen: "geldig vanaf" (verschijnt dan
 pas op de site) en "geldig tot".
 
+**Tijden in de admin** staan in de tijd van je eigen computer of telefoon:
+wie in Sofia werkt ziet Bulgaarse tijd, wie in Utrecht werkt Nederlandse.
+Dat geldt voor de lijsten, de geschiedenis, de meldingen bij vertalingen, de
+bestellingen en voor wat je bij *Validity* invult. Houd de muis boven een
+tijd om te zien welke tijdzone het is. Staat er even **UTC** achter, dan is
+de pagina nog aan het laden.
+
 ### Tijdreizen: de site zien zoals hij wás (of wordt)
 
 Op het admin-dashboard staat **Time travel**: kies een moment en een

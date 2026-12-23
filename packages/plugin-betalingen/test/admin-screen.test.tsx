@@ -21,7 +21,7 @@ const render = async (path: string[], overview: (a: AdminContext, test: boolean)
 test("the overview shows orders, buyers, totals and what needs a look", async () => {
   const asked: boolean[] = [];
   const html = (await render([], async (_a, t) => (asked.push(t), data)))!;
-  for (const part of ["ABCD2345", "anna@example.org", "Anna &lt;b&gt;", "1 × Regular, 1 × Low income", "€40.00", "10 Jan 2027, 13:00", "Not paid yet", "mail not sent yet", "over the maximum", "2 in all", "live Mollie key", 'href="/nl/tickets/order?token=tok_secret"']) assert.ok(html.includes(part), part);
+  for (const part of ["ABCD2345", "anna@example.org", "Anna &lt;b&gt;", "1 × Regular, 1 × Low income", "€40.00", "2027-01-10 12:00 UTC", "Not paid yet", "mail not sent yet", "over the maximum", "2 in all", "live Mollie key", 'href="/nl/tickets/order?token=tok_secret"']) assert.ok(html.includes(part), part);
   assert.equal(html.split("tok_secret").length, 2, "only a paid order links to its tickets");
   assert.deepEqual(asked, [false]);
   assert.match((await render(["test"], async (_a, t) => (asked.push(t), { ...data, mode: "test", orders: [], sales: [] })))!, /There are no test orders/);

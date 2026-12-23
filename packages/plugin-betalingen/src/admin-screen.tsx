@@ -1,4 +1,5 @@
 import type { PluginScreenProps } from "@imprint/runtime-admin";
+import { LocalTime } from "@imprint/runtime-admin/admin";
 import type { Overview } from "./actions";
 import { orderPath } from "./href";
 import { formatMoney } from "./money";
@@ -14,7 +15,6 @@ const MODE = {
   test: "The site has a Mollie test key: every new order is a test.",
   live: "The site sells with a live Mollie key.",
 };
-const when = (d: Date) => new Date(d).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Amsterdam" });
 const th = "py-2 pr-4";
 const td = "py-3 pr-4";
 
@@ -87,7 +87,7 @@ export function paymentsScreen(overview: (admin: PluginScreenProps["admin"], tes
               <tbody>
                 {data.orders.map((o) => (
                   <tr key={o.id} className="border-b border-line align-top">
-                    <td className={`${td} whitespace-nowrap`}>{when(o.createdAt)}</td>
+                    <td className={`${td} whitespace-nowrap`}><LocalTime at={o.createdAt} /></td>
                     <td className={`${td} font-mono`}>{o.ref}</td>
                     <td className={td}>
                       {o.buyerName}

@@ -1,3 +1,4 @@
+import { LocalTime } from "../admin/local-time";
 import Link from "next/link";
 import { LANGUAGE_TYPES, type ContentRecord, type ContentType, type Translation } from "@imprint/content-core";
 import type { AdminContext } from "../admin-context";
@@ -40,7 +41,7 @@ export async function translationState(admin: AdminContext, type: ContentType, s
   return { versions, source };
 }
 
-const when = (date: Date) => date.toISOString().slice(0, 16).replace("T", " ");
+const when = (date: Date) => <LocalTime at={date} />;
 
 /**
  * The language tabs above an item's form and in the studio: one per language

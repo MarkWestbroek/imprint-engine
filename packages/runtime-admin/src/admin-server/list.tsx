@@ -1,3 +1,4 @@
+import { LocalTime } from "../admin/local-time";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { AdminContext } from "../admin-context";
@@ -84,7 +85,7 @@ export async function ListScreen({
                 </td>
               )}
               <td className="py-2.5 pr-4 text-muted">
-                {item.validFrom.toISOString().slice(0, 16).replace("T", " ")}
+                <LocalTime at={item.validFrom} />
               </td>
               <td className="py-2.5 pr-4 text-muted">{item.createdBy ?? "—"}</td>
               <td className="py-2.5 text-right">

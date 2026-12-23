@@ -13,12 +13,6 @@ function newData(empty: Record<string, unknown>, lang: string): Record<string, u
   return "lang" in empty ? { ...empty, lang } : empty;
 }
 
-/** Date → value for <input type="datetime-local"> (minute precision). */
-function toLocalInput(date: Date | null | undefined): string | undefined {
-  if (!date) return undefined;
-  const offset = date.getTimezoneOffset() * 60_000;
-  return new Date(date.getTime() - offset).toISOString().slice(0, 16);
-}
 
 /**
  * The generic item editor for one content type: a form from the type's
@@ -87,8 +81,8 @@ export async function ItemEditScreen({
           lang={item?.lang}
           formSchema={withLocaleOptions(withAccessOptions(admin.forms.content(contentType), await accessGroups(admin)), admin.imprint.locales)}
           isNew={!item}
-          validFrom={toLocalInput(item?.validFrom)}
-          validTo={toLocalInput(item?.validTo)}
+          validFrom={item?.validFrom?.toISOString()}
+          validTo={item?.validTo?.toISOString()}
           pages={pages}
           action={actions.saveItem}
         />
