@@ -42,7 +42,7 @@ export class MemoryPaymentStore implements PaymentStore {
     return this.payments.get(id) ?? null;
   }
   async savePayment(row: PaymentRow) {
-    this.payments.set(row.orderId, row);
+    this.payments.set(row.orderId, { checkoutUrl: this.payments.get(row.orderId)?.checkoutUrl, ...row });
   }
   async settle(id: number, status: "paid" | "canceled" | "expired" | "failed", now: Date, codes: () => string, limits: Parameters<typeof fits>[2] | null) {
     const o = this.orders.find((x) => x.id === id);

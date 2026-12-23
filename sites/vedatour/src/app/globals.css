@@ -3,6 +3,7 @@
 @source "../../../../packages/runtime-admin/src";
 @source "../../../../packages/widgets-standard/src";
 @source "../../../../packages/plugin-events/src";
+@source "../../../../packages/plugin-betalingen/src";
 
 /*
  * The look of vedatour.org: the hour before sunrise. A deep aubergine sky,

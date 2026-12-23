@@ -1,5 +1,5 @@
 {
-  "id": "d8f39d2c-b011-4597-a984-9c4c7d612046",
+  "id": "2f396b97-f4de-4eea-9569-3f429d96e179",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -284,6 +284,12 @@
           "type": "varchar(64)",
           "primaryKey": false,
           "notNull": true
+        },
+        "checkout_url": {
+          "name": "checkout_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "status": {
           "name": "status",

@@ -27,6 +27,8 @@ export type OrderView = {
   href: string | null;
   when: string;
   place: string;
+  /** Where to pay, while that can still be done. */
+  checkoutUrl: string | null;
   /** Set when the mail went out. */
   mailedTo: string | null;
   tickets: TicketView[];
@@ -166,6 +168,7 @@ export function paymentActions(opts: PaymentsOptions) {
         href: offer ? prefix + offer.href : null,
         when: offer?.when(order.locale) ?? "",
         place: offer?.place ?? "",
+        checkoutUrl: await own.service.checkoutOf(order),
         mailedTo: mailed ? order.buyerEmail : null,
         tickets: await Promise.all(
           (await own.store.ticketsOf(order.id)).map(async (t) => {

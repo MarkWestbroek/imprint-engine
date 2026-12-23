@@ -107,7 +107,7 @@ export class PaymentService {
         locale: order.locale,
         ...urls(order),
       });
-      await this.store.savePayment({ orderId: order.id, provider: this.provider.name, providerId: made.id, status: "open", amountCents: order.totalCents, updatedAt: now });
+      await this.store.savePayment({ orderId: order.id, provider: this.provider.name, providerId: made.id, checkoutUrl: made.checkoutUrl, status: "open", amountCents: order.totalCents, updatedAt: now });
       return { ok: true, order, checkoutUrl: made.checkoutUrl };
     } catch (err) {
       console.error(`betalingen: no payment for order ${order.ref}`, err);
@@ -159,6 +159,12 @@ export class PaymentService {
     await this.store.savePayment({ orderId: order.id, provider: this.provider.name, providerId: payment.id, status: payment.status, amountCents: payment.amountCents, updatedAt: this.now() });
     const outcome = FINAL[payment.status];
     return outcome ? this.settle(order, outcome) : order;
+  }
+
+  /** The page to pay on, while the tickets are held. */
+  async checkoutOf(order: Order): Promise<string | null> {
+    if (order.status !== "pending" || order.holdUntil <= this.now()) return null;
+    return (await this.store.paymentOf(order.id))?.checkoutUrl ?? null;
   }
 
   private async settle(order: Order, status: Exclude<OrderStatus, "pending">): Promise<Order | null> {

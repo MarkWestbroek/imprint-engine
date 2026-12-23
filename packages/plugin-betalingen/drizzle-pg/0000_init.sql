@@ -34,6 +34,7 @@ CREATE TABLE "betalingen_payments" (
 	"order_id" bigint NOT NULL,
 	"provider" varchar(16) NOT NULL,
 	"provider_id" varchar(64) NOT NULL,
+	"checkout_url" text,
 	"status" varchar(16) NOT NULL,
 	"amount_cents" integer NOT NULL,
 	"updated_at" timestamp (3) with time zone NOT NULL,

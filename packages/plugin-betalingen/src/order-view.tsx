@@ -60,6 +60,14 @@ export function OrderPage({ call, locale }: { call?: PluginCall; locale: string 
       <div role="status">
         <h1 className="text-3xl font-semibold tracking-tight">{t.pendingTitle}</h1>
         <p>{t.pending}</p>
+        {order.checkoutUrl && (
+          <p className="mt-4">
+            {t.notYet}{" "}
+            <a href={order.checkoutUrl} className="font-semibold text-accent underline">
+              {t.resume}
+            </a>
+          </p>
+        )}
       </div>
     );
   if (order.status !== "paid")

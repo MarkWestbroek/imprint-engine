@@ -31,6 +31,8 @@ export type Texts = {
   keepPage: string;
   pendingTitle: string;
   pending: string;
+  notYet: string;
+  resume: string;
   stopped: Record<"canceled" | "expired" | "failed", string>;
   notPaid: string;
   again: string;
@@ -84,6 +86,8 @@ const texts = {
     keepPage: "Keep the link to this page: this is where your tickets are.",
     pendingTitle: "Waiting for your payment",
     pending: "This page updates itself as soon as the payment has arrived.",
+    notYet: "Did you not pay yet?",
+    resume: "Go on to the payment",
     stopped: { canceled: "You cancelled the payment.", expired: "The payment took too long.", failed: "The payment did not go through." },
     notPaid: "Nothing was ordered and your tickets are free again.",
     again: "Try again",
@@ -135,6 +139,8 @@ const texts = {
     keepPage: "Bewaar de link naar deze pagina: hier staan je tickets.",
     pendingTitle: "We wachten op je betaling",
     pending: "Deze pagina werkt zichzelf bij zodra de betaling binnen is.",
+    notYet: "Heb je nog niet betaald?",
+    resume: "Ga verder met betalen",
     stopped: { canceled: "Je hebt de betaling geannuleerd.", expired: "De betaling duurde te lang.", failed: "De betaling is niet gelukt." },
     notPaid: "Er is niets besteld en je tickets zijn weer vrij.",
     again: "Opnieuw proberen",
@@ -186,6 +192,8 @@ const texts = {
     keepPage: "Conservez le lien de cette page : vos billets s'y trouvent.",
     pendingTitle: "Nous attendons votre paiement",
     pending: "Cette page se met à jour dès que le paiement est arrivé.",
+    notYet: "Vous n'avez pas encore payé ?",
+    resume: "Continuer vers le paiement",
     stopped: { canceled: "Vous avez annulé le paiement.", expired: "Le paiement a pris trop de temps.", failed: "Le paiement n'a pas abouti." },
     notPaid: "Rien n'a été commandé et vos billets sont de nouveau disponibles.",
     again: "Réessayer",
@@ -237,6 +245,8 @@ const texts = {
     keepPage: "Bewahre den Link zu dieser Seite auf: Hier sind deine Tickets.",
     pendingTitle: "Wir warten auf deine Zahlung",
     pending: "Diese Seite aktualisiert sich, sobald die Zahlung eingegangen ist.",
+    notYet: "Hast du noch nicht bezahlt?",
+    resume: "Weiter zur Zahlung",
     stopped: { canceled: "Du hast die Zahlung abgebrochen.", expired: "Die Zahlung hat zu lange gedauert.", failed: "Die Zahlung hat nicht geklappt." },
     notPaid: "Es wurde nichts bestellt, und deine Tickets sind wieder frei.",
     again: "Noch einmal versuchen",
@@ -288,6 +298,8 @@ const texts = {
     keepPage: "Запазете линка към тази страница: билетите ви са тук.",
     pendingTitle: "Очакваме плащането ви",
     pending: "Тази страница се обновява сама, щом плащането пристигне.",
+    notYet: "Още не сте платили?",
+    resume: "Продължете към плащането",
     stopped: { canceled: "Отказахте плащането.", expired: "Плащането отне твърде много време.", failed: "Плащането не беше успешно." },
     notPaid: "Нищо не е поръчано и билетите ви отново са свободни.",
     again: "Опитайте отново",

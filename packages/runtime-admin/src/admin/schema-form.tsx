@@ -145,7 +145,7 @@ function Field({
   }
 
   if (type === "string") {
-    const long = LONG_TEXT_KEYS.has(name);
+    const long = LONG_TEXT_KEYS.has(name) && !prop.pattern; // a pattern means one short value, such as a ticket code
     return (
       <label className="block">
         <span className={labelCls}>{name}</span>

@@ -24,7 +24,8 @@ export type Order = {
 };
 export type NewOrder = Omit<Order, "id" | "status" | "paidAt" | "mailedAt" | "oversold">;
 export type OrderLine = { code: string; name: string; unitCents: number; quantity: number };
-export type PaymentRow = { orderId: number; provider: string; providerId: string; status: PaymentStatus; amountCents: number; updatedAt: Date };
+/** `checkoutUrl`: the page to pay on, for a buyer who left it; kept from the first save. */
+export type PaymentRow = { orderId: number; provider: string; providerId: string; checkoutUrl?: string | null; status: PaymentStatus; amountCents: number; updatedAt: Date };
 export type Ticket = { orderId: number; position: number; code: string; name: string; issuedAt: Date };
 
 /** The most that may be sold: per code, and over all together. */

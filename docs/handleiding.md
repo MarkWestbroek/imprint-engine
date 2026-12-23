@@ -700,6 +700,19 @@ andere sites, met een paar dingen van commonground.nl:
   dan leeg en neem de coördinaten van het centrum.
   **Talen:** de vaste teksten zijn er in Engels, Nederlands, Frans, Duits en
   Bulgaars. Titel en beschrijving verschijnen zoals je ze invult.
+  **Tickets verkopen** (als je site de betaalplugin heeft): voeg onder
+  *tickets* per soort een rij toe met *code* (kleine letters, bijvoorbeeld
+  `regular`), *name*, *price* in euro's (`25` of `25.00`; `0` is gratis) en
+  eventueel *quantity*, het aantal dat er is. *maxAttendees* geldt voor alle
+  soorten samen. Op de pagina van het evenement kiest de bezoeker aantallen,
+  vult naam en e-mailadres in en betaalt bij Mollie; daarna staan de tickets
+  met QR-code op het scherm en in de mail. Wie niet afrekent, houdt de plaatsen
+  ruim een uur bezet. De verkoop stopt als het evenement begint. Verander de
+  *code* niet meer als er al verkocht is, want daarop telt de site; naam en
+  prijs mag je wel wijzigen (al gekochte tickets blijven zoals ze waren). Staat
+  er "testmodus" bij, dan gaat er geen echt geld om en zijn de tickets niet
+  geldig. Verkoop je ergens anders, gebruik dan *ticketLink*. Een overzicht van
+  bestellingen is er nog niet; betalingen zie je in je Mollie-account.
   Staat bij een evenement **Aanmelding** aan (het vinkje *rsvp* in de
   admin, eventueel met een maximum), dan kiezen ingelogde leden met een
   bevestigd adres *ik kom / misschien / ik kom niet*; de pagina telt mee,

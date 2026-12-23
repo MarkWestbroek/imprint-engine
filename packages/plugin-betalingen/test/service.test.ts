@@ -93,11 +93,16 @@ function rules(name: string, skip: string | false, open: () => Promise<PaymentSt
     it("the visitor coming back proves nothing: the payment service decides, also without a webhook", async () => {
       const r = await place({ regular: 1 });
       now = new Date(now.getTime() + 60_000);
-      assert.equal((await service.byToken(r.order.token))!.status, "pending");
+      const waiting = (await service.byToken(r.order.token))!;
+      assert.equal(waiting.status, "pending");
+      // Who left the payment page can go back to it, while the tickets are held.
+      assert.equal(await service.checkoutOf(waiting), r.checkoutUrl);
+      assert.equal(await service.checkoutOf({ ...waiting, holdUntil: now }), null);
       provider.become(r.order.ref, "paid");
       assert.equal((await service.byToken(r.order.token))!.status, "pending"); // asked a moment ago
       now = new Date(now.getTime() + 3_000);
       assert.equal((await service.byToken(r.order.token))!.status, "paid");
+      assert.equal(await service.checkoutOf((await service.byToken(r.order.token))!), null);
       const asked = provider.asked;
       await service.byToken(r.order.token);
       assert.equal(provider.asked, asked); // decided: no more questions

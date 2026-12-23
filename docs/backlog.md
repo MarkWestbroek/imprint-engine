@@ -321,10 +321,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - **Webhook:** Mollie stuurt alleen een id. De route haalt daarmee de
         betaling op, vergelijkt bedrag en bestelling, en mag dezelfde melding
         vaker krijgen zonder dubbel te leveren of te mailen.
-      - [ ] Stap 1, basis: pakket, tabellen, Mollie-koppeling, webhook,
+      - [x] Stap 1, basis (23-12-2026, `docs/design/betalingen.md`): pakket, tabellen, Mollie-koppeling, webhook,
             bestel- en bedankpagina, mail. Tests met een nagebootste Mollie;
             daarna een proef met een testsleutel.
-      - [ ] Stap 2, tickets: ticketsoorten op een evenement (naam, prijs,
+      - [x] Stap 2, tickets (23-12-2026): ticketsoorten op een evenement (naam, prijs,
             aantal). Het maximum telt onbetaalde bestellingen kort mee, zodat
             er niet te veel wordt verkocht. Ticket met QR-code in de mail.
             `ticketLink` blijft voor verkoop elders, zoals Hipsy.
@@ -334,6 +334,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - **Niet in de eerste versie:** abonnementen, winkelmand over meerdere
         evenementen, andere munten dan de euro, geld verdelen over meerdere
         verkopers.
+      - [ ] Adres alleen voor kaarthouders: bij een bijeenkomst bij iemand thuis
+            het adres in de mail en op de bestelpagina, en nergens anders (ook
+            niet via de content-API). Nu alleen met de hand te mailen.
+      - [ ] Franse, Duitse en Bulgaarse teksten laten nalezen.
       - **Uitzoeken vóór livegang:** btw-tarief en factuur per verkoper en
         land, bewaartermijn, verkoopvoorwaarden en annuleren, en welke
         rechtsvormen en landen Mollie als verkoper toelaat.

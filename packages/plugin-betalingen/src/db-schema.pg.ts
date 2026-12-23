@@ -1,4 +1,4 @@
-import { bigint, bigserial, boolean, index, integer, pgTable, timestamp, unique, varchar } from "drizzle-orm/pg-core";
+import { text, bigint, bigserial, boolean, index, integer, pgTable, timestamp, unique, varchar } from "drizzle-orm/pg-core";
 
 /**
  * Orders, their lines, payments and tickets (design/betalingen.md). Not
@@ -67,6 +67,7 @@ export const payments = pgTable(
     orderId: orderId().unique(),
     provider: varchar("provider", { length: 16 }).notNull(),
     providerId: varchar("provider_id", { length: 64 }).notNull(),
+    checkoutUrl: text("checkout_url"),
     status: varchar("status", { length: 16 }).notNull(),
     amountCents: integer("amount_cents").notNull(),
     updatedAt: ts("updated_at").notNull(),
