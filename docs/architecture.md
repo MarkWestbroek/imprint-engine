@@ -1131,6 +1131,11 @@ niet van elkaar afwijken.
 
 ## 5. Admin (/admin)
 
+**Momenten in een formulier:** een schemaveld met `x-imprint.datetime`
+(start en end van een evenement) wordt in `SchemaForm` een
+`datetime-local`; de waarde blijft de kloktijd zonder offset. Een zod-fout bij
+opslaan wordt door `errorText` (`admin-server/actions.ts`) één regel per veld.
+
 **Tijd in de admin** (`runtime-admin/src/admin/local-time.tsx`): de server
 kent de tijdzone van de redacteur niet en draait zelf op UTC. `LocalTime`
 rendert op de server daarom `… UTC` en na hydratie de tijd van de browser

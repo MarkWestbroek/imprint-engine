@@ -127,7 +127,7 @@ export function ItemEditor({
           {pending ? "Saving…" : isNew ? "Create" : "Save new version"}
         </button>
         {state?.ok && <span className="text-sm text-emerald-400">Saved ✓</span>}
-        {state?.error && <span className="text-sm text-red-400">{state.error}</span>}
+        {state?.error && <span className="whitespace-pre-line text-sm text-red-400">{state.error}</span>}
       </div>
     </form>
   );

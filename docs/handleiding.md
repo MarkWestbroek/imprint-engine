@@ -714,6 +714,10 @@ andere sites, met een paar dingen van commonground.nl:
   Zonder *address* laat de kaart op de pagina van het evenement de stad zien,
   met adres de straat. Komt iemand thuis bij een ander samen, laat het adres
   dan leeg en neem de coördinaten van het centrum.
+  **Datum en tijd:** *start* en *end* kies je met de datum- en tijdkiezer;
+  het is de kloktijd op de plek zelf (zie *timeZone*). Weet je de tijd nog
+  niet, kies dan een willekeurige tijd en vink *timeToCome* aan: de site
+  toont dan alleen de dag.
   **Agenda per land of thema:** geef bijeenkomsten een tag (bijvoorbeeld
   `germany`) en vul diezelfde tag in bij het blok *Events* en het blok
   *Events map* op een pagina. Kaart en lijst tonen dan alleen die

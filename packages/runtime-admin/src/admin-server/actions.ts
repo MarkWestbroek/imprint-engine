@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { errorText } from "./error-text";
 import { itemLang, RelationsDoc, type ContentType, type RelationRule } from "@imprint/content-core";
 import type { ActionResult, MediaActions, StudioActions, TokenActions, UserAction, UserActions } from "../admin/types";
 import type { AdminContext } from "../admin-context";
@@ -69,7 +70,7 @@ export async function saveItem(admin: AdminContext, _prev: ActionResult | null, 
     }
     if (newTranslation) await recordTranslation(store, type, slug, lang!, admin.imprint.defaultLocale, session.name);
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    return { ok: false, error: errorText(err) };
   }
 
   revalidatePath("/", "layout"); // flush the public site's cache
@@ -129,7 +130,7 @@ export async function saveRelations(admin: AdminContext, _prev: ActionResult | n
     const doc = RelationsDoc.parse({ rules });
     await store.putItem("relations", "relations", doc, { by: session.name });
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    return { ok: false, error: errorText(err) };
   }
   revalidatePath("/admin/relations");
   return { ok: true };
@@ -151,3 +152,4 @@ export type AdminActions = {
   /** "Checked" on an outdated translation (`markTranslationCurrent`); optional, a site with one language needs none. */
   markTranslationCurrent?: (formData: FormData) => Promise<void>;
 };
+

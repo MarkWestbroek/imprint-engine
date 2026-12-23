@@ -23,6 +23,9 @@ export const TicketType = z.object({
 });
 export type TicketType = z.infer<typeof TicketType>;
 
+/** What the form says when a date is not a date and time. */
+const WHEN_HINT = "Choose a date and a time (is the time not known yet? choose any time and tick timeToCome)";
+
 export const EventSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   lang: Locale.default("en"),
@@ -31,9 +34,14 @@ export const EventSchema = z.object({
   summary: z.string().default(""),
   body: z.string().default(""),
   /** Start, ISO 8601 with offset (e.g. 2026-11-30T15:00+01:00). */
-  start: z.string().regex(ISO_DATETIME),
+  start: z.string().regex(ISO_DATETIME, WHEN_HINT).meta({ "x-imprint": { datetime: true } }),
   /** End, same form; empty = no end given. */
-  end: z.string().regex(ISO_DATETIME).or(z.literal("")).default(""),
+  end: z
+    .string()
+    .regex(ISO_DATETIME, WHEN_HINT)
+    .or(z.literal(""))
+    .default("")
+    .meta({ "x-imprint": { datetime: true } }),
   /** The day is known, the time not yet: the agenda shows the day and "time to be announced"; the time in start and end is not shown. */
   timeToCome: z.boolean().default(false),
   /** Place as written ("Utrecht, Jaarbeurs", "Teams"). */
