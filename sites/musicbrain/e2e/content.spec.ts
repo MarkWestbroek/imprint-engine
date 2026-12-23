@@ -47,7 +47,7 @@ test.describe("editing content", () => {
     await saveButton(page).click();
     await expect(page.getByText("Saved ✓")).toHaveCount(0);
     // The message names the field. It is raw zod JSON for now (backlog).
-    await expect(saveButton(page).locator("..")).toContainText(/"tagline"[\s\S]*Too small/);
+    await expect(saveButton(page).locator("..")).toContainText(/tagline: Too small/);
     await page.reload();
     await expect(tagline(page)).toHaveValue(FIRST);
   });
