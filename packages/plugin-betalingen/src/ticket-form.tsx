@@ -14,10 +14,10 @@ const inputCls = "mt-1 w-full rounded-md border border-line bg-background px-3 p
  * browser, so the page itself is the same for everyone. Shows nothing while
  * nothing is for sale (no key, no kinds, the event has begun).
  */
-export function TicketForm({ kind, item, call, locale, termsHref }: { kind: string; item: string; call?: PluginCall; locale: string; termsHref?: string }) {
+export function TicketForm({ kind, item, call, locale, termsHref, empty }: { kind: string; item: string; call?: PluginCall; locale: string; termsHref?: string; /** Said when nothing is for sale. */ empty?: string }) {
   const t = textsIn(locale);
   const id = useId();
-  const [offer, setOffer] = useState<OfferView | null>(null);
+  const [offer, setOffer] = useState<OfferView | null | undefined>(undefined);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -40,7 +40,7 @@ export function TicketForm({ kind, item, call, locale, termsHref }: { kind: stri
     };
   }, [call, kind, item]);
 
-  if (!offer || !call) return null;
+  if (!offer || !call) return empty && offer === null ? <p className="mt-4">{empty}</p> : null;
   const count = Object.values(quantities).reduce((a, b) => a + b, 0);
   const total = offer.types.reduce((sum, type) => sum + type.priceCents * (quantities[type.code] ?? 0), 0);
   const soldOut = offer.types.every((type) => type.max === 0);

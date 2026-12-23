@@ -1,5 +1,6 @@
 import { definePlugin, type ImprintPlugin, type PluginAction } from "@imprint/runtime-admin";
 import { paymentActions } from "./actions";
+import { demoTickets } from "./demo-tickets";
 import { eventTickets } from "./event-tickets";
 import { mollieProvider } from "./mollie";
 import type { OfferSource } from "./offer";
@@ -24,11 +25,13 @@ export function betalingenPlugin(
   opts: { mollieApiKey?: string; baseUrl?: string; sources?: OfferSource[]; /** Another service, or a stand-in for tests. */ provider?: PaymentProvider } = {}
 ): ImprintPlugin {
   const provider = opts.provider ?? (opts.mollieApiKey ? mollieProvider(opts.mollieApiKey) : null);
+  // The trial purchase never exists next to real money.
+  const sources = [...(opts.sources ?? [eventTickets()]), ...(provider?.test ? [demoTickets()] : [])];
   return definePlugin({
     name: PAYMENTS,
     version: "0.1.0",
     storage: paymentsStorage,
-    actions: paymentActions({ provider, sources: opts.sources ?? [eventTickets()], baseUrl: opts.baseUrl }) as unknown as Record<string, PluginAction>,
+    actions: paymentActions({ provider, sources, baseUrl: opts.baseUrl }) as unknown as Record<string, PluginAction>,
     publicRoute: paymentsPublicRoute,
   });
 }

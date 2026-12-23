@@ -48,6 +48,9 @@ export type Texts = {
   mailThanks: (title: string) => string;
   mailTickets: (n: number) => string;
   mailPage: string;
+  demoTitle: string;
+  demoIntro: string;
+  demoClosed: string;
 };
 
 const texts = {
@@ -103,6 +106,9 @@ const texts = {
     mailThanks: (t) => `Thank you for your order for "${t}".`,
     mailTickets: (n) => (n === 1 ? "Your ticket is attached. Show the QR code at the door." : `Your ${n} tickets are attached. Show the QR codes at the door.`),
     mailPage: "You can also see your order here:",
+    demoTitle: "Trial purchase",
+    demoIntro: "See how buying a ticket works. Nothing is charged. Choose any payment method and bank, and then “Paid” on the test screen. A made-up name and email address will do.",
+    demoClosed: "The trial purchase is closed at the moment.",
   },
   nl: {
     tickets: "Tickets",
@@ -156,6 +162,9 @@ const texts = {
     mailThanks: (t) => `Bedankt voor je bestelling voor "${t}".`,
     mailTickets: (n) => (n === 1 ? "Je ticket zit bij deze mail. Laat de QR-code zien bij de ingang." : `Je ${n} tickets zitten bij deze mail. Laat de QR-codes zien bij de ingang.`),
     mailPage: "Je bestelling staat ook hier:",
+    demoTitle: "Proefaankoop",
+    demoIntro: "Bekijk hoe je een ticket koopt. Er wordt niets afgeschreven. Kies een betaalmethode en een bank, en daarna “Betaald” op het testscherm. Een verzonnen naam en e-mailadres mag.",
+    demoClosed: "De proefaankoop is nu gesloten.",
   },
   fr: {
     tickets: "Billets",
@@ -209,6 +218,9 @@ const texts = {
     mailThanks: (t) => `Merci pour votre commande pour « ${t} ».`,
     mailTickets: (n) => (n === 1 ? "Votre billet est joint à cet e-mail. Montrez le code QR à l'entrée." : `Vos ${n} billets sont joints à cet e-mail. Montrez les codes QR à l'entrée.`),
     mailPage: "Vous pouvez aussi voir votre commande ici :",
+    demoTitle: "Achat d'essai",
+    demoIntro: "Découvrez comment acheter un billet. Rien n'est débité. Choisissez un moyen de paiement et une banque, puis « Payé » sur l'écran de test. Un nom et une adresse e-mail inventés suffisent.",
+    demoClosed: "L'achat d'essai est fermé pour le moment.",
   },
   de: {
     tickets: "Tickets",
@@ -262,6 +274,9 @@ const texts = {
     mailThanks: (t) => `Danke für deine Bestellung für „${t}“.`,
     mailTickets: (n) => (n === 1 ? "Dein Ticket hängt an dieser E-Mail. Zeige den QR-Code am Eingang." : `Deine ${n} Tickets hängen an dieser E-Mail. Zeige die QR-Codes am Eingang.`),
     mailPage: "Deine Bestellung findest du auch hier:",
+    demoTitle: "Probekauf",
+    demoIntro: "So funktioniert der Ticketkauf. Es wird nichts abgebucht. Wähle eine Zahlungsart und eine Bank und danach „Bezahlt“ auf dem Testbildschirm. Ein erfundener Name und eine erfundene E-Mail-Adresse genügen.",
+    demoClosed: "Der Probekauf ist zurzeit geschlossen.",
   },
   bg: {
     tickets: "Билети",
@@ -315,6 +330,9 @@ const texts = {
     mailThanks: (t) => `Благодарим за поръчката ви за „${t}“.`,
     mailTickets: (n) => (n === 1 ? "Билетът ви е прикачен към този имейл. Покажете QR кода на входа." : `Вашите билети (${n}) са прикачени към този имейл. Покажете QR кодовете на входа.`),
     mailPage: "Можете да видите поръчката си и тук:",
+    demoTitle: "Пробна покупка",
+    demoIntro: "Вижте как се купува билет. Нищо не се удържа. Изберете начин на плащане и банка, а след това „Платено“ на тестовия екран. Може с измислени име и имейл адрес.",
+    demoClosed: "Пробната покупка в момента е затворена.",
   },
 } satisfies Catalog<Texts>;
 
