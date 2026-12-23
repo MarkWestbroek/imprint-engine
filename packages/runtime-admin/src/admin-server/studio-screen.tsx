@@ -135,6 +135,8 @@ export async function PageStudioScreen({
 
   return (
     <StudioProvider
+      // Another language is another draft: remount, so no field keeps the previous language's text.
+      key={`${slug ?? ""}:${lang}`}
       slug={slug}
       lang={lang}
       meta={draft.meta}
