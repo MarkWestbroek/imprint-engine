@@ -714,6 +714,11 @@ andere sites, met een paar dingen van commonground.nl:
   Zonder *address* laat de kaart op de pagina van het evenement de stad zien,
   met adres de straat. Komt iemand thuis bij een ander samen, laat het adres
   dan leeg en neem de coördinaten van het centrum.
+  **Agenda per land of thema:** geef bijeenkomsten een tag (bijvoorbeeld
+  `germany`) en vul diezelfde tag in bij het blok *Events* en het blok
+  *Events map* op een pagina. Kaart en lijst tonen dan alleen die
+  bijeenkomsten, en vullen zich vanzelf zodra er een bij komt. Zolang er geen
+  is, toont de kaart niets en de lijst de tekst uit *emptyText*.
   **Talen:** de vaste teksten zijn er in Engels, Nederlands, Frans, Duits,
   Bulgaars en Spaans. Titel en beschrijving verschijnen zoals je ze invult.
   **Tickets verkopen** (als je site de betaalplugin heeft): voeg onder

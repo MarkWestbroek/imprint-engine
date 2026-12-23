@@ -1,6 +1,6 @@
 {
   "slug": "home",
-  "title": "Satsang and kirtan with Vedaji",
+  "title": "Opening the heart with Vedaji",
   "description": "Vedaji travels through Germany in spring 2027. See where and when, on the map and in the agenda.",
   "publishedAt": "2026-12-23",
   "body": "",
@@ -14,11 +14,27 @@
               {
                 "type": "opening",
                 "config": {
+                  "text": "Silence and conversation, from Cologne to Berlin. The meetings are in English.",
                   "eyebrow": "Tour in Europe, spring 2027",
-                  "heading": "Satsang and kirtan with Vedaji",
-                  "text": "A week of singing, silence and conversation, from Cologne to Berlin. The meetings are in English.",
-                  "buttonLabel": "See all dates",
-                  "buttonUrl": "/events"
+                  "heading": "Opening the heart with Vedaji",
+                  "buttonUrl": "/events",
+                  "buttonLabel": "See all dates"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Vedaji is touring Europe",
+                  "markdown": "He will visit several countries:\n\n- [Bulgaria](/bulgaria): March and April\n- [Belgium](/belgium): mid-April\n- [Luxembourg](/luxembourg): mid-April\n- [The Netherlands](/netherlands): late April\n- [Germany](/germany): April and May"
                 }
               }
             ]
@@ -33,9 +49,9 @@
               {
                 "type": "callout",
                 "config": {
+                  "tone": "muted",
                   "title": "The dates may still change",
-                  "markdown": "This is the first version of the programme. Times, venues and how to join will follow here. More places may be added.",
-                  "tone": "muted"
+                  "markdown": "This is the first version of the programme. Times, venues and how to join will follow here. More places may be added."
                 }
               }
             ]
@@ -50,7 +66,11 @@
               {
                 "type": "events-map",
                 "config": {
-                  "title": "Where we meet"
+                  "tag": "",
+                  "past": false,
+                  "group": "",
+                  "title": "Where we meet",
+                  "height": 420
                 }
               }
             ]
@@ -65,8 +85,12 @@
               {
                 "type": "events",
                 "config": {
+                  "tag": "",
+                  "past": false,
+                  "group": "",
+                  "limit": 10,
                   "title": "When we meet",
-                  "limit": 10
+                  "showMore": true
                 }
               }
             ]
@@ -78,7 +102,7 @@
                 "type": "text",
                 "config": {
                   "title": "What to expect",
-                  "markdown": "**Satsang** is sitting together around a talk, questions and silence. **Kirtan** is singing together: one voice sings a line and everyone repeats it. You do not need any experience, and you do not need to know the words."
+                  "markdown": "**Vedaji** is sitting together around a talk, questions and silence. **Kirtan** is singing together: one voice sings a line and everyone repeats it. You do not need any experience, and you do not need to know the words."
                 }
               }
             ]
