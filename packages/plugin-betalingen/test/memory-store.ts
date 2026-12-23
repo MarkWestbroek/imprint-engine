@@ -1,4 +1,4 @@
-import { fits, type NewOrder, type Order, type OrderLine, type PaymentRow, type PaymentStore, type Ticket } from "../src/store";
+import { fits, foldSales, type NewOrder, type Order, type OrderLine, type PaymentRow, type PaymentStore, type Ticket } from "../src/store";
 
 /** The store in memory, for the rules without a database. Every method runs without awaiting, so nothing comes in between. */
 export class MemoryPaymentStore implements PaymentStore {
@@ -78,5 +78,23 @@ export class MemoryPaymentStore implements PaymentStore {
     const n = this.orders.length;
     this.orders = this.orders.filter((o) => o.status === "paid" || o.createdAt >= before);
     return n - this.orders.length;
+  }
+  async listOrders(test: boolean, limit: number) {
+    return this.orders
+      .filter((o) => o.test === test)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id)
+      .slice(0, limit)
+      .map((o) => ({ ...o, lines: this.lines.get(o.id)! }));
+  }
+  async sales(test: boolean) {
+    const rows = new Map<string, { kind: string; item: string; title: string; code: string; name: string; sold: number; cents: number }>();
+    for (const o of this.orders.filter((x) => x.status === "paid" && x.test === test)) {
+      for (const l of this.lines.get(o.id)!) {
+        const key = [o.kind, o.item, l.code].join("\u0000");
+        const row = rows.get(key) ?? { kind: o.kind, item: o.item, title: o.title, code: l.code, name: l.name, sold: 0, cents: 0 };
+        rows.set(key, { ...row, sold: row.sold + l.quantity, cents: row.cents + l.quantity * l.unitCents });
+      }
+    }
+    return foldSales([...rows.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([, r]) => r));
   }
 }

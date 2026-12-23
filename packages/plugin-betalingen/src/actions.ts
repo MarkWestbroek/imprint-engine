@@ -8,7 +8,7 @@ import type { OfferSource } from "./offer";
 import type { PaymentProvider } from "./provider";
 import { PaymentService, type OfferView, type OrderError, type OrderInput } from "./service";
 import { PAYMENTS } from "./storage";
-import type { Order, OrderStatus, PaymentStore } from "./store";
+import type { ItemSales, Order, OrderRow, OrderStatus, PaymentStore } from "./store";
 import { PgPaymentStore } from "./store.pg";
 import { isToken } from "./tokens";
 
@@ -34,6 +34,19 @@ export type OrderView = {
   tickets: TicketView[];
 };
 export type SingleTicketView = { ref: string; test: boolean; title: string; when: string; place: string; name: string; buyer: string; qr: string };
+
+/** The seller's overview (admin-screen.tsx). */
+export type Overview = {
+  /** off = no key, nothing for sale. */
+  mode: "off" | "test" | "live";
+  /** Whether the site can mail tickets at all. */
+  mails: boolean;
+  defaultLocale: string;
+  sales: ItemSales[];
+  orders: OrderRow[];
+  limit: number;
+};
+const OVERVIEW_LIMIT = 500;
 
 export type PaymentsOptions = {
   /** Null = nothing is for sale (no key). */
@@ -198,6 +211,20 @@ export function paymentActions(opts: PaymentsOptions) {
         name: ticket.name,
         buyer: order.buyerName,
         qr: await QRCode.toDataURL(url, { width: 480, margin: 2 }),
+      };
+    },
+
+    /** For the admin screen: names and addresses, so for editors only. Also without a key: what was sold stays visible. */
+    async overview(admin: AdminContext, test: boolean): Promise<Overview | null> {
+      const store = storeOf(admin.imprint);
+      if (!store || !(await admin.auth.editingSession())) return null;
+      return {
+        mode: opts.provider ? (opts.provider.test ? "test" : "live") : "off",
+        mails: !!admin.imprint.mail,
+        defaultLocale: admin.imprint.defaultLocale,
+        sales: await store.sales(test === true),
+        orders: await store.listOrders(test === true, OVERVIEW_LIMIT),
+        limit: OVERVIEW_LIMIT,
       };
     },
 

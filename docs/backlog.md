@@ -328,8 +328,9 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             aantal). Het maximum telt onbetaalde bestellingen kort mee, zodat
             er niet te veel wordt verkocht. Ticket met QR-code in de mail.
             `ticketLink` blijft voor verkoop elders, zoals Hipsy.
-      - [ ] Stap 3, beheer: scherm met bestellingen, terugbetalen (ook deels),
-            export voor de boekhouding, inchecken aan de deur.
+      - [ ] Stap 3, beheer: terugbetalen (ook deels), export voor de
+            boekhouding, inchecken aan de deur. Het scherm met bestellingen
+            is er (23-12-2026, `/admin/betalingen`).
       - [ ] Stap 4, foto-verkoop hierop aansluiten.
       - **Niet in de eerste versie:** abonnementen, winkelmand over meerdere
         evenementen, andere munten dan de euro, geld verdelen over meerdere

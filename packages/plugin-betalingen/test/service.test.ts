@@ -182,6 +182,28 @@ function rules(name: string, skip: string | false, open: () => Promise<PaymentSt
       assert.equal(await refused(input({ regular: 1 })), "closed");
     });
 
+    it("shows the seller what was ordered and what was paid, real and test apart", async () => {
+      const first = await place({ regular: 2, low: 1 });
+      await service.notified(provider.become(first.order.ref, "paid"));
+      now = new Date(now.getTime() + 60_000);
+      const second = await place({ regular: 1, child: 2 });
+      await service.notified(provider.become(second.order.ref, "paid"));
+      now = new Date(now.getTime() + 60_000);
+      const open = await place({ low: 1 });
+      const listed = await store.listOrders(true, 10);
+      assert.deepEqual(listed.map((o) => [o.ref, o.status]), [[open.order.ref, "pending"], [second.order.ref, "paid"], [first.order.ref, "paid"]]);
+      assert.deepEqual(listed[2]!.lines, [
+        { code: "regular", name: "Regular", unitCents: 2500, quantity: 2 },
+        { code: "low", name: "Low income", unitCents: 1050, quantity: 1 },
+      ]);
+      assert.equal((await store.listOrders(true, 2)).length, 2);
+      // Only what was paid counts as sold.
+      assert.deepEqual(await store.sales(true), [
+        { kind: "event", item: "evening", title: "Evening", cents: 2 * 2500 + 1050 + 2500, types: [{ code: "child", name: "Child", sold: 2 }, { code: "low", name: "Low income", sold: 1 }, { code: "regular", name: "Regular", sold: 3 }] },
+      ]);
+      assert.deepEqual([await store.listOrders(false, 10), await store.sales(false)], [[], []]);
+    });
+
     it("forgets what was never paid, and keeps what was", async () => {
       const paid = await place({ regular: 1 });
       await service.notified(provider.become(paid.order.ref, "paid"));

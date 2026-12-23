@@ -1,7 +1,7 @@
 # Betalen op een site: `plugin-betalingen`
 
 Status: **stap 1 en 2 gebouwd**, 23 december 2026 (bestellen, betalen via
-Mollie, tickets met QR-code). `sites/vedatour` is de eerste gebruiker. Stap 3
+Mollie, tickets met QR-code), plus het overzicht van bestellingen uit stap 3. `sites/vedatour` is de eerste gebruiker. Stap 3
 (beheer) en 4 (foto's) staan in de [backlog](../backlog.md).
 
 ## Het verloop
@@ -57,6 +57,7 @@ een regel in het log; de verkoper moet het oplossen.
 | `store.ts`, `store.pg.ts` | Vier tabellen `betalingen_*`, alleen Postgres ([plugin-opslag.md](plugin-opslag.md)) |
 | `service.ts` | De regels, zonder Next en zonder database te testen |
 | `actions.ts`, `webhook.ts` | De ingang voor de browser en voor Mollie; grens per IP-adres, mail |
+| `admin-screen.tsx` | `/admin/betalingen`: verkocht per evenement en de laatste 500 bestellingen, echt en test apart; alleen met een redactiesessie |
 | `ticket-form.tsx`, `order-view.tsx` | Kopen bij het evenement; `/tickets/order` en `/tickets/ticket` |
 
 `plugin-events` kent geen betalingen. Het evenement heeft alleen het veld
