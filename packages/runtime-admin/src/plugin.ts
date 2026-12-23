@@ -62,6 +62,12 @@ export type PublicRouteContext = {
    * connects the plugins here: the wiki does not know the annotations.
    */
   itemExtra?: (item: { type: string; slug: string }) => ReactNode;
+  /**
+   * What a visitor can do with the one item this page is about, placed by the
+   * item's own plugin next to its facts (the ticket sale of an event). The
+   * site connects the plugins here too: events do not know payments.
+   */
+  itemAction?: (item: { type: string; slug: string }) => ReactNode;
 };
 
 export type PublicRouteResult =

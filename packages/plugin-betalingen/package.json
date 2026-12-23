@@ -1,0 +1,36 @@
+{
+  "name": "@imprint/plugin-betalingen",
+  "version": "0.16.0",
+  "license": "EUPL-1.2",
+  "private": true,
+  "description": "Plugin: payments — a visitor orders without an account, pays at Mollie and gets tickets with a QR code by mail. Own tables (plugin storage), no ContentStore: orders are personal data.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./storage": "./src/storage.ts",
+    "./service": "./src/service.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --tsconfig tsconfig.test.json --test \"test/**/*.test.ts\" \"test/**/*.test.tsx\"",
+    "db:generate": "drizzle-kit generate --config drizzle.config.pg.ts"
+  },
+  "dependencies": {
+    "@imprint/content-core": "*",
+    "@imprint/extension-api": "*",
+    "@imprint/plugin-events": "*",
+    "@imprint/runtime-admin": "*",
+    "drizzle-orm": "^0.45.3",
+    "qrcode": "^1.5.4"
+  },
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

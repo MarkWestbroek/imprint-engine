@@ -11,6 +11,18 @@ import { parseCoordinates } from "./places";
  */
 const ISO_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)?$/;
 
+/** One kind of ticket (needs the payments plugin): sold on the event's page. */
+export const TicketType = z.object({
+  /** Counts what was sold: do not change it once the sale has begun. */
+  code: z.string().regex(/^[a-z0-9-]{1,40}$/, "Use lowercase letters, digits and dashes, for example regular"),
+  name: z.string().min(1).max(120),
+  /** In euros, as text: "25" or "25.00"; "0" is a free ticket. */
+  price: z.string().regex(/^\d{1,5}([.,]\d{2})?$/, "Use euros, for example 25 or 25.00"),
+  /** How many there are; empty = no limit of its own. */
+  quantity: z.number().int().positive().optional(),
+});
+export type TicketType = z.infer<typeof TicketType>;
+
 export const EventSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   lang: Locale.default("en"),
@@ -41,7 +53,14 @@ export const EventSchema = z.object({
     .default(DEFAULT_ZONE),
   /** The event's own page elsewhere (the organiser's site). */
   externalLink: z.string().default(""),
+  /** Tickets sold elsewhere. */
   ticketLink: z.string().default(""),
+  /** Tickets sold on this site; `maxAttendees` limits all kinds together. */
+  tickets: z
+    .array(TicketType)
+    .refine((list) => new Set(list.map((t) => t.code)).size === list.length, "Give every ticket kind its own code")
+    .default([])
+    .meta({ "x-imprint": { rows: true } }),
   /** Online attendance is possible (a video call, a stream). */
   online: z.boolean().default(false),
   /** Display name of the organiser. */

@@ -57,7 +57,7 @@ export { eventsContentTypes } from "./content-types";
 export { EVENTS_PREFIX, eventHref, eventSlug, eventSummary, eventsHref, formatDay, formatMonth, formatTime, formatWhen, isPast, withZone } from "./href";
 export { EventTools, GroupAgendaTools } from "./event-tools";
 export { memberEventActions, type EventInput, type EventRights, type GroupAgenda } from "./member-actions";
-export { EventSchema, type Event } from "./schemas";
+export { EventSchema, TicketType, type Event } from "./schemas";
 export { EventsConfig, EventsMapConfig, type EventsConfig as EventsWidgetConfig } from "./widget";
 export { eventWhen } from "./when";
 export { EventsMap } from "./events-map";

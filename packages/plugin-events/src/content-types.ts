@@ -39,6 +39,7 @@ export const eventsContentTypes: ContentTypeDefinition[] = [
       timeZone: DEFAULT_ZONE,
       externalLink: "",
       ticketLink: "",
+      tickets: [],
       online: false,
       organizer: "",
       rsvp: false,
