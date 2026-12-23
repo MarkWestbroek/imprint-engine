@@ -77,6 +77,8 @@ export async function ItemEditScreen({
       <div className="mt-6">
         {slug && translations && <LanguageTabs type={type} slug={slug} current={itemLangNow} state={translations} markCurrent={actions.markTranslationCurrent} />}
         <ItemEditor
+          // Another language is another item: remount, so the form does not keep the previous language's values.
+          key={`${slug ?? ""}:${itemLangNow}`}
           type={contentType}
           initialData={
             (item?.data as Record<string, unknown>) ??

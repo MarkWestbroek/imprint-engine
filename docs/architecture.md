@@ -1084,7 +1084,10 @@ flowchart TD
   (`originalLang`); een andere taal kiezen en opslaan verhuist het item.
 - **De admin** (`runtime-admin/src/admin-server/translations.tsx`, alleen op
   een site met meer talen): `translationState` leest de versie per taal,
-  `LanguageTabs` toont ze boven het formulier en in de studio. Een item
+  `LanguageTabs` toont ze boven het formulier en in de studio. De tabs
+  wisselen alleen `?lang=`, dus dezelfde route: `StudioProvider` en
+  `ItemEditor` krijgen daarom een `key` met slug en taal, anders houdt hun
+  clientstate de velden van de vorige taal vast. Een item
   openen in een taal die het nog niet heeft begint met `translationStart`:
   een kopie van de basistaal, als concept; pas Save schrijft. `isOutdated`
   vergelijkt de `txFrom` van vertaling en bron. Er komt geen server action
