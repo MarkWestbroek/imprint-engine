@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { config as loadEnv } from "dotenv";
-import { ContentTypeRegistry, coreContentTypeDefinitions, PageDocSchema, SiteConfigSchema } from "@imprint/content-core";
+import { ContentTypeRegistry, coreContentTypeDefinitions, PageDocSchema, SiteConfigSchema, TranslationSchema, translationKey } from "@imprint/content-core";
 import { openContentDatabase } from "@imprint/content-core/db";
 import { eventsContentTypes } from "@imprint/plugin-events/content-types"; // React-free entry: this runs under tsx, not Next
 import { widgetRegistry } from "../src/widgets/registry";
@@ -17,6 +17,8 @@ loadEnv({ quiet: true });
  *
  * Refuses an item whose latest version was made in the admin (not by the seed
  * or by this script), unless `--force`: the file would overwrite that edit.
+ * A page whose base language and translation both match the files is recorded
+ * as following that base version, so the admin does not call it outdated.
  * Unchanged items are skipped. Site config and menu go through the root seed
  * (`npm run db:seed -- --site=vedatour --only=site,menu --lang=en`).
  *
@@ -71,24 +73,56 @@ async function main() {
   const baseLang = SiteConfigSchema.parse(JSON.parse(await fs.readFile(path.join(content, "site.json"), "utf8"))).defaultLocale;
   const opened = openContentDatabase(url, { widgets: widgetRegistry, contentTypes, defaultLocale: baseLang });
 
-  async function put(type: string, doc: { slug: string; lang?: string }) {
+  /** True when the database now says what the file says (unchanged or written), false when an admin edit was left alone. */
+  async function put(type: string, doc: { slug: string; lang?: string }): Promise<boolean> {
+    const label = `${type} ${doc.slug}${doc.lang ? ` (${doc.lang})` : ""}`;
     const current = await opened.store.getItem(type, doc.slug, doc.lang);
-    if (current && stable(current.data) === stable(doc)) return console.log(`${type} ${doc.slug}: unchanged`);
-    if (current && !OURS.has(current.createdBy ?? "") && !force) {
-      return console.log(`${type} ${doc.slug}: SKIPPED, last edited in the admin by ${current.createdBy}; --force overwrites that`);
+    if (current && current.lang === (doc.lang ?? current.lang) && stable(current.data) === stable(doc)) {
+      console.log(`${label}: unchanged`);
+      return true;
+    }
+    if (current && current.lang === (doc.lang ?? current.lang) && !OURS.has(current.createdBy ?? "") && !force) {
+      console.log(`${label}: SKIPPED, last edited in the admin by ${current.createdBy}; --force overwrites that`);
+      return false;
     }
     await opened.store.putItem(type, doc.slug, doc, { lang: doc.lang, by: BY });
-    console.log(`${type} ${doc.slug}: new version`);
+    console.log(`${label}: new version`);
+    return true;
+  }
+
+  /**
+   * The files of one page are each other's translations. When the database has both the base language and a
+   * translation as the files have them, the translation follows that source version: say so, or the admin calls
+   * it outdated whenever the source happened to be written later.
+   */
+  async function follows(slug: string, lang: string) {
+    const source = await opened.store.getItem("page", slug, baseLang);
+    if (!source || source.lang !== baseLang) return;
+    const key = translationKey("page", slug, lang);
+    const version = source.txFrom.toISOString();
+    const known = TranslationSchema.safeParse((await opened.store.getItem("translation", key))?.data);
+    if (known.success && known.data.source.lang === baseLang && known.data.source.version === version) return;
+    await opened.store.putItem("translation", key, { type: "page", item: slug, lang, source: { lang: baseLang, version } }, { by: BY });
+    console.log(`page ${slug} (${lang}): follows the ${baseLang} version`);
   }
 
   try {
     if (want("page")) {
+      const pages = [];
       for (const file of await jsonFiles(path.join(content, "pages"))) {
         const raw = JSON.parse(await fs.readFile(file, "utf8"));
         const doc = PageDocSchema.parse({ lang: baseLang, ...raw });
         // With the widgets' defaults filled in, as the store keeps it: otherwise every page looks changed.
-        const page = { ...doc, layout: doc.layout && widgetRegistry.parseLayout(doc.layout) };
-        await put("page", page);
+        pages.push({ ...doc, layout: doc.layout && widgetRegistry.parseLayout(doc.layout) });
+      }
+      // The base language first, then its translations.
+      pages.sort((a, b) => Number(a.lang !== baseLang) - Number(b.lang !== baseLang));
+      const inStep = new Set<string>();
+      for (const page of pages) {
+        const same = await put("page", page);
+        if (page.lang === baseLang) {
+          if (same) inStep.add(page.slug);
+        } else if (same && inStep.has(page.slug)) await follows(page.slug, page.lang);
       }
     }
     for (const type of ITEM_TYPES.filter(want)) {
