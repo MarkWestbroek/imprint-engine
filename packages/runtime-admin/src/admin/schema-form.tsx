@@ -86,6 +86,22 @@ function Field({
 }) {
   const type = prop.type as string | undefined;
 
+  // A moment (`x-imprint.datetime`): the browser's date and time picker. The value is the clock time at the
+  // place, "2027-04-05T19:00"; an offset an older value carries is dropped once the field is changed.
+  if ((prop["x-imprint"] as { datetime?: boolean } | undefined)?.datetime) {
+    return (
+      <label className="block">
+        <span className={labelCls}>{name}</span>
+        <input
+          type="datetime-local"
+          className={`${inputCls} mt-1 w-64`}
+          value={typeof value === "string" ? value.slice(0, 16) : ""}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </label>
+    );
+  }
+
   // Image and file fields: the library picker (a pasted URL still works).
   const kinds = assetKinds(prop);
   if (kinds) return <AssetField label={name} value={typeof value === "string" ? value : ""} onChange={onChange} kinds={kinds} />;
