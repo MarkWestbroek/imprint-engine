@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { isoToLocalInput, localInputToIso, useMounted } from "./local-time";
 import type { ContentType } from "@imprint/content-core";
 import type { ActionResult, FormAction } from "./types";
 import type { JsonSchema } from "../forms";
@@ -38,6 +39,10 @@ export function ItemEditor({
   action: FormAction;
 }) {
   const [data, setData] = useState(initialData);
+  // Validity is entered in the browser's time zone and posted as an ISO moment; null = not touched.
+  const mounted = useMounted();
+  const [from, setFrom] = useState<string | null>(null);
+  const [to, setTo] = useState<string | null>(null);
   const [state, formAction, pending] = useActionState<ActionResult | null, FormData>(action, null);
 
   return (
@@ -83,8 +88,10 @@ export function ItemEditor({
 
       <details className="rounded-xl border border-line p-4 text-sm">
         <summary className="cursor-pointer text-muted">
-          Validity (scheduled publishing)
+          Validity (scheduled publishing, in your own time zone)
         </summary>
+        <input type="hidden" name="validFrom" value={from === null ? (validFrom ?? "") : localInputToIso(from)} />
+        <input type="hidden" name="validTo" value={to === null ? (validTo ?? "") : localInputToIso(to)} />
         <div className="mt-3 flex flex-wrap gap-4">
           <label className="block">
             <span className="block text-xs font-medium uppercase tracking-wide text-muted">
@@ -92,8 +99,8 @@ export function ItemEditor({
             </span>
             <input
               type="datetime-local"
-              name="validFrom"
-              defaultValue={validFrom}
+              value={from ?? (mounted ? isoToLocalInput(validFrom) : "")}
+              onChange={(e) => setFrom(e.target.value)}
               className="mt-1 rounded-md border border-line bg-background px-2.5 py-1.5 text-sm"
             />
           </label>
@@ -103,8 +110,8 @@ export function ItemEditor({
             </span>
             <input
               type="datetime-local"
-              name="validTo"
-              defaultValue={validTo}
+              value={to ?? (mounted ? isoToLocalInput(validTo) : "")}
+              onChange={(e) => setTo(e.target.value)}
               className="mt-1 rounded-md border border-line bg-background px-2.5 py-1.5 text-sm"
             />
           </label>

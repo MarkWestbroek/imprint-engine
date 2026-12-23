@@ -1,3 +1,4 @@
+import { LocalTime } from "../admin/local-time";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -22,7 +23,7 @@ import { isTranslatable } from "./translations";
  * the language tabs lead to the editors.
  */
 
-const when = (date: Date) => date.toISOString().slice(0, 16).replace("T", " ");
+const when = (date: Date) => <LocalTime at={date} />;
 
 const changedMark = "border-l-4 border-accent pl-3";
 const ChangedNote = () => (
@@ -94,7 +95,12 @@ export async function CompareScreen({
         {!translation
           ? `There is no ${right} version yet.`
           : follows
-            ? `The ${right} version follows the ${left} version of ${when(new Date(follows.source.version))}${outdated ? "; the source changed since: the marked parts." : ", the current one."}`
+            ? (
+              <>
+                The {right} version follows the {left} version of {when(new Date(follows.source.version))}
+                {outdated ? "; the source changed since: the marked parts." : ", the current one."}
+              </>
+            )
             : `It is not known which ${left} version the ${right} version follows (a translation from before this was recorded).`}
       </p>
     </div>

@@ -1,11 +1,12 @@
+import { LocalTime } from "../admin/local-time";
 import { itemLang } from "@imprint/content-core";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { AdminContext } from "../admin-context";
 import type { AdminActions } from "./actions";
 
-function fmt(date: Date | null): string {
-  return date ? date.toISOString().slice(0, 19).replace("T", " ") : "—";
+function fmt(date: Date | null) {
+  return date ? <LocalTime at={date} seconds /> : "—";
 }
 
 /** The bitemporal payoff (S4): every assertion ever made, roll back freely. */

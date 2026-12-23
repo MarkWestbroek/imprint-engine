@@ -15,7 +15,7 @@ export function StatsView({ searches, report, site = "" }: { searches: { label: 
   const [tab, setTab] = useState<"terms" | "empty" | "visits">("terms");
   const [period, setPeriod] = useState(Math.min(1, searches.length - 1));
   const current = searches[period]?.stats;
-  const when = (iso: string) => new Date(iso).toLocaleString("nl-NL", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Amsterdam" });
+  const when = (iso: string) => new Date(iso).toLocaleString("nl-NL", { dateStyle: "medium", timeStyle: "short" });
   const tool = "rounded-md border border-line px-3 py-1 text-sm hover:border-accent hover:text-foreground";
   const tabCls = (on: boolean) => `border-b-2 px-1 pb-2 text-sm ${on ? "border-accent font-semibold text-foreground" : "border-transparent text-muted hover:text-foreground"}`;
 

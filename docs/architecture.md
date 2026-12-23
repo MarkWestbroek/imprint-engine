@@ -1124,6 +1124,15 @@ niet van elkaar afwijken.
 
 ## 5. Admin (/admin)
 
+**Tijd in de admin** (`runtime-admin/src/admin/local-time.tsx`): de server
+kent de tijdzone van de redacteur niet en draait zelf op UTC. `LocalTime`
+rendert op de server daarom `… UTC` en na hydratie de tijd van de browser
+(`useSyncExternalStore`, dus zonder hydratiefout). De velden *valid from/to*
+zijn `datetime-local` in de zone van de browser; de client zet ze met
+`localInputToIso` om naar een ISO-moment en alleen dat gaat naar de server
+(`saveItem`, `savePageDraft`). Pluginschermen gebruiken dezelfde component
+uit `@imprint/runtime-admin/admin`.
+
 - **Auth:** scrypt-wachtwoordhashes in de `users`-tabel, HMAC-signed
   session-cookie ([auth.ts](../sites/musicbrain/src/lib/auth.ts)). Rollen:
   `admin`/`editor` mogen schrijven, `reader` niet; elke server action begint
