@@ -637,6 +637,14 @@ docker compose run --rm -T -e DATABASE_URL="postgres://vedatour:$VEDATOUR_DB_PAS
 	tools npm run put:content --workspace=vedatour -- event
 ```
 
+Tickets (`design/betalingen.md`): zet `VEDATOUR_MOLLIE_API_KEY` en de
+`VEDATOUR_SMTP_*` in `.env` en maak de container opnieuw
+(`docker compose up -d vedatour`). Leeg = niets te koop; `test_…` = proef met
+de melding "testmodus"; `live_…` = echt geld, en alleen als de mail is
+ingevuld. De tabellen komen mee met `deploy.sh` (`db:migrate:plugins`). De
+webhook is `https://vedatour.org/api/payments/webhook`; de site geeft dat adres
+zelf bij elke betaling aan Mollie door.
+
 DNS bij mijn.host: A-records voor `vedatour.org` en `www` naar het VPS-adres;
 de AAAA-records van de parkeerpagina weg, anders mislukt het certificaat.
 Let op bij elke nieuwe site: de Dockerfile kopieert `public/`, dus die map moet

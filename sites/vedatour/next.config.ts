@@ -2,7 +2,7 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@imprint/content-core", "@imprint/extension-api", "@imprint/plugin-events", "@imprint/runtime-admin", "@imprint/widgets-standard"],
+  transpilePackages: ["@imprint/content-core", "@imprint/extension-api", "@imprint/plugin-betalingen", "@imprint/plugin-events", "@imprint/runtime-admin", "@imprint/widgets-standard"],
   // Loaded by Node from node_modules, not bundled: the database drivers
   // (native/dynamic require) and exifr, which imports fs/zlib dynamically
   // ("Couldn't load fs" when bundled). sharp is on Next's own list already.

@@ -369,6 +369,14 @@ services:
       STATS_REPORT_DIR: /data/stats
       DATABASE_URL: postgres://vedatour:${VEDATOUR_DB_PASSWORD}@postgres:5432/vedatour
       SESSION_SECRET: ${VEDATOUR_SESSION_SECRET:-}
+      # Tickets via Mollie (docs/design/betalingen.md). Leeg = niets te koop; een
+      # live-sleutel verkoopt alleen als de mail hieronder is ingevuld.
+      MOLLIE_API_KEY: ${VEDATOUR_MOLLIE_API_KEY:-}
+      SMTP_HOST: ${VEDATOUR_SMTP_HOST:-}
+      SMTP_PORT: ${VEDATOUR_SMTP_PORT:-465}
+      SMTP_USER: ${VEDATOUR_SMTP_USER:-}
+      SMTP_PASS: ${VEDATOUR_SMTP_PASS:-}
+      MAIL_FROM: ${VEDATOUR_MAIL_FROM:-}
       ASSET_ROOT: /data/assets
     ports:
       - "127.0.0.1:${VEDATOUR_PORT:-3990}:3000"

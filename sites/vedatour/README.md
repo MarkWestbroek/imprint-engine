@@ -14,6 +14,10 @@ De tour van Vedaji door Europa: satsang en kirtan. Eerste schets, met
 - **Bijeenkomsten bij mensen thuis**: alleen de plaatsnaam, op de site en op de
   kaart (coördinaten van het centrum). Geen adres en geen naam van de gastheer
   of gastvrouw, ook niet in deze openbare repo.
+- **Tickets**: `@imprint/plugin-betalingen` (`docs/design/betalingen.md`). Soorten
+  en prijzen staan bij de bijeenkomst; betalen gaat via Mollie met
+  `MOLLIE_API_KEY`. Zonder sleutel is er niets te koop, met een testsleutel
+  staat er bij dat het een test is.
 - **Uiterlijk**: nacht (aubergine), saffraan en papier; tokens in
   `src/app/globals.css`. Lettertypen met Cyrillisch. Er staan geen foto's op.
 
@@ -29,6 +33,7 @@ Met een eigen database (eenmalig aanmaken in de lokale Postgres):
 docker exec -it imprint-engine-pg-1 psql -U imprint -d postgres -c "CREATE DATABASE vedatour"
 export DATABASE_URL=postgres://imprint:imprint-dev@localhost:5434/vedatour
 npm run db:migrate:pg
+npm run db:migrate:plugins -- --site=vedatour
 npm run db:seed -- --site=vedatour --only=site,page,menu --lang=en
 npm run put:content --workspace=vedatour -- event
 npm run user -- add <naam> admin

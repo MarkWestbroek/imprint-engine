@@ -20,7 +20,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-function EventView({ event, call, locale, prefix }: { event: Event; call?: PluginCall; locale: string; prefix: string }) {
+function EventView({ event, call, locale, prefix, action }: { event: Event; call?: PluginCall; locale: string; prefix: string; action?: React.ReactNode }) {
   const over = isPast(event);
   const t = messagesFor(messages, locale);
   return (
@@ -88,6 +88,7 @@ function EventView({ event, call, locale, prefix }: { event: Event; call?: Plugi
           </Row>
         )}
       </dl>
+      {!over && action}
       {event.image && (
         // eslint-disable-next-line @next/next/no-img-element -- remote or library image, sized by CSS
         <img src={mediaSrc(event.image)} alt="" className="mt-6 max-h-96 w-full rounded-md object-cover" />
@@ -120,7 +121,7 @@ function EventView({ event, call, locale, prefix }: { event: Event; call?: Plugi
  * the PDP decides for the subject at hand. The fixed texts are in the
  * language the site passes (`locale`), else the site's own (`uiLocale`).
  */
-export async function eventsPublicRoute({ imprint, slug, members, session, subject: given, call, locale: asked, pathPrefix: prefix = "" }: PublicRouteContext): Promise<PublicRouteResult | null> {
+export async function eventsPublicRoute({ imprint, slug, members, session, subject: given, call, locale: asked, pathPrefix: prefix = "", itemAction }: PublicRouteContext): Promise<PublicRouteResult | null> {
   if (slug[0] !== EVENTS_PREFIX || slug.length > 2) return null;
   const subject = given ?? (session ? userSubject(session.name, session.role) : ANONYMOUS);
   const locale = asked ?? imprint.uiLocale;
@@ -155,5 +156,5 @@ export async function eventsPublicRoute({ imprint, slug, members, session, subje
     if (!members) return { redirect: `/members/${slug.join("/")}` };
     if (!(await permit(imprint.pdp, subject, "read", contentResource("event", raw.slug, raw)))) return null;
   }
-  return { render: <EventView event={raw} call={call} locale={locale} prefix={prefix} />, metadata: { title: raw.title, description: eventSummary(raw, 160) }, item: { type: "event", slug: raw.slug } };
+  return { render: <EventView event={raw} call={call} locale={locale} prefix={prefix} action={itemAction?.({ type: "event", slug: raw.slug })} />, metadata: { title: raw.title, description: eventSummary(raw, 160) }, item: { type: "event", slug: raw.slug } };
 }

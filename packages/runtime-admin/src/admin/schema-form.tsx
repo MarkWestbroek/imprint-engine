@@ -101,6 +101,11 @@ function Field({
     );
   }
 
+  // A list of small records (`x-imprint.rows`): one form per row.
+  if (type === "array" && (prop["x-imprint"] as { rows?: boolean } | undefined)?.rows) {
+    return <RowsField name={name} item={prop.items as JsonSchema} value={Array.isArray(value) ? value : []} onChange={onChange} />;
+  }
+
   const options = (prop.enum ?? (prop.anyOf as JsonSchema[] | undefined)?.flatMap(
     (o) => (o.enum as string[] | undefined) ?? []
   )) as string[] | undefined;
@@ -140,7 +145,7 @@ function Field({
   }
 
   if (type === "string") {
-    const long = LONG_TEXT_KEYS.has(name);
+    const long = LONG_TEXT_KEYS.has(name) && !prop.pattern; // a pattern means one short value, such as a ticket code
     return (
       <label className="block">
         <span className={labelCls}>{name}</span>
@@ -192,6 +197,25 @@ function Field({
 
   // Arrays, nested objects, records, recursion: JSON box with validation.
   return <JsonField label={name} value={value} onApply={onChange} />;
+}
+
+function RowsField({ name, item, value, onChange }: { name: string; item: JsonSchema; value: Record<string, unknown>[]; onChange: (v: unknown) => void }) {
+  return (
+    <fieldset className="space-y-2">
+      <legend className={labelCls}>{name}</legend>
+      {value.map((row, i) => (
+        <div key={i} className="rounded-md border border-line p-3">
+          <SchemaForm schema={item} value={row} onChange={(next) => onChange(value.map((r, j) => (j === i ? next : r)))} />
+          <button type="button" className="mt-2 text-xs text-muted underline hover:text-foreground" onClick={() => onChange(value.filter((_, j) => j !== i))}>
+            Remove
+          </button>
+        </div>
+      ))}
+      <button type="button" className="rounded-md border border-line px-2.5 py-1 text-sm hover:border-accent" onClick={() => onChange([...value, {}])}>
+        Add
+      </button>
+    </fieldset>
+  );
 }
 
 export function JsonField({

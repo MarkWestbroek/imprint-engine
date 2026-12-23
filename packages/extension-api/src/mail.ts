@@ -23,6 +23,7 @@ export type MailMessage = {
   text: string;
   html?: string;
   replyTo?: string;
+  attachments?: { filename: string; content: Buffer; contentType: string }[];
   /** A calendar invitation as its own part (`text/calendar; method=…`), so mail programs show it as one. */
   icalEvent?: { method: "REQUEST" | "CANCEL"; content: string };
 };

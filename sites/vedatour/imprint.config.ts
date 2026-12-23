@@ -1,5 +1,6 @@
 import path from "node:path";
 import { defineImprint } from "@imprint/extension-api";
+import { betalingenPlugin } from "@imprint/plugin-betalingen";
 import { eventsPlugin } from "@imprint/plugin-events";
 import { widgetRegistry } from "@/widgets/registry";
 
@@ -21,7 +22,8 @@ export default defineImprint({
   // language: add it here, its texts in src/lib/texts.ts, and its pages and menu in the admin.
   locales: ["en", "nl", "fr", "de", "bg"],
   defaultLocale: "en",
-  plugins: [eventsPlugin()],
+  // Tickets on the page of a meeting, paid at Mollie (docs/design/betalingen.md). Without a key nothing is for sale.
+  plugins: [eventsPlugin(), betalingenPlugin({ mollieApiKey: process.env.MOLLIE_API_KEY, baseUrl: process.env.PAYMENTS_BASE_URL })],
   contentTypes: ["page", "menu", "theme", "site", "relations", "asset", "taglist"],
   // Unset locally (engine default: .assets/); the container points these at a volume.
   assets: {
@@ -34,6 +36,15 @@ export default defineImprint({
       secretKey: process.env.ASSET_S3_SECRET_KEY,
       region: process.env.ASSET_S3_REGION,
     },
+  },
+  // The mail with the tickets. Without SMTP_HOST only a Mollie test key sells: real tickets must reach the buyer.
+  mail: {
+    host: process.env.SMTP_HOST,
+    port: process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : undefined,
+    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : undefined,
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+    from: process.env.MAIL_FROM,
   },
   // Visits report (GoAccess from the web server's log, deploy/vps/stats.sh); unset locally.
   stats: { reportDir: process.env.STATS_REPORT_DIR },

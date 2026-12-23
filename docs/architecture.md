@@ -1306,6 +1306,13 @@ niet van elkaar afwijken.
   plugin bereikt zijn tabellen via `imprint.pluginDatabase(naam)`: die geeft de
   verbinding alleen terug aan een aangezette plugin met `storage` voor dit
   dialect. Contenttypen van plugins blijven gewoon in de bitemporele store.
+- **Betalingen** ([plugin-betalingen](../packages/plugin-betalingen/src/index.ts),
+  ontwerp en volgordediagram [design/betalingen.md](design/betalingen.md)):
+  tickets via Mollie, met eigen tabellen in Postgres (`betalingen_*`). Regels in
+  `PaymentService` boven een `PaymentStore` en een `PaymentProvider`; alleen de
+  status die de server zelf opvraagt telt. `plugin-events` levert het veld
+  `tickets` en weet verder niets van betalen: de site hangt `TicketForm` erin met
+  `itemAction` van de publieke route. Zonder `MOLLIE_API_KEY` is er niets te koop.
 - **Prikker** ([plugin-prikker](../packages/plugin-prikker/src/index.ts), plan
   [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)): de
   eerste plugin met eigen opslag en zonder contenttypen. Vier tabellen
