@@ -21,7 +21,7 @@ export const revalidate = 3600;
 type Props = { params: Promise<{ slug?: string[] }> };
 
 export async function generateStaticParams() {
-  const fixed = [EVENTS_PREFIX, ...(await listEvents(store)).map((e) => `${EVENTS_PREFIX}/${e.slug}`), `${TICKETS_PREFIX}/order`, `${TICKETS_PREFIX}/ticket`];
+  const fixed = [EVENTS_PREFIX, ...(await listEvents(store)).map((e) => `${EVENTS_PREFIX}/${e.slug}`), `${TICKETS_PREFIX}/order`, `${TICKETS_PREFIX}/ticket`, `${TICKETS_PREFIX}/demo`];
   const params: { slug: string[] }[] = [];
   for (const locale of SITE.locales) {
     const pages = await store.listPages(localeReadOptions(locale, SITE.defaultLocale));

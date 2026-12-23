@@ -79,6 +79,11 @@ is, vraagt de browser.
 | `test_…` | mag ontbreken | te koop met de melding "testmodus"; testkaarten tellen los van echte |
 | `live_…` | nodig | echt te koop; zonder mail niets te koop, met een regel in het log |
 
+**Proefaankoop:** `/tickets/demo` laat met verzonnen kaarten zien hoe kopen
+werkt. Er linkt niets naartoe. De bron `demo` bestaat alleen naast een
+testsleutel; anders zegt de pagina dat de proef gesloten is. Zo kan een site
+het tonen terwijl geen evenement kaartsoorten heeft.
+
 ## Gegevens
 
 Van de koper: naam en e-mailadres. Onbetaalde bestellingen verdwijnen na zeven
