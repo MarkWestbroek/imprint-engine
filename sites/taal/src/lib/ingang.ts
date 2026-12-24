@@ -11,7 +11,7 @@ import { pakketNaam, pakketTaal } from "@imprint/plugin-taal/href";
  *   nl → pl   /nl   page `home-nl`, menu `main-nl`   Polish for Dutch speakers (jezyk.imprint-engine.nl opens here)
  *   nl → hi   /hindi  page `home-hi`, menu `main-hi`  Hindi for Dutch speakers (bhasha.imprint-engine.nl opens here)
  *
- *   nl → pa   /punjabi  page `home-pa`, menu `main-pa`  Punjabi for Dutch speakers
+ *   nl → pa   /punjabi  page `home-pa`, menu `main-pa`  Punjabi for Dutch speakers (boli.imprint-engine.nl opens here)
  *
  * A start is one segment. The Hindi entrance shares its reader with the
  * Polish one, so its start cannot be `/nl`: it is a name of its own, and its

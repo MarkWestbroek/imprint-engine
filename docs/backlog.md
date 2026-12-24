@@ -1416,9 +1416,9 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             gesproken **ਨੇ**; **ਚਾਹ ਪੀਂਦੇ ਹਾਂ** als voorstel en **ਕੱਲ੍ਹ ਮਿਲਦੇ
             ਹਾਂ**; **ਖਾਣਾ ਬਹੁਤ ਸੁਆਦ ਹੈ**; **ਪਤਨੀ**; de spelling van 11–19;
             de beschrijving van de tonen in Nederlandse letters.
-      - [ ] Punjabi: eigen hostnaam (voorstel `boli.imprint-engine.nl`:
-            A-record en Caddy-blok dat `/` naar `/punjabi` herschrijft),
-            opnamen (stem `pa-IN-VaaniNeural`, kost Azure-tegoed), fase 1,
+      - [x] ~~Punjabi: eigen hostnaam~~ — `boli.imprint-engine.nl`
+            (A-record en Caddy-blok dat `/` naar `/punjabi` herschrijft).
+      - [ ] Punjabi: opnamen (stem `pa-IN-VaaniNeural`, kost Azure-tegoed), fase 1,
             en een woordzoeker (Wiktionary heeft weinig Punjabi). **M**
       - [x] ~~Hindi: plaatjes bij de woorden~~ — 217 woorden, op de
             CLDR-naam in het Hindi plus ≈150 met de hand (10-12).

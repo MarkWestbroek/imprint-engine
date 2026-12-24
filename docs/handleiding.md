@@ -906,7 +906,8 @@ over één persoon (**वे**, **उन्होंने**), **अपना**,
 te herkennen, **चाहना कि** en **ताकि**, en de partikels **ही**, **भी**,
 **तो**. Elke les linkt naar zijn grammatica.
 
-**De Punjabi-cursus** (`/punjabi`, lessen onder `/nl/punjabi/…`) heet
+**De Punjabi-cursus** (`/punjabi`, ook boli.imprint-engine.nl; lessen
+onder `/nl/punjabi/…`) heet
 *Haulī-haulī* en werkt als de Hindi-cursus: id's met `pa-` (`pa-0-01`),
 `taal: pa`, het Punjabi in het Gurmukhi met de uitspraak in Latijnse letters
 eronder, en typen mag in gewone letters (*mainu chah chahidi hai*). Fase 0

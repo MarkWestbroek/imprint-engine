@@ -767,8 +767,11 @@ het A-record `bhasha.imprint-engine.nl` naar de VPS, het Caddy-blok
 `./deploy.sh seed taal --only=page,menu --new` (de pagina `home-hi` en het
 menu `main-hi`). De stem voor de opnamen is `hi-IN-SwaraNeural`.
 
-**Punjabi voor Nederlandstaligen** staat op `/punjabi` van dezelfde
-container (nog zonder eigen hostnaam): `./deploy.sh import-lessen taal` en
+**Punjabi voor Nederlandstaligen** (`boli.imprint-engine.nl`) staat op
+`/punjabi` van dezelfde container. Nodig: het A-record
+`boli.imprint-engine.nl` naar de VPS, het Caddy-blok
+`boli.imprint-engine.nl` uit de snippet (het herschrijft `/` naar
+`/punjabi`), `./deploy.sh import-lessen taal` en
 `./deploy.sh seed taal --only=page,menu --slug=home-pa,main-pa --lang=en`
 (de taalsite bewaart haar pagina's en menu's als `en`), daarna
 `SITES=taal ./deploy.sh`. De stem is `pa-IN-VaaniNeural`.
