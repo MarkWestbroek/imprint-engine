@@ -1,0 +1,17 @@
+{
+  "name": "main-pa",
+  "items": [
+    {
+      "label": "Lessen",
+      "url": "/nl/punjabi"
+    },
+    {
+      "label": "Grammatica",
+      "url": "/nl/punjabi/grammatica"
+    },
+    {
+      "label": "Het schrift",
+      "url": "/nl/punjabi/grammatica/schrift"
+    }
+  ]
+}

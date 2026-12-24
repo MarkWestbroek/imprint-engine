@@ -131,8 +131,8 @@ export type Teksten = {
 };
 
 const nl: Teksten = {
-  inTaal: { nl: "in het Nederlands", pl: "in het Pools", it: "in het Italiaans", de: "in het Duits", hi: "in het Hindi" },
-  pakket: { nl: "Nederlands", pl: "Pools", it: "Italiaans", de: "Duits", hi: "Hindi" },
+  inTaal: { nl: "in het Nederlands", pl: "in het Pools", it: "in het Italiaans", de: "in het Duits", hi: "in het Hindi", pa: "in het Punjabi" },
+  pakket: { nl: "Nederlands", pl: "Pools", it: "Italiaans", de: "Duits", hi: "Hindi", pa: "Punjabi" },
   lessen: "Lessen",
   fase: "Fase",
   alleLessen: "Alle lessen",
@@ -231,7 +231,7 @@ const nl: Teksten = {
   langzaam: "Langzaam",
   luister: "Luister",
   zetOpVolgorde: "Zet de woorden op volgorde.",
-  typLatijn: "Typ in het Devanagari of gewoon in Latijnse letters: namaste telt ook.",
+  typLatijn: "Typ in het eigen schrift of gewoon in Latijnse letters, zonder streepjes en puntjes.",
   zegIn: "Zeg {taal}:",
   zegHardopIn: "Zeg hardop {taal}:",
   voorbeeld: "Voorbeeld",
@@ -258,8 +258,8 @@ const nl: Teksten = {
 };
 
 const pl: Teksten = {
-  inTaal: { nl: "po niderlandzku", pl: "po polsku", it: "po włosku", de: "po niemiecku", hi: "w hindi" },
-  pakket: { nl: "Niderlandzki", pl: "Polski", it: "Włoski", de: "Niemiecki", hi: "Hindi" },
+  inTaal: { nl: "po niderlandzku", pl: "po polsku", it: "po włosku", de: "po niemiecku", hi: "w hindi", pa: "po pendżabsku" },
+  pakket: { nl: "Niderlandzki", pl: "Polski", it: "Włoski", de: "Niemiecki", hi: "Hindi", pa: "Pendżabski" },
   lessen: "Lekcje",
   fase: "Etap",
   alleLessen: "Wszystkie lekcje",
@@ -385,8 +385,8 @@ const pl: Teksten = {
 };
 
 const en: Teksten = {
-  inTaal: { nl: "in Dutch", pl: "in Polish", it: "in Italian", de: "in German", hi: "in Hindi" },
-  pakket: { nl: "Dutch", pl: "Polish", it: "Italian", de: "German", hi: "Hindi" },
+  inTaal: { nl: "in Dutch", pl: "in Polish", it: "in Italian", de: "in German", hi: "in Hindi", pa: "in Punjabi" },
+  pakket: { nl: "Dutch", pl: "Polish", it: "Italian", de: "German", hi: "Hindi", pa: "Punjabi" },
   lessen: "Lessons",
   fase: "Phase",
   alleLessen: "All lessons",
@@ -485,7 +485,7 @@ const en: Teksten = {
   langzaam: "Slowly",
   luister: "Listen",
   zetOpVolgorde: "Put the words in order.",
-  typLatijn: "Type in Devanagari or simply in Latin letters: namaste counts too.",
+  typLatijn: "Type in the script itself or simply in Latin letters, without the accents.",
   zegIn: "Say {taal}:",
   zegHardopIn: "Say aloud {taal}:",
   voorbeeld: "Example",

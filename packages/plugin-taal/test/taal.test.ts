@@ -18,7 +18,7 @@ import { heeftVormen, lijktOp, norm, typGoed, uitspreekbaar, vormen, vormenKlopp
 import { kentVormen } from "../src/i18n";
 import { beste, isScore, leesVoortgang, samenvoegen, type Stand } from "../src/stand";
 import { azureTts, type Synthesize } from "../src/tts";
-import { heeftSchrift, klinktAls, latijn, latijnPerWoord, los, transliteratie } from "../src/schrift";
+import { heeftSchrift, inSchriftVan, klinktAls, latijn, latijnPerWoord, los, metSchrift, transliteratie } from "../src/schrift";
 import { lidwoord, zoek, zoekvorm, type Naamwoord, type Werkwoord, aanwijzend, PoolseWoordenlijst } from "../src/woorden";
 
 // One real lesson file; the site's own test parses all of them (sites/taal/test).
@@ -551,6 +551,44 @@ describe("Azure text-to-speech", () => {
   it("throws with the status when the service refuses", async () => {
     const fetcher = (async () => new Response("quota", { status: 429 })) as unknown as typeof fetch;
     await assert.rejects(azureTts({ key: "k" }, fetcher)!("x", STEMMEN.nl!, "slow"), /Azure TTS 429/);
+  });
+});
+
+describe("plugin-taal: a second script (Punjabi in Gurmukhi)", () => {
+  it("romanises Gurmukhi: the addak doubles, the tippi and bindi are one nasal, letters written below join", () => {
+    const paren: [string, string][] = [
+      ["ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "sat srī akāl"],
+      ["ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ?", "tusīṁ kiveṁ ho?"],
+      ["ਮੈਂ ਠੀਕ ਹਾਂ।", "maiṁ ṭhīk hāṁ."],
+      ["ਪੰਜਾਬੀ", "panjābī"],
+      ["ਧੰਨਵਾਦ", "dhannvād"],
+      ["ਪੱਕਾ", "pakkā"],
+      ["ਅੱਛਾ", "acchā"],
+      ["ਕਿੱਥੇ", "kitthe"],
+      ["ਸਮੱਸਿਆ", "samassiā"],
+      ["ਪੜ੍ਹਨਾ", "paṛhnā"],
+      ["ਸ਼ੁਕਰੀਆ", "śukrīā"],
+      ["ਜ਼ਰੂਰ", "zarūr"],
+      ["ਕੁੜੀ", "kuṛī"],
+      ["੧੨੩", "123"],
+    ];
+    for (const [gur, rom] of paren) assert.equal(transliteratie(gur), rom, gur);
+    assert.equal(transliteratie("नमस्ते ਸਤ"), "namaste sat", "each word by its own script");
+  });
+
+  it("knows which script a language is written in, and takes plain Latin letters for an answer", () => {
+    assert.ok(heeftSchrift("ਪੰਜਾਬੀ") && inSchriftVan("pa", "ਪੰਜਾਬੀ") && !inSchriftVan("hi", "ਪੰਜਾਬੀ"));
+    assert.ok(inSchriftVan("hi", "हिंदी") && !inSchriftVan("pa", "हिंदी"));
+    assert.ok(metSchrift("pa") && metSchrift("hi") && !metSchrift("pl"));
+    assert.equal(latijn({ "ਸਿਮਰਨ": "Simran" }, "ਮੇਰਾ ਨਾਮ ਸਿਮਰਨ ਹੈ।"), "merā nām Simran hai.");
+    assert.ok(klinktAls("ਅੰਮ੍ਰਿਤਸਰ", "Ammritsar"));
+    const antwoorden = ["ਮੈਨੂੰ ਚਾਹ ਚਾਹੀਦੀ ਹੈ।"];
+    assert.ok(typGoed("ਮੈਨੂੰ ਚਾਹ ਚਾਹੀਦੀ ਹੈ", antwoorden));
+    assert.ok(typGoed("mainu chah chahidi hai", antwoorden));
+    assert.ok(typGoed("Mainoon chaah chaahidi hai.", antwoorden));
+    assert.ok(!typGoed("mainu pani chahida hai", antwoorden));
+    assert.ok(typGoed("tusi kive ho", ["ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ?"]));
+    assert.ok(typGoed("pakka", ["ਪੱਕਾ"]) && typGoed("paka", ["ਪੱਕਾ"]));
   });
 });
 

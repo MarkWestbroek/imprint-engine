@@ -78,5 +78,5 @@ export const vormenKloppen = (tekst: string): boolean => !/[{}]/.test(tekst.repl
 /** Whether a bold piece of a grammar text is a whole word or phrase a voice can say (not `-en`, `ge-…-t` or one letter). */
 export const uitspreekbaar = (tekst: string): boolean => /\p{L}{2,}/u.test(tekst) && !/…|^[-–]|[-–]$/.test(tekst.trim());
 
-export const LOCALES: Record<string, string> = { nl: "nl-NL", pl: "pl-PL", it: "it-IT", de: "de-DE", en: "en-GB", hi: "hi-IN" };
+export const LOCALES: Record<string, string> = { nl: "nl-NL", pl: "pl-PL", it: "it-IT", de: "de-DE", en: "en-GB", hi: "hi-IN", pa: "pa-IN" };
 export const localeOf = (taal: string): string => LOCALES[taal] ?? taal;

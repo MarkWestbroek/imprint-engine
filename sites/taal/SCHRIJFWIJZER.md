@@ -92,6 +92,30 @@ werkt, met haar collega Rahul en haar buurvrouw.
   te herkennen, niet om zelf te gebruiken), **चाहना कि** en **ताकि** met de
   aanvoegende wijs, en de partikels **ही**, **भी**, **तो**.
 
+## Het pakket Punjabi
+
+De Punjabi-cursus (`lessen/pa/`, `grammatica/pa/`) volgt het pakket Hindi:
+`taal: pa`, `steuntaal: nl`, id `pa-<fase>-<nr>`, uitleg alleen in het
+Nederlands, de dialoog met `pa` en `nl`. De hoofdpersoon is Tom, een
+Nederlander die in Amritsar werkt, met zijn collega Simran (een vrouw) en
+zijn buurman Harjit.
+
+- Alles wat gezegd wordt staat in het Gurmukhi (het Punjabi van India). De
+  romanisering maakt de site; schrijf haar alleen onder `uitspraak` waar de
+  machine het mis heeft (een naam met hoofdletter: `"ਸਿਮਰਨ": "Simran"`).
+- In `patroon` en de grammatica: het Punjabi vet en daarachter de
+  romanisering cursief, **ਹੈ** (*hai*), zoals de machine haar schrijft.
+- Zeg overal **ਤੁਸੀਂ** (*tusīṁ*), met **ਜੀ** achter een naam. Begroeten met
+  **ਸਤ ਸ੍ਰੀ ਅਕਾਲ**. Waar een man en een vrouw een andere vorm hebben, staan
+  beide in `antwoorden`, of zegt de vraag wie er spreekt.
+- De tonen staan niet in de romanisering (**ਘਰ** is *ghar* geschreven, met
+  een lage toon gezegd): leg ze uit in de grammatica (uitspraak), niet per les.
+- Geen vlees, vis of ei: dal, roti, paneer, lassi, de langar van de Gouden
+  Tempel.
+- Fase 0 (lessen 1–10) is overleven, in dezelfde volgorde als het Hindi:
+  kennismaken, de markt, thee bestellen, waar kom je vandaan, niet verstaan,
+  de riksja, de weg vragen, familie, eten, afspreken.
+
 ## Methode
 
 - Eerst bruikbaar, dan correct. Elke zin is iets wat je echt zegt of hoort.

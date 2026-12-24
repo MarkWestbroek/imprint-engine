@@ -748,6 +748,12 @@ het A-record `bhasha.imprint-engine.nl` naar de VPS, het Caddy-blok
 `./deploy.sh seed taal --only=page,menu --new` (de pagina `home-hi` en het
 menu `main-hi`). De stem voor de opnamen is `hi-IN-SwaraNeural`.
 
+**Punjabi voor Nederlandstaligen** staat op `/punjabi` van dezelfde
+container (nog zonder eigen hostnaam): `./deploy.sh import-lessen taal` en
+`./deploy.sh seed taal --only=page,menu --slug=home-pa,main-pa --lang=en`
+(de taalsite bewaart haar pagina's en menu's als `en`), daarna
+`SITES=taal ./deploy.sh`. De stem is `pa-IN-VaaniNeural`.
+
 Let op bij `import-lessen` en `seed`: ze draaien in de tools-image, en die
 bouwt `deploy.sh` pas bij een gewone uitrol opnieuw. Komen er nieuwe lessen of
 pagina's mee, bouw de tools-image dan eerst (`docker compose build tools`),

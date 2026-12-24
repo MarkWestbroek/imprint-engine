@@ -11,6 +11,8 @@ import { pakketNaam, pakketTaal } from "@imprint/plugin-taal/href";
  *   nl → pl   /nl   page `home-nl`, menu `main-nl`   Polish for Dutch speakers (jezyk.imprint-engine.nl opens here)
  *   nl → hi   /hindi  page `home-hi`, menu `main-hi`  Hindi for Dutch speakers (bhasha.imprint-engine.nl opens here)
  *
+ *   nl → pa   /punjabi  page `home-pa`, menu `main-pa`  Punjabi for Dutch speakers
+ *
  * A start is one segment. The Hindi entrance shares its reader with the
  * Polish one, so its start cannot be `/nl`: it is a name of its own, and its
  * lessons are at `/nl/hindi/…` like every package.
@@ -29,6 +31,7 @@ export const INGANGEN: Ingang[] = [
   { ui: "en", pakket: "nl", start: "/en", home: "home-en", menu: "main-en", tagline: "slowly but surely", talen: NEDERLANDS },
   { ui: "nl", pakket: "pl", start: "/nl", home: "home-nl", menu: "main-nl", naam: "Powoli, ale do przodu", tagline: "langzaam maar zeker", talen: [] },
   { ui: "nl", pakket: "hi", start: "/hindi", home: "home-hi", menu: "main-hi", naam: "Dhīre-dhīre", tagline: "langzaam maar zeker", talen: [] },
+  { ui: "nl", pakket: "pa", start: "/punjabi", home: "home-pa", menu: "main-pa", naam: "Haulī-haulī", tagline: "langzaam maar zeker", talen: [] },
 ];
 
 const standaard = INGANGEN.find((i) => i.ui === STANDAARD_UI)!;

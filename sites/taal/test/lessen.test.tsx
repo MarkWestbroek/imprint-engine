@@ -22,7 +22,7 @@ import beeldenJson from "../woorden/beelden.json";
 import { existsSync } from "node:fs";
 import { Beelden } from "@imprint/plugin-taal/woorden";
 import aanvullingen from "../woorden/nl-aanvullingen.json";
-import { klinktAls, latijn } from "@imprint/plugin-taal/schrift";
+import { inSchriftVan, klinktAls, latijn } from "@imprint/plugin-taal/schrift";
 import { controleer } from "../scripts/lessen-regels";
 import { INGANGEN, ingangVoor } from "../src/lib/ingang";
 
@@ -42,6 +42,9 @@ const poolseGrammatica = alleGrammatica.filter((g) => g.taal === "pl");
 /** … and the package Hindi (for Dutch readers), in a script of its own. */
 const hindi = alleLessen.filter((l) => l.taal === "hi");
 const hindiGrammatica = alleGrammatica.filter((g) => g.taal === "hi");
+/** … and the package Punjabi (for Dutch readers), in Gurmukhi; no word list yet. */
+const punjabi = alleLessen.filter((l) => l.taal === "pa");
+const punjabiGrammatica = alleGrammatica.filter((g) => g.taal === "pa");
 const fase0 = lessen.filter((l) => l.fase === 0);
 
 /** The lessons as the store would hand them out. */
@@ -150,7 +153,12 @@ describe("taal: the addresses", () => {
     const polski = TAAL.ui.length * (1 + pools.length + 1) + 1 + poolseGrammatica.length;
     // Hindi: its lessons and its word list in every language, its grammar for the Dutch reader only.
     const hindiPaden = TAAL.ui.length * (1 + hindi.length + 1) + 1 + hindiGrammatica.length;
-    assert.equal(paths.length, nederlands + polski + hindiPaden);
+    // Punjabi: its lessons in every language, its grammar for the Dutch reader only, no word list.
+    const punjabiPaden = TAAL.ui.length * (1 + punjabi.length) + 1 + punjabiGrammatica.length;
+    assert.equal(paths.length, nederlands + polski + hindiPaden + punjabiPaden);
+    assert.ok(paths.includes("nl/punjabi/sat-sri-akal"));
+    assert.ok(paths.includes("nl/punjabi/grammatica/schrift"));
+    assert.ok(!paths.includes("nl/punjabi/woorden"));
     assert.ok(paths.includes("nl/hindi/namaste"));
     assert.ok(paths.includes("nl/hindi/grammatica/schrift"));
     assert.ok(paths.includes("nl/hindi/woorden"));
@@ -370,6 +378,54 @@ describe("taal: Hindi for Dutch readers", () => {
     assert.equal(lezer("/over-hindi"), "nl");
     assert.equal(lezer("/about-the-method"), "en");
     assert.equal(lezer("/onbekend"), "pl");
+  });
+});
+
+describe("taal: Punjabi for Dutch readers", () => {
+  it("has a first phase: ten lessons in Gurmukhi, each linked to the grammar", () => {
+    assert.deepEqual(punjabi.map((l) => l.id), Array.from({ length: 10 }, (_, i) => `pa-0-${String(i + 1).padStart(2, "0")}`));
+    for (const l of punjabi) {
+      assert.equal(l.steuntaal, "nl", l.id);
+      assert.ok(l.situatie.nl && l.patroon.nl, l.id);
+      assert.ok(l.grammatica.length > 0, `${l.id}: no link to the grammar`);
+      for (const r of l.dialoog) {
+        assert.ok(inSchriftVan("pa", r.pa ?? ""), `${l.id}: ${r.pa}`);
+        assert.ok(latijn(l.uitspraak, r.pa ?? ""), `${l.id}: ${r.pa}`);
+      }
+      for (const [gur, rom] of Object.entries(l.uitspraak)) assert.ok(klinktAls(gur, rom), `${l.id}: ${gur} ${rom}`);
+    }
+    assert.ok(punjabiGrammatica.length >= 11, `${punjabiGrammatica.length} topics`);
+    assert.equal(punjabiGrammatica.filter((g) => g.groep === "schrift").length, 2);
+    for (const g of punjabiGrammatica) {
+      assert.ok(leesbaar(g, "nl") && !leesbaar(g, "pl"), g.id);
+      assert.ok(punjabi.some((l) => l.grammatica.includes(g.id)), `no lesson links to ${g.id}`);
+    }
+  });
+
+  it("refuses Devanagari in a Punjabi lesson", () => {
+    const les = punjabi[0]!;
+    const fouten = controleer("pa/fase-0/01-sat-sri-akal.md", { ...les, brokken: [...les.brokken, "नमस्ते"] });
+    assert.ok(fouten.some((f) => f.includes("not in the script of pa: नमस्ते")), fouten.join("; "));
+  });
+
+  it("shows a lesson with its romanisation, and opens at /punjabi", async () => {
+    const hit = await visit("nl/punjabi/sat-sri-akal");
+    assert.ok(hit && "render" in hit);
+    assert.deepEqual(hit.item, { type: "les", slug: "pa-0-01" });
+    const html = await renderHtml(hit.render as ReactElement);
+    assert.match(html, /ਸਤ ਸ੍ਰੀ ਅਕਾਲ/);
+    assert.match(html, /lang="pa-Latn"[^>]*>[^<]*sat srī akāl/i);
+    const overzicht = await visit("nl/punjabi");
+    assert.ok(overzicht && "render" in overzicht);
+    const lijst = await renderHtml(overzicht.render as ReactElement);
+    for (const l of punjabi) assert.ok(lijst.includes(`href="/nl/punjabi/${l.slug}"`), l.slug);
+    assert.equal(await visit("nl/punjabi/woorden"), null, "no word list yet");
+    const pa = INGANGEN.find((i) => i.pakket === "pa")!;
+    assert.equal(pa.start, "/punjabi");
+    assert.equal(ingangVoor("/punjabi", TAAL.ui, {}).ingang, pa);
+    assert.equal(ingangVoor("/nl/punjabi/sat-sri-akal", TAAL.ui, {}).ingang, pa);
+    assert.equal(ingangVoor("/punjabi", TAAL.ui, {}).lezer, "nl");
+    assert.equal(ingangVoor("/hindi", TAAL.ui, {}).ingang.pakket, "hi");
   });
 });
 
