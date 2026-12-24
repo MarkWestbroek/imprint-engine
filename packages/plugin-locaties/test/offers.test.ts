@@ -157,7 +157,7 @@ describe("the texts", () => {
   it("are complete in every language", () => {
     const keys = (o: object): string[] => Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? keys(v as object).map((s) => `${k}.${s}`) : [k]));
     const en = keys(venueTexts.en).sort();
-    for (const locale of ["nl", "fr", "de", "bg", "es"]) {
+    for (const locale of ["nl", "fr", "de", "bg", "es", "pl"]) {
       const t = venueTexts[locale];
       assert.ok(t, locale);
       assert.deepEqual(keys(t).sort(), en, locale);

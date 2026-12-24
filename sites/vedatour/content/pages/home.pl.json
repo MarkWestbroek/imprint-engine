@@ -1,0 +1,119 @@
+{
+  "slug": "home",
+  "lang": "pl",
+  "title": "Otwieranie serca z Vedaji",
+  "description": "Wiosną 2027 roku Vedaji odwiedza Europę. Zobacz gdzie i kiedy, na mapie i w kalendarzu.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "draft": false,
+  "access": "public",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "opening",
+                "config": {
+                  "text": "",
+                  "eyebrow": "Trasa po Europie, wiosna 2027",
+                  "heading": "Otwieranie serca z Vedaji",
+                  "buttonUrl": "/pl/events",
+                  "buttonLabel": "Zobacz wszystkie terminy",
+                  "image": "asset:dsc-4914-1-12-vedaji",
+                  "imageAlt": "Vedaji"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Vedaji w trasie po Europie",
+                  "markdown": "Odwiedzi kilka krajów:\n\n- [Bułgaria](/pl/bulgaria): marzec i kwiecień\n- [Belgia](/pl/belgium): połowa kwietnia\n- [Luksemburg](/pl/luxembourg): połowa kwietnia\n- [Holandia](/pl/netherlands): koniec kwietnia\n- [Niemcy](/pl/germany): kwiecień i maj"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "tone": "muted",
+                  "title": "Terminy mogą się jeszcze zmienić",
+                  "markdown": "To pierwsza wersja programu. Godziny, miejsca i sposób udziału pojawią się tutaj. Mogą dojść kolejne miejscowości."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "tag": "",
+                  "past": false,
+                  "group": "",
+                  "title": "Gdzie się spotykamy",
+                  "height": 420
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "tag": "",
+                  "past": false,
+                  "group": "",
+                  "limit": 10,
+                  "title": "Kiedy się spotykamy",
+                  "showMore": true
+                }
+              }
+            ]
+          },
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Czego się spodziewać",
+                  "markdown": "**Kirtan** to wspólne śpiewanie: jeden głos śpiewa wers, a wszyscy go powtarzają. Nie potrzebujesz żadnego doświadczenia i nie musisz znać słów."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

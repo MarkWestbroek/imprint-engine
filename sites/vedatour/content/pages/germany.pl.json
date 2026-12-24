@@ -1,0 +1,100 @@
+{
+  "slug": "germany",
+  "lang": "pl",
+  "title": "Vedaji w Niemczech",
+  "description": "Vedaji jest w Niemczech w kwietniu i maju 2027 r. Zobacz gdzie i kiedy.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji jest w Niemczech w kwietniu i maju 2027 r., od Kolonii po Berlin. Miejsca są na mapie, a terminy na liście poniżej."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Gdzie się spotykamy",
+                  "tag": "germany"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Kiedy się spotykamy",
+                  "tag": "germany",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Nie ma tu jeszcze zaplanowanych spotkań."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Znasz dobre miejsce?",
+                  "markdown": "Wciąż szukamy miejsc na spotkanie w Niemczech: studio jogi, sala, kościół albo salon. Jeśli znasz albo masz takie miejsce, chętnie się o nim dowiemy: [info@vedatour.org](mailto:info@vedatour.org). Albo [zaproponuj miejsce przez formularz](/pl/offer-a-place).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Cała trasa",
+                      "href": "/pl",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

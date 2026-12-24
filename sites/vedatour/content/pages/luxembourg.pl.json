@@ -1,0 +1,100 @@
+{
+  "slug": "luxembourg",
+  "lang": "pl",
+  "title": "Vedaji w Luksemburgu",
+  "description": "Vedaji jest w Luksemburgu w połowie kwietnia 2027 r. Zobacz gdzie i kiedy.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji będzie w Luksemburgu w połowie kwietnia 2027 r. Gdzie i w które dni, nie jest jeszcze dokładnie ustalone. Gdy tylko spotkanie zostanie ustalone, pojawi się na mapie i na liście na tej stronie."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Gdzie się spotykamy",
+                  "tag": "luxembourg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Kiedy się spotykamy",
+                  "tag": "luxembourg",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Nie ma tu jeszcze zaplanowanych spotkań."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Znasz dobre miejsce?",
+                  "markdown": "Wciąż szukamy miejsc na spotkanie w Luksemburgu: studio jogi, sala, kościół albo salon. Jeśli znasz albo masz takie miejsce, chętnie się o nim dowiemy: [info@vedatour.org](mailto:info@vedatour.org). Albo [zaproponuj miejsce przez formularz](/pl/offer-a-place).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Cała trasa",
+                      "href": "/pl",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

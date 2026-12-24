@@ -1,0 +1,43 @@
+{
+  "slug": "vedaji",
+  "lang": "pl",
+  "title": "O Vedaji",
+  "description": "Kim jest Vedaji: nauczyciel duchowy, dawniej przełożony klasztoru w Indiach, obecnie mieszka w Atlancie.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji podróżuje po całym świecie, aby inspirować ludzi do życia z serca oraz do ponownego odkrycia zaufania i wiary w boską energię. Dwa razy w roku jeździ do Indii, gdzie prowadzi odosobnienia i z pomocą wedyjskich narzędzi bhakti pomaga ludziom dostrzec ich prawdziwy potencjał.\n\nCo roku spędza w Europie prawie dwa miesiące. Poza Ameryką prowadzi też seminaria w Kolumbii, Meksyku i innych krajach Ameryki Południowej.\n\nInspiruje ludzi rozmowami płynącymi z serca i korzysta z technik oddechowych oraz jogi, aby otworzyć serce.\n\nPrzez jogę, taniec, śpiew i refleksję otwiera przestrzeń, w której ludzie mogą zobaczyć siebie wyraźniej i otrzymać wglądy, do których sami by nie doszli.\n\nMa rzadki dar otwierania serc. W jego obecności ludzie czują się lżejsi, bardziej kochani i bardziej skupieni w sobie. Swoim wielkim sercem daje przykład otwartości i tworzy poczucie bezpieczeństwa, dzięki któremu można wprowadzić szczęśliwą zmianę we własnym życiu.\n\nVedaji wychował się w klasztorze, otoczony mądrością wedyjską: nie jako teorią, lecz jako sposobem codziennego życia. Z tego doświadczenia zaprasza ludzi do sattwicznego stylu życia: życia pełnego pozytywnego nastawienia, dobra i spokoju umysłu.\n\nNie chodzi mu po prostu o to, by ludzie stawali się lepsi, ale o to, by stawali się naprawdę szczęśliwsi.\n\nW zachodnim świecie tak wielu z nas szuka swojej dharmy, swojej prawdziwej drogi. Stajemy się szczęśliwi, gdy żyjemy życiem, do którego jesteśmy stworzeni, w zgodzie z własnymi, wyjątkowymi cechami.\n\nAby wesprzeć tę drogę, prowadzi kurs Chitta Cleanse poświęcony dharmie: uczy jej podstaw i pomaga każdemu odkryć własną.\n\nWłasnym przykładem pokazuje, jak możemy dorastać do pełni swojego potencjału i jak to ciało może stać się narzędziem nie tylko dla celów materialnych, ale także duchowych.\n\nŻyjemy w świecie pełnym list TO DO. Vedaji zaprasza nas do stworzenia listy TO BE i do rozpoczęcia pięknych wewnętrznych zmian, które naprawdę odmieniają nasze życie."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Czytaj i słuchaj",
+                  "markdown": "- [chittacleanse.com](https://www.chittacleanse.com/), własna strona Vedaji (po angielsku)\n- [Vedaji na YouTube](https://youtu.be/ThA_4l5B8-4)\n- [Vedaji na Instagramie](https://www.instagram.com/vedathemonk/)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

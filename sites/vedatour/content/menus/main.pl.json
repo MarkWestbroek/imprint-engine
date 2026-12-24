@@ -1,0 +1,18 @@
+{
+  "name": "main",
+  "lang": "pl",
+  "items": [
+    {
+      "label": "Trasa",
+      "page": "home"
+    },
+    {
+      "label": "Kalendarz",
+      "url": "/events"
+    },
+    {
+      "label": "O Vedaji",
+      "page": "vedaji"
+    }
+  ]
+}

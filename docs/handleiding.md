@@ -748,7 +748,7 @@ andere sites, met een paar dingen van commonground.nl:
   bijeenkomsten, en vullen zich vanzelf zodra er een bij komt. Zolang er geen
   is, toont de kaart niets en de lijst de tekst uit *emptyText*.
   **Talen:** de vaste teksten zijn er in Engels, Nederlands, Frans, Duits,
-  Bulgaars en Spaans. Titel en beschrijving verschijnen zoals je ze invult.
+  Bulgaars, Spaans en Pools. Titel en beschrijving verschijnen zoals je ze invult.
   **Tickets verkopen** (als je site de betaalplugin heeft): voeg onder
   *tickets* per soort een rij toe met *code* (kleine letters, bijvoorbeeld
   `regular`), *name*, *price* in euro's (`25` of `25.00`; `0` is gratis) en
