@@ -73,21 +73,21 @@ async function main() {
   const baseLang = SiteConfigSchema.parse(JSON.parse(await fs.readFile(path.join(content, "site.json"), "utf8"))).defaultLocale;
   const opened = openContentDatabase(url, { widgets: widgetRegistry, contentTypes, defaultLocale: baseLang });
 
-  /** True when the database now says what the file says (unchanged or written), false when an admin edit was left alone. */
-  async function put(type: string, doc: { slug: string; lang?: string }): Promise<boolean> {
+  /** "same" = the database already said what the file says, "written" = it does now, "left" = an admin edit was left alone. */
+  async function put(type: string, doc: { slug: string; lang?: string }): Promise<"same" | "written" | "left"> {
     const label = `${type} ${doc.slug}${doc.lang ? ` (${doc.lang})` : ""}`;
     const current = await opened.store.getItem(type, doc.slug, doc.lang);
     if (current && current.lang === (doc.lang ?? current.lang) && stable(current.data) === stable(doc)) {
       console.log(`${label}: unchanged`);
-      return true;
+      return "same";
     }
     if (current && current.lang === (doc.lang ?? current.lang) && !OURS.has(current.createdBy ?? "") && !force) {
       console.log(`${label}: SKIPPED, last edited in the admin by ${current.createdBy}; --force overwrites that`);
-      return false;
+      return "left";
     }
     await opened.store.putItem(type, doc.slug, doc, { lang: doc.lang, by: BY });
     console.log(`${label}: new version`);
-    return true;
+    return "written";
   }
 
   /**
@@ -117,12 +117,15 @@ async function main() {
       }
       // The base language first, then its translations.
       pages.sort((a, b) => Number(a.lang !== baseLang) - Number(b.lang !== baseLang));
-      const inStep = new Set<string>();
+      // A translation follows the source when both are as the files have them. One exception: the source got a
+      // new version in this run and the translation's file did not change. Then the translation still has the
+      // old text, and the admin must go on showing it as behind.
+      const source = new Map<string, "same" | "written">();
       for (const page of pages) {
-        const same = await put("page", page);
-        if (page.lang === baseLang) {
-          if (same) inStep.add(page.slug);
-        } else if (same && inStep.has(page.slug)) await follows(page.slug, page.lang);
+        const result = await put("page", page);
+        if (result === "left") continue;
+        if (page.lang === baseLang) source.set(page.slug, result);
+        else if (source.has(page.slug) && !(source.get(page.slug) === "written" && result === "same")) await follows(page.slug, page.lang);
       }
     }
     for (const type of ITEM_TYPES.filter(want)) {
