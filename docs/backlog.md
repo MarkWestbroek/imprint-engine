@@ -194,6 +194,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       products) mee.
 - [ ] **Preview-URL voor drafts** (S5: draft → preview-URL → publish). Nu wel
       draft-vlag + studio-concept, geen deelbare preview-link. _(S5; M)_
+- [ ] **"Vertaal mijn wijzigingen" op de andere sites** — gebouwd in de kern
+      (24-12-2026) en aangezet op vedatour; een andere meertalige site zet het
+      aan met vier wrappers, `AdminActions.translations` en het routebestand
+      `[type]/changes/[...slug]`. Ook nog open: voorstellen voor andere typen
+      dan pagina's, en een overzicht van alle openstaande voorstellen.
 - [ ] **Drafts in een tabel** i.p.v. procesgeheugen — een niet-opgeslagen
       studio-concept overleeft nu geen serverherstart. _(bekend; M)_
 - [x] **Users-beheer in de admin** — `/admin/users` (admins: toevoegen, rol,

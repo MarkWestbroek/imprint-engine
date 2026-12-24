@@ -21,6 +21,9 @@ import { readOpts } from "../preview";
 import type { PageDraft } from "../studio/layout-ops";
 import type { AdminActions } from "./actions";
 import { followedVersion, pageChanges, rowsOf } from "./compare-state";
+import Link from "next/link";
+import { translationsBehind } from "./translation-proposals";
+import { ProposeBar } from "../admin/translation-changes";
 import { draftKey, getDraft, setDraft } from "./drafts";
 import { isOutdated } from "./translation-state";
 import { availableTranslators } from "../translate/providers";
@@ -58,7 +61,7 @@ export async function PageStudioScreen({
   beside: givenBeside,
 }: {
   admin: AdminContext;
-  actions: Pick<AdminActions, "studio" | "markTranslationCurrent">;
+  actions: Pick<AdminActions, "studio" | "markTranslationCurrent" | "translations">;
   slug?: string;
   /** Absent = the site's base language. */
   lang?: string;
@@ -153,6 +156,10 @@ export async function PageStudioScreen({
   // Machine translation on request: from the language set next to the canvas, else from the base language.
   const translateFrom = besideItem ? beside! : translations?.source && translations.source.lang !== lang ? translations.source.lang : undefined;
   const translators = translateFrom && actions.studio.translateDraft ? availableTranslators() : [];
+  // On the base language: the translations that are behind, and the proposals that wait for review.
+  const onSource = Boolean(slug && translations && actions.translations && lang === admin.imprint.defaultLocale);
+  const behind = onSource ? await translationsBehind(admin, slug!) : [];
+  const waiting = onSource ? ((await admin.imprint.users?.proposals("page", slug!)) ?? []).map((p) => p.lang) : [];
   const pageLang = typeof draft.meta.lang === "string" ? draft.meta.lang : lang;
   const widgetSchemas = admin.forms.widgets();
   const widgetLabel = (type: string) => widgetSchemas.find((w) => w.name === type)?.label ?? type;
@@ -247,6 +254,23 @@ export async function PageStudioScreen({
       {slug && translations && <BesideTabs slug={slug} current={lang} beside={besideItem ? beside : undefined} state={translations} />}
       {slug && translateFrom && translators.length > 0 && (
         <TranslateBar slug={slug} lang={lang} from={translateFrom} services={translators} translate={actions.studio.translateDraft!} />
+      )}
+      {onSource && waiting.length > 0 && (
+        <p className="mb-4 text-xs">
+          <Link href={`/admin/page/changes/${slug}`} className="font-semibold underline underline-offset-2">
+            Review the translation proposals ({waiting.join(", ")})
+          </Link>
+        </p>
+      )}
+      {onSource && (
+        <ProposeBar
+          slug={slug!}
+          source={lang}
+          behind={behind.filter((l) => !waiting.includes(l))}
+          services={availableTranslators()}
+          propose={actions.translations!.propose}
+          reviewHref={`/admin/page/changes/${slug}`}
+        />
       )}
       {!locales.includes(pageLang) && (
         <p role="alert" className="mb-4 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">

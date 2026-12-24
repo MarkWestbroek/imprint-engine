@@ -232,6 +232,25 @@ export function userStoreContract(name: string, factory: () => Promise<UserStore
       assert.equal((await users.searchStats(at(0))).total, 1, "older than 400 days is gone");
     });
 
+    it("translation proposals: one per page and language, replaced by a newer one, gone when handled", async () => {
+      const users = await factory();
+      const change = { where: "Title", sourceBefore: "Old", sourceNow: "New", before: "Oud", after: "Nieuw" };
+      const base = { type: "page", slug: "home", sourceLang: "en", sourceVersion: "2026-12-24T10:00:00.000Z", baseVersion: "2026-12-23T09:00:00.000Z", note: "Claude", createdBy: "ann" };
+      await users.putProposal({ ...base, lang: "nl", data: { title: "Nieuw", layout: { rows: [] } }, changes: [change] }, new Date(Date.UTC(2026, 11, 24, 11)));
+      await users.putProposal({ ...base, lang: "fr", data: { title: "Nouveau" }, changes: [] });
+      await users.putProposal({ ...base, slug: "other", lang: "nl", data: {}, changes: [] });
+      await users.putProposal({ ...base, lang: "nl", data: { title: "Nieuwer" }, changes: [{ ...change, after: "Nieuwer" }] }, new Date(Date.UTC(2026, 11, 24, 12)));
+      const open = await users.proposals("page", "home");
+      assert.deepEqual(open.map((p) => [p.lang, p.data.title, p.changes.length]), [["fr", "Nouveau", 0], ["nl", "Nieuwer", 1]]);
+      assert.deepEqual(open[1]!.changes[0], { ...change, after: "Nieuwer" });
+      assert.equal(open[1]!.createdAt.toISOString(), "2026-12-24T12:00:00.000Z");
+      assert.deepEqual([open[1]!.sourceVersion, open[1]!.baseVersion, open[1]!.createdBy], [base.sourceVersion, base.baseVersion, "ann"]);
+      await users.removeProposal("page", "home", "nl");
+      assert.deepEqual((await users.proposals("page", "home")).map((p) => p.lang), ["fr"]);
+      assert.equal((await users.proposals("page", "other")).length, 1);
+      assert.deepEqual(await users.proposals("page", "nothing"), []);
+    });
+
     it("translation costs: summed per service, a translation without a price counted apart", async () => {
       const users = await factory();
       const at = (h: number) => new Date(Date.UTC(2026, 11, 24, h));

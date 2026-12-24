@@ -360,6 +360,29 @@ op 20-11-2026). Die site lost het nu lokaal op en gaat als laatste over:
   Kandidaat zijn alleen pagina's, menu's, sitenaam en tagline en de vaste
   teksten.
 
+### Alleen de wijzigingen vertalen (24-12-2026)
+
+Een kleine wijziging in de basistaal hoort niet tot een nieuwe vertaling van
+de hele pagina te leiden: dan gaan de verbeteringen van een vertaler verloren.
+Daarom een voorstel per taal, met alleen de gewijzigde teksten opnieuw
+vertaald, en een reviewscherm waar de redacteur per taal accepteert, bewerkt
+of weggooit.
+
+- **Wat is gewijzigd.** Vergeleken wordt de bron zoals de vertaling haar kent
+  (het `translation`-record; zonder record de bron op het moment dat de
+  vertaling werd opgeslagen) met de bron nu, per tekst en met haar plek.
+- **De opbouw volgt de bron**, net als bij een verse vertaling: rijen, widgets,
+  afbeeldingen en instellingen. Teksten houden hun vertaling zolang de
+  brontekst dezelfde is, ook als het blok verplaatst is.
+- **Voorstellen in de database**, niet in het geheugen: ze moeten een herstart
+  overleven. Een werkvoorraad, geen content: één per pagina en taal, weg zodra
+  er iets mee gedaan is.
+- **Geen stille overschrijving.** Een voorstel onthoudt van welke bron- en
+  vertaalversie het gemaakt is en wordt alleen geaccepteerd zolang dat nog de
+  huidige zijn.
+- **Accepteren = gevolgd.** De nieuwe versie volgt de bron weer; bij bewerken
+  in de studio zegt de redacteur dat zelf met *Checked*.
+
 ## 6. Fasering
 
 | Stap | Wat | Maat | Levert op |

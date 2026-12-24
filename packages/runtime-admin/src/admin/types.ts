@@ -54,3 +54,11 @@ export type MediaActions = {
   /** Remove a tag list and its tags from every file. */
   deleteTaglist(list: string): Promise<ActionResult & { affected?: number }>;
 };
+
+/** "Translate my changes": proposals for the translations that are behind, and what an editor does with one. */
+export type TranslationActions = {
+  propose(slug: string, provider: string): Promise<{ ok: boolean; error?: string; outcomes?: { lang: string; state: string; texts?: number; note?: string; error?: string }[] }>;
+  accept(slug: string, lang: string): Promise<{ ok: boolean; error?: string }>;
+  discard(slug: string, lang: string): Promise<{ ok: boolean; error?: string }>;
+  edit(slug: string, lang: string): Promise<{ ok: boolean; error?: string }>;
+};

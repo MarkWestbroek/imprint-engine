@@ -172,6 +172,26 @@ export const translationLog = pgTable(
   (t) => [index("idx_translation_log_at").on(t.at)]
 );
 
+/** Proposals for a translation — see db-schema.ts. */
+export const translationProposals = pgTable(
+  "translation_proposals",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    type: varchar("type", { length: 40 }).notNull(),
+    slug: varchar("slug", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 16 }).notNull(),
+    sourceLang: varchar("source_lang", { length: 16 }).notNull(),
+    sourceVersion: varchar("source_version", { length: 40 }).notNull(),
+    baseVersion: varchar("base_version", { length: 40 }).notNull(),
+    data: text("data").notNull(),
+    changes: text("changes").notNull(),
+    note: varchar("note", { length: 300 }).notNull().default(""),
+    createdAt: ts("created_at").notNull(),
+    createdBy: varchar("created_by", { length: 100 }).notNull(),
+  },
+  (t) => [uniqueIndex("uq_translation_proposals").on(t.type, t.slug, t.lang)]
+);
+
 /** Notifications — see db-schema.ts. */
 export const notifications = pgTable(
   "notifications",

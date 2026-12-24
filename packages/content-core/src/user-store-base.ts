@@ -93,6 +93,27 @@ export type SearchLogRow = { id: number; query: string; hits: number; automated:
 export type SearchTerm = { term: string; count: number; hits: number };
 export type SearchStats = { since: Date; total: number; automated: number; terms: SearchTerm[]; empty: SearchTerm[] };
 
+/** A translation proposal as stored: `data` and `changes` are JSON as text. */
+export type TranslationProposalRow = {
+  id: number;
+  type: string;
+  slug: string;
+  lang: string;
+  sourceLang: string;
+  sourceVersion: string;
+  baseVersion: string;
+  data: string;
+  changes: string;
+  note: string;
+  createdAt: Date;
+  createdBy: string;
+};
+/** One text of a proposal: where it is, what the source said and says, what the translation said and would say. */
+export type ProposedChange = { where: string; sourceBefore: string | null; sourceNow: string; before: string | null; after: string };
+/** A proposal for the page `type/slug` in `lang`: the whole page as it would be saved, and the texts that differ. */
+export type TranslationProposal = Omit<TranslationProposalRow, "data" | "changes"> & { data: Record<string, unknown>; changes: ProposedChange[] };
+export type TranslationProposalInput = Omit<TranslationProposal, "id" | "createdAt">;
+
 /** One machine translation and what it used; `costMicro` (millionths of a US dollar) is null when the price is unknown. */
 export type TranslationLogRow = {
   id: number;
@@ -240,6 +261,9 @@ export abstract class UserStore {
   protected abstract selectSearchesSince(since: Date): Promise<SearchLogRow[]>;
   protected abstract deleteSearchesBefore(before: Date): Promise<void>;
 
+  protected abstract insertProposal(row: Omit<TranslationProposalRow, "id">): Promise<void>;
+  protected abstract selectProposals(type: string, slug: string): Promise<TranslationProposalRow[]>;
+  protected abstract deleteProposal(type: string, slug: string, lang: string): Promise<void>;
   protected abstract insertTranslation(row: Omit<TranslationLogRow, "id">): Promise<void>;
   protected abstract selectTranslationsSince(since: Date): Promise<TranslationLogRow[]>;
   protected abstract deleteTranslationsBefore(before: Date): Promise<void>;
@@ -615,6 +639,44 @@ export abstract class UserStore {
       terms: all.slice(0, limit).map(strip),
       empty: all.filter((t) => t.hits === 0).slice(0, limit).map(strip),
     };
+  }
+
+  // ---------- Translation proposals ----------
+
+  /** Keep a proposal; it replaces an earlier one for the same page and language. */
+  async putProposal(input: TranslationProposalInput, now = new Date()): Promise<void> {
+    await this.deleteProposal(input.type, input.slug, input.lang);
+    await this.insertProposal({
+      type: input.type.slice(0, 40),
+      slug: input.slug.slice(0, 255),
+      lang: input.lang.slice(0, 16),
+      sourceLang: input.sourceLang.slice(0, 16),
+      sourceVersion: input.sourceVersion.slice(0, 40),
+      baseVersion: input.baseVersion.slice(0, 40),
+      data: JSON.stringify(input.data),
+      changes: JSON.stringify(input.changes),
+      note: input.note.slice(0, 300),
+      createdAt: now,
+      createdBy: input.createdBy.slice(0, 100),
+    });
+  }
+
+  /** The open proposals of one page, by language. A row that no longer parses is left out. */
+  async proposals(type: string, slug: string): Promise<TranslationProposal[]> {
+    const out: TranslationProposal[] = [];
+    for (const row of await this.selectProposals(type, slug)) {
+      try {
+        out.push({ ...row, data: JSON.parse(row.data) as Record<string, unknown>, changes: JSON.parse(row.changes) as ProposedChange[] });
+      } catch {
+        // Not JSON any more: nothing to offer.
+      }
+    }
+    return out.sort((a, b) => a.lang.localeCompare(b.lang));
+  }
+
+  /** A proposal was accepted, taken into the studio or discarded. */
+  async removeProposal(type: string, slug: string, lang: string): Promise<void> {
+    await this.deleteProposal(type, slug, lang);
   }
 
   // ---------- Machine translation costs ----------
