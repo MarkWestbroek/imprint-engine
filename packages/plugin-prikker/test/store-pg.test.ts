@@ -83,6 +83,23 @@ describe("PgPrikkerStore", { skip: !url && "TEST_PG_DATABASE_URL not set" }, () 
     now = new Date("2026-12-05T00:00:00Z"); // unconfirmed: two days
     assert.equal(await svc.purge(), 1);
   });
+  it("finds the polls that close soon and were not reminded", async () => {
+    // Relative to `now`: an earlier test moved the clock.
+    const inHours = (h: number) => new Date(now.getTime() + h * 3_600_000).toISOString();
+    const r = await svc.create(
+      { title: "Sluit morgen", timeZone: "Europe/Amsterdam", durationMinutes: 60, organizerName: "Mark", organizerEmail: "mark@example.org", closesAt: inHours(23), options: [{ start: inHours(200) }] },
+      { verifiedUser: "mark" }
+    );
+    assert.ok(r.ok);
+    assert.deepEqual((await svc.dueReminders()).map((d) => d.title), ["Sluit morgen"]);
+    assert.deepEqual(await svc.dueReminders(), []);
+    assert.ok((await svc.edit(r.adminToken, { addOptions: [{ start: inHours(224) }] })).ok);
+    assert.ok((await svc.choose(r.adminToken, null)).ok);
+    const m = await svc.manage(r.adminToken);
+    assert.ok(m.ok && m.poll.options.length === 2 && m.poll.invited === null);
+    assert.ok((await svc.remove(r.adminToken)).ok);
+  });
+
   it("appointment pages: a place can be asked for once, requests go with the page", async () => {
     const bookings = new BookingService(new PgBookingStore(db), async () => [], () => now);
     const r = await bookings.create(

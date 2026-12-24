@@ -25,7 +25,7 @@ export type MailMessage = {
   replyTo?: string;
   attachments?: { filename: string; content: Buffer; contentType: string }[];
   /** A calendar invitation as its own part (`text/calendar; method=…`), so mail programs show it as one. */
-  icalEvent?: { method: "REQUEST" | "CANCEL"; content: string };
+  icalEvent?: { method: "REQUEST" | "CANCEL" | "PUBLISH"; content: string };
 };
 
 export interface Mailer {

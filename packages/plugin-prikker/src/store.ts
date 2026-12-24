@@ -35,6 +35,10 @@ export type PollRow = {
   confirmedAt: Date | null;
   updatedAt: Date;
   deleteAfter: Date;
+  inviteSequence: number;
+  invitedAt: Date | null;
+  invitedOptionId: number | null;
+  remindedAt: Date | null;
 };
 
 export type OptionRow = {
@@ -64,7 +68,7 @@ export type AnswerRow = { participantId: number; optionId: number; answer: Answe
 export type NewPoll = Omit<PollRow, "id">;
 export type NewOption = Omit<OptionRow, "id" | "pollId">;
 export type NewParticipant = Omit<ParticipantRow, "id">;
-export type PollPatch = Partial<Pick<PollRow, "status" | "chosenOptionId" | "confirmedAt" | "updatedAt" | "deleteAfter" | "closesAt" | "title" | "description" | "location" | "online">>;
+export type PollPatch = Partial<Pick<PollRow, "status" | "chosenOptionId" | "confirmedAt" | "updatedAt" | "deleteAfter" | "closesAt" | "title" | "description" | "location" | "online" | "inviteSequence" | "invitedAt" | "invitedOptionId" | "remindedAt">>;
 export type ParticipantPatch = Partial<Pick<ParticipantRow, "name" | "email" | "note" | "updatedAt">>;
 
 export interface PrikkerStore {
@@ -88,6 +92,8 @@ export interface PrikkerStore {
   updateParticipant(id: number, patch: ParticipantPatch, answers: Omit<AnswerRow, "participantId">[]): Promise<void>;
   deleteParticipant(id: number): Promise<void>;
   answersOf(pollId: number): Promise<AnswerRow[]>;
+  /** Open polls that close between `from` and `until` and whose organiser was not reminded yet. */
+  pollsClosingBetween(from: Date, until: Date): Promise<PollRow[]>;
   /** Remove every poll whose `deleteAfter` has passed; returns how many. */
   deleteExpired(now: Date): Promise<number>;
 }

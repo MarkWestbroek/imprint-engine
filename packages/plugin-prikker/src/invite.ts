@@ -8,18 +8,28 @@
  * answer then goes to the visitor by itself. Pure text, no dependencies.
  */
 export type InviteInput = {
-  /** Stable per request, e.g. `afspraak-42@agendaas.nl`. */
+  /** Stable per appointment, e.g. `afspraak-42@agendaas.nl`: a later message with the same UID updates it. */
   uid: string;
-  /** UTC ms. */
+  /**
+   * REQUEST asks the attendee to answer; CANCEL takes the appointment away;
+   * PUBLISH is a copy to put in one's own calendar (no attendee, no answer).
+   */
+  method?: "REQUEST" | "CANCEL" | "PUBLISH";
+  /** Counts up with every change to the same UID (RFC 5546); a calendar ignores a lower one. */
+  sequence?: number;
+  /** UTC ms. Ignored when `day` is given. */
   start: number;
   end: number;
-  /** When the request was made (DTSTAMP). */
+  /** A whole day (`YYYY-MM-DD`) instead of a moment: a date, the same in every zone. */
+  day?: string;
+  /** When this message was made (DTSTAMP). */
   stamp: number;
   summary: string;
   description?: string;
   location?: string;
   organizer: { name: string; email: string };
-  attendee: { name: string; email: string };
+  /** Absent for PUBLISH. */
+  attendee?: { name: string; email: string };
 };
 
 const utc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
@@ -62,26 +72,36 @@ export function foldLine(line: string): string {
 /** Strict on purpose: the address lands in a calendar property and a mail header. */
 export const INVITE_EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
 export function inviteIcs(i: InviteInput): string {
-  if (!INVITE_EMAIL_RE.test(i.organizer.email) || !INVITE_EMAIL_RE.test(i.attendee.email)) throw new Error("invite: not a mail address");
+  const method = i.method ?? "REQUEST";
+  if (!INVITE_EMAIL_RE.test(i.organizer.email) || (i.attendee && !INVITE_EMAIL_RE.test(i.attendee.email))) throw new Error("invite: not a mail address");
+  if (method !== "PUBLISH" && !i.attendee) throw new Error("invite: an attendee is needed");
+  if (i.day && !DAY_RE.test(i.day)) throw new Error("invite: not a date");
+  const dayAfter = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  const when = i.day
+    ? [`DTSTART;VALUE=DATE:${i.day.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${dayAfter(i.day).replace(/-/g, "")}`]
+    : [`DTSTART:${utc(i.start)}`, `DTEND:${utc(i.end)}`];
   const lines = [
     "BEGIN:VCALENDAR",
     "PRODID:-//Imprint//Agendaas//NL",
     "VERSION:2.0",
     "CALSCALE:GREGORIAN",
-    "METHOD:REQUEST",
+    `METHOD:${method}`,
     "BEGIN:VEVENT",
     `UID:${icsText(i.uid)}`,
     `DTSTAMP:${utc(i.stamp)}`,
-    `DTSTART:${utc(i.start)}`,
-    `DTEND:${utc(i.end)}`,
+    ...when,
     `SUMMARY:${icsText(i.summary)}`,
     ...(i.description ? [`DESCRIPTION:${icsText(i.description)}`] : []),
     ...(i.location ? [`LOCATION:${icsText(i.location)}`] : []),
     `ORGANIZER;CN=${icsParam(i.organizer.name)}:mailto:${i.organizer.email}`,
-    `ATTENDEE;CN=${icsParam(i.attendee.name)};ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${i.attendee.email}`,
-    "SEQUENCE:0",
-    "STATUS:CONFIRMED",
+    ...(i.attendee && method !== "PUBLISH"
+      ? [`ATTENDEE;CN=${icsParam(i.attendee.name)};ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=${method === "REQUEST" ? "TRUE" : "FALSE"}:mailto:${i.attendee.email}`]
+      : []),
+    `SEQUENCE:${Math.max(0, Math.floor(i.sequence ?? 0))}`,
+    `STATUS:${method === "CANCEL" ? "CANCELLED" : "CONFIRMED"}`,
     "TRANSP:OPAQUE",
     "END:VEVENT",
     "END:VCALENDAR",

@@ -11,7 +11,7 @@ export const PRIVACY_POINTS: { title: string; body: string }[] = [
   },
   {
     title: "Wie wat ziet",
-    body: "De organisator ziet namen, opmerkingen en antwoorden. Deelnemers zien elkaars naam en antwoorden alleen als de organisator dat aanzet. E-mailadressen van deelnemers ziet niemand op het scherm; ze dienen alleen voor de uitnodiging en de eigen wijziglink.",
+    body: "De organisator ziet namen, opmerkingen en antwoorden. Deelnemers zien elkaars naam en antwoorden alleen als de organisator dat aanzet. E-mailadressen van deelnemers ziet niemand op het scherm; ze dienen alleen voor de uitnodiging en de eigen wijziglink. De uitnodiging gaat per deelnemer in een eigen mail, zodat niemand het adres van een ander ziet; antwoord je erop, dan gaat dat antwoord naar de organisator.",
   },
   {
     title: "Hoe lang",

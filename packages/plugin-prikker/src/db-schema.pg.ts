@@ -48,6 +48,16 @@ export const prikkerPolls = pgTable(
     updatedAt: ts("updated_at").notNull(),
     /** Retention: after this the poll is removed for good. */
     deleteAfter: ts("delete_after").notNull(),
+    /**
+     * The invitation for the chosen moment (phase 2): how often it went out
+     * (the SEQUENCE of the next message), when, and for which moment — null
+     * when none is out (never sent, or cancelled).
+     */
+    inviteSequence: integer("invite_sequence").notNull().default(0),
+    invitedAt: ts("invited_at"),
+    invitedOptionId: bigint("invited_option_id", { mode: "number" }),
+    /** The organiser was reminded that the closing date is near. */
+    remindedAt: ts("reminded_at"),
   },
   (t) => [index("idx_prikker_polls_delete_after").on(t.deleteAfter), index("idx_prikker_polls_organizer_user").on(t.organizerUser)]
 );

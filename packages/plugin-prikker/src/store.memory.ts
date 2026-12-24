@@ -77,6 +77,12 @@ export class MemoryPrikkerStore implements PrikkerStore {
     return this.answers.filter((a) => ids.has(a.participantId)).map((a) => ({ ...a }));
   }
 
+  async pollsClosingBetween(from: Date, until: Date) {
+    return this.polls
+      .filter((p) => p.status === "open" && p.remindedAt === null && p.closesAt !== null && p.closesAt.getTime() > from.getTime() && p.closesAt.getTime() <= until.getTime())
+      .map((p) => ({ ...p }));
+  }
+
   async deleteExpired(now: Date) {
     const expired = this.polls.filter((p) => p.deleteAfter.getTime() <= now.getTime());
     for (const p of expired) await this.deletePoll(p.id);

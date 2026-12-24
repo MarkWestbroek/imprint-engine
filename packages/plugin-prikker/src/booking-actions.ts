@@ -21,7 +21,7 @@ import type { ActionResult, CreateResult, Visitor } from "./actions";
  */
 
 const stores = new WeakMap<ImprintInstance, BookingStore>();
-let devStore: MemoryBookingStore | null = null;
+const dev = globalThis as { __prikkerDevBookings?: MemoryBookingStore };
 
 export function bookingStoreOf(imprint: ImprintInstance): BookingStore | null {
   const known = stores.get(imprint);
@@ -29,7 +29,7 @@ export function bookingStoreOf(imprint: ImprintInstance): BookingStore | null {
   const handle = imprint.pluginDatabase(PRIKKER);
   let store: BookingStore | null = null;
   if (handle?.dialect === "postgres") store = new PgBookingStore(handle.db);
-  else if (!handle && imprint.dialect === "file" && process.env.NODE_ENV !== "production") store = devStore ??= new MemoryBookingStore();
+  else if (!handle && imprint.dialect === "file" && process.env.NODE_ENV !== "production") store = dev.__prikkerDevBookings ??= new MemoryBookingStore();
   if (store) stores.set(imprint, store);
   return store;
 }
