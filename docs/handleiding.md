@@ -278,6 +278,16 @@ zien, inclusief header en footer.
   Wat er in het origineel veranderd is sinds de versie die de vertaling volgt,
   heeft een gekleurde streep. Een menu of product toont zijn velden naast
   elkaar. Bewerken doe je via *Edit nl* en *Edit en* bovenaan.
+- **Een tweede taal naast de editor**: in de studio staat onder de taaltabs
+  **Show next to it**, met elke andere taal waarin de pagina bestaat. Kies er
+  een en die taal staat links naast de pagina die je bewerkt, alleen-lezen en
+  rij voor rij: Engels zien en Nederlands bewerken, of Duits naast Bulgaars —
+  elke combinatie van twee talen. Je ziet de opgeslagen versie van die taal.
+  Wissel je met de taaltabs van taal, dan blijft de tweede taal staan; klik je
+  op de taal die ernaast staat, dan wisselen de twee van plaats. *off* zet het
+  uit. Loopt je vertaling achter op de basistaal en staat die ernaast, dan
+  heeft wat daar veranderd is een gekleurde streep. Dit is er voor pagina's;
+  menu's en andere formulieren hebben alleen *Side by side*.
 - **Taal**: een nieuwe pagina krijgt de taal van de site. Het veld **lang** in
   de instellingen is een keuzelijst met de talen die de site heeft. Staat een
   pagina in een taal die de site niet heeft, dan zegt een melding bovenaan dat,

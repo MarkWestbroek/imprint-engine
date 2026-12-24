@@ -292,6 +292,14 @@ origineel die verschillen van de gevolgde versie (`translation`-record,
 elkaar. Ewa (psycholog.pi-utrecht.nl) deed dit met de ruwe Markdown van de bron
 naast de editor, zonder uitlijning en zonder te zien wat veranderde.
 
+**Naast de editor (24-12-2026).** De studio toont op verzoek een tweede taal
+naast het canvas (`?beside=<taal>`, `BesideTabs`): elke combinatie van twee
+talen, niet alleen basistaal en vertaling. Links de opgeslagen versie van de
+gekozen taal, alleen-lezen; rechts het concept dat je bewerkt. Zelfde regels
+als het vergelijkscherm: rij naast rij bij gelijke opbouw, anders twee
+kolommen, en de markering van wat in de bron veranderde als de bron ernaast
+staat. Nog niet voor de formulieren van andere typen (menu, product).
+
 **Nog te doen in stap D.**
 - Het verschil sinds de vertaling tonen (nu alleen een link naar de
   geschiedenis van de bron).

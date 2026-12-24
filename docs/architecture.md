@@ -1711,6 +1711,13 @@ met die versie. `CompareScreen` (`/admin/<type>/compare/<slug>`, een dun
 routebestand per meertalige site) zet origineel en vertaling naast elkaar: een
 pagina twee keer door de viewers, rij naast rij als de opbouw gelijk is, met
 de sinds de gevolgde versie gewijzigde rijen gemarkeerd (`compare-state.ts`).
+De studio kan hetzelfde tijdens het bewerken: `PageStudioScreen` krijgt
+`beside` (queryparameter `?lang=nl&beside=en`, doorgegeven door het
+edit-routebestand van de site) en zet de opgeslagen versie van die taal
+alleen-lezen naast het canvas, met een eigen `WidgetContext` in die taal en
+dezelfde uitlijning en markering uit `compare-state.ts`. `BesideTabs` biedt
+elke andere taal met een versie aan; `LanguageTabs` houdt de keuze vast bij
+een taalwissel en wisselt de twee om als je de taal ernaast kiest.
 
 De site is tweetalig (design/meertaligheid.md laag 4): Nederlands zonder
 prefix, Engels onder `/en` met dezelfde slugs. Elke vaste route is een dun
