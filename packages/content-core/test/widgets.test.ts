@@ -33,6 +33,8 @@ describe("WidgetTypeRegistry", () => {
 
   it("parse: invalid config fails loudly; valid config gets schema defaults", () => {
     assert.throws(() => registry().parse({ type: "text", config: {} }), /Invalid config for widget "text"/);
+    // Readable for an editor: the field and what is wrong, not a list of raw issues.
+    assert.throws(() => registry().parse({ type: "text", config: {} }), (e: Error) => /: markdown: /.test(e.message) && !e.message.includes("{"));
     assert.deepEqual(registry().parse({ type: "spacer", config: {} }), {
       type: "spacer",
       config: { size: 1 },

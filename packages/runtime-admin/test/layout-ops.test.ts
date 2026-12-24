@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { applyOp, MAX_CELLS, MAX_SPAN, type PageDraft } from "../src/studio/layout-ops";
+import { applyOp, dropUnfilled, MAX_CELLS, MAX_SPAN, type PageDraft } from "../src/studio/layout-ops";
 
 /** Characterisation of the studio's pure draft mutations (architecture.md §5). */
 const W = (name: string) => ({ type: name, config: { name } });
@@ -108,5 +108,31 @@ describe("applyOp", () => {
     assert.equal(d.rows[0].cells[0].span, MAX_SPAN);
     for (let i = 0; i < 6; i++) d = applyOp(d, { kind: "cell-resize", r: 0, c: 0, delta: -1 });
     assert.equal(d.rows[0].cells[0].span, 1);
+  });
+});
+
+describe("dropUnfilled", () => {
+  const needsText = (w: { type: string; config: unknown }) => w.type !== "text" || typeof (w.config as { markdown?: unknown })?.markdown === "string";
+  const rows = () => [
+    { cells: [{ span: 1, widgets: [{ type: "text", config: { markdown: "hello" } }, { type: "text", config: {} }, { type: "agenda", config: {} }] }] },
+  ];
+
+  it("leaves out a block that was added and never filled in", () => {
+    const out = dropUnfilled(rows(), needsText);
+    assert.equal(out.dropped, 1);
+    assert.deepEqual(out.rows[0].cells[0].widgets, [{ type: "text", config: { markdown: "hello" } }, { type: "agenda", config: {} }]);
+  });
+
+  it("keeps a block that has content but is wrong, so the save reports it", () => {
+    const wrong = [{ cells: [{ span: 1, widgets: [{ type: "text", config: { title: "Only a title" } }] }] }];
+    const out = dropUnfilled(wrong, needsText);
+    assert.equal(out.dropped, 0);
+    assert.equal(out.rows[0].cells[0].widgets.length, 1);
+  });
+
+  it("does not change its input", () => {
+    const before = rows();
+    dropUnfilled(before, needsText);
+    assert.deepEqual(before, rows());
   });
 });

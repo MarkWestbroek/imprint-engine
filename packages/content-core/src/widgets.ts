@@ -120,9 +120,11 @@ export class WidgetTypeRegistry {
     }
     const result = def.configSchema.safeParse(widget.config);
     if (!result.success) {
-      throw new Error(
-        `Invalid config for widget "${widget.type}": ${result.error.message}`
-      );
+      // One line per field ("markdown: …"), not the raw list of issues: an editor reads this.
+      const fields = result.error.issues
+        .map((i) => `${i.path.length ? `${i.path.map(String).join(".")}: ` : ""}${i.message}`)
+        .join("; ");
+      throw new Error(`Invalid config for widget "${widget.type}": ${fields}`);
     }
     return { ...widget, config: result.data };
   }

@@ -228,7 +228,10 @@ zien, inclusief header en footer.
   » (of een klik op een widget) haalt het terug. **View page ↗** in de
   bovenbalk opent de opgeslagen pagina op de site in een nieuw tabblad.
 - **Opslaan**: je werkt in een concept; pas **Save** zet het live (als nieuwe
-  versie). **Undo changes** gooit het concept weg.
+  versie). **Undo changes** gooit het concept weg. Een blok dat je hebt
+  toegevoegd maar nooit hebt ingevuld ("… needs configuration") wordt bij het
+  opslaan weggelaten; een blok dat wel inhoud heeft maar niet klopt, meldt de
+  studio met het veld erbij.
 - **Vaste teksten**: wat een widget zelf zegt ("Nog geen foto's", "Pdf
   downloaden", het kruimelpad voor schermlezers) staat in de taal van de site:
   Nederlands, Engels of Pools. Een eigen tekst in de instellingen van de
