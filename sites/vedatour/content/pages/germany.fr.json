@@ -1,0 +1,100 @@
+{
+  "slug": "germany",
+  "lang": "fr",
+  "title": "Vedaji en Allemagne",
+  "description": "Vedaji sera en Allemagne en avril et mai 2027. Voyez où et quand.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji est en Allemagne en avril et mai 2027, de Cologne à Berlin. Les lieux sont sur la carte et les dates dans la liste ci-dessous."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Où nous nous retrouvons",
+                  "tag": "germany"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Quand nous nous retrouvons",
+                  "tag": "germany",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Aucune rencontre n'est encore prévue ici."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Vous connaissez un bon endroit ?",
+                  "markdown": "Nous cherchons encore des lieux pour une rencontre en Allemagne : un studio de yoga, une salle, une église ou un salon. Si vous en connaissez un ou en avez un, écrivez-nous : [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Toute la tournée",
+                      "href": "/fr",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

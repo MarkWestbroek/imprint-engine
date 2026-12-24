@@ -1,0 +1,100 @@
+{
+  "slug": "belgium",
+  "lang": "es",
+  "title": "Vedaji en Bélgica",
+  "description": "Vedaji estará en Bélgica a mediados de abril de 2027. Mira dónde y cuándo.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji estará en Bélgica a mediados de abril de 2027. Aún no está decidido dónde ni qué días. En cuanto se fije un encuentro, aparecerá en el mapa y en la lista de esta página."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Dónde nos encontramos",
+                  "tag": "belgium"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Cuándo nos encontramos",
+                  "tag": "belgium",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Aquí todavía no hay encuentros previstos."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "¿Conoces un buen lugar?",
+                  "markdown": "Todavía buscamos lugares para un encuentro en Bélgica: un estudio de yoga, una sala, una iglesia o un salón. Si conoces o tienes uno, nos encantará saber de ti: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Toda la gira",
+                      "href": "/es",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -33,8 +33,7 @@ describe("vedatour.org: the starting content", () => {
   it("has the same pages and menu in every language", async () => {
     for (const locale of LOCALES) {
       const pages = await store.listPages(inLang(locale));
-      // The pages per country are in English first; a translation follows once the English text is settled.
-      assert.deepEqual(pages.map((p) => p.slug).sort(), [...(locale === "en" ? COUNTRIES : []), "home", "privacy", "vedaji"].sort(), locale);
+      assert.deepEqual(pages.map((p) => p.slug).sort(), [...COUNTRIES, "home", "privacy", "vedaji"].sort(), locale);
       for (const p of pages) assert.equal(p.lang, locale, p.slug);
       const menu = await store.getMenu("main", inLang(locale));
       assert.deepEqual(menu?.items.map((i) => i.page ?? i.url), ["home", "/events", "vedaji"], locale);

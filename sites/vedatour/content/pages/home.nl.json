@@ -1,7 +1,7 @@
 {
   "slug": "home",
   "lang": "nl",
-  "title": "Satsang en kirtan met Vedaji",
+  "title": "Het hart openen met Vedaji",
   "description": "Vedaji reist in het voorjaar van 2027 door Duitsland. Bekijk waar en wanneer, op de kaart en in de agenda.",
   "publishedAt": "2026-12-23",
   "body": "",
@@ -16,10 +16,28 @@
                 "type": "opening",
                 "config": {
                   "eyebrow": "Tour in Europa, voorjaar 2027",
-                  "heading": "Satsang en kirtan met Vedaji",
-                  "text": "Een week van zingen, stilte en gesprek, van Keulen tot Berlijn. De bijeenkomsten zijn in het Engels.",
+                  "heading": "Het hart openen met Vedaji",
+                  "text": "",
                   "buttonLabel": "Bekijk alle data",
-                  "buttonUrl": "/nl/events"
+                  "buttonUrl": "/nl/events",
+                  "image": "asset:dsc-4914-1-12-vedaji",
+                  "imageAlt": "Vedaji"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Vedaji toert door Europa",
+                  "markdown": "Hij bezoekt verschillende landen:\n\n- [Bulgarije](/nl/bulgaria): maart en april\n- [België](/nl/belgium): half april\n- [Luxemburg](/nl/luxembourg): half april\n- [Nederland](/nl/netherlands): eind april\n- [Duitsland](/nl/germany): april en mei"
                 }
               }
             ]
@@ -79,7 +97,7 @@
                 "type": "text",
                 "config": {
                   "title": "Wat je kunt verwachten",
-                  "markdown": "**Satsang** is bij elkaar zitten rond een verhaal, vragen en stilte. **Kirtan** is samen zingen: één stem zingt een regel voor en iedereen herhaalt die. Ervaring is niet nodig en je hoeft de woorden niet te kennen."
+                  "markdown": "**Kirtan** is samen zingen: één stem zingt een regel voor en iedereen herhaalt die. Ervaring is niet nodig en je hoeft de woorden niet te kennen."
                 }
               }
             ]

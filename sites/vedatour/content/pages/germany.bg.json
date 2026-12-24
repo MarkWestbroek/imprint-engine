@@ -1,0 +1,100 @@
+{
+  "slug": "germany",
+  "lang": "bg",
+  "title": "Ведаджи в Германия",
+  "description": "Ведаджи ще бъде в Германия през април и май 2027 г. Вижте къде и кога.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Ведаджи е в Германия през април и май 2027 г., от Кьолн до Берлин. Местата са на картата, а датите са в списъка по-долу."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Къде се срещаме",
+                  "tag": "germany"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Кога се срещаме",
+                  "tag": "germany",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Тук все още няма планирани срещи."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Знаете ли подходящо място?",
+                  "markdown": "Все още търсим места за среща в Германия: йога студио, зала, църква или всекидневна. Ако знаете или имате такова, ще се радваме да ни пишете: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Цялото турне",
+                      "href": "/bg",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

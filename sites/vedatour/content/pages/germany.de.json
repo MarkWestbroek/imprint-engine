@@ -1,0 +1,100 @@
+{
+  "slug": "germany",
+  "lang": "de",
+  "title": "Vedaji in Deutschland",
+  "description": "Vedaji ist im April und Mai 2027 in Deutschland. Hier steht, wo und wann.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji ist im April und Mai 2027 in Deutschland, von Köln bis Berlin. Die Orte stehen auf der Karte, die Termine in der Liste unten."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Wo wir uns treffen",
+                  "tag": "germany"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Wann wir uns treffen",
+                  "tag": "germany",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Hier sind noch keine Treffen geplant."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Kennst du einen guten Ort?",
+                  "markdown": "Wir suchen noch Orte für ein Treffen in Deutschland: ein Yogastudio, einen Saal, eine Kirche oder ein Wohnzimmer. Wenn du einen kennst oder hast, freuen wir uns über deine Nachricht: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Die ganze Tour",
+                      "href": "/de",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
