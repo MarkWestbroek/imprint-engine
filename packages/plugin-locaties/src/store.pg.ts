@@ -1,7 +1,7 @@
 import { desc, eq, lt } from "drizzle-orm";
 import type { PgDb } from "@imprint/content-core/db-store.pg";
 import { offers } from "./db-schema.pg";
-import type { NewOffer, Offer, OfferStore } from "./store";
+import type { NewOffer, Offer, OfferPatch, OfferStore } from "./store";
 
 /** The plugin's table on Postgres, through the instance's own connection (`imprint.pluginDatabase`). */
 export class PgOfferStore implements OfferStore {
@@ -14,6 +14,16 @@ export class PgOfferStore implements OfferStore {
 
   async list(limit: number): Promise<Offer[]> {
     return (await this.db.select().from(offers).orderBy(desc(offers.createdAt), desc(offers.id)).limit(limit)) as Offer[];
+  }
+
+  async get(id: number): Promise<Offer | null> {
+    const [row] = await this.db.select().from(offers).where(eq(offers.id, id)).limit(1);
+    return (row as Offer | undefined) ?? null;
+  }
+
+  async update(id: number, patch: OfferPatch): Promise<Offer | null> {
+    const [row] = await this.db.update(offers).set(patch).where(eq(offers.id, id)).returning();
+    return (row as Offer | undefined) ?? null;
   }
 
   async remove(id: number): Promise<boolean> {

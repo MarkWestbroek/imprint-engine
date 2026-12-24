@@ -299,8 +299,12 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [x] ~~**Locatie-aanmeldingen**~~ — gedaan (24-12): `plugin-locaties`, formulier met
       kaart en adreszoeker, overzicht met kaart onder /admin/locaties
       ([design](design/locatie-aanmeldingen.md)). Open: mail aan de organisatoren
-      bij een nieuwe aanmelding, bevestiging aan de aanmelder, export en een
-      status per aanmelding.
+      bij een nieuwe aanmelding, bevestiging aan de aanmelder en export.
+      Status, prioriteit, notities, bewerken en sorteren zijn er sinds 24-12.
+- [ ] **Agenda op het gedeelde adres** — `plugin-events` heeft nog een vrij
+      veld `address`; overzetten op `PostalAddress` (content-core/address) met
+      de landenlijst. Later eventueel de veldvolgorde per land uit de
+      adresgegevens van Google (libaddressinput).
 - [ ] **Betaalplugin met Mollie (`plugin-betalingen`)** — een site laat
       bezoekers online betalen, zonder account. Eerst tickets voor
       evenementen, later foto's. Gevraagd door Mark, 22-12-2026. _(L)_

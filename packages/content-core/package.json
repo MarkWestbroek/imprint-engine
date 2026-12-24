@@ -11,6 +11,7 @@
     "./store": "./src/store.ts",
     "./lang": "./src/lang.ts",
     "./messages": "./src/messages.ts",
+    "./address": "./src/address.ts",
     "./file-store": "./src/file-store.ts",
     "./db-schema": "./src/db-schema.ts",
     "./db-store": "./src/db-store.ts",

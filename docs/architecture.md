@@ -1344,7 +1344,18 @@ uit `@imprint/runtime-admin/admin`.
   Regels in `service.ts`, drempels tegen machines in `actions.ts`. De site zet
   `VenueOfferForm` in een eigen widget en geeft de dispatcher mee via
   `WidgetContext.call`; de kaart van `widgets-standard` kreeg `onPick`. Het
-  overzicht met kaart staat onder `/admin/locaties`.
+  overzicht met kaart staat onder `/admin/locaties`, één aanmelding onder
+  `/admin/locaties/<id>` (bewerken, status, prioriteit, notities; actie
+  `update`, alleen voor redacteuren).
+- **Adres en land** ([content-core/address](../packages/content-core/src/address.ts)):
+  één adresvorm voor elk land, `PostalAddress` = twee vrije regels, postcode,
+  plaats en een land als ISO 3166-1-code. Landnamen worden niet opgeslagen: de
+  runtime kent ze in elke taal (`Intl.DisplayNames`), dus `countryName` en
+  `countryOptions` leveren ze in de taal van de lezer. `addressFromOsm` zet
+  een zoekresultaat van Nominatim om in die velden. De formuliervelden staan in
+  `@imprint/widgets-standard/address` (`AddressFields`, gecontroleerd, de
+  landnamen pas na het mounten zodat server en browser niet verschillen). In
+  gebruik bij de locatie-aanmeldingen; de agenda heeft nog een vrij adresveld.
 - **Prikker** ([plugin-prikker](../packages/plugin-prikker/src/index.ts), plan
   [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)): de
   eerste plugin met eigen opslag en zonder contenttypen. Vier tabellen

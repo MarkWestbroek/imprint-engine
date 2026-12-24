@@ -9,6 +9,7 @@
     "./schemas": "./src/schemas.ts",
     "./viewers": "./src/viewers.tsx",
     "./map": "./src/map-island.tsx",
+    "./address": "./src/address-fields.tsx",
     "./media": "./src/media-islands.tsx",
     "./editors": "./src/editors.tsx",
     "./svg-sanitize": "./src/svg-sanitize.ts"

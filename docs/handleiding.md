@@ -763,13 +763,20 @@ andere sites, met een paar dingen van commonground.nl:
   geldig. Verkoop je ergens anders, gebruik dan *ticketLink*.
   **Aangeboden plekken** (als je site de plugin voor locatie-aanmeldingen
   heeft): zet de widget *Offer a place (form)* op een pagina. Bezoekers vullen
-  in wie ze zijn, waar de plek is (een adres, en een punt op de kaart door te
-  zoeken of te klikken), wanneer hij vrij is, hoeveel mensen er passen en wat
-  het kost. Onder **Agenda → Offered places** in de admin zie je alle
-  aanmeldingen op een kaart en in een lijst, met naam en e-mailadres. Een
-  aanmelding verdwijnt vanzelf na een jaar; met *Remove* haal je hem eerder
-  weg, en dat is definitief. Je krijgt geen mail bij een nieuwe aanmelding:
-  kijk zelf af en toe in het overzicht.
+  in wie ze zijn (naam, e-mailadres en als ze willen een telefoonnummer), waar
+  de plek is (straat en huisnummer, postcode, plaats en een land uit de lijst;
+  zoeken op de kaart vult die velden in, en een klik zet het punt), wanneer
+  hij vrij is, hoeveel mensen er passen en wat het kost. Onder **Agenda →
+  Offered places** in de admin zie je alle aanmeldingen op een kaart en in een
+  lijst. De lijst sorteer je op prioriteit, datum, land, status of eerste
+  vrije dag, en je kunt hem beperken tot één status. Klik op een plek (of op
+  *Open*) om hem te openen: daar zet je een **status** (nieuw, contact gehad,
+  geschikt, afgevallen) en een **prioriteit**, houd je **notities** bij (wie
+  er belde of mailde en wat er is afgesproken) en verbeter je wat de bezoeker
+  invulde. Notities ziet alleen de redactie; ze verdwijnen samen met de
+  aanmelding. Een aanmelding verdwijnt vanzelf na een jaar; met *Remove* haal
+  je hem eerder weg, en dat is definitief. Je krijgt geen mail bij een nieuwe
+  aanmelding: kijk zelf af en toe in het overzicht.
   **Bestellingen bekijken:** onder **Tickets → Orders** in de admin staat per
   evenement hoeveel kaarten er betaald zijn en wat er is ontvangen, en
   daaronder elke bestelling met datum, bestelnummer, naam, e-mailadres en

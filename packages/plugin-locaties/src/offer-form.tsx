@@ -1,23 +1,40 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { addressFromOsm, emptyAddress, type OsmAddress, type PostalAddress } from "@imprint/content-core/address";
 import type { PluginCall } from "@imprint/runtime-admin";
+import { AddressFields } from "@imprint/widgets-standard/address";
 import { MapIsland } from "@imprint/widgets-standard/map";
 import type { SendResult } from "./actions";
 import { textsIn } from "./messages";
 
 const inputCls = "mt-1 w-full rounded-md border border-line bg-background px-3 py-2 focus:border-accent focus:outline-none";
 type Point = { lat: number; lng: number };
-type Hit = Point & { label: string };
+type Hit = Point & { label: string; address: PostalAddress };
 
 /**
  * The form with which a visitor offers a place for a meeting: who, where
  * (an address, and a point found by searching or by a click on the map),
  * when it is free and what it costs. Shows nothing without the site's
  * dispatcher. The search asks OpenStreetMap's Nominatim from the browser,
- * only when the visitor presses the button.
+ * only when the visitor presses the button; what it finds fills the address
+ * fields (content-core/address), which the visitor can still correct.
  */
-export function VenueOfferForm({ call, locale, center = { lat: 49.5, lng: 10 }, zoom = 4 }: { call?: PluginCall; locale: string; /** Where the empty map looks. */ center?: Point; zoom?: number }) {
+export function VenueOfferForm({
+  call,
+  locale,
+  center = { lat: 49.5, lng: 10 },
+  zoom = 4,
+  preferredCountries,
+}: {
+  call?: PluginCall;
+  locale: string;
+  /** Where the empty map looks. */
+  center?: Point;
+  zoom?: number;
+  /** Country codes to put first in the list (the countries of a tour). */
+  preferredCountries?: readonly string[];
+}) {
   const t = textsIn(locale);
   const id = useId();
   const opened = useRef(Date.now());
@@ -30,7 +47,9 @@ export function VenueOfferForm({ call, locale, center = { lat: 49.5, lng: 10 }, 
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
-  const addressRef = useRef<HTMLInputElement>(null);
+  const [address, setAddress] = useState<PostalAddress>(emptyAddress);
+  /** What the last search filled in: only that, or an empty field, is overwritten by the next. */
+  const filled = useRef<PostalAddress>(emptyAddress);
 
   if (!call) return null;
   if (done) {
@@ -44,6 +63,8 @@ export function VenueOfferForm({ call, locale, center = { lat: 49.5, lng: 10 }, 
           onClick={() => {
             opened.current = Date.now();
             setPoint(null);
+            setAddress(emptyAddress);
+            filled.current = emptyAddress;
             setHits(null);
             setQuery("");
             setDone(false);
@@ -61,10 +82,10 @@ export function VenueOfferForm({ call, locale, center = { lat: 49.5, lng: 10 }, 
     setSearching(true);
     setSearchNote(null);
     try {
-      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=${encodeURIComponent(locale)}&q=${encodeURIComponent(q)}`);
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=${encodeURIComponent(locale)}&q=${encodeURIComponent(q)}`);
       if (!res.ok) throw new Error(String(res.status));
-      const found = ((await res.json()) as { lat: string; lon: string; display_name: string }[])
-        .map((r) => ({ lat: Number(r.lat), lng: Number(r.lon), label: r.display_name }))
+      const found = ((await res.json()) as { lat: string; lon: string; display_name: string; address?: OsmAddress }[])
+        .map((r) => ({ lat: Number(r.lat), lng: Number(r.lon), label: r.display_name, address: addressFromOsm(r.address) }))
         .filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lng))
         // The same address is often found more than once (a square and its street).
         .filter((r, i, all) => all.findIndex((o) => o.label === r.label) === i);
@@ -81,8 +102,14 @@ export function VenueOfferForm({ call, locale, center = { lat: 49.5, lng: 10 }, 
   function choose(hit: Hit) {
     setPoint({ lat: hit.lat, lng: hit.lng });
     setView({ lat: hit.lat, lng: hit.lng });
-    // The found address fills the address field when the visitor left it empty.
-    if (addressRef.current && !addressRef.current.value.trim()) addressRef.current.value = hit.label.slice(0, 300);
+    // The found address fills what the visitor left empty or what an earlier search put there.
+    const before = filled.current;
+    filled.current = hit.address;
+    setAddress((now) => {
+      const next = { ...now };
+      for (const key of ["line1", "postalCode", "city", "country"] as const) if (!now[key].trim() || now[key] === before[key]) next[key] = hit.address[key];
+      return next;
+    });
   }
 
   async function submit(form: FormData) {
@@ -93,9 +120,9 @@ export function VenueOfferForm({ call, locale, center = { lat: 49.5, lng: 10 }, 
       locale,
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
+      phone: String(form.get("phone") ?? ""),
       place: String(form.get("place") ?? ""),
-      address: String(form.get("address") ?? ""),
-      country: String(form.get("country") ?? ""),
+      ...address,
       lat: point?.lat,
       lng: point?.lng,
       availableFrom: String(form.get("from") ?? ""),
@@ -137,11 +164,8 @@ export function VenueOfferForm({ call, locale, center = { lat: 49.5, lng: 10 }, 
         {field("name", t.name, { required: true, maxLength: 120, autoComplete: "name" })}
         {field("email", t.email, { required: true, type: "email", maxLength: 254, autoComplete: "email" }, t.emailHint)}
       </div>
+      {field("phone", t.phone, { type: "tel", maxLength: 40, autoComplete: "tel" }, t.phoneHint)}
       {field("place", t.place, { required: true, maxLength: 200 }, t.placeHint)}
-      <div className="grid gap-5 sm:grid-cols-2">
-        {field("address", t.address, { maxLength: 300, ref: addressRef, autoComplete: "street-address" } as React.InputHTMLAttributes<HTMLInputElement>)}
-        {field("country", t.country, { required: true, maxLength: 80, autoComplete: "country-name" })}
-      </div>
 
       <fieldset className="rounded-xl border border-line p-4">
         <legend className="px-1 text-sm font-medium">{t.mapTitle}</legend>
@@ -198,6 +222,17 @@ export function VenueOfferForm({ call, locale, center = { lat: 49.5, lng: 10 }, 
             </button>
           </p>
         )}
+        <div className="mt-5">
+          <AddressFields
+            value={address}
+            onChange={setAddress}
+            locale={locale}
+            preferred={preferredCountries}
+            countryRequired
+            labels={{ line1: t.line1, postalCode: t.postalCode, city: t.city, country: t.country, chooseCountry: t.chooseCountry }}
+            inputClassName={inputCls}
+          />
+        </div>
       </fieldset>
 
       <div className="grid gap-5 sm:grid-cols-3">

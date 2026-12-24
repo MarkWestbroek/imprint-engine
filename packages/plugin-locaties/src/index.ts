@@ -20,7 +20,7 @@ export function locatiesPlugin(): ImprintPlugin {
     version: "0.1.0",
     storage: venuesStorage,
     menu: [{ group: "content", section: "Agenda", items: [{ href: `/admin/${VENUES}`, label: "Offered places" }] }],
-    screen: venuesScreen(actions.overview),
+    screen: venuesScreen({ overview: actions.overview, get: actions.get }),
     actions: actions as unknown as Record<string, PluginAction>,
   });
 }

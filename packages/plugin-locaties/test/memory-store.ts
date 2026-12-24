@@ -1,4 +1,4 @@
-import type { NewOffer, Offer, OfferStore } from "../src/store";
+import type { NewOffer, Offer, OfferPatch, OfferStore } from "../src/store";
 
 /** The store in memory, for the rules without a database. */
 export class MemoryOfferStore implements OfferStore {
@@ -11,6 +11,14 @@ export class MemoryOfferStore implements OfferStore {
   }
   async list(limit: number) {
     return [...this.offers].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id).slice(0, limit);
+  }
+  async get(id: number) {
+    return this.offers.find((o) => o.id === id) ?? null;
+  }
+  async update(id: number, patch: OfferPatch) {
+    const i = this.offers.findIndex((o) => o.id === id);
+    if (i < 0) return null;
+    return (this.offers[i] = { ...this.offers[i]!, ...patch });
   }
   async remove(id: number) {
     const before = this.offers.length;
