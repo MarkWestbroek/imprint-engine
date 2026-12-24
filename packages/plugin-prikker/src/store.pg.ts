@@ -1,4 +1,4 @@
-import { asc, eq, inArray, lte } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, isNull, lte } from "drizzle-orm";
 import type { PgDb } from "@imprint/content-core/db-store.pg";
 import { prikkerAnswers, prikkerOptions, prikkerParticipants, prikkerPolls } from "./db-schema.pg";
 import type { AnswerRow, NewOption, NewParticipant, NewPoll, OptionRow, ParticipantPatch, ParticipantRow, PollPatch, PollRow, PrikkerStore } from "./store";
@@ -76,6 +76,14 @@ export class PgPrikkerStore implements PrikkerStore {
   async answersOf(pollId: number) {
     const ids = this.db.select({ id: prikkerParticipants.id }).from(prikkerParticipants).where(eq(prikkerParticipants.pollId, pollId));
     return (await this.db.select().from(prikkerAnswers).where(inArray(prikkerAnswers.participantId, ids))).map(answer);
+  }
+
+  async pollsClosingBetween(from: Date, until: Date) {
+    const rows = await this.db
+      .select()
+      .from(prikkerPolls)
+      .where(and(eq(prikkerPolls.status, "open"), isNull(prikkerPolls.remindedAt), gt(prikkerPolls.closesAt, from), lte(prikkerPolls.closesAt, until)));
+    return rows.map((r) => poll(r)!);
   }
 
   async deleteExpired(now: Date) {

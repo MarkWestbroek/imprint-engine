@@ -108,3 +108,64 @@ export function bookingAskedMail(o: { site: string; title: string; ownerName: st
     ].join("\n"),
   };
 }
+
+/** To a participant, next to the invitation itself. */
+export function inviteMail(o: { site: string; title: string; organizerName: string; name: string; when: string; location: string; update: boolean }): MailText {
+  return {
+    subject: `${o.update ? "Gewijzigd: " : "Uitnodiging: "}${o.title}`,
+    text: [
+      `Hallo ${o.name},`,
+      "",
+      o.update ? `${o.organizerName} heeft het moment voor "${o.title}" gewijzigd.` : `${o.organizerName} heeft een moment gekozen voor "${o.title}".`,
+      "",
+      `Wanneer: ${o.when}`,
+      ...(o.location ? [`Waar: ${o.location}`] : []),
+      "",
+      "De uitnodiging zit bij deze mail; accepteer hem in je agenda. Je antwoord gaat naar de organisator.",
+      `Je krijgt deze mail omdat je op ${o.site} je e-mailadres opgaf bij je antwoord.`,
+    ].join("\n"),
+  };
+}
+
+export function inviteCancelMail(o: { site: string; title: string; organizerName: string; name: string; when: string }): MailText {
+  return {
+    subject: `Vervallen: ${o.title}`,
+    text: [
+      `Hallo ${o.name},`,
+      "",
+      `${o.organizerName} heeft de afspraak "${o.title}" op ${o.when} laten vervallen.`,
+      "De afzegging zit bij deze mail; je agenda haalt de afspraak daarmee weg.",
+      "",
+      `Je krijgt deze mail omdat je op ${o.site} je e-mailadres opgaf bij je antwoord.`,
+    ].join("\n"),
+  };
+}
+
+/** To the organiser: a copy for the own calendar, and how many were mailed. */
+export function inviteSentMail(o: { site: string; title: string; organizerName: string; when: string; count: number; cancelled: boolean }): MailText {
+  const people = o.count === 1 ? "1 deelnemer" : `${o.count} deelnemers`;
+  return {
+    subject: o.cancelled ? `Afzegging verstuurd: ${o.title}` : `Uitnodiging verstuurd: ${o.title}`,
+    text: [
+      `Hallo ${o.organizerName},`,
+      "",
+      o.cancelled ? `De afzegging voor "${o.title}" (${o.when}) is verstuurd naar ${people}.` : `De uitnodiging voor "${o.title}" is verstuurd naar ${people} met een e-mailadres.`,
+      ...(o.cancelled ? [] : ["", `Wanneer: ${o.when}`, "", "Bij deze mail zit de afspraak voor je eigen agenda. Antwoorden van deelnemers komen naar dit adres.", "Wie geen adres opgaf, kreeg niets: stuur die deelnemers zelf een bericht."]),
+    ].join("\n"),
+  };
+}
+
+export function closingReminderMail(o: { site: string; title: string; organizerName: string; closes: string; count: number }): MailText {
+  return {
+    subject: `${W.Your} sluit binnenkort: ${o.title}`,
+    text: [
+      `Hallo ${o.organizerName},`,
+      "",
+      `${W.Your} "${o.title}" op ${o.site} sluit op ${o.closes}.`,
+      o.count === 0 ? "Er heeft nog niemand geantwoord." : o.count === 1 ? "Er heeft 1 deelnemer geantwoord." : `Er hebben ${o.count} deelnemers geantwoord.`,
+      "",
+      "Mis je nog iemand? Stuur de deelnemerslink dan nog eens rond; die staat op je beheerpagina (de link uit je eerste mail).",
+      "Daar kun je ook de sluitdatum verschuiven of een moment kiezen.",
+    ].join("\n"),
+  };
+}

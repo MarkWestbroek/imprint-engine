@@ -1733,6 +1733,25 @@ overzicht een streepje) en kan dat met de eigen wijziglink aanvullen. De
 deelnemers krijgen geen bericht; stuur ze zelf de link opnieuw. Is er al een
 moment gekozen, dan kun je alleen de tekst nog wijzigen.
 
+**Uitnodiging versturen.** Heb je een moment gekozen, dan staat op de
+beheerpagina het blok *Uitnodiging*. Met *Uitnodiging versturen* krijgt elke
+deelnemer die een e-mailadres opgaf een eigen mail met de afspraak voor de
+agenda (accepteren kan in het mailprogramma; het antwoord komt bij jou).
+Niemand ziet het adres van een ander. Jij krijgt een kopie voor je eigen
+agenda. Wie geen adres opgaf, krijgt niets; het blok zegt om hoeveel
+deelnemers dat gaat. Versturen gebeurt nooit vanzelf.
+
+Kies je daarna een ander moment, dan heet de knop *Wijziging versturen*: de
+afspraak verschuift in ieders agenda in plaats van dat er een tweede bij
+komt. Maak je de keuze ongedaan nadat de uitnodiging is verstuurd, dan
+verschijnt *Afzegging versturen*; die haalt de afspraak bij de deelnemers
+weg.
+
+**Herinnering.** Heeft je agendaas een sluitdatum, dan krijg je een dag van
+tevoren één mail met hoeveel deelnemers hebben geantwoord, zodat je de link
+nog eens kunt rondsturen. Deelnemers krijgen geen herinnering: wie nog niet
+antwoordde, heeft ook geen adres achtergelaten.
+
 **Afspraakpagina: anderen plannen op jouw vrije plekken.** Onder
 `/a/afspraakpagina` (link onderaan *Maak een agendaas*) maak je een pagina
 waar iemand zelf een moment in jouw agenda kiest. Je geeft op: een titel, het

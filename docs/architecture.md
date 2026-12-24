@@ -1389,7 +1389,18 @@ uit `@imprint/runtime-admin/admin`.
   **De klok** (`tick.ts`): `prikkerTickApi` achter `POST /api/prikker` van de
   site, met het `INGEST_TOKEN` van de instance (zoals de dagelijkse
   mededelingen-mail). Cron op de VPS roept hem elk uur aan
-  (`deploy.sh prikker <site>`); hij verwijdert wat over zijn bewaartermijn is.
+  (`deploy.sh prikker <site>`); hij verwijdert wat over zijn bewaartermijn is
+  en mailt de organisator één keer, een dag voor een agendaas sluit
+  (`dueReminders`, kolom `reminded_at`).
+  **De uitnodiging na het kiezen** (fase 2): action `sendInvite` →
+  `beginInvite` / `beginCancel` in de service, die teruggeven wat er gemaild
+  moet worden en de teller ophogen (`invite_sequence`, `invited_at`,
+  `invited_option_id`; migratie `0002_invite`). Eén UID per agendaas
+  (`agendaas-<deel van de hash>@<host>`) met een oplopende SEQUENCE: opnieuw
+  versturen na een andere keuze verplaatst de afspraak, `METHOD:CANCEL` haalt
+  hem weg. Elke deelnemer krijgt een eigen bericht met alleen zichzelf als
+  ATTENDEE; de organisator is ORGANIZER en krijgt een kopie als
+  `METHOD:PUBLISH`. Hele dagen gaan als `VALUE=DATE`.
   De vier pagina's onder `/prik` zijn daardoor statisch en gelijk voor
   iedereen. De eilanden lezen de code in de browser en geven hem als argument
   aan de dispatcher, zodat hij niet in logbestanden of de paginacache komt.

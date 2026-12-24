@@ -5,7 +5,9 @@ import { bookingActions } from "./booking-actions";
 import { busyFromIcs, exportRange, readWindow, type Busy } from "./busy";
 import { CalendarFetchError, fetchCalendar } from "./fetch-calendar";
 import { managePath, participatePath } from "./href";
-import { createdMail, respondedMail } from "./mail";
+import { INVITE_EMAIL_RE, inviteIcs } from "./invite";
+import { createdMail, inviteCancelMail, inviteMail, inviteSentMail, respondedMail } from "./mail";
+import { formatDay, formatMomentLine, zoneLabel } from "./time";
 import { PrikkerService, validTimeZone, type CreateInput, type EditInput, type ManageView, type PollView, type RespondInput } from "./service";
 import type { PrikkerStore } from "./store";
 import { MemoryPrikkerStore } from "./store.memory";
@@ -34,7 +36,9 @@ export type CreateResult = ActionResult & {
 export type Visitor = { signedIn: boolean; name: string | null; email: string | null; verified: boolean };
 
 const stores = new WeakMap<ImprintInstance, PrikkerStore>();
-let devStore: MemoryPrikkerStore | null = null;
+// On `globalThis`: in development Next bundles pages, actions and route handlers apart, and each
+// bundle would otherwise try the plugin in a memory of its own (the clock would see no polls).
+const dev = globalThis as { __prikkerDevStore?: MemoryPrikkerStore };
 
 /** The plugin's own tables (`imprint.pluginDatabase`), or — without a database, outside production — memory, to try it. */
 export function prikkerStoreOf(imprint: ImprintInstance): PrikkerStore | null {
@@ -43,7 +47,7 @@ export function prikkerStoreOf(imprint: ImprintInstance): PrikkerStore | null {
   const handle = imprint.pluginDatabase(PRIKKER);
   let store: PrikkerStore | null = null;
   if (handle?.dialect === "postgres") store = new PgPrikkerStore(handle.db);
-  else if (!handle && imprint.dialect === "file" && process.env.NODE_ENV !== "production") store = devStore ??= new MemoryPrikkerStore();
+  else if (!handle && imprint.dialect === "file" && process.env.NODE_ENV !== "production") store = dev.__prikkerDevStore ??= new MemoryPrikkerStore();
   if (store) stores.set(imprint, store);
   return store;
 }
@@ -204,6 +208,74 @@ export function prikkerActions(prefix: string) {
     return service(admin)?.edit(adminToken, input) ?? NO_STORE;
   }
 
+  /**
+   * The invitation for the chosen moment (or, with `cancel`, its
+   * cancellation) to every participant who left an address, each in a mail
+   * of their own: nobody sees another's address. The organiser gets a copy
+   * for the own calendar.
+   */
+  async function sendInvite(admin: AdminContext, adminToken: string, cancel?: boolean): Promise<ActionResult & { sent?: number; failed?: number }> {
+    const svc = service(admin);
+    if (!svc) return NO_STORE;
+    const mailer = admin.imprint.mail;
+    if (!mailer) return { ok: false, error: "Mail is op deze site niet ingesteld; een uitnodiging versturen kan dan niet." };
+    if (limited(await clientIp(), "prikker-invite", 6)) return { ok: false, error: "Te vaak achter elkaar verstuurd; probeer het over tien minuten nog eens." };
+    const r = cancel ? await svc.beginCancel(adminToken) : await svc.beginInvite(adminToken);
+    if (!r.ok) return r;
+    const i = r.invite;
+    const { name: siteName, baseUrl } = await site(admin);
+    let host = "localhost";
+    try {
+      host = new URL(baseUrl).hostname;
+    } catch {
+      // keep the fallback
+    }
+    const m = i.moment;
+    const when = m.day
+      ? formatDay(m.day)
+      : `${formatMomentLine({ startsAt: m.startsAt!.toISOString(), endsAt: m.endsAt?.toISOString() ?? null, day: null }, i.timeZone)} (${zoneLabel(i.timeZone, m.startsAt!)})`;
+    const event = {
+      uid: `agendaas-${i.uidSeed}@${host}`,
+      sequence: i.sequence,
+      start: m.startsAt?.getTime() ?? 0,
+      end: m.endsAt?.getTime() ?? 0,
+      day: m.day ?? undefined,
+      stamp: Date.now(),
+      summary: i.title,
+      description: i.description,
+      location: i.location,
+      organizer: i.organizer,
+    };
+    let sent = 0;
+    let failed = 0;
+    for (const to of i.recipients) {
+      if (!INVITE_EMAIL_RE.test(to.email)) {
+        failed++;
+        continue;
+      }
+      const text = cancel
+        ? inviteCancelMail({ site: siteName, title: i.title, organizerName: i.organizer.name, name: to.name, when })
+        : inviteMail({ site: siteName, title: i.title, organizerName: i.organizer.name, name: to.name, when, location: i.location, update: i.sequence > 0 });
+      try {
+        await mailer.send({ to: to.email, replyTo: i.organizer.email, ...text, icalEvent: { method: cancel ? "CANCEL" : "REQUEST", content: inviteIcs({ ...event, method: cancel ? "CANCEL" : "REQUEST", attendee: to }) } });
+        sent++;
+      } catch (err) {
+        console.error("[prikker] invitation mail failed", err);
+        failed++;
+      }
+    }
+    if (INVITE_EMAIL_RE.test(i.organizer.email)) {
+      await mailer
+        .send({
+          to: i.organizer.email,
+          ...inviteSentMail({ site: siteName, title: i.title, organizerName: i.organizer.name, when, count: sent, cancelled: !!cancel }),
+          ...(cancel ? {} : { icalEvent: { method: "PUBLISH" as const, content: inviteIcs({ ...event, method: "PUBLISH" }) } }),
+        })
+        .catch((err) => console.error("[prikker] mail failed", err));
+    }
+    return { ok: true, sent, failed };
+  }
+
   async function setOpen(admin: AdminContext, adminToken: string, open: boolean): Promise<ActionResult> {
     return service(admin)?.setOpen(adminToken, !!open) ?? NO_STORE;
   }
@@ -212,5 +284,5 @@ export function prikkerActions(prefix: string) {
     return service(admin)?.remove(adminToken) ?? NO_STORE;
   }
 
-  return { visitor, create, view, respond, calendarFromUrl, withdraw, manage, choose, edit, setOpen, remove, ...bookingActions(prefix, { limited, clientIp, site, visitorOf }) };
+  return { visitor, create, view, respond, calendarFromUrl, withdraw, manage, choose, edit, sendInvite, setOpen, remove, ...bookingActions(prefix, { limited, clientIp, site, visitorOf }) };
 }

@@ -22,6 +22,7 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
   const [removed, setRemoved] = useState(false);
   const [zone, setZone] = useState("UTC");
   const [justConfirmed, setJustConfirmed] = useState(false);
+  const [inviteNote, setInviteNote] = useState<string | null>(null);
 
   const load = useCallback(
     async (t: string) => {
@@ -53,6 +54,25 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
       else await load(token);
     } catch {
       setError("Dat lukte niet; probeer het nog eens.");
+    }
+    setBusy(false);
+  };
+
+  const sendInvite = async (cancel: boolean) => {
+    if (!call || !token) return;
+    setBusy(true);
+    setError(null);
+    setInviteNote(null);
+    try {
+      const r = (await call("prikker", "sendInvite", token, cancel)) as ActionResult & { sent?: number; failed?: number };
+      if (!r.ok) setInviteNote(r.error ?? "Dat lukte niet.");
+      else {
+        const people = r.sent === 1 ? "1 deelnemer" : `${r.sent} deelnemers`;
+        setInviteNote(`${cancel ? "Afzegging" : "Uitnodiging"} verstuurd naar ${people}${r.failed ? `; bij ${r.failed} lukte het niet` : ""}.`);
+        await load(token);
+      }
+    } catch {
+      setInviteNote("Dat lukte niet; probeer het nog eens.");
     }
     setBusy(false);
   };
@@ -144,6 +164,8 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
         </p>
       </section>
 
+      <InviteBox poll={poll} zone={zone} busy={busy} onSend={(cancel) => sendInvite(cancel)} note={inviteNote} />
+
       <AnswersTable poll={poll} zone={zone} bestIds={poll.best} />
 
       <section className="space-y-3 border-t border-line pt-6">
@@ -172,5 +194,71 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
         <p className="text-sm text-muted">Wordt vanzelf verwijderd op {formatDateTime(poll.deleteAfter, zone)}.</p>
       </section>
     </div>
+  );
+}
+
+/**
+ * After picking a moment (phase 2): send it as a calendar invitation to
+ * everyone who left an address; after another pick, send the change; after
+ * undoing the pick, take the invitation back. Never by itself: mailing
+ * everyone is the organiser's decision.
+ */
+function InviteBox({ poll, zone, busy, onSend, note }: { poll: ManageView; zone: string; busy: boolean; onSend: (cancel: boolean) => void; note: string | null }) {
+  const chosen = poll.options.find((o) => o.id === poll.chosenOptionId);
+  const out = poll.invited;
+  if (!chosen && !out) return null;
+  const line = (id: number) => {
+    const o = poll.options.find((x) => x.id === id);
+    if (!o) return "";
+    const { date, time } = formatMoment(o, zone);
+    return `${date}, ${time}`;
+  };
+  const people = poll.withEmail === 1 ? "1 deelnemer" : `${poll.withEmail} deelnemers`;
+  const without = poll.participantCount - poll.withEmail;
+  return (
+    <section className="space-y-3 rounded-md border-2 border-accent-strong p-4" aria-labelledby="uitnodiging">
+      <h2 id="uitnodiging" className="text-xl font-semibold">
+        Uitnodiging
+      </h2>
+      {chosen ? (
+        <>
+          <p>
+            Gekozen: <strong>{line(chosen.id)}</strong>.{" "}
+            {out
+              ? out.optionId === chosen.id
+                ? `De uitnodiging is verstuurd op ${formatDateTime(out.at, zone)}.`
+                : `De uitnodiging die verstuurd is, gaat nog over ${line(out.optionId)}.`
+              : "Er is nog geen uitnodiging verstuurd."}
+          </p>
+          {poll.withEmail === 0 ? (
+            <p className="text-muted">Geen deelnemer heeft een e-mailadres opgegeven; stuur ze zelf een bericht.</p>
+          ) : (
+            <button type="button" className={primaryButton} disabled={busy} onClick={() => window.confirm(`De uitnodiging nu mailen naar ${people}?`) && onSend(false)}>
+              {out ? (out.optionId === chosen.id ? "Uitnodiging opnieuw versturen" : "Wijziging versturen") : `Uitnodiging versturen naar ${people}`}
+            </button>
+          )}
+          {poll.withEmail > 0 && without > 0 && (
+            <p className="text-sm text-muted">
+              {without === 1 ? "1 deelnemer gaf" : `${without} deelnemers gaven`} geen adres op en krijgt niets.
+            </p>
+          )}
+        </>
+      ) : (
+        <>
+          <p>
+            Je hebt de keuze ongedaan gemaakt, maar de uitnodiging voor <strong>{line(out!.optionId)}</strong> staat nog bij de deelnemers in de agenda.
+          </p>
+          <button type="button" className={secondaryButton} disabled={busy} onClick={() => window.confirm(`De afspraak afzeggen bij ${people}?`) && onSend(true)}>
+            Afzegging versturen
+          </button>
+        </>
+      )}
+      {note && (
+        <p role="status" className="font-semibold">
+          {note}
+        </p>
+      )}
+      <p className="text-sm text-muted">Iedereen krijgt een eigen mail met de afspraak voor de agenda; niemand ziet het adres van een ander. Jij krijgt een kopie.</p>
+    </section>
   );
 }

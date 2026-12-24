@@ -105,10 +105,31 @@ export type ManageView = Omit<PollView, "mine"> & {
   best: number[];
   /** Participants who left an address (for the invitation, phase 2). */
   withEmail: number;
+  /** The invitation that is out: for which moment and since when; null when none is. */
+  invited: { optionId: number; at: string } | null;
   /** This visit confirmed the poll (the first opening of the mailed link). */
   confirmedNow: boolean;
   deleteAfter: string;
 };
+
+/** What an invitation (or its cancellation) needs; the mails are made in actions.ts. */
+export type Outgoing = {
+  /** Stable per poll; the site's host is added to make the UID. */
+  uidSeed: string;
+  sequence: number;
+  title: string;
+  description: string;
+  location: string;
+  timeZone: string;
+  organizer: { name: string; email: string };
+  moment: { startsAt: Date | null; endsAt: Date | null; day: string | null };
+  recipients: { name: string; email: string }[];
+};
+export type Reminder = { title: string; organizerName: string; organizerEmail: string; closesAt: Date; timeZone: string; participantCount: number };
+/** A calendar takes an update only with a higher SEQUENCE; this caps how often one poll can mail everyone. */
+export const MAX_INVITE_ROUNDS = 10;
+/** The organiser is reminded this long before the closing date. */
+export const REMIND_HOURS = 24;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -255,6 +276,10 @@ export class PrikkerService {
         confirmedAt: pending ? null : now,
         updatedAt: now,
         deleteAfter: pending ? new Date(now.getTime() + PENDING_DAYS * DAY_MS) : deleteAfterOf(parsed.options, closesAt),
+        inviteSequence: 0,
+        invitedAt: null,
+        invitedOptionId: null,
+        remindedAt: null,
       },
       parsed.options
     );
@@ -433,10 +458,74 @@ export class PrikkerService {
         ranking,
         best,
         withEmail: participants.filter((p) => p.email).length,
+        invited: poll.invitedOptionId !== null && poll.invitedAt ? { optionId: poll.invitedOptionId, at: poll.invitedAt.toISOString() } : null,
         confirmedNow,
         deleteAfter: poll.deleteAfter.toISOString(),
       },
     };
+  }
+
+  private outgoing(poll: PollRow, option: OptionRow, sequence: number, recipients: ParticipantRow[]): Outgoing {
+    return {
+      uidSeed: poll.publicHash.slice(0, 24),
+      sequence,
+      title: poll.title,
+      description: poll.description,
+      location: [poll.location, poll.online ? "online" : ""].filter(Boolean).join(" / "),
+      timeZone: poll.timeZone,
+      organizer: { name: poll.organizerName, email: poll.organizerEmail },
+      moment: { startsAt: option.startsAt, endsAt: option.endsAt ?? (option.startsAt ? new Date(option.startsAt.getTime() + (poll.durationMinutes ?? 60) * 60_000) : null), day: option.day },
+      recipients: recipients.filter((p) => p.email).map((p) => ({ name: p.name, email: p.email! })),
+    };
+  }
+
+  /**
+   * The invitation for the chosen moment, to everyone who left an address
+   * (phase 2). Returns what to mail and counts the message: the same UID
+   * with a higher SEQUENCE, so sending again after picking another moment
+   * moves the appointment in everyone's calendar instead of adding one.
+   */
+  async beginInvite(adminToken: unknown): Promise<Result<{ invite: Outgoing }>> {
+    const poll = await this.byAdmin(adminToken);
+    if (!poll || poll.status === "pending") return fail("Deze beheerlink klopt niet.");
+    if (poll.chosenOptionId === null) return fail("Kies eerst een moment.");
+    if (poll.inviteSequence >= MAX_INVITE_ROUNDS) return fail("De uitnodiging is al te vaak verstuurd.");
+    const option = (await this.store.optionsOf(poll.id)).find((o) => o.id === poll.chosenOptionId);
+    if (!option) return fail("Het gekozen moment bestaat niet meer.");
+    const now = this.now();
+    const invite = this.outgoing(poll, option, poll.inviteSequence, await this.store.participantsOf(poll.id));
+    await this.store.updatePoll(poll.id, { inviteSequence: poll.inviteSequence + 1, invitedAt: now, invitedOptionId: option.id, updatedAt: now });
+    return { ok: true, invite };
+  }
+
+  /** Take the invitation that is out back (the organiser undid the choice): the same UID, as a cancellation. */
+  async beginCancel(adminToken: unknown): Promise<Result<{ invite: Outgoing }>> {
+    const poll = await this.byAdmin(adminToken);
+    if (!poll || poll.status === "pending") return fail("Deze beheerlink klopt niet.");
+    if (poll.invitedOptionId === null) return fail("Er is geen uitnodiging verstuurd.");
+    const option = (await this.store.optionsOf(poll.id)).find((o) => o.id === poll.invitedOptionId);
+    if (!option) return fail("Het moment van de uitnodiging bestaat niet meer.");
+    const now = this.now();
+    const invite = this.outgoing(poll, option, poll.inviteSequence, await this.store.participantsOf(poll.id));
+    await this.store.updatePoll(poll.id, { inviteSequence: poll.inviteSequence + 1, invitedAt: null, invitedOptionId: null, updatedAt: now });
+    return { ok: true, invite };
+  }
+
+  /**
+   * Polls that close within `REMIND_HOURS`, each once: the organiser hears
+   * how many answered, while there is still time to send the link round
+   * again. Participants are not mailed: who didn't answer left no address.
+   */
+  async dueReminders(): Promise<Reminder[]> {
+    const now = this.now();
+    const due = await this.store.pollsClosingBetween(now, new Date(now.getTime() + REMIND_HOURS * 3_600_000));
+    const out: Reminder[] = [];
+    for (const poll of due) {
+      const participants = await this.store.participantsOf(poll.id);
+      await this.store.updatePoll(poll.id, { remindedAt: now });
+      out.push({ title: poll.title, organizerName: poll.organizerName, organizerEmail: poll.organizerEmail, closesAt: poll.closesAt!, timeZone: poll.timeZone, participantCount: participants.length });
+    }
+    return out;
   }
 
   /** Pick the moment (or `null`: undo the pick). Picking closes the poll. */

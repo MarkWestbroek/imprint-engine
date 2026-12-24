@@ -270,3 +270,55 @@ describe("edit", () => {
     assert.equal((await svc.edit(pending.adminToken, { title: "Nog niet bevestigd" })).ok, false);
   });
 });
+
+describe("uitnodiging en herinnering (fase 2)", () => {
+  it("invites who left an address for the chosen moment, counts up on a change, and cancels with the same thread", async () => {
+    const r = await made();
+    const [a, b] = await ids(r.publicToken);
+    assert.ok((await svc.respond(r.publicToken, { name: "Anne", email: "Anne@Example.org", answers: { [a!]: "yes" } })).ok);
+    assert.ok((await svc.respond(r.publicToken, { name: "Bert", answers: { [a!]: "yes" } })).ok);
+    assert.equal((await svc.beginInvite(r.adminToken)).ok, false, "nothing chosen yet");
+    assert.equal((await svc.beginCancel(r.adminToken)).ok, false, "nothing sent yet");
+    assert.ok((await svc.choose(r.adminToken, Number(a))).ok);
+    const first = await svc.beginInvite(r.adminToken);
+    assert.ok(first.ok);
+    assert.equal(first.invite.sequence, 0);
+    assert.deepEqual(first.invite.recipients, [{ name: "Anne", email: "anne@example.org" }]);
+    assert.equal(first.invite.moment.startsAt?.toISOString(), "2026-12-07T09:00:00.000Z");
+    assert.equal(first.invite.moment.endsAt?.toISOString(), "2026-12-07T10:00:00.000Z");
+    assert.deepEqual(first.invite.organizer, { name: "Mark", email: "mark@example.org" });
+    let m = await svc.manage(r.adminToken);
+    assert.ok(m.ok && m.poll.invited?.optionId === Number(a));
+
+    assert.ok((await svc.choose(r.adminToken, Number(b))).ok);
+    const second = await svc.beginInvite(r.adminToken);
+    assert.ok(second.ok);
+    assert.equal(second.invite.sequence, 1);
+    assert.equal(second.invite.uidSeed, first.invite.uidSeed, "the same appointment, moved");
+    assert.equal(second.invite.moment.startsAt?.toISOString(), "2026-12-08T13:00:00.000Z");
+
+    assert.ok((await svc.choose(r.adminToken, null)).ok);
+    const cancel = await svc.beginCancel(r.adminToken);
+    assert.ok(cancel.ok);
+    assert.equal(cancel.invite.sequence, 2);
+    assert.equal(cancel.invite.moment.startsAt?.toISOString(), "2026-12-08T13:00:00.000Z", "the moment that was out");
+    m = await svc.manage(r.adminToken);
+    assert.ok(m.ok && m.poll.invited === null);
+    assert.equal((await svc.beginInvite(r.publicToken)).ok, false);
+  });
+
+  it("reminds the organiser once, a day before an open poll closes", async () => {
+    const soon = await made({ title: "Sluit morgen", closesAt: "2026-12-02T08:00:00Z" });
+    await made({ title: "Sluit later", closesAt: "2026-12-05T08:00:00Z" });
+    await made({ title: "Zonder sluitdatum" });
+    const closed = await made({ title: "Al gesloten", closesAt: "2026-12-02T08:00:00Z" });
+    assert.ok((await svc.setOpen(closed.adminToken, false)).ok);
+    const [a] = await ids(soon.publicToken);
+    assert.ok((await svc.respond(soon.publicToken, { name: "Anne", answers: { [a!]: "yes" } })).ok);
+    const due = await svc.dueReminders();
+    assert.deepEqual(due.map((d) => [d.title, d.organizerEmail, d.participantCount]), [["Sluit morgen", "mark@example.org", 1]]);
+    assert.deepEqual(await svc.dueReminders(), [], "only once");
+    now = new Date("2026-12-04T09:00:00Z");
+    assert.deepEqual((await svc.dueReminders()).map((d) => d.title), ["Sluit later"]);
+  });
+});

@@ -865,10 +865,16 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             de sessie (naast de link), of de link versleuteld bewaren. Op
             agendaas.nl zelf heeft niemand een account; pas zinvol op een
             site met leden. Ook nog: op een echte telefoon bekijken.
-      - [ ] Fase 2: `.ics`-uitnodiging na kiezen (`METHOD:REQUEST`, vaste
-            UID, SEQUENCE), herinnering vóór de sluitdatum, opruimen via cron
-            (`PrikkerService.purge()`), prikking → `event` in een groep,
-            DPIA-sjabloon en verwerkersovereenkomst, browsertests.
+      - [x] Fase 2 (24-12): uitnodiging na het kiezen (`METHOD:REQUEST`,
+            vaste UID, SEQUENCE; wijziging en afzegging), herinnering aan de
+            organisator een dag voor de sluitdatum, opruimen via cron,
+            invulhulp voor DPIA en verwerkersovereenkomst
+            ([design/agendaas-dpia-sjabloon.md](design/agendaas-dpia-sjabloon.md)).
+      - [ ] Fase 2, rest: agendaas → `event` in een groep (pas zinvol op een
+            site met `plugin-groups`); browsertests in de repo (er is nog
+            geen e2e-opzet; nu losse Playwright-runs bij elke PR); de
+            uitnodiging in echte mailprogramma's proberen (Outlook, Gmail,
+            Apple Mail); de invulhulp laten nakijken door een jurist.
       - [x] Fase 3, begin (30-11): `sites/agendaas` lokaal (poort 3950),
             huisstijl van AGENDAAS-DESIGN (tokens, logo, favicon, home).
             Open uit het ontwerp: Atkinson Hyperlegible Next zelf hosten,

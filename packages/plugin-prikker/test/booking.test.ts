@@ -99,6 +99,24 @@ describe("uitnodiging", () => {
     assert.equal(attendee.getParameter("partstat"), "NEEDS-ACTION");
   });
 
+  it("makes a change, a cancellation, a copy for the organiser and a whole day", () => {
+    const base = { uid: "agendaas-abc@agendaas.nl", start: at("2026-12-09T09:00:00Z"), end: at("2026-12-09T10:00:00Z"), stamp: at("2026-12-01T07:00:00Z"), summary: "Overleg", organizer: { name: "Mark", email: "mark@example.org" } };
+    const anne = { name: "Anne", email: "anne@example.org" };
+    const read = (text: string) => new ICAL.Component(ICAL.parse(text) as unknown[]);
+    const change = read(inviteIcs({ ...base, sequence: 2, attendee: anne })).getFirstSubcomponent("vevent")!;
+    assert.equal(change.getFirstPropertyValue("sequence"), 2);
+    const cancel = read(inviteIcs({ ...base, method: "CANCEL", sequence: 3, attendee: anne }));
+    assert.equal(cancel.getFirstPropertyValue("method"), "CANCEL");
+    assert.equal(cancel.getFirstSubcomponent("vevent")!.getFirstPropertyValue("status"), "CANCELLED");
+    assert.equal(cancel.getFirstSubcomponent("vevent")!.getFirstPropertyValue("uid"), "agendaas-abc@agendaas.nl");
+    const copy = read(inviteIcs({ ...base, method: "PUBLISH" }));
+    assert.equal(copy.getFirstPropertyValue("method"), "PUBLISH");
+    assert.equal(copy.getFirstSubcomponent("vevent")!.getFirstProperty("attendee"), null);
+    assert.throws(() => inviteIcs({ ...base }), "a request needs someone to ask");
+    const day = inviteIcs({ ...base, day: "2026-12-31", attendee: anne });
+    assert.match(day, /DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101/);
+  });
+
   it("lets nothing typed by a visitor start a new line or property", () => {
     assert.equal(icsText("a\r\nATTENDEE:mailto:x@y.nl;b,c\\"), "a\\nATTENDEE:mailto:x@y.nl\\;b\\,c\\\\");
     assert.equal(foldLine("é".repeat(40)).split("\r\n ").length, 2);

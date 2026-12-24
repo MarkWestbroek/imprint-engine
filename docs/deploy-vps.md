@@ -361,7 +361,8 @@ Crontab van de deploy-gebruiker (UTC; 06:30 UTC = 08:30 zomertijd):
 
 Een agendaas en een afspraakpagina verdwijnen na hun bewaartermijn. Zonder
 klok gebeurt dat pas als iemand een nieuwe maakt; op een rustige site is dat
-later dan de privacytekst belooft. `./deploy.sh prikker agendaas` doet
+later dan de privacytekst belooft. Dezelfde klok mailt de organisator een dag
+voor een agendaas sluit. `./deploy.sh prikker agendaas` doet
 `POST /api/prikker` op de loopback-poort met `AGENDAAS_INGEST_TOKEN` uit
 `.env` (zet hem eenmalig: `openssl rand -base64 24`; de container leest hem
 als `INGEST_TOKEN`, dus daarna één keer `SITES=agendaas ./deploy.sh` of
