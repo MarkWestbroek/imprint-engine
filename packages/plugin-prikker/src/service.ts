@@ -50,6 +50,18 @@ export type Maker = { verifiedUser?: string };
 
 export type Created = { adminToken: string; publicToken: string; pending: boolean };
 
+/** What the organiser may change afterwards. Absent = leave as it is. */
+export type EditInput = {
+  title?: string;
+  description?: string;
+  location?: string;
+  online?: boolean;
+  /** ISO moment, or null to take the closing date away. */
+  closesAt?: string | null;
+  /** More moments, of the kind the poll already has (whole days or moments with a time). */
+  addOptions?: OptionInput[];
+};
+
 export type RespondInput = { name: string; email?: string; note?: string; answers: Record<string, Answer> };
 
 export type Counts = Record<Answer, number>;
@@ -271,8 +283,14 @@ export class PrikkerService {
     return p && p.pollId === poll.id ? p : null;
   }
 
+  /** In time order: moments added later land where they belong, not at the end. */
+  private async optionsInTime(pollId: number): Promise<OptionRow[]> {
+    const key = (o: OptionRow) => o.day ?? o.startsAt!.toISOString();
+    return (await this.store.optionsOf(pollId)).sort((a, b) => key(a).localeCompare(key(b)) || a.position - b.position);
+  }
+
   private async assemble(poll: PollRow, withParticipants: boolean) {
-    const [options, participants, answers] = await Promise.all([this.store.optionsOf(poll.id), this.store.participantsOf(poll.id), this.store.answersOf(poll.id)]);
+    const [options, participants, answers] = await Promise.all([this.optionsInTime(poll.id), this.store.participantsOf(poll.id), this.store.answersOf(poll.id)]);
     const byParticipant = new Map<number, Record<string, Answer>>();
     for (const a of answers) {
       const m = byParticipant.get(a.participantId) ?? {};
@@ -328,7 +346,7 @@ export class PrikkerService {
     const poll = await this.byPublic(publicToken);
     if (!poll || poll.status === "pending") return fail(`${W.This} bestaat niet (meer).`);
     if (!this.isOpen(poll)) return fail(`${W.This} is gesloten; antwoorden kan niet meer.`);
-    const options = await this.store.optionsOf(poll.id);
+    const options = await this.optionsInTime(poll.id);
     const moments = options.map((o) => ({ id: o.id, startsAt: o.startsAt?.toISOString() ?? null, endsAt: o.endsAt?.toISOString() ?? null, day: o.day }));
     return { ok: true, moments, durationMinutes: poll.durationMinutes, timeZone: poll.timeZone };
   }
@@ -435,6 +453,57 @@ export class PrikkerService {
     if (!option) return fail(`Dat moment hoort niet bij ${W.this}.`);
     await this.store.updatePoll(poll.id, { chosenOptionId: option.id, status: "closed", updatedAt: now });
     return { ok: true };
+  }
+
+  /**
+   * Change the text, the closing date, or add moments. Moments are never
+   * taken away or moved: people answered them. Who already answered has no
+   * answer yet for a new moment; the overview shows that as open.
+   */
+  async edit(adminToken: unknown, input: EditInput): Promise<Result<{ added: number }>> {
+    const poll = await this.byAdmin(adminToken);
+    if (!poll || poll.status === "pending") return fail("Deze beheerlink klopt niet.");
+    const now = this.now();
+    const patch: Parameters<PrikkerStore["updatePoll"]>[1] = { updatedAt: now };
+    if (input?.title !== undefined) {
+      const title = text(input.title, 160);
+      if (title.length < 2) return fail("Geef een titel van minstens twee tekens.");
+      patch.title = title;
+    }
+    if (input.description !== undefined) {
+      const description = String(input.description ?? "").trim();
+      if (description.length > 5000) return fail("De toelichting is te lang (hooguit 5.000 tekens).");
+      patch.description = description;
+    }
+    if (input.location !== undefined) patch.location = text(input.location, 200);
+    if (input.online !== undefined) patch.online = !!input.online;
+    let closesAt = poll.closesAt;
+    if (input.closesAt !== undefined) {
+      closesAt = input.closesAt ? parseMoment(input.closesAt) : null;
+      if (input.closesAt && !closesAt) return fail("De sluitdatum klopt niet.");
+      if (closesAt && closesAt.getTime() <= now.getTime()) return fail("De sluitdatum ligt in het verleden.");
+      patch.closesAt = closesAt;
+    }
+    const existing = await this.store.optionsOf(poll.id);
+    let fresh: NewOption[] = [];
+    if (input.addOptions?.length) {
+      if (poll.chosenOptionId !== null) return fail("Er is al een moment gekozen. Maak die keuze eerst ongedaan om momenten toe te voegen.");
+      const isDays = existing[0]?.day != null;
+      if (input.addOptions.some((o) => o && typeof o === "object" && "day" in o !== isDays)) {
+        return fail(isDays ? `${W.This} gaat over hele dagen; voeg dagen toe, geen tijden.` : `${W.This} gaat over momenten met een tijd; voeg die toe, geen hele dagen.`);
+      }
+      const parsed = parseOptions(input.addOptions, poll.durationMinutes, existing[0]?.maxParticipants ?? null, now);
+      if ("error" in parsed) return fail(parsed.error);
+      const key = (o: Pick<OptionRow, "day" | "startsAt" | "endsAt">) => o.day ?? `${o.startsAt!.toISOString()}/${o.endsAt?.toISOString() ?? ""}`;
+      const have = new Set(existing.map(key));
+      const last = Math.max(-1, ...existing.map((o) => o.position));
+      fresh = parsed.options.filter((o) => !have.has(key(o))).map((o, i) => ({ ...o, position: last + 1 + i }));
+      if (existing.length + fresh.length > MAX_OPTIONS) return fail(`Hooguit ${MAX_OPTIONS} momenten.`);
+    }
+    if (fresh.length) await this.store.addOptions(poll.id, fresh);
+    patch.deleteAfter = deleteAfterOf([...existing, ...fresh], closesAt);
+    await this.store.updatePoll(poll.id, patch);
+    return { ok: true, added: fresh.length };
   }
 
   /** Stop (or start again) taking answers. */

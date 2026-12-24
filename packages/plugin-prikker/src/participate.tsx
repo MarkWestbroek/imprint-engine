@@ -47,7 +47,9 @@ export function AnswersTable({ poll, zone, highlight, bestIds = [] }: { poll: Pi
   // The year only when the moments span years; the page head already dates them.
   const withYear = spansYears(poll.options, zone);
   return (
-    <div className="overflow-x-auto rounded-md border border-line" role="region" aria-label="Alle antwoorden" tabIndex={0}>
+    // `relative`: the screen-reader texts in the cells are absolutely placed; without a positioned
+    // ancestor they hang off the page itself and make it scroll sideways on a phone.
+    <div className="relative overflow-x-auto rounded-md border border-line" role="region" aria-label="Alle antwoorden" tabIndex={0}>
       <table className="w-full border-collapse whitespace-nowrap text-sm">
         <caption className="p-3 text-left text-base font-bold">Alle antwoorden</caption>
         <thead>
@@ -70,7 +72,7 @@ export function AnswersTable({ poll, zone, highlight, bestIds = [] }: { poll: Pi
         <tbody>
           {poll.participants.map((p, i) => (
             <tr key={i} className="border-t border-line">
-              <th scope="row" className={`sticky left-0 bg-background p-2 text-left font-normal ${highlight === p.name ? "font-semibold" : ""}`}>
+              <th scope="row" className={`sticky left-0 max-w-40 whitespace-normal break-words bg-background p-2 text-left font-normal sm:max-w-64 ${highlight === p.name ? "font-semibold" : ""}`}>
                 {p.name}
                 {p.note && <span className="block text-xs text-muted">{p.note}</span>}
               </th>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { PluginCall } from "@imprint/runtime-admin";
 import type { ActionResult } from "./actions";
+import { EditPoll } from "./edit-poll";
 import { createPath, participatePath, readHash } from "./href";
 import { AnswersTable, PollHeader } from "./participate";
 import { compareTally } from "./rank";
@@ -147,6 +148,7 @@ export function Manage({ call, prefix }: { call?: PluginCall; prefix: string }) 
 
       <section className="space-y-3 border-t border-line pt-6">
         <h2 className="text-xl font-semibold">Beheer</h2>
+        <EditPoll call={call} token={token} poll={poll} zone={zone} onSaved={() => load(token)} />
         <ErrorText error={error} />
         <div className="flex flex-wrap gap-3">
           {poll.open ? (

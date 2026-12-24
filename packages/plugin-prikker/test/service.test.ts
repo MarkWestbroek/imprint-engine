@@ -226,3 +226,47 @@ describe("managing", () => {
     assert.equal(await svc.purge(), 1);
   });
 });
+
+describe("edit", () => {
+  it("changes the text and the closing date, and adds moments in time order without touching the answers", async () => {
+    const r = await made();
+    const [a] = await ids(r.publicToken);
+    assert.ok((await svc.respond(r.publicToken, { name: "Anne", answers: { [a!]: "yes" } })).ok);
+    const e = await svc.edit(r.adminToken, {
+      title: "Overleg ODRL-NL (verplaatst)",
+      location: "Utrecht",
+      closesAt: "2026-12-05T22:59:00Z",
+      addOptions: [{ start: "2026-12-08T09:00:00Z" }, { start: "2026-12-08T13:00:00Z" }, { start: "2026-12-12T09:00:00Z" }],
+    });
+    assert.deepEqual(e, { ok: true, added: 2 }, "the one that was there is not added twice");
+    const m = await svc.manage(r.adminToken);
+    assert.ok(m.ok);
+    assert.equal(m.poll.title, "Overleg ODRL-NL (verplaatst)");
+    assert.equal(m.poll.location, "Utrecht");
+    assert.equal(m.poll.description, "Kwartaaloverleg", "what was not sent stays");
+    assert.deepEqual(
+      m.poll.options.map((o) => o.startsAt),
+      ["2026-12-07T09:00:00.000Z", "2026-12-08T09:00:00.000Z", "2026-12-08T13:00:00.000Z", "2026-12-09T13:00:00.000Z", "2026-12-12T09:00:00.000Z"]
+    );
+    assert.equal(m.poll.options[1]!.endsAt, "2026-12-08T10:00:00.000Z", "the poll's duration");
+    assert.deepEqual(m.poll.participants[0]!.answers, { [a!]: "yes" });
+    assert.equal(m.poll.deleteAfter, new Date(Date.parse("2026-12-12T10:00:00Z") + RETENTION_DAYS * 86_400_000).toISOString());
+    assert.ok((await svc.edit(r.adminToken, { closesAt: null })).ok);
+    const again = await svc.manage(r.adminToken);
+    assert.ok(again.ok && again.poll.closesAt === null);
+  });
+
+  it("refuses the wrong kind of moment, the past, a wrong link and adding after a moment was chosen", async () => {
+    const r = await made();
+    assert.equal((await svc.edit(r.adminToken, { addOptions: [{ day: "2026-12-10" }] })).ok, false);
+    assert.equal((await svc.edit(r.adminToken, { addOptions: [{ start: "2026-11-01T09:00:00Z" }] })).ok, false);
+    assert.equal((await svc.edit(r.adminToken, { title: "x" })).ok, false);
+    assert.equal((await svc.edit(r.publicToken, { title: "Gekaapt" })).ok, false, "the participant link is not the management link");
+    const [a] = await ids(r.publicToken);
+    assert.ok((await svc.choose(r.adminToken, Number(a))).ok);
+    assert.equal((await svc.edit(r.adminToken, { addOptions: [{ start: "2026-12-12T09:00:00Z" }] })).ok, false);
+    assert.ok((await svc.edit(r.adminToken, { description: "Nieuw" })).ok, "text can still change");
+    const pending = await made({}, false);
+    assert.equal((await svc.edit(pending.adminToken, { title: "Nog niet bevestigd" })).ok, false);
+  });
+});

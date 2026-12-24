@@ -36,6 +36,10 @@ export class MemoryPrikkerStore implements PrikkerStore {
     this.polls = this.polls.filter((p) => p.id !== id);
   }
 
+  async addOptions(pollId: number, options: NewOption[]) {
+    for (const o of options) this.options.push({ ...o, id: this.nextId++, pollId });
+  }
+
   async optionsOf(pollId: number) {
     return this.options.filter((o) => o.pollId === pollId).sort((a, b) => a.position - b.position).map((o) => ({ ...o }));
   }

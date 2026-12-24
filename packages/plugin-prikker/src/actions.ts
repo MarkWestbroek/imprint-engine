@@ -6,7 +6,7 @@ import { busyFromIcs, exportRange, readWindow, type Busy } from "./busy";
 import { CalendarFetchError, fetchCalendar } from "./fetch-calendar";
 import { managePath, participatePath } from "./href";
 import { createdMail, respondedMail } from "./mail";
-import { PrikkerService, validTimeZone, type CreateInput, type ManageView, type PollView, type RespondInput } from "./service";
+import { PrikkerService, validTimeZone, type CreateInput, type EditInput, type ManageView, type PollView, type RespondInput } from "./service";
 import type { PrikkerStore } from "./store";
 import { MemoryPrikkerStore } from "./store.memory";
 import { PgPrikkerStore } from "./store.pg";
@@ -200,6 +200,10 @@ export function prikkerActions(prefix: string) {
     return service(admin)?.choose(adminToken, optionId === null ? null : Number(optionId)) ?? NO_STORE;
   }
 
+  async function edit(admin: AdminContext, adminToken: string, input: EditInput): Promise<ActionResult & { added?: number }> {
+    return service(admin)?.edit(adminToken, input) ?? NO_STORE;
+  }
+
   async function setOpen(admin: AdminContext, adminToken: string, open: boolean): Promise<ActionResult> {
     return service(admin)?.setOpen(adminToken, !!open) ?? NO_STORE;
   }
@@ -208,5 +212,5 @@ export function prikkerActions(prefix: string) {
     return service(admin)?.remove(adminToken) ?? NO_STORE;
   }
 
-  return { visitor, create, view, respond, calendarFromUrl, withdraw, manage, choose, setOpen, remove, ...bookingActions(prefix, { limited, clientIp, site, visitorOf }) };
+  return { visitor, create, view, respond, calendarFromUrl, withdraw, manage, choose, edit, setOpen, remove, ...bookingActions(prefix, { limited, clientIp, site, visitorOf }) };
 }

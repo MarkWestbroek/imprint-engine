@@ -37,6 +37,10 @@ export class PgPrikkerStore implements PrikkerStore {
     await this.db.delete(prikkerPolls).where(eq(prikkerPolls.id, id));
   }
 
+  async addOptions(pollId: number, options: NewOption[]) {
+    if (options.length) await this.db.insert(prikkerOptions).values(options.map((o) => ({ ...o, pollId })));
+  }
+
   async optionsOf(pollId: number): Promise<OptionRow[]> {
     return this.db.select().from(prikkerOptions).where(eq(prikkerOptions.pollId, pollId)).orderBy(asc(prikkerOptions.position));
   }
