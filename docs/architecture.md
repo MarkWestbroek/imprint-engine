@@ -2285,6 +2285,17 @@ Pools Nederlands, dus de start kan niet `/nl` zijn. `ingangVoor` kijkt eerst of
 het adres de start van een ingang is. bhasha.imprint-engine.nl herschrijft `/`
 naar `/hindi`. Alles van de lessen zit in `@imprint/plugin-taal`.
 
+**`<html lang>` per adres.** De site heeft geen ene root-layout: alleen een
+layout onder een dynamisch segment kent het adres, en de taal van het
+document hangt daarvan af. Drie root-layouts roepen `Root` aan
+(`src/components/root.tsx`: `<html>`, lettertypen, metadata):
+`(site)/[[...slug]]` (voorpagina's, lessen, store-pagina's; de taal is `lezer`
+uit `ingangVoor`: `pl` op `/`, `en` op `/en/…`, `nl` op `/hindi` en `/nl/…`),
+`(site)/[ui]` (account en contact: de `ui` uit het adres) en `admin` (`en`).
+De start `/` zit daarom in de optionele catch-all. Van de ene root-layout naar
+de andere is een volledige paginalading (alleen naar account, contact en de
+admin).
+
 **Een taal met een eigen schrift** (`schrift.ts`, puur). Bij een taal uit
 `SCHRIFTTALEN` (nu `hi`) krijgt elke tekst in dat schrift een romanisering
 eronder (`latijn.tsx`, geen hooks: server en oefeningen). `transliteratie`
@@ -2422,7 +2433,7 @@ flowchart LR
   De kop vraagt in de browser wie er kijkt (`/api/me`). Bij inloggen vraagt
   de plugin de stand opnieuw op (`vergeetKoppeling`); bij uitloggen en na
   verwijderen gaat ook de lokale kopie weg (`vergeetLokaal`).
-- **Voorpagina en verder** (`sites/taal/src/app/(site)/page.tsx`,
+- **Voorpagina en verder** (`sites/taal/src/app/(site)/[[...slug]]/page.tsx`,
   `plugin-taal/src/verder.tsx`): `/` rendert de store-pagina `home`, met
   `Leerling` erboven zodat een lid zijn stand ophaalt. De widget `verder` krijgt
   van de server de lessen van een pakket (id, adres, titel) en kiest in de

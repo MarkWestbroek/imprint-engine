@@ -1447,7 +1447,8 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [ ] De site slaat haar inhoud op als `en`. De basistaal per site
             bestaat sinds 20-11 ([meertaligheid.md](design/meertaligheid.md),
             stap A), maar de taaltraining gaat als laatste over (§5 en §7 E
-            daar). Dan ook `<html lang>` per interfacetaal.
+            daar). `<html lang>` volgt de lezer al per adres (24-12): `nl`
+            op bhasha en jezyk, `en` op `/en`, `pl` op `/`.
       - [ ] Eigen domeinen (langzaammaarzeker.nl, powolialedoprzodu.pl): per
             domein een standaardpakket. Nu kiest de siteconfig het pakket.
       - [ ] Voortgang per gebruiker in plaats van per browser; uitspraak met
