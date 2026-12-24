@@ -1724,6 +1724,15 @@ Met *Onthoud dit adres op dit apparaat* staat het adres in de eigen browser,
 zodat de volgende keer één klik genoeg is. Een organisatie kan publiceren
 hebben uitgezet; dan blijft het bestand over.
 
+**Achteraf bewerken.** Op de beheerpagina staat onder *Beheer* het blok *De
+agendaas bewerken*: titel, toelichting, plaats, "ook online", de sluitdatum
+(leeg = geen) en *Momenten toevoegen*. Bestaande momenten blijven staan en
+schuiven niet: daar is al op geantwoord. Nieuwe momenten komen op hun plek in
+de tijd te staan; wie al antwoordde, heeft daar nog geen antwoord op (in het
+overzicht een streepje) en kan dat met de eigen wijziglink aanvullen. De
+deelnemers krijgen geen bericht; stuur ze zelf de link opnieuw. Is er al een
+moment gekozen, dan kun je alleen de tekst nog wijzigen.
+
 **Afspraakpagina: anderen plannen op jouw vrije plekken.** Onder
 `/a/afspraakpagina` (link onderaan *Maak een agendaas*) maak je een pagina
 waar iemand zelf een moment in jouw agenda kiest. Je geeft op: een titel, het

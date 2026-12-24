@@ -1363,6 +1363,10 @@ uit `@imprint/runtime-admin/admin`.
   browser (`rank.ts`): meeste ja, dan meeste misschien, dan minste nee;
   `best` bevat alle momenten die gelijk zijn aan de beste (geen schijnwinnaar
   op invoervolgorde).
+  Bewerken achteraf is `PrikkerService.edit` (action `edit`, eiland
+  `edit-poll.tsx`): tekst, sluitdatum en momenten erbij; momenten gaan er
+  nooit af. De volgorde van momenten is die in de tijd (`optionsInTime`), niet
+  de invoervolgorde, zodat een later toegevoegd moment op zijn plek staat.
   **Afspraakpagina's** (fase 4, stap 3) zitten in dezelfde plugin met eigen
   tabellen (`prikker_booking_pages`, `_requests`; migratie `0001_booking`):
   `BookingService` boven een `BookingStore`, acties `booking*` in

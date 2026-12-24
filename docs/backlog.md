@@ -855,9 +855,16 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             ranglijst, kiezen, sluiten, hard verwijderen, tijdzones,
             privacypagina; tests op geheugen en Postgres; in de browser
             doorgelopen (tijdelijk op commonground, niet gecommit).
-      - [ ] Fase 1, rest: prikking bewerken (tekst, sluitdatum, momenten
-            toevoegen), "mijn prikkingen" voor wie ingelogd is, rooster op
-            een telefoon in een echte browser controleren.
+      - [x] Fase 1, bewerken (24-12): tekst, plaats, sluitdatum en momenten
+            toevoegen op de beheerpagina. Rooster op telefoonbreedte
+            gecontroleerd (geëmuleerde iPhone): de pagina schoof zijwaarts
+            zodra er antwoorden waren; opgelost.
+      - [ ] Fase 1, rest: "mijn agendazen" voor wie ingelogd is. Vraagt een
+            keuze: de beheerlink wordt niet bewaard (alleen een hash), dus
+            een lijst kan er niet naar linken. Opties: beheren op grond van
+            de sessie (naast de link), of de link versleuteld bewaren. Op
+            agendaas.nl zelf heeft niemand een account; pas zinvol op een
+            site met leden. Ook nog: op een echte telefoon bekijken.
       - [ ] Fase 2: `.ics`-uitnodiging na kiezen (`METHOD:REQUEST`, vaste
             UID, SEQUENCE), herinnering vóór de sluitdatum, opruimen via cron
             (`PrikkerService.purge()`), prikking → `event` in een groep,

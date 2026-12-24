@@ -64,7 +64,7 @@ export type AnswerRow = { participantId: number; optionId: number; answer: Answe
 export type NewPoll = Omit<PollRow, "id">;
 export type NewOption = Omit<OptionRow, "id" | "pollId">;
 export type NewParticipant = Omit<ParticipantRow, "id">;
-export type PollPatch = Partial<Pick<PollRow, "status" | "chosenOptionId" | "confirmedAt" | "updatedAt" | "deleteAfter" | "closesAt">>;
+export type PollPatch = Partial<Pick<PollRow, "status" | "chosenOptionId" | "confirmedAt" | "updatedAt" | "deleteAfter" | "closesAt" | "title" | "description" | "location" | "online">>;
 export type ParticipantPatch = Partial<Pick<ParticipantRow, "name" | "email" | "note" | "updatedAt">>;
 
 export interface PrikkerStore {
@@ -75,6 +75,8 @@ export interface PrikkerStore {
   updatePoll(id: number, patch: PollPatch): Promise<void>;
   /** For good, with its options, participants and answers. */
   deletePoll(id: number): Promise<void>;
+  /** More moments for an existing poll (the organiser edits it). */
+  addOptions(pollId: number, options: NewOption[]): Promise<void>;
   /** In `position` order. */
   optionsOf(pollId: number): Promise<OptionRow[]>;
   /** Oldest first. */
