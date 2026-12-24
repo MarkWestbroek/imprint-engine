@@ -2337,7 +2337,8 @@ Pools Nederlands, dus de start kan niet `/nl` zijn. `ingangVoor` kijkt eerst of
 het adres de start van een ingang is. bhasha.imprint-engine.nl herschrijft `/`
 naar `/hindi`. Het vierde pakket, **Punjabi** (`lessen/pa/`,
 `grammatica/pa/`, `/nl/punjabi/…`, ingang `/punjabi` met `home-pa` en
-`main-pa`), gaat net zo, nog zonder woordenlijst en zonder eigen hostnaam.
+`main-pa`), gaat net zo, nog zonder woordenlijst; boli.imprint-engine.nl herschrijft
+`/` naar `/punjabi`.
 Alles van de lessen zit in `@imprint/plugin-taal`.
 
 **`<html lang>` per adres.** De site heeft geen ene root-layout: alleen een
