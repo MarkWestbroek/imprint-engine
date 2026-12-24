@@ -41,11 +41,12 @@ export function localizeHref(href: string, { from, to, defaultLocale, locales }:
 export const localizeMarkdownLinks = (markdown: string, l: Locales) =>
   markdown.replace(/\]\((\/[^)\s]*)/g, (_, href: string) => `](${localizeHref(href, l)}`);
 
-type Slot = { get(): string; set(value: string): void };
+/** `path` places a text in the page ("title", "rows.0.cells.0.widgets.1.config.markdown"). */
+type Slot = { path: string; get(): string; set(value: string): void };
 
-function walk(node: unknown, schema: FieldSchema | undefined, slots: Slot[], l: Locales): void {
+function walk(node: unknown, schema: FieldSchema | undefined, slots: Slot[], l: Locales, path: string): void {
   if (Array.isArray(node)) {
-    node.forEach((child) => walk(child, schema?.items, slots, l));
+    node.forEach((child, i) => walk(child, schema?.items, slots, l, `${path}.${i}`));
     return;
   }
   if (!node || typeof node !== "object") return;
@@ -54,36 +55,40 @@ function walk(node: unknown, schema: FieldSchema | undefined, slots: Slot[], l: 
     const field = schema?.properties?.[key];
     if (typeof value === "string") {
       if (LINK_FIELD.test(key)) obj[key] = localizeHref(value, l);
-      else if (isText(key, value, field)) slots.push({ get: () => obj[key] as string, set: (v) => (obj[key] = localizeMarkdownLinks(v, l)) });
+      else if (isText(key, value, field)) slots.push({ path: `${path}.${key}`, get: () => obj[key] as string, set: (v) => (obj[key] = localizeMarkdownLinks(v, l)) });
     } else if (Array.isArray(value) && value.every((v) => typeof v === "string")) {
       continue; // a list of tags or references
-    } else walk(value, field, slots, l);
+    } else walk(value, field, slots, l, `${path}.${key}`);
   }
 }
 
 /**
  * A copy of a page's data with its reader-facing strings collected: `texts`
  * to translate, and `apply(translated)` returning the page with them put
- * back (same order, same count). Widget configs are read with their schema,
- * so an enum or a library image is never offered for translation.
+ * back (same order, same count). `paths` says where each text is, in the
+ * same order. Widget configs are read with their schema, so an enum or a
+ * library image is never offered for translation.
  */
 export function pageSegments(
   data: unknown,
   widgetSchema: (type: string) => FieldSchema | undefined,
   l: Locales
-): { texts: string[]; apply(translated: readonly string[]): Json } {
+): { texts: string[]; paths: string[]; apply(translated: readonly string[]): Json } {
   const copy = structuredClone(data ?? {}) as Json & { layout?: { rows?: { cells?: { widgets?: { type: string; config?: unknown }[] }[] }[] } };
   const slots: Slot[] = [];
   for (const key of ["title", "description", "body"]) {
     const value = copy[key];
-    if (typeof value === "string" && /\p{L}/u.test(value)) slots.push({ get: () => copy[key] as string, set: (v) => (copy[key] = key === "body" ? localizeMarkdownLinks(v, l) : v) });
+    if (typeof value === "string" && /\p{L}/u.test(value)) slots.push({ path: key, get: () => copy[key] as string, set: (v) => (copy[key] = key === "body" ? localizeMarkdownLinks(v, l) : v) });
   }
-  for (const row of copy.layout?.rows ?? [])
-    for (const cell of row.cells ?? [])
-      for (const widget of cell.widgets ?? []) walk(widget.config, widgetSchema(widget.type), slots, l);
+  (copy.layout?.rows ?? []).forEach((row, r) =>
+    (row.cells ?? []).forEach((cell, c) =>
+      (cell.widgets ?? []).forEach((widget, w) => walk(widget.config, widgetSchema(widget.type), slots, l, `rows.${r}.cells.${c}.widgets.${w}.config`))
+    )
+  );
   copy.lang = l.to;
   return {
     texts: slots.map((s) => s.get()),
+    paths: slots.map((s) => s.path),
     apply(translated) {
       if (translated.length !== slots.length) throw new Error(`The translation has ${translated.length} texts, expected ${slots.length}`);
       slots.forEach((s, i) => s.set(translated[i]!));

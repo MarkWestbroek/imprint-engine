@@ -64,6 +64,13 @@
       "when": 1798105323265,
       "tag": "0008_dusty_magma",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1798123755030,
+      "tag": "0009_slippery_ink",
+      "breakpoints": true
     }
   ]
 }

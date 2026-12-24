@@ -19,6 +19,8 @@ export { definePlugin, pluginOf, pluginPublicRoute, runPluginAction, type Imprin
 export { clearDraft, draftKey, getDraft, setDraft } from "./drafts";
 export { PageStudioScreen } from "./studio-screen";
 export { draftOp, resetDraft, savePageDraft, translateDraft } from "./studio-actions";
+export { acceptProposal, discardProposal, editProposal, proposeTranslations } from "./translation-proposals";
+export { TranslationChangesScreen } from "./translation-changes";
 export { createSessionAuth, type SessionAuth } from "./session";
 export {
   accessGroups,

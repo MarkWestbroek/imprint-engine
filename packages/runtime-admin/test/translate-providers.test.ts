@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { availableTranslators, claudeUsage, translateTexts, translateWithUsage, usageNote } from "../src/translate/providers";
+import { availableTranslators, claudeRequest, claudeUsage, translateTexts, translateWithUsage, usageNote } from "../src/translate/providers";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -45,6 +45,16 @@ describe("translation services", () => {
     const made = await translateWithUsage("deepl", ["Hello", "Café"], "en", "nl");
     assert.deepEqual(made.usage, { provider: "deepl", characters: 9 });
     assert.equal(usageNote(made.usage), "DeepL: 9 characters of the quota");
+  });
+
+  it("Claude: a changed text goes with what it was and how that was translated", () => {
+    const plain = claudeRequest(["Hello"], "en", "nl");
+    assert.equal(plain.content, '["Hello"]');
+    assert.ok(!plain.system.includes("previousTranslation"));
+    const revise = claudeRequest(["Stay tuned", "New here?"], "en", "nl", [{ sourceBefore: "The dates may still change", before: "De data kunnen nog wijzigen" }, null]);
+    assert.deepEqual(JSON.parse(revise.content), [{ text: "Stay tuned", previousSource: "The dates may still change", previousTranslation: "De data kunnen nog wijzigen" }, "New here?"]);
+    assert.match(revise.system, /change only what the change in the source asks for/);
+    assert.match(revise.system, /from English to Dutch/);
   });
 
   it("Claude: the cost is tokens times the list price of the model that answered", () => {

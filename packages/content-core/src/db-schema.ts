@@ -4,6 +4,7 @@ import {
   index,
   int,
   json,
+  longtext,
   mysqlTable,
   text,
   uniqueIndex,
@@ -198,6 +199,35 @@ export const translationLog = mysqlTable(
     costMicro: int("cost_micro"),
   },
   (t) => [index("idx_translation_log_at").on(t.at)]
+);
+
+/**
+ * Proposals for a translation (design/meertaligheid.md, "translate my
+ * changes"): the page in `lang` as it would read after following the source
+ * again, made by a machine and waiting for an editor to accept, edit or
+ * discard it. A work queue, not content: one open proposal per page and
+ * language, replaced by a newer one, gone when it is handled. `data` and
+ * `changes` are JSON as text. `source_version` and `base_version` are the
+ * versions of the source and of the translation it was made from (ISO): a
+ * proposal is only accepted while both are still the current ones.
+ */
+export const translationProposals = mysqlTable(
+  "translation_proposals",
+  {
+    id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+    type: varchar("type", { length: 40 }).notNull(),
+    slug: varchar("slug", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 16 }).notNull(),
+    sourceLang: varchar("source_lang", { length: 16 }).notNull(),
+    sourceVersion: varchar("source_version", { length: 40 }).notNull(),
+    baseVersion: varchar("base_version", { length: 40 }).notNull(),
+    data: longtext("data").notNull(),
+    changes: longtext("changes").notNull(),
+    note: varchar("note", { length: 300 }).notNull().default(""),
+    createdAt: datetime("created_at", { fsp: 3 }).notNull(),
+    createdBy: varchar("created_by", { length: 100 }).notNull(),
+  },
+  (t) => [uniqueIndex("uq_translation_proposals").on(t.type, t.slug, t.lang)]
 );
 
 /**

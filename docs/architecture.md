@@ -1757,6 +1757,36 @@ dezelfde uitlijning en markering uit `compare-state.ts`. `BesideTabs` biedt
 elke andere taal met een versie aan; `LanguageTabs` houdt de keuze vast bij
 een taalwissel en wisselt de twee om als je de taal ernaast kiest.
 
+**Alleen de wijzigingen vertalen.** `translate/changes.ts` (puur) bepaalt
+uit drie versies — de bron zoals de vertaling haar kent (de gevolgde versie),
+de bron nu en de vertaling — welke teksten blijven en welke opnieuw moeten:
+dezelfde brontekst op dezelfde plek houdt haar vertaling, een verplaatst blok
+vindt haar terug op de brontekst, de rest is een wijziging. Elke tekst heeft
+daarvoor een plek (`pageSegments` geeft `paths`). De vertaaldienst krijgt
+bij een gewijzigde tekst de oude brontekst en de bestaande vertaling mee
+(`TranslationHint`), zodat Claude bijwerkt in plaats van opnieuw schrijft.
+`proposeTranslations` maakt per achterlopende taal een voorstel in de tabel
+`translation_proposals` van de user-store (één per pagina en taal; de hele
+pagina als JSON, de gewijzigde teksten, en de bron- en vertaalversie waarvan
+het gemaakt is). `acceptProposal` bewaart het als nieuwe versie en schrijft
+het `translation`-record, maar alleen zolang beide versies nog de huidige
+zijn; `editProposal` zet het in het studioconcept. Het reviewscherm is
+`TranslationChangesScreen` (`/admin/page/changes/<slug>`), met
+`wordDiff` voor de markering. Een site zet het aan met
+`AdminActions.translations` en een routebestand naast `compare`.
+
+```mermaid
+flowchart LR
+  S[Bron opgeslagen] --> B{vertaling achter?}
+  B -->|ja| P[planChanges: gevolgde bron, bron nu, vertaling]
+  P -->|gewijzigde teksten + hints| T[Claude of DeepL]
+  T --> V[(translation_proposals)]
+  V --> R[Reviewscherm]
+  R -->|Accept| N[nieuwe versie + translation-record]
+  R -->|Edit| D[studioconcept]
+  R -->|Discard| X[weg]
+```
+
 **Vertalen op verzoek.** `translateDraft` (studio-action, optioneel in
 `StudioActions`: een site die het aanbiedt zet de wrapper erbij) vult het
 concept met een vertaling van een opgeslagen versie. `translate/segments.ts`

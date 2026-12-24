@@ -30,9 +30,23 @@ const languageName = (code: string) => new Intl.DisplayNames(["en"], { type: "la
  */
 export type TranslationUsage = { provider: TranslatorId; model?: string; inputTokens?: number; outputTokens?: number; characters?: number; costMicro?: number };
 
-export async function translateWithUsage(id: TranslatorId, texts: readonly string[], from: string, to: string): Promise<{ texts: string[]; usage: TranslationUsage }> {
+/**
+ * What a text replaces: the source text it was before and how that was
+ * translated. With it, a service that can (Claude) changes the existing
+ * translation only where the source changed, instead of writing a new one.
+ */
+export type TranslationHint = { sourceBefore: string; before: string } | null;
+
+export async function translateWithUsage(
+  id: TranslatorId,
+  texts: readonly string[],
+  from: string,
+  to: string,
+  /** One per text, in order; null or absent = a fresh translation. DeepL translates every text afresh. */
+  hints?: readonly TranslationHint[]
+): Promise<{ texts: string[]; usage: TranslationUsage }> {
   if (texts.length === 0) return { texts: [], usage: { provider: id } };
-  const out = id === "claude" ? await withClaude(texts, from, to) : await withDeepl(texts, from, to);
+  const out = id === "claude" ? await withClaude(texts, from, to, hints) : await withDeepl(texts, from, to);
   if (out.texts.length !== texts.length) throw new Error(`The translation service returned ${out.texts.length} texts for ${texts.length}`);
   return out;
 }
@@ -95,10 +109,33 @@ export function usageNote(usage: TranslationUsage): string {
   return `Claude (${usage.model ?? "model unknown"}): ${tokens}, ${usage.costMicro === undefined ? "price unknown" : `about ${dollars(usage.costMicro)}`}`;
 }
 
-async function withClaude(texts: readonly string[], from: string, to: string): Promise<{ texts: string[]; usage: TranslationUsage }> {
+/** What Claude is asked: the instruction and the texts, with what a text replaces where that is known. */
+export function claudeRequest(texts: readonly string[], from: string, to: string, hints?: readonly TranslationHint[]): { system: string; content: string } {
+  const revising = Boolean(hints?.some(Boolean));
+  const system =
+    `You translate the texts of a website from ${languageName(from)} to ${languageName(to)}. ` +
+    (revising
+      ? "The input is a JSON array with one item per text: page titles, descriptions, headings, button labels and Markdown passages of one page. " +
+        "An item is either a string, or an object with `text` (the text to translate), `previousSource` (what the text said before an editor changed it) and `previousTranslation` (the existing translation of that earlier text). " +
+        "For an object, bring the existing translation in line with the new text: change only what the change in the source asks for, and keep the wording of the rest, which an editor may have chosen with care. " +
+        "If the text was rewritten altogether, translate it afresh. "
+      : "The input is a JSON array of strings: page titles, descriptions, headings, button labels and Markdown passages of one page. ") +
+    "Return the translations as a JSON array of the same length and in the same order. " +
+    "Write the way a careful native editor of the target language would for this site: natural, not word for word, and consistent across the texts. " +
+    "Keep Markdown markup exactly as it is, and leave link targets, e-mail addresses, proper names and brand names unchanged; translate only the link text. " +
+    "A string that needs no translation is returned as it is.";
+  const items = texts.map((text, i) => {
+    const hint = hints?.[i];
+    return hint ? { text, previousSource: hint.sourceBefore, previousTranslation: hint.before } : text;
+  });
+  return { system, content: JSON.stringify(items) };
+}
+
+async function withClaude(texts: readonly string[], from: string, to: string, hints?: readonly TranslationHint[]): Promise<{ texts: string[]; usage: TranslationUsage }> {
   const apiKey = env("TRANSLATE_ANTHROPIC_API_KEY");
   if (!apiKey) throw new Error("Claude is not configured on this site");
   const client = new Anthropic({ apiKey });
+  const request = claudeRequest(texts, from, to, hints);
   let response;
   try {
     response = await client.beta.messages.create({
@@ -119,14 +156,8 @@ async function withClaude(texts: readonly string[], from: string, to: string): P
           },
         },
       },
-      system:
-        `You translate the texts of a website from ${languageName(from)} to ${languageName(to)}. ` +
-        "The input is a JSON array of strings: page titles, descriptions, headings, button labels and Markdown passages of one page. " +
-        "Return the translations as a JSON array of the same length and in the same order. " +
-        "Write the way a careful native editor of the target language would for this site: natural, not word for word, and consistent across the texts. " +
-        "Keep Markdown markup exactly as it is, and leave link targets, e-mail addresses, proper names and brand names unchanged; translate only the link text. " +
-        "A string that needs no translation is returned as it is.",
-      messages: [{ role: "user", content: JSON.stringify(texts) }],
+      system: request.system,
+      messages: [{ role: "user", content: request.content }],
     });
   } catch (err) {
     if (err instanceof Anthropic.AuthenticationError) throw new Error("Claude refused the key of this site");

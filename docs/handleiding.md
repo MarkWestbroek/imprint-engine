@@ -302,6 +302,28 @@ zien, inclusief header en footer.
   aantal tekens. Het totaal staat onder *Statistieken*. De
   tekst van de pagina gaat hiervoor naar de gekozen dienst. Zonder sleutel is
   er geen knop.
+- **Alleen je wijzigingen vertalen**: heb je de basistaal van een pagina
+  veranderd en opgeslagen, dan lopen de vertalingen achter (⚠ in de
+  taaltabs). In de studio staat dan bij de basistaal **Behind this version:
+  nl, fr, … Translate my changes with:** met een knop per dienst. Een klik
+  maakt voor elke taal die achterloopt een *voorstel*: de vertaling zoals die
+  is, met alleen de teksten opnieuw vertaald die jij in de basistaal
+  veranderde. Wat een vertaler zelf heeft verbeterd blijft dus staan. Een
+  blok dat je verplaatste houdt zijn vertaling; een nieuw blok wordt in zijn
+  geheel vertaald. Daarna opent het scherm **Translate my changes**
+  (`/admin/page/changes/<pagina>`): per taal een kaart met links wat de
+  basistaal zei en nu zegt, en rechts wat de vertaling zei en zou gaan zeggen,
+  met de wijziging gemarkeerd. Per taal kies je **Accept** (bewaart een
+  nieuwe versie van die taal, die de basistaal weer volgt), **Edit in the
+  studio** (het voorstel wordt je concept in de studio; verbeter het, sla op
+  en druk daar op *Checked*) of **Discard** (de vertaling blijft zoals ze
+  is, en achter). **Accept all** accepteert alles in één keer. Er wordt niets
+  opgeslagen tot je accepteert. Voorstellen blijven staan tot je er iets mee
+  doet, ook na een herstart van de site; de link *Review the translation
+  proposals* in de studio brengt je terug. Verander je intussen de basistaal
+  of de vertaling opnieuw, dan zegt het voorstel dat het verouderd is: maak
+  de voorstellen dan opnieuw. Werkt voor pagina's, vanaf de *opgeslagen*
+  versie van de basistaal.
 - **Taal**: een nieuwe pagina krijgt de taal van de site. Het veld **lang** in
   de instellingen is een keuzelijst met de talen die de site heeft. Staat een
   pagina in een taal die de site niet heeft, dan zegt een melding bovenaan dat,

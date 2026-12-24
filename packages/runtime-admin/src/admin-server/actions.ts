@@ -2,7 +2,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { errorText } from "./error-text";
 import { itemLang, RelationsDoc, type ContentType, type RelationRule } from "@imprint/content-core";
-import type { ActionResult, MediaActions, StudioActions, TokenActions, UserAction, UserActions } from "../admin/types";
+import type { ActionResult, MediaActions, StudioActions, TokenActions, TranslationActions, UserAction, UserActions } from "../admin/types";
 import type { AdminContext } from "../admin-context";
 import { recordTranslation } from "./translation-record";
 
@@ -151,5 +151,7 @@ export type AdminActions = {
   tokens: TokenActions;
   /** "Checked" on an outdated translation (`markTranslationCurrent`); optional, a site with one language needs none. */
   markTranslationCurrent?: (formData: FormData) => Promise<void>;
+  /** "Translate my changes" (translation-proposals.ts); optional, as above. */
+  translations?: TranslationActions;
 };
 

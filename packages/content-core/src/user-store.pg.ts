@@ -1,6 +1,6 @@
 import { and, asc, count, desc, eq, gte, inArray, isNull, lt } from "drizzle-orm";
 
-import { apiTokens, attendances, emailTokens, invites, memberValues, memberships, notifications, searchLog, translationLog, users } from "./db-schema.pg";
+import { apiTokens, attendances, emailTokens, invites, memberValues, memberships, notifications, searchLog, translationLog, translationProposals, users } from "./db-schema.pg";
 import {
   UserStore,
   type AttendanceRow,
@@ -8,6 +8,7 @@ import {
   type NotificationRow,
   type SearchLogRow,
   type TranslationLogRow,
+  type TranslationProposalRow,
   type EmailTokenRow,
   type InviteRow,
   type MembershipRow,
@@ -224,6 +225,19 @@ export class PgUserStore extends UserStore {
 
   protected async deleteSearchesBefore(before: Date): Promise<void> {
     await this.db.delete(searchLog).where(lt(searchLog.at, before));
+  }
+
+  // Translation proposals
+  protected async insertProposal(row: Omit<TranslationProposalRow, "id">): Promise<void> {
+    await this.db.insert(translationProposals).values(row);
+  }
+
+  protected async selectProposals(type: string, slug: string): Promise<TranslationProposalRow[]> {
+    return this.db.select().from(translationProposals).where(and(eq(translationProposals.type, type), eq(translationProposals.slug, slug)));
+  }
+
+  protected async deleteProposal(type: string, slug: string, lang: string): Promise<void> {
+    await this.db.delete(translationProposals).where(and(eq(translationProposals.type, type), eq(translationProposals.slug, slug), eq(translationProposals.lang, lang)));
   }
 
   // Translation log

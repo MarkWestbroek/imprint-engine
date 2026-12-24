@@ -25,6 +25,23 @@ export async function savePageDraftAction(
 }
 
 /** Machine translation into the draft, with the service the editor chose (docs/handleiding.md). */
+/** "Translate my changes": proposals for the translations that are behind (design/meertaligheid.md). */
+export async function proposeTranslationsAction(slug: string, provider: string) {
+  return studio.proposeTranslations(admin, slug, provider);
+}
+
+export async function acceptProposalAction(slug: string, lang: string) {
+  return studio.acceptProposal(admin, slug, lang);
+}
+
+export async function discardProposalAction(slug: string, lang: string) {
+  return studio.discardProposal(admin, slug, lang);
+}
+
+export async function editProposalAction(slug: string, lang: string) {
+  return studio.editProposal(admin, slug, lang);
+}
+
 export async function translateDraftAction(slug: string | undefined, lang: string, from: string, provider: string): Promise<StudioResult> {
   return studio.translateDraft(admin, slug, lang, from, provider);
 }
