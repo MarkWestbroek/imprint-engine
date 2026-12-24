@@ -30,6 +30,9 @@
 #                                    seed-demo, herstarten. Alleen voor de demo.
 #   ./deploy.sh digest commonground  de dagelijkse mededelingen-mail versturen (cron;
 #                                    POST /api/digest met <SITE>_INGEST_TOKEN; --dry telt alleen)
+#   ./deploy.sh prikker agendaas     de klok van de prikker (cron): verlopen agendazen en
+#                                    afspraakpagina's verwijderen (POST /api/prikker met
+#                                    <SITE>_INGEST_TOKEN)
 #   ./deploy.sh s3-setup musicbrain  bucket + gebruiker in de eigen MinIO (eenmalig;
 #                                    <SITE>_S3_SECRET_KEY en MINIO_ROOT_PASSWORD eerst in .env)
 #   ./deploy.sh s3-move musicbrain [--apply]
@@ -122,6 +125,16 @@ case "${1:-}" in
     addr="$(dc port "$site" 3000)"; [ -n "$addr" ] || { echo "$site draait niet" >&2; exit 1; }
     # De site zelf verstuurt (zij heeft de SMTP-instellingen); dit is alleen de wekker.
     curl -fsS --max-time 120 -X POST -H "Authorization: Bearer $token" "http://$addr/api/digest$query"
+    echo
+    exit 0 ;;
+  prikker)
+    site="${2:?gebruik: deploy.sh prikker <site>}"
+    SITE="$(echo "$site" | tr '[:lower:]' '[:upper:]')"
+    token_var="${SITE}_INGEST_TOKEN"
+    token="${!token_var:?$token_var ontbreekt in .env (bv. openssl rand -base64 24)}"
+    addr="$(dc port "$site" 3000)"; [ -n "$addr" ] || { echo "$site draait niet" >&2; exit 1; }
+    # De site ruimt zelf op (zij heeft de database en de mail); dit is alleen de wekker.
+    curl -fsS --max-time 120 -X POST -H "Authorization: Bearer $token" "http://$addr/api/prikker"
     echo
     exit 0 ;;
   s3-setup)

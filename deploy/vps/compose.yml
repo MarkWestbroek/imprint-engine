@@ -311,6 +311,8 @@ services:
       STATS_REPORT_DIR: /data/stats
       DATABASE_URL: postgres://agendaas:${AGENDAAS_DB_PASSWORD}@postgres:5432/agendaas
       SESSION_SECRET: ${AGENDAAS_SESSION_SECRET:-}
+      # Voor de klok van de prikker (`deploy.sh prikker agendaas`, cron): opruimen na de bewaartermijn.
+      INGEST_TOKEN: ${AGENDAAS_INGEST_TOKEN:-}
       # De mails van de prikker (beheerlink, wijziglink). Zonder SMTP_HOST kan in
       # productie alleen een ingelogd, bevestigd account een prikking maken.
       SMTP_HOST: ${AGENDAAS_SMTP_HOST:-}

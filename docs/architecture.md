@@ -1382,6 +1382,10 @@ uit `@imprint/runtime-admin/admin`.
   mailprogramma de afspraak in de agenda zet en het antwoord naar de aanvrager
   gaat. Lukt de mail niet, dan wordt het verzoek teruggenomen. Er wordt nooit
   in een agenda geschreven.
+  **De klok** (`tick.ts`): `prikkerTickApi` achter `POST /api/prikker` van de
+  site, met het `INGEST_TOKEN` van de instance (zoals de dagelijkse
+  mededelingen-mail). Cron op de VPS roept hem elk uur aan
+  (`deploy.sh prikker <site>`); hij verwijdert wat over zijn bewaartermijn is.
   De vier pagina's onder `/prik` zijn daardoor statisch en gelijk voor
   iedereen. De eilanden lezen de code in de browser en geven hem als argument
   aan de dispatcher, zodat hij niet in logbestanden of de paginacache komt.

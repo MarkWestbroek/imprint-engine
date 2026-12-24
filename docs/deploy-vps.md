@@ -357,6 +357,21 @@ Crontab van de deploy-gebruiker (UTC; 06:30 UTC = 08:30 zomertijd):
 30 6 * * * /srv/imprint/deploy/vps/deploy.sh digest commonground >> /srv/imprint-backups/digest.log 2>&1
 ```
 
+## De klok van de prikker (cron)
+
+Een agendaas en een afspraakpagina verdwijnen na hun bewaartermijn. Zonder
+klok gebeurt dat pas als iemand een nieuwe maakt; op een rustige site is dat
+later dan de privacytekst belooft. `./deploy.sh prikker agendaas` doet
+`POST /api/prikker` op de loopback-poort met `AGENDAAS_INGEST_TOKEN` uit
+`.env` (zet hem eenmalig: `openssl rand -base64 24`; de container leest hem
+als `INGEST_TOKEN`, dus daarna één keer `SITES=agendaas ./deploy.sh` of
+`docker compose up -d agendaas`). Het antwoord noemt alleen aantallen.
+Crontab van de deploy-gebruiker, elk uur:
+
+```
+20 * * * * /srv/imprint/deploy/vps/deploy.sh prikker agendaas >> /srv/imprint-backups/prikker.log 2>&1
+```
+
 ## Periodieke controle
 
 Alleen lezen, niets wijzigen. Af en toe draaien, of in een nieuwe Claude-sessie
@@ -548,8 +563,8 @@ later bijwerken: dezelfde `put:content`-regel; ongewijzigde items en items die
 in de admin zijn bewerkt, slaat hij over (tenzij `--force`). Daarna
 `SITES=paratmos ./deploy.sh` voor de SSG-pagina's.
 
-**agendaas.nl** (`agendaas`, poort 3950; **live sinds 30 november 2026**, nog
-met `noindex`, zo uitgerold): de prikker (`plugin-prikker`, plan in
+**agendaas.nl** (`agendaas`, poort 3950; **live sinds 30 november 2026**,
+vindbaar sinds december 2026): de prikker (`plugin-prikker`, plan in
 [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)). De
 adressen van de prikker staan onder `/a` (`/a/meedoen`, `/a/beheer`,
 `/a/privacy`; `sites/agendaas/src/lib/paths.ts`).

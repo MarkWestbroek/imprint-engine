@@ -872,9 +872,10 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             `sites/agendaas` op de VPS (database, plugin-tabellen, seed,
             admin), DNS en Caddy voor `agendaas.nl` en `www`, mail via
             Scaleway Transactional Email (SPF/DKIM/DMARC pass).
-      - [ ] Fase 3, rest: `noindex` eraf na de tekstcontrole; Spamhaus-SBL
-            van de VPS-range (SBL701186) laten opheffen door mijn.host of
-            een ander IP-adres; eventueel `afspraak.imprint-engine.nl`.
+      - [ ] Fase 3, rest: Spamhaus-SBL van de VPS-range (SBL701186) laten
+            opheffen door mijn.host of een ander IP-adres (de mail van
+            agendaas gaat via Scaleway en heeft er geen last van); eventueel
+            `afspraak.imprint-engine.nl`. De `noindex` is eraf (december).
       - [x] Fase 4, stap 1 (1-12): **vul in vanuit mijn agenda** per
             agendaas met een `.ics`-bestand (niveau A), alleen in de browser.
       - [x] Fase 4, stap 2 (1-12): hetzelfde met een gepubliceerd
@@ -886,8 +887,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             duur op; de bezoeker ziet alleen vrije plekken en kiest er een;
             de eigenaar krijgt een afspraakverzoek per mail (`METHOD:REQUEST`)
             en accepteert het in de eigen agenda. Geen schrijfrechten nodig.
-      - [ ] Afspraakpagina, vervolg: uitrollen (plugin-migratie op de VPS)
-            en de uitnodiging in een echte Outlook-postbus proberen;
+      - [x] Afspraakpagina uitgerold (4-12; tabellen staan op de VPS).
+      - [x] Opruimen via cron (24-12): `deploy.sh prikker agendaas` roept
+            `POST /api/prikker` aan (`prikkerTick`), elk uur.
+      - [ ] Afspraakpagina, vervolg: de uitnodiging in een echte
+            Outlook-postbus proberen (Mark);
             instellingen bewerken; adres van de aanvrager eerst per mail
             laten bevestigen als er misbruik komt; als widget op een pagina
             van een andere imprint (nu: link naar `/a/afspraak#…`).
