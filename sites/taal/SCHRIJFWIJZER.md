@@ -85,6 +85,12 @@ werkt, met haar collega Rahul en haar buurvrouw.
   (**मुझे लगता है कि …**, zei dat), **जो … वह**, **चुकना** (al gedaan),
   de lijdende vorm (**बोली जाती है**), laten doen (**बनवाना**) en het
   onwerkelijke **अगर … होता, तो …**.
+- Fase 4 (lessen 41–50) maakt het vertellen vloeiender: **करते हुए**
+  (terwijl), **बैठा हुआ** (de toestand), **-ने लगना** (beginnen), **-ने
+  देना** (toelaten), **करते रहना** (blijven doen), het beleefde meervoud
+  **वे**/**उन्होंने** over één persoon, **अपना**, **तू** en spreektaal (om
+  te herkennen, niet om zelf te gebruiken), **चाहना कि** en **ताकि** met de
+  aanvoegende wijs, en de partikels **ही**, **भी**, **तो**.
 
 ## Methode
 
