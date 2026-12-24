@@ -152,6 +152,26 @@ export const searchLog = pgTable(
   (t) => [index("idx_search_log_at").on(t.at)]
 );
 
+/** Machine translations as costs — see db-schema.ts. */
+export const translationLog = pgTable(
+  "translation_log",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    at: ts("at").notNull(),
+    provider: varchar("provider", { length: 20 }).notNull(),
+    model: varchar("model", { length: 80 }),
+    fromLang: varchar("from_lang", { length: 16 }).notNull(),
+    toLang: varchar("to_lang", { length: 16 }).notNull(),
+    slug: varchar("slug", { length: 255 }).notNull(),
+    userName: varchar("user_name", { length: 100 }).notNull(),
+    inputTokens: integer("input_tokens").notNull().default(0),
+    outputTokens: integer("output_tokens").notNull().default(0),
+    characters: integer("characters").notNull().default(0),
+    costMicro: integer("cost_micro"),
+  },
+  (t) => [index("idx_translation_log_at").on(t.at)]
+);
+
 /** Notifications — see db-schema.ts. */
 export const notifications = pgTable(
   "notifications",

@@ -93,6 +93,27 @@ export type SearchLogRow = { id: number; query: string; hits: number; automated:
 export type SearchTerm = { term: string; count: number; hits: number };
 export type SearchStats = { since: Date; total: number; automated: number; terms: SearchTerm[]; empty: SearchTerm[] };
 
+/** One machine translation and what it used; `costMicro` (millionths of a US dollar) is null when the price is unknown. */
+export type TranslationLogRow = {
+  id: number;
+  at: Date;
+  provider: string;
+  model: string | null;
+  fromLang: string;
+  toLang: string;
+  slug: string;
+  userName: string;
+  inputTokens: number;
+  outputTokens: number;
+  characters: number;
+  costMicro: number | null;
+};
+export type TranslationLogInput = Partial<Pick<TranslationLogRow, "model" | "inputTokens" | "outputTokens" | "characters" | "costMicro">> &
+  Pick<TranslationLogRow, "provider" | "fromLang" | "toLang" | "slug" | "userName">;
+/** Per service: how often, how much, and the summed cost; `unpriced` counts the translations without a known price. */
+export type TranslationTotal = { provider: string; count: number; inputTokens: number; outputTokens: number; characters: number; costMicro: number; unpriced: number };
+export type TranslationStats = { since: Date; count: number; services: TranslationTotal[] };
+
 /** One notification for one member (design/communities.md §4.4). */
 export type NotificationRow = {
   id: number;
@@ -218,6 +239,10 @@ export abstract class UserStore {
   protected abstract insertSearch(row: Omit<SearchLogRow, "id">): Promise<void>;
   protected abstract selectSearchesSince(since: Date): Promise<SearchLogRow[]>;
   protected abstract deleteSearchesBefore(before: Date): Promise<void>;
+
+  protected abstract insertTranslation(row: Omit<TranslationLogRow, "id">): Promise<void>;
+  protected abstract selectTranslationsSince(since: Date): Promise<TranslationLogRow[]>;
+  protected abstract deleteTranslationsBefore(before: Date): Promise<void>;
 
   // Notifications
   protected abstract selectNotificationsOf(userName: string, limit: number): Promise<NotificationRow[]>;
@@ -590,6 +615,44 @@ export abstract class UserStore {
       terms: all.slice(0, limit).map(strip),
       empty: all.filter((t) => t.hits === 0).slice(0, limit).map(strip),
     };
+  }
+
+  // ---------- Machine translation costs ----------
+
+  /** Note what one machine translation used; old entries go after 400 days. */
+  async logTranslation(input: TranslationLogInput, now = new Date()): Promise<void> {
+    const whole = (n: number | undefined) => Math.max(0, Math.round(n ?? 0));
+    await this.insertTranslation({
+      at: now,
+      provider: input.provider.slice(0, 20),
+      model: input.model ? input.model.slice(0, 80) : null,
+      fromLang: input.fromLang.slice(0, 16),
+      toLang: input.toLang.slice(0, 16),
+      slug: input.slug.slice(0, 255),
+      userName: input.userName.slice(0, 100),
+      inputTokens: whole(input.inputTokens),
+      outputTokens: whole(input.outputTokens),
+      characters: whole(input.characters),
+      costMicro: input.costMicro == null ? null : whole(input.costMicro),
+    });
+    await this.deleteTranslationsBefore(new Date(now.getTime() - 400 * 864e5));
+  }
+
+  /** What the translations since a moment used, summed per service. */
+  async translationStats(since: Date): Promise<TranslationStats> {
+    const rows = await this.selectTranslationsSince(since);
+    const by = new Map<string, TranslationTotal>();
+    for (const r of rows) {
+      const t = by.get(r.provider) ?? { provider: r.provider, count: 0, inputTokens: 0, outputTokens: 0, characters: 0, costMicro: 0, unpriced: 0 };
+      t.count++;
+      t.inputTokens += r.inputTokens;
+      t.outputTokens += r.outputTokens;
+      t.characters += r.characters;
+      if (r.costMicro == null) t.unpriced++;
+      else t.costMicro += r.costMicro;
+      by.set(r.provider, t);
+    }
+    return { since, count: rows.length, services: [...by.values()].sort((a, b) => a.provider.localeCompare(b.provider)) };
   }
 
   // ---------- Notifications (design/communities.md §4.4, G3c) ----------

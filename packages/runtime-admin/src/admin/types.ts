@@ -32,8 +32,8 @@ export type StudioActions = {
     lang: string,
     validity: { validFrom?: string; validTo?: string }
   ): Promise<StudioResult & { slug?: string; lang?: string }>;
-  /** Fill the draft of `lang` with a translation of the saved `from` version (a site that offers it wires it). */
-  translateDraft?(slug: string | undefined, lang: string, from: string, provider: string): Promise<StudioResult>;
+  /** Fill the draft of `lang` with a translation of the saved `from` version (a site that offers it wires it); `note` says what it used. */
+  translateDraft?(slug: string | undefined, lang: string, from: string, provider: string): Promise<StudioResult & { note?: string }>;
 };
 
 /** Answer of the token actions; `token` only right after creating one (shown once). */

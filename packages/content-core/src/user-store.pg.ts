@@ -1,12 +1,13 @@
 import { and, asc, count, desc, eq, gte, inArray, isNull, lt } from "drizzle-orm";
 
-import { apiTokens, attendances, emailTokens, invites, memberValues, memberships, notifications, searchLog, users } from "./db-schema.pg";
+import { apiTokens, attendances, emailTokens, invites, memberValues, memberships, notifications, searchLog, translationLog, users } from "./db-schema.pg";
 import {
   UserStore,
   type AttendanceRow,
   type MemberValueRow,
   type NotificationRow,
   type SearchLogRow,
+  type TranslationLogRow,
   type EmailTokenRow,
   type InviteRow,
   type MembershipRow,
@@ -223,6 +224,19 @@ export class PgUserStore extends UserStore {
 
   protected async deleteSearchesBefore(before: Date): Promise<void> {
     await this.db.delete(searchLog).where(lt(searchLog.at, before));
+  }
+
+  // Translation log
+  protected async insertTranslation(row: Omit<TranslationLogRow, "id">): Promise<void> {
+    await this.db.insert(translationLog).values(row);
+  }
+
+  protected async selectTranslationsSince(since: Date): Promise<TranslationLogRow[]> {
+    return this.db.select().from(translationLog).where(gte(translationLog.at, since)).orderBy(asc(translationLog.at));
+  }
+
+  protected async deleteTranslationsBefore(before: Date): Promise<void> {
+    await this.db.delete(translationLog).where(lt(translationLog.at, before));
   }
 
   // Notifications

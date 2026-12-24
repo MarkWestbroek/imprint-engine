@@ -5,7 +5,7 @@ import type { AdminContext } from "../admin-context";
 import { applyOp, type DraftOp } from "../studio/layout-ops";
 import { clearDraft, draftKey, getDraft, setDraft } from "./drafts";
 import { layoutRows } from "../layout";
-import { availableTranslators, translateTexts, type TranslatorId } from "../translate/providers";
+import { availableTranslators, translateWithUsage, usageNote, type TranslationUsage, type TranslatorId } from "../translate/providers";
 import { pageSegments } from "../translate/segments";
 import type { PageLayout } from "@imprint/content-core";
 
@@ -101,7 +101,13 @@ export async function savePageDraft(
  * Reader-facing strings only (translate/segments.ts); the build of the page,
  * its images and its settings are the source's.
  */
-export async function translateDraft(admin: AdminContext, slug: string | undefined, lang: string, from: string, provider: string): Promise<StudioResult> {
+export async function translateDraft(
+  admin: AdminContext,
+  slug: string | undefined,
+  lang: string,
+  from: string,
+  provider: string
+): Promise<StudioResult & { note?: string }> {
   const k = await key(admin, slug, lang);
   if (!k) return { ok: false, error: "Not signed in" };
   const store = admin.imprint.writableStore;
@@ -117,8 +123,11 @@ export async function translateDraft(admin: AdminContext, slug: string | undefin
   const schemas = admin.forms.widgets();
   const { texts, apply } = pageSegments(source.data, (type) => schemas.find((w) => w.name === type)?.schema as never, { from, to: lang, defaultLocale, locales });
   let data: Record<string, unknown>;
+  let usage: TranslationUsage;
   try {
-    data = apply(await translateTexts(service.id as TranslatorId, texts, from, lang));
+    const made = await translateWithUsage(service.id as TranslatorId, texts, from, lang);
+    usage = made.usage;
+    data = apply(made.texts);
   } catch (err) {
     // The services' own messages never contain the key (translate/providers.ts).
     return { ok: false, error: err instanceof Error ? err.message : "The translation failed" };
@@ -128,5 +137,8 @@ export async function translateDraft(admin: AdminContext, slug: string | undefin
   const current = getDraft(k.key)?.meta;
   for (const keep of ["draft", "publishedAt"]) if (current && keep in current) meta[keep] = current[keep];
   setDraft(k.key, { meta: { ...meta, slug, lang }, body: typeof body === "string" ? body : "", rows: layout ? layoutRows(layout) : [] });
-  return { ok: true };
+  // What it cost goes in the log behind Statistics; a failing log does not undo the translation.
+  const { provider: used, ...numbers } = usage;
+  await admin.imprint.users?.logTranslation({ provider: used, ...numbers, fromLang: from, toLang: lang, slug, userName: k.session.name }).catch(() => undefined);
+  return { ok: true, note: usageNote(usage) };
 }

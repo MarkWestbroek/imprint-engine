@@ -22,14 +22,80 @@ export function availableTranslators(): Translator[] {
 
 const languageName = (code: string) => new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
 
-export async function translateTexts(id: TranslatorId, texts: readonly string[], from: string, to: string): Promise<string[]> {
-  if (texts.length === 0) return [];
+/**
+ * What one translation used. Claude reports tokens; with a price known for
+ * the model that answered, `costMicro` is the cost in millionths of a US
+ * dollar at list price (an estimate: the invoice is in the Claude Console).
+ * DeepL bills the characters sent; its price depends on the plan, so no cost.
+ */
+export type TranslationUsage = { provider: TranslatorId; model?: string; inputTokens?: number; outputTokens?: number; characters?: number; costMicro?: number };
+
+export async function translateWithUsage(id: TranslatorId, texts: readonly string[], from: string, to: string): Promise<{ texts: string[]; usage: TranslationUsage }> {
+  if (texts.length === 0) return { texts: [], usage: { provider: id } };
   const out = id === "claude" ? await withClaude(texts, from, to) : await withDeepl(texts, from, to);
-  if (out.length !== texts.length) throw new Error(`The translation service returned ${out.length} texts for ${texts.length}`);
+  if (out.texts.length !== texts.length) throw new Error(`The translation service returned ${out.texts.length} texts for ${texts.length}`);
   return out;
 }
 
-async function withClaude(texts: readonly string[], from: string, to: string): Promise<string[]> {
+export async function translateTexts(id: TranslatorId, texts: readonly string[], from: string, to: string): Promise<string[]> {
+  return (await translateWithUsage(id, texts, from, to)).texts;
+}
+
+/** List prices in US dollars per million tokens, input and output; the longest matching model id wins. */
+const CLAUDE_PRICES: [id: string, input: number, output: number][] = [
+  ["claude-fable-5-2", 8, 40],
+  ["claude-mythos-5-2", 8, 40],
+  ["claude-fable-5", 10, 50],
+  ["claude-mythos-5", 10, 50],
+  ["claude-opus-5-6", 4, 20],
+  ["claude-opus-5-5", 4, 20],
+  ["claude-opus-5", 5, 25],
+  ["claude-opus-4", 5, 25],
+  ["claude-sonnet-5", 2, 10],
+  ["claude-sonnet-4-6", 3, 15],
+  ["claude-haiku-5-5", 0.1, 0.5],
+  ["claude-haiku-4-5", 1, 5],
+];
+const claudePrice = (model: string) => [...CLAUDE_PRICES].sort((a, b) => b[0].length - a[0].length).find(([id]) => model.startsWith(id));
+
+type ClaudeTokens = { model?: string | null; input_tokens?: number | null; output_tokens?: number | null; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null };
+
+/**
+ * Tokens and cost of one answer. A request another model took over lists
+ * every attempt in `usage.iterations`, each with its own model: all of them
+ * are counted. One attempt without a known price leaves the cost open.
+ */
+export function claudeUsage(model: string, usage: ClaudeTokens & { iterations?: unknown }): TranslationUsage {
+  const listed = Array.isArray(usage.iterations) ? (usage.iterations as ClaudeTokens[]).filter((i) => typeof i?.input_tokens === "number") : [];
+  const parts = listed.length > 0 ? listed : [usage];
+  let inputTokens = 0;
+  let outputTokens = 0;
+  let cost: number | undefined = 0;
+  for (const part of parts) {
+    const written = part.cache_creation_input_tokens ?? 0;
+    const read = part.cache_read_input_tokens ?? 0;
+    const input = part.input_tokens ?? 0;
+    const output = part.output_tokens ?? 0;
+    inputTokens += input + written + read;
+    outputTokens += output;
+    const price = claudePrice(part.model ?? model);
+    // A dollar per million tokens is a millionth of a dollar per token.
+    cost = price && cost !== undefined ? cost + (input + written * 1.25 + read * 0.1) * price[1] + output * price[2] : undefined;
+  }
+  return { provider: "claude", model, inputTokens, outputTokens, ...(cost === undefined ? {} : { costMicro: Math.round(cost) }) };
+}
+
+const count = (n: number) => n.toLocaleString("en-US");
+export const dollars = (micro: number) => `$${(micro / 1e6).toFixed(micro < 10_000 ? 4 : 2)}`;
+
+/** One line for the editor: what the translation just made used. */
+export function usageNote(usage: TranslationUsage): string {
+  if (usage.provider === "deepl") return `DeepL: ${count(usage.characters ?? 0)} characters of the quota`;
+  const tokens = `${count(usage.inputTokens ?? 0)} tokens in, ${count(usage.outputTokens ?? 0)} out`;
+  return `Claude (${usage.model ?? "model unknown"}): ${tokens}, ${usage.costMicro === undefined ? "price unknown" : `about ${dollars(usage.costMicro)}`}`;
+}
+
+async function withClaude(texts: readonly string[], from: string, to: string): Promise<{ texts: string[]; usage: TranslationUsage }> {
   const apiKey = env("TRANSLATE_ANTHROPIC_API_KEY");
   if (!apiKey) throw new Error("Claude is not configured on this site");
   const client = new Anthropic({ apiKey });
@@ -79,13 +145,13 @@ async function withClaude(texts: readonly string[], from: string, to: string): P
   }
   const list = (parsed as { translations?: unknown }).translations;
   if (!Array.isArray(list) || !list.every((t) => typeof t === "string")) throw new Error("Claude gave no usable translation");
-  return list;
+  return { texts: list, usage: claudeUsage(response.model, response.usage) };
 }
 
 /** DeepL's codes: upper case, and a variant where it wants one as a target. */
 const deeplTarget = (code: string) => ({ en: "EN-GB", pt: "PT-PT" })[code] ?? code.toUpperCase();
 
-async function withDeepl(texts: readonly string[], from: string, to: string): Promise<string[]> {
+async function withDeepl(texts: readonly string[], from: string, to: string): Promise<{ texts: string[]; usage: TranslationUsage }> {
   const key = env("TRANSLATE_DEEPL_API_KEY");
   if (!key) throw new Error("DeepL is not configured on this site");
   // A key of the free plan ends in ":fx" and has its own host.
@@ -105,5 +171,7 @@ async function withDeepl(texts: readonly string[], from: string, to: string): Pr
   if (res.status === 456) throw new Error("The DeepL quota of this site is used up");
   if (!res.ok) throw new Error(`DeepL answered with an error (${res.status})`);
   const body = (await res.json()) as { translations?: { text?: unknown }[] };
-  return (body.translations ?? []).map((t) => String(t.text ?? ""));
+  // DeepL bills the characters of the source texts.
+  const characters = texts.reduce((n, t) => n + [...t].length, 0);
+  return { texts: (body.translations ?? []).map((t) => String(t.text ?? "")), usage: { provider: "deepl", characters } };
 }

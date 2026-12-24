@@ -1759,6 +1759,18 @@ schema) en DeepL (`TRANSLATE_DEEPL_API_KEY`). Foutmeldingen bevatten nooit de
 sleutel. Op de VPS komen de sleutels per site uit `.env`
 (`VEDATOUR_ANTHROPIC_API_KEY`, `VEDATOUR_DEEPL_API_KEY`).
 
+**Wat een vertaling kost.** `translateWithUsage` geeft naast de teksten het
+verbruik terug. Bij Claude zijn dat de tokens uit `response.usage` (alle
+pogingen uit `usage.iterations` als een ander model het overnam), maal de
+catalogusprijs van het model dat antwoordde (`CLAUDE_PRICES`, dollars per
+miljoen tokens); een model zonder bekende prijs geeft tokens en geen bedrag.
+Bij DeepL is het het aantal verstuurde tekens. `translateDraft` schrijft dat
+met `UserStore.logTranslation` in de tabel `translation_log` (wie, pagina,
+van/naar, dienst, model, tokens, tekens, kosten in miljoensten van een
+dollar; geen teksten, 400 dagen bewaard) en geeft één regel terug die de
+studio na de herlaadbeurt toont (`sessionStorage`). `StatsScreen` telt het
+per periode op met `translationStats`.
+
 De site is tweetalig (design/meertaligheid.md laag 4): Nederlands zonder
 prefix, Engels onder `/en` met dezelfde slugs. Elke vaste route is een dun
 routebestand per taal (`app/over/page.tsx`, `app/en/over/page.tsx`) dat
