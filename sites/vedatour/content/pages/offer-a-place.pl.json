@@ -1,0 +1,63 @@
+{
+  "slug": "offer-a-place",
+  "lang": "pl",
+  "title": "Zaproponuj miejsce",
+  "description": "Znasz albo masz miejsce na spotkanie z Vedaji? Napisz nam, gdzie ono jest, kiedy jest wolne i ile kosztuje.",
+  "publishedAt": "2026-12-24",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Szukamy miejsc na spotkania podczas trasy: studio jogi, sala, kościół albo salon. Znasz albo masz takie miejsce? Wypełnij formularz poniżej. Organizatorzy czytają każdą propozycję i odzywają się, jeśli miejsce pasuje do trasy."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "venue-offer",
+                "config": {
+                  "title": "Twoje miejsce"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Cała trasa",
+                      "href": "/pl",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

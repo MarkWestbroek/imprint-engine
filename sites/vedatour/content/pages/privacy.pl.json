@@ -1,0 +1,27 @@
+{
+  "slug": "privacy",
+  "lang": "pl",
+  "title": "Prywatność",
+  "description": "Co ta strona przechowuje na Twój temat, a czego nie.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Na tej stronie nie ma reklam, śledzących plików cookie ani kont dla odwiedzających.\n\n**Odwiedziny.** Serwer prowadzi dziennik odwiedzin ze skróconymi adresami IP, najwyżej przez 30 dni. Używamy go, żeby liczyć odwiedziny i znajdować usterki.\n\n**Mapa.** Obrazy mapy pochodzą z OpenStreetMap. Gdy otwierasz stronę z mapą, Twoja przeglądarka pobiera je stamtąd, więc OpenStreetMap widzi Twój adres IP. Przeczytaj [politykę prywatności OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy) (po angielsku).\n\n**Proponowanie miejsca.** Jeśli proponujesz miejsce na spotkanie, przechowujemy to, co wpiszesz (Twoje imię i nazwisko, adres e-mail, numer telefonu, jeśli go podasz, oraz dane miejsca), żeby się z Tobą skontaktować. Widzą to tylko organizatorzy. Usuwamy te dane najpóźniej po roku albo wcześniej, jeśli poprosisz o to pod adresem [info@vedatour.org](mailto:info@vedatour.org). Wyszukiwarka adresów w tym formularzu pyta OpenStreetMap o adres, który wpisujesz."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

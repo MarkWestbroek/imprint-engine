@@ -1,6 +1,6 @@
 import { messagesFor, type Catalog } from "@imprint/content-core/messages";
 
-/** The fixed texts of the header and footer. French, German, Bulgarian and Spanish: to be read by a native speaker. */
+/** The fixed texts of the header and footer. French, German, Bulgarian, Spanish and Polish: to be read by a native speaker. */
 type Texts = { home: string; menu: string; language: string; line: string; privacy: string; madeWith: string };
 
 const texts = {
@@ -10,6 +10,7 @@ const texts = {
   de: { home: "Veda Tour, zur Startseite", menu: "Hauptmenü", language: "Sprache", line: "Das Herz öffnen mit Vedaji", privacy: "Datenschutz", madeWith: "Erstellt mit Imprint" },
   bg: { home: "Veda Tour, към началната страница", menu: "Главно меню", language: "Език", line: "Отваряне на сърцето с Ведаджи", privacy: "Поверителност", madeWith: "Създадено с Imprint" },
   es: { home: "Veda Tour, a la página de inicio", menu: "Menú principal", language: "Idioma", line: "Abrir el corazón con Vedaji", privacy: "Privacidad", madeWith: "Hecho con Imprint" },
+  pl: { home: "Veda Tour, do strony głównej", menu: "Menu główne", language: "Język", line: "Otwieranie serca z Vedaji", privacy: "Prywatność", madeWith: "Zrobione w Imprint" },
 } satisfies Catalog<Texts>;
 
 export const textsFor = (locale: string): Texts => messagesFor(texts, locale);

@@ -7,8 +7,8 @@ import "./globals.css";
  * Fonts through next/font: fetched once at build time and served from this
  * site, so a visitor's browser never calls Google. Both have Cyrillic, for Bulgarian.
  */
-const display = Cormorant_Garamond({ subsets: ["latin", "cyrillic"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-display" });
-const sans = Commissioner({ subsets: ["latin", "cyrillic"], weight: ["400", "600", "700"], variable: "--font-sans" });
+const display = Cormorant_Garamond({ subsets: ["latin", "latin-ext", "cyrillic"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-display" });
+const sans = Commissioner({ subsets: ["latin", "latin-ext", "cyrillic"], weight: ["400", "600", "700"], variable: "--font-sans" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await store.getSiteConfig();
