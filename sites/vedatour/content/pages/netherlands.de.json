@@ -1,0 +1,100 @@
+{
+  "slug": "netherlands",
+  "lang": "de",
+  "title": "Vedaji in den Niederlanden",
+  "description": "Vedaji ist Ende April 2027 in den Niederlanden. Hier steht, wo und wann.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji ist Ende April 2027 in den Niederlanden. Wo und an welchen Tagen, steht noch nicht genau fest. Sobald ein Treffen feststeht, erscheint es auf der Karte und in der Liste auf dieser Seite."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Wo wir uns treffen",
+                  "tag": "netherlands"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Wann wir uns treffen",
+                  "tag": "netherlands",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Hier sind noch keine Treffen geplant."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Kennst du einen guten Ort?",
+                  "markdown": "Wir suchen noch Orte für ein Treffen in den Niederlanden: ein Yogastudio, einen Saal, eine Kirche oder ein Wohnzimmer. Wenn du einen kennst oder hast, freuen wir uns über deine Nachricht: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Die ganze Tour",
+                      "href": "/de",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

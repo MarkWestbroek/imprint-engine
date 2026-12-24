@@ -1,0 +1,100 @@
+{
+  "slug": "belgium",
+  "lang": "de",
+  "title": "Vedaji in Belgien",
+  "description": "Vedaji ist Mitte April 2027 in Belgien. Hier steht, wo und wann.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji ist Mitte April 2027 in Belgien. Wo und an welchen Tagen, steht noch nicht genau fest. Sobald ein Treffen feststeht, erscheint es auf der Karte und in der Liste auf dieser Seite."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Wo wir uns treffen",
+                  "tag": "belgium"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Wann wir uns treffen",
+                  "tag": "belgium",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Hier sind noch keine Treffen geplant."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Kennst du einen guten Ort?",
+                  "markdown": "Wir suchen noch Orte für ein Treffen in Belgien: ein Yogastudio, einen Saal, eine Kirche oder ein Wohnzimmer. Wenn du einen kennst oder hast, freuen wir uns über deine Nachricht: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Die ganze Tour",
+                      "href": "/de",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

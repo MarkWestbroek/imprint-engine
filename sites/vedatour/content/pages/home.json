@@ -1,9 +1,12 @@
 {
   "slug": "home",
+  "lang": "en",
   "title": "Opening the heart with Vedaji",
   "description": "Vedaji travels through Germany in spring 2027. See where and when, on the map and in the agenda.",
   "publishedAt": "2026-12-23",
   "body": "",
+  "draft": false,
+  "access": "public",
   "layout": {
     "rows": [
       {
@@ -14,7 +17,7 @@
               {
                 "type": "opening",
                 "config": {
-                  "text": "Silence and conversation, from Cologne to Berlin. The meetings are in English.",
+                  "text": "",
                   "eyebrow": "Tour in Europe, spring 2027",
                   "heading": "Opening the heart with Vedaji",
                   "buttonUrl": "/events",
@@ -102,7 +105,7 @@
                 "type": "text",
                 "config": {
                   "title": "What to expect",
-                  "markdown": "**Vedaji** is sitting together around a talk, questions and silence. **Kirtan** is singing together: one voice sings a line and everyone repeats it. You do not need any experience, and you do not need to know the words."
+                  "markdown": "**Kirtan** is singing together: one voice sings a line and everyone repeats it. You do not need any experience, and you do not need to know the words."
                 }
               }
             ]

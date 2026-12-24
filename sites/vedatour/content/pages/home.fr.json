@@ -1,7 +1,7 @@
 {
   "slug": "home",
   "lang": "fr",
-  "title": "Satsang et kirtan avec Vedaji",
+  "title": "Ouvrir le cœur avec Vedaji",
   "description": "Au printemps 2027, Vedaji voyage à travers l'Allemagne. Voyez où et quand, sur la carte et dans l'agenda.",
   "publishedAt": "2026-12-23",
   "body": "",
@@ -16,10 +16,26 @@
                 "type": "opening",
                 "config": {
                   "eyebrow": "Tournée en Europe, printemps 2027",
-                  "heading": "Satsang et kirtan avec Vedaji",
-                  "text": "Une semaine de chant, de silence et d'échange, de Cologne à Berlin. Les rencontres se déroulent en anglais.",
+                  "heading": "Ouvrir le cœur avec Vedaji",
+                  "text": "",
                   "buttonLabel": "Voir toutes les dates",
                   "buttonUrl": "/fr/events"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Vedaji en tournée en Europe",
+                  "markdown": "Il se rendra dans plusieurs pays :\n\n- [Bulgarie](/fr/bulgaria) : mars et avril\n- [Belgique](/fr/belgium) : mi-avril\n- [Luxembourg](/fr/luxembourg) : mi-avril\n- [Pays-Bas](/fr/netherlands) : fin avril\n- [Allemagne](/fr/germany) : avril et mai"
                 }
               }
             ]
@@ -79,7 +95,7 @@
                 "type": "text",
                 "config": {
                   "title": "À quoi s'attendre",
-                  "markdown": "Le **satsang**, c'est s'asseoir ensemble autour d'une parole, de questions et du silence. Le **kirtan**, c'est chanter ensemble : une voix chante une phrase et tout le monde la reprend. Aucune expérience n'est nécessaire, et il n'est pas nécessaire de connaître les paroles."
+                  "markdown": "Le **kirtan**, c'est chanter ensemble : une voix chante une phrase et tout le monde la reprend. Aucune expérience n'est nécessaire, et il n'est pas nécessaire de connaître les paroles."
                 }
               }
             ]

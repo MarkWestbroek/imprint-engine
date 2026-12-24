@@ -1,0 +1,100 @@
+{
+  "slug": "netherlands",
+  "lang": "nl",
+  "title": "Vedaji in Nederland",
+  "description": "Vedaji is eind april 2027 in Nederland. Bekijk waar en wanneer.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji is eind april 2027 in Nederland. Waar en op welke dagen staat nog niet precies vast. Zodra een bijeenkomst vaststaat, staat die op de kaart en in de lijst op deze pagina."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Waar we samenkomen",
+                  "tag": "netherlands"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Wanneer we samenkomen",
+                  "tag": "netherlands",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Hier zijn nog geen bijeenkomsten gepland."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Weet je een goede plek?",
+                  "markdown": "We zoeken nog plekken voor een bijeenkomst in Nederland: een yogastudio, een zaal, een kerk of een huiskamer. Ken of heb je er een, dan horen we graag van je: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "De hele tour",
+                      "href": "/nl",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

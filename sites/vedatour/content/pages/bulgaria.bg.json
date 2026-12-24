@@ -1,0 +1,100 @@
+{
+  "slug": "bulgaria",
+  "lang": "bg",
+  "title": "Ведаджи в България",
+  "description": "Ведаджи ще бъде в България през март и април 2027 г. Вижте къде и кога.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Ведаджи ще бъде в България през март и април 2027 г. Къде и в кои дни, все още не е уточнено. Щом дадена среща бъде насрочена, тя ще се появи на картата и в списъка на тази страница."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Къде се срещаме",
+                  "tag": "bulgaria"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Кога се срещаме",
+                  "tag": "bulgaria",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Тук все още няма планирани срещи."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Знаете ли подходящо място?",
+                  "markdown": "Все още търсим места за среща в България: йога студио, зала, църква или всекидневна. Ако знаете или имате такова, ще се радваме да ни пишете: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Цялото турне",
+                      "href": "/bg",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

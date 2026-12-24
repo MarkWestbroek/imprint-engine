@@ -1,7 +1,7 @@
 {
   "slug": "home",
   "lang": "es",
-  "title": "Satsang y kirtan con Vedaji",
+  "title": "Abrir el corazón con Vedaji",
   "description": "Vedaji recorre Alemania en la primavera de 2027. Mira dónde y cuándo, en el mapa y en la agenda.",
   "publishedAt": "2026-12-23",
   "body": "",
@@ -16,10 +16,26 @@
                 "type": "opening",
                 "config": {
                   "eyebrow": "Gira por Europa, primavera de 2027",
-                  "heading": "Satsang y kirtan con Vedaji",
-                  "text": "Una semana de canto, silencio y conversación, de Colonia a Berlín. Los encuentros son en inglés.",
+                  "heading": "Abrir el corazón con Vedaji",
+                  "text": "",
                   "buttonLabel": "Ver todas las fechas",
                   "buttonUrl": "/es/events"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Vedaji de gira por Europa",
+                  "markdown": "Visitará varios países:\n\n- [Bulgaria](/es/bulgaria): marzo y abril\n- [Bélgica](/es/belgium): mediados de abril\n- [Luxemburgo](/es/luxembourg): mediados de abril\n- [Países Bajos](/es/netherlands): finales de abril\n- [Alemania](/es/germany): abril y mayo"
                 }
               }
             ]
@@ -79,7 +95,7 @@
                 "type": "text",
                 "config": {
                   "title": "Qué puedes esperar",
-                  "markdown": "**Satsang** es sentarse juntos en torno a una charla, preguntas y silencio. **Kirtan** es cantar juntos: una voz canta una frase y todos la repiten. No necesitas experiencia ni saberte la letra."
+                  "markdown": "**Kirtan** es cantar juntos: una voz canta una frase y todos la repiten. No necesitas experiencia ni saberte la letra."
                 }
               }
             ]

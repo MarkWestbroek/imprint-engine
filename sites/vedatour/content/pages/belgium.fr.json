@@ -1,0 +1,100 @@
+{
+  "slug": "belgium",
+  "lang": "fr",
+  "title": "Vedaji en Belgique",
+  "description": "Vedaji sera en Belgique à la mi-avril 2027. Voyez où et quand.",
+  "publishedAt": "2026-12-23",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vedaji sera en Belgique à la mi-avril 2027. Les lieux et les jours ne sont pas encore fixés en détail. Dès qu'une rencontre sera fixée, elle apparaîtra sur la carte et dans la liste de cette page."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events-map",
+                "config": {
+                  "title": "Où nous nous retrouvons",
+                  "tag": "belgium"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "events",
+                "config": {
+                  "title": "Quand nous nous retrouvons",
+                  "tag": "belgium",
+                  "limit": 20,
+                  "showMore": false,
+                  "emptyText": "Aucune rencontre n'est encore prévue ici."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Vous connaissez un bon endroit ?",
+                  "markdown": "Nous cherchons encore des lieux pour une rencontre en Belgique : un studio de yoga, une salle, une église ou un salon. Si vous en connaissez un ou en avez un, écrivez-nous : [info@vedatour.org](mailto:info@vedatour.org).",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Toute la tournée",
+                      "href": "/fr",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

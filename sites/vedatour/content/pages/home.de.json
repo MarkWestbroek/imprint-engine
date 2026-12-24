@@ -1,7 +1,7 @@
 {
   "slug": "home",
   "lang": "de",
-  "title": "Satsang und Kirtan mit Vedaji",
+  "title": "Das Herz öffnen mit Vedaji",
   "description": "Vedaji reist im Frühjahr 2027 durch Deutschland. Hier steht, wo und wann, auf der Karte und im Kalender.",
   "publishedAt": "2026-12-23",
   "body": "",
@@ -16,10 +16,26 @@
                 "type": "opening",
                 "config": {
                   "eyebrow": "Tour in Europa, Frühjahr 2027",
-                  "heading": "Satsang und Kirtan mit Vedaji",
-                  "text": "Eine Woche mit Singen, Stille und Gespräch, von Köln bis Berlin. Die Treffen finden auf Englisch statt.",
+                  "heading": "Das Herz öffnen mit Vedaji",
+                  "text": "",
                   "buttonLabel": "Alle Termine ansehen",
                   "buttonUrl": "/de/events"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Vedaji auf Europa-Tour",
+                  "markdown": "Er besucht mehrere Länder:\n\n- [Bulgarien](/de/bulgaria): März und April\n- [Belgien](/de/belgium): Mitte April\n- [Luxemburg](/de/luxembourg): Mitte April\n- [Niederlande](/de/netherlands): Ende April\n- [Deutschland](/de/germany): April und Mai"
                 }
               }
             ]
@@ -79,7 +95,7 @@
                 "type": "text",
                 "config": {
                   "title": "Was dich erwartet",
-                  "markdown": "**Satsang** heißt zusammensitzen, mit einem Vortrag, Fragen und Stille. **Kirtan** heißt gemeinsam singen: Eine Stimme singt eine Zeile vor, und alle wiederholen sie. Du brauchst keine Erfahrung und musst die Worte nicht kennen."
+                  "markdown": "**Kirtan** heißt gemeinsam singen: Eine Stimme singt eine Zeile vor, und alle wiederholen sie. Du brauchst keine Erfahrung und musst die Worte nicht kennen."
                 }
               }
             ]
