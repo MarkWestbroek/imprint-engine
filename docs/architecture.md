@@ -1666,6 +1666,11 @@ sequenceDiagram
     Note over S,C: pas "Save" → putItem(draft) = nieuwe versie
 ```
 
+Bij het opslaan laat `dropUnfilled()` (`studio/layout-ops.ts`) de blokken weg die zijn toegevoegd en nooit
+ingevuld: een lege config die het schema van de widget weigert. Zo'n blok toont niets en mag een pagina niet
+tegenhouden. Een blok met inhoud die niet klopt blijft staan en geeft de fout van `WidgetTypeRegistry.parse()`,
+als "veld: melding".
+
 ## 6. Omgevingen & deploy
 
 ```mermaid

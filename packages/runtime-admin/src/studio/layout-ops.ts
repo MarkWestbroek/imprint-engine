@@ -29,6 +29,30 @@ export type DraftOp =
   | { kind: "cell-delete"; r: number; c: number }
   | { kind: "cell-resize"; r: number; c: number; delta: 1 | -1 };
 
+/**
+ * The rows without the blocks that were added and never filled in: a config
+ * that is still empty and that the widget's schema refuses. Such a block shows
+ * nothing, so it must not keep a whole page from being saved. A block with
+ * content that is wrong stays, and the save reports it.
+ */
+export function dropUnfilled(rows: LayoutRow[], valid: (widget: { type: string; config: unknown }) => boolean): { rows: LayoutRow[]; dropped: number } {
+  let dropped = 0;
+  const untouched = (config: unknown) =>
+    config == null || (typeof config === "object" && !Array.isArray(config) && Object.keys(config as object).length === 0);
+  const next = rows.map((row) => ({
+    ...row,
+    cells: row.cells.map((cell) => ({
+      ...cell,
+      widgets: cell.widgets.filter((w) => {
+        if (!untouched(w.config) || valid(w)) return true;
+        dropped++;
+        return false;
+      }),
+    })),
+  }));
+  return { rows: next, dropped };
+}
+
 export const MAX_CELLS = 4;
 export const MAX_SPAN = 4;
 

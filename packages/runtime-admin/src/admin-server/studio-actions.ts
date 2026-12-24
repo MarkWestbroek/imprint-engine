@@ -2,7 +2,7 @@ import { revalidatePath } from "next/cache";
 import { recordTranslation } from "./translation-record";
 import type { StudioResult } from "../admin/types";
 import type { AdminContext } from "../admin-context";
-import { applyOp, type DraftOp } from "../studio/layout-ops";
+import { applyOp, dropUnfilled, type DraftOp } from "../studio/layout-ops";
 import { clearDraft, draftKey, getDraft, setDraft } from "./drafts";
 import { layoutRows } from "../layout";
 import { availableTranslators, translateWithUsage, usageNote, type TranslationUsage, type TranslatorId } from "../translate/providers";
@@ -64,10 +64,20 @@ export async function savePageDraft(
   const newSlug = String(draft.meta.slug ?? "");
   if (!newSlug) return { ok: false, error: "Page needs a slug" };
 
+  // A block that was added and never filled in is left out, instead of refusing the whole page.
+  const widgets = admin.imprint.widgets;
+  const { rows } = dropUnfilled(draft.rows, (w) => {
+    try {
+      widgets.parse(w);
+      return true;
+    } catch {
+      return false;
+    }
+  });
   const data = {
     ...draft.meta,
     body: draft.body,
-    ...(draft.rows.length > 0 ? { layout: { rows: draft.rows } } : {}),
+    ...(rows.length > 0 ? { layout: { rows } } : {}),
   };
 
   const newLang = typeof draft.meta.lang === "string" ? draft.meta.lang : lang;
