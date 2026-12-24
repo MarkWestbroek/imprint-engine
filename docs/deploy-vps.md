@@ -332,7 +332,10 @@ in `Caddyfile.snippet`. `stats.sh` maakt daar elk uur met GoAccess een
 rapport van in `/srv/imprint-stats/<site>/index.html`, met een eigen
 database per site zodat de historie langer blijft dan de logs. De
 containers zien die map read-only op `/data/stats` (`STATS_REPORT_DIR`),
-en de admin toont het onder Statistieken.
+en de admin toont het onder Statistieken. Start een site eerder dan haar
+eerste rapport, dan maakt Docker de map aan als root en kan `stats.sh` er
+niet in schrijven: het script meldt dat, slaat die site over en gaat door
+met de rest. Oplossen met `sudo chown <deploy-gebruiker>: /srv/imprint-stats/<site>`.
 
 Eenmalig: `sudo apt install goaccess`, de `log`-blokken in
 `/etc/caddy/Caddyfile` (daarna `sudo caddy validate --config
