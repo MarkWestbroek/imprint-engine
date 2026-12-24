@@ -1719,6 +1719,19 @@ dezelfde uitlijning en markering uit `compare-state.ts`. `BesideTabs` biedt
 elke andere taal met een versie aan; `LanguageTabs` houdt de keuze vast bij
 een taalwissel en wisselt de twee om als je de taal ernaast kiest.
 
+**Vertalen op verzoek.** `translateDraft` (studio-action, optioneel in
+`StudioActions`: een site die het aanbiedt zet de wrapper erbij) vult het
+concept met een vertaling van een opgeslagen versie. `translate/segments.ts`
+(puur) verzamelt de lezersteksten van een pagina — titel, beschrijving, body
+en de tekstvelden van widgetconfigs, gelezen met hun schema zodat enums,
+afbeeldingen, tags en adressen blijven staan — en zet de vertalingen terug;
+interne links krijgen het taalprefix. `translate/providers.ts` kent twee
+diensten, elk alleen aangeboden als de sleutel in de omgeving staat:
+Claude (`TRANSLATE_ANTHROPIC_API_KEY`, officiële SDK, JSON-uitvoer volgens
+schema) en DeepL (`TRANSLATE_DEEPL_API_KEY`). Foutmeldingen bevatten nooit de
+sleutel. Op de VPS komen de sleutels per site uit `.env`
+(`VEDATOUR_ANTHROPIC_API_KEY`, `VEDATOUR_DEEPL_API_KEY`).
+
 De site is tweetalig (design/meertaligheid.md laag 4): Nederlands zonder
 prefix, Engels onder `/en` met dezelfde slugs. Elke vaste route is een dun
 routebestand per taal (`app/over/page.tsx`, `app/en/over/page.tsx`) dat

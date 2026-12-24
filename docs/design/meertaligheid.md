@@ -300,6 +300,12 @@ als het vergelijkscherm: rij naast rij bij gelijke opbouw, anders twee
 kolommen, en de markering van wat in de bron veranderde als de bron ernaast
 staat. Nog niet voor de formulieren van andere typen (menu, product).
 
+**Vertalen op verzoek (24-12-2026).** Een knop per dienst met een sleutel
+(Claude, DeepL) vult het concept met een vertaling van de opgeslagen versie
+van de basistaal of van de taal ernaast (`translateDraft`,
+`translate/segments.ts`, `translate/providers.ts`). De redacteur kiest de
+dienst bij het klikken; opslaan blijft een eigen handeling. Alleen pagina's.
+
 **Nog te doen in stap D.**
 - Het verschil sinds de vertaling tonen (nu alleen een link naar de
   geschiedenis van de bron).

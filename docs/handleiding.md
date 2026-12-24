@@ -288,6 +288,17 @@ zien, inclusief header en footer.
   uit. Loopt je vertaling achter op de basistaal en staat die ernaast, dan
   heeft wat daar veranderd is een gekleurde streep. Dit is er voor pagina's;
   menu's en andere formulieren hebben alleen *Side by side*.
+- **Automatisch vertalen op verzoek**: heeft de site een sleutel voor een
+  vertaaldienst, dan staat in de studio bij een vertaling **Translate from en
+  with:** met een knop per dienst (Claude, DeepL). Een klik vult het concept
+  van deze taal met een vertaling van de *opgeslagen* versie van de basistaal
+  — of van de taal die je ernaast hebt gezet, dus elke combinatie kan. De
+  opbouw, afbeeldingen en instellingen komen van de bron; alleen de teksten
+  voor de lezer worden vertaald, en interne links gaan naar de juiste taal
+  (`/events` wordt `/nl/events`). Er wordt niets opgeslagen: lees het na,
+  verbeter het en druk op *Save*, of zet het terug met *Undo changes*. De
+  tekst van de pagina gaat hiervoor naar de gekozen dienst. Zonder sleutel is
+  er geen knop.
 - **Taal**: een nieuwe pagina krijgt de taal van de site. Het veld **lang** in
   de instellingen is een keuzelijst met de talen die de site heeft. Staat een
   pagina in een taal die de site niet heeft, dan zegt een melding bovenaan dat,

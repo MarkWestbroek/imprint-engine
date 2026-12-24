@@ -22,6 +22,7 @@
     "test": "node --import tsx --test \"test/**/*.test.ts\""
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@imprint/content-core": "*",
     "@imprint/extension-api": "*",
     "@tiptap/extension-image": "^3.31.3",

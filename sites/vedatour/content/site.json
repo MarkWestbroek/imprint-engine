@@ -1,29 +1,29 @@
 {
   "name": "Veda Tour",
-  "tagline": "Satsang and kirtan with Vedaji",
-  "motto": "Vedaji travels through Germany in spring 2027. See where and when, on the map and in the agenda.",
+  "tagline": "Opening the heart with Vedaji",
+  "motto": "Vedaji tours Europe in spring 2027. See where and when, on the map and in the agenda.",
   "baseUrl": "https://vedatour.org",
   "defaultLocale": "en",
   "translations": {
     "nl": {
-      "tagline": "Satsang en kirtan met Vedaji",
-      "motto": "Vedaji reist in het voorjaar van 2027 door Duitsland. Bekijk waar en wanneer, op de kaart en in de agenda."
+      "tagline": "Het hart openen met Vedaji",
+      "motto": "Vedaji toert in het voorjaar van 2027 door Europa. Bekijk waar en wanneer, op de kaart en in de agenda."
     },
     "fr": {
-      "tagline": "Satsang et kirtan avec Vedaji",
-      "motto": "Au printemps 2027, Vedaji voyage à travers l'Allemagne. Voyez où et quand, sur la carte et dans l'agenda."
+      "tagline": "Ouvrir le cœur avec Vedaji",
+      "motto": "Au printemps 2027, Vedaji est en tournée en Europe. Voyez où et quand, sur la carte et dans l'agenda."
     },
     "de": {
-      "tagline": "Satsang und Kirtan mit Vedaji",
-      "motto": "Vedaji reist im Frühjahr 2027 durch Deutschland. Hier steht, wo und wann, auf der Karte und im Kalender."
+      "tagline": "Das Herz öffnen mit Vedaji",
+      "motto": "Vedaji ist im Frühjahr 2027 auf Europa-Tour. Hier steht, wo und wann, auf der Karte und im Kalender."
     },
     "bg": {
-      "tagline": "Сатсанг и киртан с Ведаджи",
-      "motto": "През пролетта на 2027 г. Ведаджи пътува из Германия. Вижте къде и кога, на картата и в програмата."
+      "tagline": "Отваряне на сърцето с Ведаджи",
+      "motto": "През пролетта на 2027 г. Ведаджи е на турне в Европа. Вижте къде и кога, на картата и в програмата."
     },
     "es": {
-      "tagline": "Satsang y kirtan con Vedaji",
-      "motto": "Vedaji recorre Alemania en la primavera de 2027. Mira dónde y cuándo, en el mapa y en la agenda."
+      "tagline": "Abrir el corazón con Vedaji",
+      "motto": "Vedaji recorre Europa en la primavera de 2027. Mira dónde y cuándo, en el mapa y en la agenda."
     }
   },
   "links": {},

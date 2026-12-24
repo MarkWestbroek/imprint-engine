@@ -18,7 +18,7 @@ export { AdminTypeScreen } from "./type-screen";
 export { definePlugin, pluginOf, pluginPublicRoute, runPluginAction, type ImprintPlugin, type PluginAction, type PluginCall, type PluginScreenProps, type PublicRouteContext, type PublicRouteResult } from "../plugin";
 export { clearDraft, draftKey, getDraft, setDraft } from "./drafts";
 export { PageStudioScreen } from "./studio-screen";
-export { draftOp, resetDraft, savePageDraft } from "./studio-actions";
+export { draftOp, resetDraft, savePageDraft, translateDraft } from "./studio-actions";
 export { createSessionAuth, type SessionAuth } from "./session";
 export {
   accessGroups,
