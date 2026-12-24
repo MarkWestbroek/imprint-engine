@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import type { ImprintInstance } from "@imprint/extension-api";
 import type { AdminContext } from "@imprint/runtime-admin";
-import { keptUntil, readOffer, RETENTION_DAYS, type OfferError, type OfferInput } from "./service";
+import { keptUntil, readEdit, readOffer, RETENTION_DAYS, type OfferError, type OfferInput } from "./service";
 import { VENUES } from "./storage";
 import type { Offer, OfferStore } from "./store";
 import { PgOfferStore } from "./store.pg";
@@ -13,6 +13,7 @@ import { PgOfferStore } from "./store.pg";
  * per IP address.
  */
 export type SendResult = { ok: true } | { ok: false; error: OfferError | "busy" | "failed" };
+export type SaveResult = { ok: true } | { ok: false; error: OfferError | "failed" };
 export type Overview = { offers: Offer[]; limit: number; retentionDays: number };
 const OVERVIEW_LIMIT = 500;
 
@@ -78,6 +79,28 @@ export function venueActions(opts: { /** A stand-in for tests. */ store?: OfferS
       if (!store || !(await admin.auth.editingSession())) return null;
       await purge(store);
       return { offers: await store.list(OVERVIEW_LIMIT), limit: OVERVIEW_LIMIT, retentionDays: RETENTION_DAYS };
+    },
+
+    /** One offer, for the screen where an editor reads and changes it. */
+    async get(admin: AdminContext, id: number): Promise<Offer | null> {
+      const store = storeOf(admin.imprint);
+      if (!store || !(await admin.auth.editingSession()) || !Number.isInteger(id)) return null;
+      return store.get(id);
+    },
+
+    /** An editor corrects an offer or keeps its administration: status, priority, notes. */
+    async update(admin: AdminContext, id: number, input: OfferInput): Promise<SaveResult> {
+      const store = storeOf(admin.imprint);
+      const session = store ? await admin.auth.editingSession() : null;
+      if (!store || !session || !Number.isInteger(id) || typeof input !== "object" || input === null) return { ok: false, error: "failed" };
+      const read = readEdit(input);
+      if (!read.ok) return read;
+      try {
+        return (await store.update(id, { ...read.edit, updatedAt: now(), updatedBy: String(session.name ?? "").slice(0, 80) })) ? { ok: true } : { ok: false, error: "failed" };
+      } catch (err) {
+        console.error("locaties: an offer could not be changed", err instanceof Error ? err.message : err);
+        return { ok: false, error: "failed" };
+      }
     },
 
     /** Remove one offer for good. Editors only. */

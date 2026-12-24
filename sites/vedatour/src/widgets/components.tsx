@@ -4,6 +4,9 @@ import { VenueOfferForm } from "@imprint/plugin-locaties";
 import { standardViewers } from "@imprint/widgets-standard/viewers";
 import { Opening, type OpeningProps } from "@/components/opening";
 
+/** The countries of the tour, first in the country list of the form. */
+const TOUR_COUNTRIES = ["BG", "BE", "LU", "NL", "DE"];
+
 /** Widget type name → viewer, for every widget in ./registry.ts. */
 export const widgetComponents: WidgetViewers = {
   hero: standardViewers.hero,
@@ -39,7 +42,7 @@ export const widgetComponents: WidgetViewers = {
       <section>
         {title ? <h2>{title}</h2> : null}
         {ctx.call ? (
-          <VenueOfferForm call={ctx.call} locale={ctx.locale ?? "en"} />
+          <VenueOfferForm call={ctx.call} locale={ctx.locale ?? "en"} preferredCountries={TOUR_COUNTRIES} />
         ) : (
           // The studio's canvas: the form itself is on the site.
           <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">The form to offer a place appears here on the site.</p>

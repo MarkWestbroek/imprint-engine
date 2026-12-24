@@ -24,6 +24,18 @@ aanmeldingen op een kaart en in een lijst.
   klik op de kaart of van zoeken: de browser vraagt het getypte adres op bij
   Nominatim (OpenStreetMap), alleen na een druk op de knop. De gedeelde kaart
   (`widgets-standard/map`) kreeg daarvoor `onPick`.
+- **Adres.** Het gedeelde adres van de kern (`content-core/address`): straat
+  en huisnummer, tweede regel (alleen in de admin), postcode, plaats en het
+  land als ISO-code uit een keuzelijst. Een land is geen contenttype en geen
+  eigen referentielijst: de ISO-lijst wordt elders onderhouden en de namen per
+  taal zitten in de runtime. Zoeken vult de velden uit de losse delen die
+  Nominatim teruggeeft (`addressdetails=1`); wat de bezoeker zelf typte blijft
+  staan. Een aanmelding van voor deze vorm heeft een land als getypte naam en
+  het hele adres op de eerste regel; bij het openen kiest de redacteur het land.
+- **Administratie van de organisatoren.** Per aanmelding een status (nieuw,
+  contact gehad, geschikt, afgevallen), een prioriteit (0–3) en notities, plus
+  wie het laatst wijzigde en wanneer. Geen historie: het blijft één rij die
+  na een jaar verdwijnt, met notities en al.
 - **Op de pagina.** De site zet `VenueOfferForm` in een eigen widget
   (`venue-offer`) en geeft de plugin-dispatcher mee via `WidgetContext.call`.
   In de studio is die er niet; daar staat alleen wat de widget is.
