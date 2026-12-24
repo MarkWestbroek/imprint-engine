@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ALL_VERSIONS, listRows, type ListItem } from "../src/admin/list-rows";
+import { ALL_VERSIONS, listRows, ownValidity, type ListItem } from "../src/admin/list-rows";
 
 const item = (slug: string, lang: string, extra: Partial<ListItem> = {}): ListItem => ({
-  id: `${slug}-${lang}`, slug, lang, title: `${slug} (${lang})`, validFrom: "2026-12-23T00:15:00.000Z", createdBy: "seed", outdated: false, ...extra,
+  id: `${slug}-${lang}`, slug, lang, title: `${slug} (${lang})`, validFrom: "2026-12-23T00:15:00.000Z", savedAt: "2026-12-23T00:15:00.000Z", createdBy: "seed", outdated: false, ...extra,
 });
 // The order the store gives them: by slug, then language.
 const items = [item("home", "bg"), item("home", "en"), item("home", "nl"), item("vedaji", "en"), item("vedaji", "nl", { outdated: true }), item("nieuw", "nl")];
@@ -25,4 +25,12 @@ test("all versions: one row per version, as before", () => {
   assert.equal(rows.length, items.length);
   assert.ok(rows.every((r) => r.inLang));
   assert.deepEqual(Object.keys(rows[3]!.versions), ["en", "nl"]);
+});
+
+test("a start date of its own shows only when it differs from the save moment", () => {
+  assert.equal(ownValidity({ validFrom: "2026-12-24T21:45:40.551Z", savedAt: "2026-12-24T21:45:40.551Z" }), false);
+  // The database stamps the two a few milliseconds apart.
+  assert.equal(ownValidity({ validFrom: "2026-12-24T21:45:40.551Z", savedAt: "2026-12-24T21:45:40.608Z" }), false);
+  assert.equal(ownValidity({ validFrom: "2027-01-01T09:00:00.000Z", savedAt: "2026-12-24T21:45:40.608Z" }), true);
+  assert.equal(ownValidity({ validFrom: "2026-12-01T09:00:00.000Z", savedAt: "2026-12-24T21:45:40.608Z" }), true);
 });

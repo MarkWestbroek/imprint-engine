@@ -6,8 +6,10 @@ export type ListItem = {
   slug: string;
   lang: string;
   title: string;
-  /** ISO moment. */
+  /** ISO moment from which this version counts on the site. */
   validFrom: string;
+  /** ISO moment at which this version was saved. */
+  savedAt: string;
   createdBy: string | null;
   /** A translation whose source changed after the version it follows. */
   outdated: boolean;
@@ -24,6 +26,14 @@ export type ListRow = {
 };
 
 /** The pseudo-language of the flat list: one row per version, as before the list had a language choice. */
+/**
+ * True when the version counts from another moment than the one it was saved at: the editor gave it a start
+ * date of its own. A save without one sets both to (nearly) the same instant.
+ */
+export function ownValidity(item: Pick<ListItem, "validFrom" | "savedAt">): boolean {
+  return Math.abs(new Date(item.validFrom).getTime() - new Date(item.savedAt).getTime()) > 60_000;
+}
+
 export const ALL_VERSIONS = "all";
 
 /**

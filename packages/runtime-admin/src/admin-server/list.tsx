@@ -40,6 +40,7 @@ export async function ListScreen({
     lang: item.lang,
     title: title(item.data, item.slug),
     validFrom: item.validFrom.toISOString(),
+    savedAt: item.txFrom.toISOString(),
     createdBy: item.createdBy ?? null,
     outdated: translatable && isOutdated(item, source(item.slug), follows.get(translationKey(type, item.slug, item.lang))),
   }));
