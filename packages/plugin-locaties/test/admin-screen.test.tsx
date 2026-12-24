@@ -1,0 +1,29 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { AdminContext } from "@imprint/runtime-admin";
+import type { Overview } from "../src/actions";
+import { period, venuesScreen } from "../src/admin-screen";
+
+const admin = {} as AdminContext;
+const offer = { id: 1, createdAt: new Date("2027-01-10T12:00:00Z"), locale: "nl", name: "Anna <b>", email: "anna@example.org", place: "Yogastudio Zon", address: "Hoofdstraat 1, Gent", country: "België", lat: 51.05, lng: 3.72, availableFrom: "2027-04-12", availableTo: "2027-04-18", capacity: 40, costs: "donatie", remarks: "Trap, geen lift." };
+const render = async (path: string[], data: Overview | null) => {
+  const node = await venuesScreen(async () => data)({ admin, path, call: async () => null });
+  return node === null ? null : renderToStaticMarkup(<>{node}</>);
+};
+
+test("the overview lists who offered what, when and for how much", async () => {
+  const html = (await render([], { offers: [offer, { ...offer, id: 2, place: "Zaal Noord", lat: null, lng: null, availableTo: "", costs: "" }], limit: 500, retentionDays: 365 }))!;
+  for (const part of ["Yogastudio Zon", "Anna &lt;b&gt;", "mailto:anna@example.org", "2027-04-12 to 2027-04-18", "from 2027-04-12", "about 40 people", "donatie", "Trap, geen lift.", "2 in all", "no point on the map", "1 without a point on the map", "365 days"]) assert.ok(html.includes(part), part);
+});
+
+test("without offers, without rights and on another path", async () => {
+  assert.match((await render([], { offers: [], limit: 500, retentionDays: 365 }))!, /no offers yet/);
+  assert.match((await render([], null))!, /For editors only/);
+  assert.equal(await render(["x"], { offers: [], limit: 500, retentionDays: 365 }), null);
+});
+
+test("the period reads as a sentence part", () => {
+  assert.equal(period({ availableFrom: "", availableTo: "" }), "not said");
+  assert.equal(period({ availableFrom: "", availableTo: "2027-05-01" }), "until 2027-05-01");
+});

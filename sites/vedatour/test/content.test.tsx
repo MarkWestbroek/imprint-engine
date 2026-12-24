@@ -33,7 +33,7 @@ describe("vedatour.org: the starting content", () => {
   it("has the same pages and menu in every language", async () => {
     for (const locale of LOCALES) {
       const pages = await store.listPages(inLang(locale));
-      assert.deepEqual(pages.map((p) => p.slug).sort(), [...COUNTRIES, "home", "privacy", "vedaji"].sort(), locale);
+      assert.deepEqual(pages.map((p) => p.slug).sort(), [...COUNTRIES, "home", "offer-a-place", "privacy", "vedaji"].sort(), locale);
       for (const p of pages) assert.equal(p.lang, locale, p.slug);
       const menu = await store.getMenu("main", inLang(locale));
       assert.deepEqual(menu?.items.map((i) => i.page ?? i.url), ["home", "/events", "vedaji"], locale);
@@ -43,7 +43,7 @@ describe("vedatour.org: the starting content", () => {
 
   it("renders every page, with links that stay in the language and exist", async () => {
     for (const locale of LOCALES) {
-      const known = new Set(["home", "privacy", "vedaji", "events", ...COUNTRIES].map((s) => localeHref(locale, s === "home" ? "" : s, "en")));
+      const known = new Set(["home", "privacy", "vedaji", "events", "offer-a-place", ...COUNTRIES].map((s) => localeHref(locale, s === "home" ? "" : s, "en")));
       for (const page of await store.listPages(inLang(locale))) {
         assert.ok(page.layout, page.slug);
         const ctx: WidgetContext = { store, writableStore: null, readOptions: inLang(locale), locale, pathPrefix: locale === "en" ? undefined : `/${locale}` };

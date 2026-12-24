@@ -66,7 +66,7 @@
                 "type": "callout",
                 "config": {
                   "title": "Weet je een goede plek?",
-                  "markdown": "We zoeken nog plekken voor een bijeenkomst in Bulgarije: een yogastudio, een zaal, een kerk of een huiskamer. Ken of heb je er een, dan horen we graag van je: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "markdown": "We zoeken nog plekken voor een bijeenkomst in Bulgarije: een yogastudio, een zaal, een kerk of een huiskamer. Ken of heb je er een, dan horen we graag van je: [info@vedatour.org](mailto:info@vedatour.org). Of [bied een plek aan met het formulier](/nl/offer-a-place).",
                   "tone": "muted"
                 }
               }

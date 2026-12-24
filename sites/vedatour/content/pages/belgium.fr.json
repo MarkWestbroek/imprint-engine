@@ -66,7 +66,7 @@
                 "type": "callout",
                 "config": {
                   "title": "Vous connaissez un bon endroit ?",
-                  "markdown": "Nous cherchons encore des lieux pour une rencontre en Belgique : un studio de yoga, une salle, une église ou un salon. Si vous en connaissez un ou en avez un, écrivez-nous : [info@vedatour.org](mailto:info@vedatour.org).",
+                  "markdown": "Nous cherchons encore des lieux pour une rencontre en Belgique : un studio de yoga, une salle, une église ou un salon. Si vous en connaissez un ou en avez un, écrivez-nous : [info@vedatour.org](mailto:info@vedatour.org). Ou [proposez un lieu avec le formulaire](/fr/offer-a-place).",
                   "tone": "muted"
                 }
               }

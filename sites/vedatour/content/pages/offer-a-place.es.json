@@ -1,0 +1,63 @@
+{
+  "slug": "offer-a-place",
+  "lang": "es",
+  "title": "Ofrecer un lugar",
+  "description": "¿Conoces o tienes un lugar para un encuentro con Vedaji? Cuéntanos dónde está, cuándo está libre y cuánto cuesta.",
+  "publishedAt": "2026-12-24",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Buscamos lugares para los encuentros de la gira: un estudio de yoga, una sala, una iglesia o un salón. ¿Conoces o tienes uno? Rellena el formulario de abajo. Los organizadores leen cada propuesta y se ponen en contacto si el lugar encaja en la gira."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "venue-offer",
+                "config": {
+                  "title": "Tu lugar"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Toda la gira",
+                      "href": "/es",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

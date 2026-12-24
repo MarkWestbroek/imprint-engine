@@ -65,7 +65,7 @@
                 "type": "callout",
                 "config": {
                   "title": "Do you know a good place?",
-                  "markdown": "We are still looking for places for a meeting in the Netherlands: a yoga studio, a hall, a church or a living room. If you know or have one, we would love to hear from you: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "markdown": "We are still looking for places for a meeting in the Netherlands: a yoga studio, a hall, a church or a living room. If you know or have one, we would love to hear from you: [info@vedatour.org](mailto:info@vedatour.org). Or [offer a place with the form](/offer-a-place).",
                   "tone": "muted"
                 }
               }

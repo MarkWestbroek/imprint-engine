@@ -51,6 +51,13 @@ export type WidgetContext = {
    * it in front, so a visitor stays in their language.
    */
   pathPrefix?: string;
+  /**
+   * The site's plugin dispatcher, for a widget that lets a visitor do
+   * something (send a form) through a plugin's action. Set on the public
+   * side; absent in the studio's canvas, where such a widget only shows
+   * what it is. Typed loosely here: the page renderer does not know plugins.
+   */
+  call?: (plugin: string, action: string, ...args: unknown[]) => Promise<unknown>;
 };
 
 /** What a widget viewer receives. */

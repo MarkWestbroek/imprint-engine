@@ -15,7 +15,7 @@
               {
                 "type": "text",
                 "config": {
-                  "markdown": "Este sitio no tiene publicidad, ni cookies de seguimiento, ni cuentas para visitantes.\n\n**Visitas.** El servidor web guarda un registro de las visitas, con direcciones IP acortadas, durante 30 días como máximo. Lo usamos para contar visitas y encontrar fallos.\n\n**El mapa.** Las imágenes del mapa vienen de OpenStreetMap. Cuando abres una página con un mapa, tu navegador las descarga de allí, así que OpenStreetMap ve tu dirección IP. Lee la [política de privacidad de OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy)."
+                  "markdown": "Este sitio no tiene publicidad, ni cookies de seguimiento, ni cuentas para visitantes.\n\n**Visitas.** El servidor web guarda un registro de las visitas, con direcciones IP acortadas, durante 30 días como máximo. Lo usamos para contar visitas y encontrar fallos.\n\n**El mapa.** Las imágenes del mapa vienen de OpenStreetMap. Cuando abres una página con un mapa, tu navegador las descarga de allí, así que OpenStreetMap ve tu dirección IP. Lee la [política de privacidad de OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy).\n\n**Ofrecer un lugar.** Si ofreces un lugar para un encuentro, guardamos lo que rellenas (tu nombre, tu correo electrónico y los datos del lugar) para ponernos en contacto contigo. Solo los organizadores pueden verlo. Lo borramos como máximo al cabo de un año, o antes si nos lo pides en [info@vedatour.org](mailto:info@vedatour.org). El buscador de direcciones de ese formulario consulta en OpenStreetMap la dirección que escribes."
                 }
               }
             ]

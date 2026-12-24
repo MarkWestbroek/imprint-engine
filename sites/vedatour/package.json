@@ -17,6 +17,7 @@
     "@imprint/extension-api": "*",
     "@imprint/plugin-betalingen": "*",
     "@imprint/plugin-events": "*",
+    "@imprint/plugin-locaties": "*",
     "@imprint/runtime-admin": "*",
     "@imprint/widgets-standard": "*",
     "lucide-react": "^0.468.0",

@@ -66,7 +66,7 @@
                 "type": "callout",
                 "config": {
                   "title": "¿Conoces un buen lugar?",
-                  "markdown": "Todavía buscamos lugares para un encuentro en Alemania: un estudio de yoga, una sala, una iglesia o un salón. Si conoces o tienes uno, nos encantará saber de ti: [info@vedatour.org](mailto:info@vedatour.org).",
+                  "markdown": "Todavía buscamos lugares para un encuentro en Alemania: un estudio de yoga, una sala, una iglesia o un salón. Si conoces o tienes uno, nos encantará saber de ti: [info@vedatour.org](mailto:info@vedatour.org). O [ofrece un lugar con el formulario](/es/offer-a-place).",
                   "tone": "muted"
                 }
               }

@@ -1337,6 +1337,14 @@ uit `@imprint/runtime-admin/admin`.
   status die de server zelf opvraagt telt. `plugin-events` levert het veld
   `tickets` en weet verder niets van betalen: de site hangt `TicketForm` erin met
   `itemAction` van de publieke route. Zonder `MOLLIE_API_KEY` is er niets te koop.
+- **Locatie-aanmeldingen** ([plugin-locaties](../packages/plugin-locaties/src/index.ts),
+  ontwerp [design/locatie-aanmeldingen.md](design/locatie-aanmeldingen.md)): een
+  bezoeker biedt een plek aan voor een bijeenkomst; eigen tabel
+  `locaties_offers` (persoonsgegevens: verwijderbaar, na een jaar vanzelf weg).
+  Regels in `service.ts`, drempels tegen machines in `actions.ts`. De site zet
+  `VenueOfferForm` in een eigen widget en geeft de dispatcher mee via
+  `WidgetContext.call`; de kaart van `widgets-standard` kreeg `onPick`. Het
+  overzicht met kaart staat onder `/admin/locaties`.
 - **Prikker** ([plugin-prikker](../packages/plugin-prikker/src/index.ts), plan
   [design/prikker-en-agenda-delen.md](design/prikker-en-agenda-delen.md)): de
   eerste plugin met eigen opslag en zonder contenttypen. Vier tabellen

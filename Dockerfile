@@ -36,6 +36,7 @@ COPY packages/plugin-annotations/package.json packages/plugin-annotations/
 COPY packages/plugin-taal/package.json packages/plugin-taal/
 COPY packages/plugin-prikker/package.json packages/plugin-prikker/
 COPY packages/plugin-betalingen/package.json packages/plugin-betalingen/
+COPY packages/plugin-locaties/package.json packages/plugin-locaties/
 COPY sites/musicbrain/package.json sites/musicbrain/
 COPY sites/imprint/package.json sites/imprint/
 COPY sites/commonground/package.json sites/commonground/

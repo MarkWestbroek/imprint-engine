@@ -296,6 +296,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       aankoop = permissie op het origineel, levering via ondertekende URL.
       Vraag van een collega-fotograaf. Betalen zelf komt uit de betaalplugin
       hieronder. _(L; na de bibliotheek en de betaalplugin)_
+- [x] ~~**Locatie-aanmeldingen**~~ — gedaan (24-12): `plugin-locaties`, formulier met
+      kaart en adreszoeker, overzicht met kaart onder /admin/locaties
+      ([design](design/locatie-aanmeldingen.md)). Open: mail aan de organisatoren
+      bij een nieuwe aanmelding, bevestiging aan de aanmelder, export en een
+      status per aanmelding.
 - [ ] **Betaalplugin met Mollie (`plugin-betalingen`)** — een site laat
       bezoekers online betalen, zonder account. Eerst tickets voor
       evenementen, later foto's. Gevraagd door Mark, 22-12-2026. _(L)_
