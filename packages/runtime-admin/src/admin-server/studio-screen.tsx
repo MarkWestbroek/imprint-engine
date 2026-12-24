@@ -9,6 +9,7 @@ import {
   StudioProvider,
   StudioSidebar,
   StudioTopBar,
+  TranslateBar,
   WidgetShell,
 } from "../admin/studio-parts";
 import type { AdminContext } from "../admin-context";
@@ -22,6 +23,7 @@ import type { AdminActions } from "./actions";
 import { followedVersion, pageChanges, rowsOf } from "./compare-state";
 import { draftKey, getDraft, setDraft } from "./drafts";
 import { isOutdated } from "./translation-state";
+import { availableTranslators } from "../translate/providers";
 import { withAccessOptions, withLocaleOptions } from "../forms";
 import { accessGroups } from "./members";
 import { BesideTabs, isTranslatable, LanguageTabs, translationStart, translationState } from "./translations";
@@ -148,6 +150,9 @@ export async function PageStudioScreen({
     besideItem && translations?.source && beside === translations.source.lang && isOutdated(own?.item ?? null, translations.source, own?.follows)
       ? pageChanges(followedVersion(await store.listVersions("page", slug!, beside), own?.follows ?? null)?.data, besideItem.data)
       : null;
+  // Machine translation on request: from the language set next to the canvas, else from the base language.
+  const translateFrom = besideItem ? beside! : translations?.source && translations.source.lang !== lang ? translations.source.lang : undefined;
+  const translators = translateFrom && actions.studio.translateDraft ? availableTranslators() : [];
   const pageLang = typeof draft.meta.lang === "string" ? draft.meta.lang : lang;
   const widgetSchemas = admin.forms.widgets();
   const widgetLabel = (type: string) => widgetSchemas.find((w) => w.name === type)?.label ?? type;
@@ -240,6 +245,9 @@ export async function PageStudioScreen({
       <StudioTopBar isNew={!slug} />
       {slug && translations && <LanguageTabs type="page" slug={slug} current={lang} state={translations} markCurrent={actions.markTranslationCurrent} beside={beside} />}
       {slug && translations && <BesideTabs slug={slug} current={lang} beside={besideItem ? beside : undefined} state={translations} />}
+      {slug && translateFrom && translators.length > 0 && (
+        <TranslateBar slug={slug} lang={lang} from={translateFrom} services={translators} translate={actions.studio.translateDraft!} />
+      )}
       {!locales.includes(pageLang) && (
         <p role="alert" className="mb-4 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
           <span className="font-semibold">Language:</span> this page is stored as <code>{pageLang}</code>, and this site

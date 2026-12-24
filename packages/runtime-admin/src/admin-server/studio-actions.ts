@@ -4,6 +4,10 @@ import type { StudioResult } from "../admin/types";
 import type { AdminContext } from "../admin-context";
 import { applyOp, type DraftOp } from "../studio/layout-ops";
 import { clearDraft, draftKey, getDraft, setDraft } from "./drafts";
+import { layoutRows } from "../layout";
+import { availableTranslators, translateTexts, type TranslatorId } from "../translate/providers";
+import { pageSegments } from "../translate/segments";
+import type { PageLayout } from "@imprint/content-core";
 
 /**
  * The studio's actions, minus the `"use server"` directive (see actions.ts
@@ -88,4 +92,41 @@ export async function savePageDraft(
   clearDraft(k.key);
   revalidatePath("/", "layout");
   return { ok: true, slug: newSlug, lang: newLang };
+}
+
+/**
+ * Fill the draft of `lang` with a translation of the saved `from` version
+ * of the page, made by the chosen service. Only the draft changes: the editor
+ * reads it, corrects it and saves — or throws it away with "Undo changes".
+ * Reader-facing strings only (translate/segments.ts); the build of the page,
+ * its images and its settings are the source's.
+ */
+export async function translateDraft(admin: AdminContext, slug: string | undefined, lang: string, from: string, provider: string): Promise<StudioResult> {
+  const k = await key(admin, slug, lang);
+  if (!k) return { ok: false, error: "Not signed in" };
+  const store = admin.imprint.writableStore;
+  if (!store) return { ok: false, error: "Editing requires DATABASE_URL" };
+  const { locales, defaultLocale } = admin.imprint;
+  if (!slug) return { ok: false, error: "Save the page first" };
+  if (from === lang || !locales.includes(from) || !locales.includes(lang)) return { ok: false, error: "Choose two different languages of this site" };
+  const service = availableTranslators().find((t) => t.id === provider);
+  if (!service) return { ok: false, error: "That translation service is not set up on this site" };
+  const source = await store.getItem("page", slug, from);
+  if (!source) return { ok: false, error: `There is no saved ${from} version of this page` };
+
+  const schemas = admin.forms.widgets();
+  const { texts, apply } = pageSegments(source.data, (type) => schemas.find((w) => w.name === type)?.schema as never, { from, to: lang, defaultLocale, locales });
+  let data: Record<string, unknown>;
+  try {
+    data = apply(await translateTexts(service.id as TranslatorId, texts, from, lang));
+  } catch (err) {
+    // The services' own messages never contain the key (translate/providers.ts).
+    return { ok: false, error: err instanceof Error ? err.message : "The translation failed" };
+  }
+  const { body, layout, ...meta } = data as { body?: string; layout?: PageLayout } & Record<string, unknown>;
+  // Whether the page is a draft, and since when it is published, stay what they were in this language.
+  const current = getDraft(k.key)?.meta;
+  for (const keep of ["draft", "publishedAt"]) if (current && keep in current) meta[keep] = current[keep];
+  setDraft(k.key, { meta: { ...meta, slug, lang }, body: typeof body === "string" ? body : "", rows: layout ? layoutRows(layout) : [] });
+  return { ok: true };
 }

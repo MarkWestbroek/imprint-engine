@@ -676,3 +676,59 @@ function Mini({
     </button>
   );
 }
+
+/**
+ * "Translate from en with …": fills the draft with a machine translation of
+ * the saved version of another language. One button per service the site has
+ * a key for; nothing is saved until the editor saves.
+ */
+export function TranslateBar({
+  slug,
+  lang,
+  from,
+  services,
+  translate,
+}: {
+  slug: string;
+  lang: string;
+  from: string;
+  services: { id: string; label: string }[];
+  translate: NonNullable<StudioActions["translateDraft"]>;
+}) {
+  const [busy, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  const run = (service: { id: string; label: string }) => {
+    if (!window.confirm(`Replace the ${lang} draft with a translation of the saved ${from} version, made by ${service.label}?\n\nNothing is saved until you press Save; "Undo changes" brings the saved ${lang} version back.`)) return;
+    setError(null);
+    startTransition(async () => {
+      const result = await translate(slug, lang, from, service.id);
+      // A full reload: every field of the sidebar must show the new draft.
+      if (result.ok) window.location.reload();
+      else setError(result.error ?? "The translation failed");
+    });
+  };
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
+      <span className="text-muted">
+        Translate from <code>{from}</code> with:
+      </span>
+      {services.map((service) => (
+        <button
+          key={service.id}
+          type="button"
+          disabled={busy}
+          onClick={() => run(service)}
+          className="rounded-md border border-line px-2.5 py-0.5 font-semibold hover:border-accent disabled:opacity-50"
+        >
+          {service.label}
+        </button>
+      ))}
+      {busy && <span className="text-muted">translating… this can take a minute</span>}
+      {error && (
+        <span role="alert" className="text-red-400">
+          {error}
+        </span>
+      )}
+    </div>
+  );
+}

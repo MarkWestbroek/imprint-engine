@@ -374,6 +374,9 @@ services:
       # Tickets via Mollie (docs/design/betalingen.md). Leeg = niets te koop; een
       # live-sleutel verkoopt alleen als de mail hieronder is ingevuld.
       MOLLIE_API_KEY: ${VEDATOUR_MOLLIE_API_KEY:-}
+      # Vertaalknop in de studio: een dienst verschijnt alleen als zijn sleutel er is.
+      TRANSLATE_ANTHROPIC_API_KEY: ${VEDATOUR_ANTHROPIC_API_KEY:-}
+      TRANSLATE_DEEPL_API_KEY: ${VEDATOUR_DEEPL_API_KEY:-}
       SMTP_HOST: ${VEDATOUR_SMTP_HOST:-}
       SMTP_PORT: ${VEDATOUR_SMTP_PORT:-465}
       SMTP_USER: ${VEDATOUR_SMTP_USER:-}

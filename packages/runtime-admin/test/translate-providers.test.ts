@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { afterEach, describe, it } from "node:test";
+import { availableTranslators, translateTexts } from "../src/translate/providers";
+
+const realFetch = globalThis.fetch;
+afterEach(() => {
+  globalThis.fetch = realFetch;
+  delete process.env.TRANSLATE_DEEPL_API_KEY;
+  delete process.env.TRANSLATE_ANTHROPIC_API_KEY;
+});
+
+describe("translation services", () => {
+  it("offers a service only when its key is set", () => {
+    assert.deepEqual(availableTranslators(), []);
+    process.env.TRANSLATE_DEEPL_API_KEY = "k:fx";
+    assert.deepEqual(availableTranslators().map((t) => t.id), ["deepl"]);
+    process.env.TRANSLATE_ANTHROPIC_API_KEY = "k";
+    assert.deepEqual(availableTranslators().map((t) => t.id), ["claude", "deepl"]);
+  });
+
+  it("DeepL: sends the texts as a list to the host of the plan, and returns them in order", async () => {
+    process.env.TRANSLATE_DEEPL_API_KEY = "geheim:fx";
+    let seen: { url: string; body: Record<string, unknown>; auth: string } | undefined;
+    globalThis.fetch = (async (url: string, init: RequestInit) => {
+      seen = { url, body: JSON.parse(String(init.body)), auth: (init.headers as Record<string, string>).Authorization! };
+      return new Response(JSON.stringify({ translations: [{ text: "Hallo" }, { text: "Wereld" }] }), { status: 200 });
+    }) as never;
+    assert.deepEqual(await translateTexts("deepl", ["Hello", "World"], "en", "nl"), ["Hallo", "Wereld"]);
+    assert.equal(seen!.url, "https://api-free.deepl.com/v2/translate");
+    assert.deepEqual(seen!.body, { text: ["Hello", "World"], source_lang: "EN", target_lang: "NL", preserve_formatting: true });
+    assert.equal(seen!.auth, "DeepL-Auth-Key geheim:fx");
+  });
+
+  it("DeepL: an error never contains the key, and a short answer is refused", async () => {
+    process.env.TRANSLATE_DEEPL_API_KEY = "geheim";
+    globalThis.fetch = (async () => new Response("no", { status: 403 })) as never;
+    await assert.rejects(translateTexts("deepl", ["a"], "en", "nl"), (e: Error) => !e.message.includes("geheim") && /refused the key/.test(e.message));
+    globalThis.fetch = (async () => new Response(JSON.stringify({ translations: [{ text: "x" }] }), { status: 200 })) as never;
+    await assert.rejects(translateTexts("deepl", ["a", "b"], "en", "nl"), /returned 1 texts for 2/);
+  });
+
+  it("nothing to translate asks no service", async () => {
+    globalThis.fetch = (async () => assert.fail("no request expected")) as never;
+    assert.deepEqual(await translateTexts("deepl", [], "en", "nl"), []);
+  });
+});

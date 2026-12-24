@@ -23,3 +23,8 @@ export async function savePageDraftAction(
 ): Promise<StudioResult & { slug?: string }> {
   return studio.savePageDraft(admin, slug, lang, validity);
 }
+
+/** Machine translation into the draft, with the service the editor chose (docs/handleiding.md). */
+export async function translateDraftAction(slug: string | undefined, lang: string, from: string, provider: string): Promise<StudioResult> {
+  return studio.translateDraft(admin, slug, lang, from, provider);
+}

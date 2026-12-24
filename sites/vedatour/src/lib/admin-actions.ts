@@ -22,7 +22,7 @@ import {
   resetPasswordAction,
   setRoleAction,
 } from "@/app/admin/users/actions";
-import { draftOpAction, resetDraftAction, savePageDraftAction } from "@/app/admin/studio-actions";
+import { draftOpAction, resetDraftAction, savePageDraftAction, translateDraftAction } from "@/app/admin/studio-actions";
 
 /** This site's "use server" wrappers, handed to the shared screens (a module of its own: no import cycle). */
 export const adminActions: AdminActions = {
@@ -41,6 +41,6 @@ export const adminActions: AdminActions = {
   },
   changeOwnPassword: changeOwnPasswordAction,
   tokens: { create: createTokenAction, revoke: revokeTokenAction },
-  studio: { draftOp: draftOpAction, resetDraft: resetDraftAction, savePageDraft: savePageDraftAction },
+  studio: { draftOp: draftOpAction, resetDraft: resetDraftAction, savePageDraft: savePageDraftAction, translateDraft: translateDraftAction },
   media: { saveAsset: saveAssetAction, deleteAsset: deleteAssetAction, saveTaglist: saveTaglistAction, editTag: editTagAction, deleteTaglist: deleteTaglistAction },
 };
