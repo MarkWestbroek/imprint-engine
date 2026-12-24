@@ -2737,6 +2737,17 @@ flowchart LR
     SE -.->|ontbreekt| NL
 ```
 
+**Taal van het document en lettertypen (vedatour).** De site heeft geen
+`app/layout.tsx`: de publieke route `(site)/[[...slug]]` en `admin`
+hebben elk een eigen root-layout die `Root` (`components/root.tsx`)
+aanroept met hun taal, zodat `<html lang>` de taal van het adres is (`pl`
+op `/pl/…`; de admin is `en`). Wisselen tussen beide is een volledige
+paginalading. Een `not-found.tsx` in de publieke route houdt de 404 binnen
+kop en voet. De lettertypen zijn eigen bestanden (`app/fonts/*.woff2`,
+variabel, per schrift met `unicode-range` in `app/fonts.css`): de build
+haalt niets meer bij Google op, en een browser haalt alleen het schrift dat
+een pagina nodig heeft.
+
 Een elfde site, `sites/vedatour`, is de **toursite van Vedaji** (poort 3990,
 vedatour.org; nog `noindex`; de pagina's per land zijn gewone pagina's met
 `events-map` en `events` gefilterd op de tag van het land): zeven talen, met Engels als basistaal, en één
