@@ -38,4 +38,5 @@ export { bookingCreatePath, bookingManagePath, bookingPath, createPath, managePa
 export { PrikkerService, type CreateInput, type ManageView, type PollView, type RespondInput } from "./service";
 export { prikkerStorage, pluginStorage } from "./storage";
 export type { Answer, AnswerKind, PrikkerStore } from "./store";
+export { prikkerTick, prikkerTickApi, type TickReport } from "./tick";
 export { W } from "./words";
