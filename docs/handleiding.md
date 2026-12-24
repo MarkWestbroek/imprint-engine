@@ -875,7 +875,12 @@ aanvoegende wijs (**चलें?**) en **अगर … तो**. Fase 3 (lessen
 vertellen en een mening geven: **लगना** (vinden, voelen, duren), **मिलना**,
 vroeger (**करती थी**), **के बाद** en **से पहले**, **कि**, **जो … वह**,
 **चुकना**, de lijdende vorm, laten doen (**सिलवाना**) en het onwerkelijke
-**अगर … होता**. Elke les linkt naar zijn grammatica.
+**अगर … होता**. Fase 4 (lessen 41–50) maakt het vertellen vloeiender:
+**करते हुए** (terwijl), **बैठा हुआ** (de toestand), beginnen (**-ने लगना**),
+toelaten (**-ने देना**), blijven doen (**करते रहना**), het beleefde meervoud
+over één persoon (**वे**, **उन्होंने**), **अपना**, **तू** en spreektaal om
+te herkennen, **चाहना कि** en **ताकि**, en de partikels **ही**, **भी**,
+**तो**. Elke les linkt naar zijn grammatica.
 
 **Zoek een woord in het Hindi** (`/nl/hindi/woorden`, menu *Woorden*). Typ
 een zelfstandig naamwoord of werkwoord, in het Devanagari of gewoon in

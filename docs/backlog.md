@@ -1361,7 +1361,12 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             है**; **टिकट** mannelijk; **दवा लेने के बाद एक घंटे तक**; **जो
             मीठा खाता है, वह ख़ुश रहता है** (verzonnen spreuk); **जो मिठाई
             बची है, वह उसे दे दूँ?**; **फ़ोटो** en **पैंट** vrouwelijk,
-            **ब्लाउज़** mannelijk; **अगर आप … आतीं, तो … खातीं**.
+            **ब्लाउज़** mannelijk; **अगर आप … आतीं, तो … खातीं**. Uit fase 4:
+            **बोलती रहिए** tegen een vrouw tegenover **बोलते रहिए**; **खेलने
+            दो** van een kind tegen zijn moeder; **उसका मैच अभी शुरू हुआ था**;
+            **उनसे मेरा नमस्ते कहिए** (of **प्रणाम**); Rahul vanaf les 47
+            met **वे**, in les 35 nog **वह**; **तू आ जा, पक्का!**; **बस भूख
+            लेकर आइए!**; **अब आप जयपुर की ही हैं**.
       - [x] ~~Hindi: fase 2~~ — lessen 21–30 (gebiedende wijs bij **तुम**,
             *chāhie* met infinitief, moeten, *-kar*, samengestelde
             werkwoorden, **वाला**, vergelijken, voltooide tijd, aanvoegende
@@ -1370,9 +1375,13 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
             **के बाद**/**से पहले**, **कि**, **जो … वह**, **चुकना**, lijdende
             vorm, laten doen, onwerkelijk **अगर … होता**), met hun grammatica
             (11-12).
-      - [ ] Hindi: verder dan fase 3 (deelwoorden **करते हुए**, **-ने देना**,
-            **लगना** als beginnen, register en **तू**), bijvoeglijke
-            naamwoorden in de woordenlijst. **M**
+      - [x] ~~Hindi: fase 4~~ — lessen 41–50 (**करते हुए**, **बैठा हुआ**,
+            **-ने लगना**, **-ने देना**, **करते रहना**, beleefd meervoud,
+            **अपना**, **तू** en spreektaal, **चाहना कि**/**ताकि**,
+            partikels), met hun grammatica (24-12).
+      - [ ] Hindi: verder dan fase 4 (leesteksten, **-ने वाला** als bijzin,
+            gezegden, getallen boven 100 en data), bijvoeglijke naamwoorden
+            in de woordenlijst. **M**
       - [x] ~~Hindi: plaatjes bij de woorden~~ — 217 woorden, op de
             CLDR-naam in het Hindi plus ≈150 met de hand (10-12).
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de
