@@ -21,7 +21,9 @@
                   "eyebrow": "Tour in Europe, spring 2027",
                   "heading": "Opening the heart with Vedaji",
                   "buttonUrl": "/events",
-                  "buttonLabel": "See all dates"
+                  "buttonLabel": "See all dates",
+                  "image": "asset:dsc-4914-1-12-vedaji",
+                  "imageAlt": "Vedaji"
                 }
               }
             ]

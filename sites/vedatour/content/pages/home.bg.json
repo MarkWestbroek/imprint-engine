@@ -19,7 +19,9 @@
                   "heading": "Отваряне на сърцето с Ведаджи",
                   "text": "",
                   "buttonLabel": "Вижте всички дати",
-                  "buttonUrl": "/bg/events"
+                  "buttonUrl": "/bg/events",
+                  "image": "asset:dsc-4914-1-12-vedaji",
+                  "imageAlt": "Vedaji"
                 }
               }
             ]

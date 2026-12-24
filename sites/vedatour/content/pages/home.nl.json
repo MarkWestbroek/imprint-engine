@@ -19,7 +19,9 @@
                   "heading": "Het hart openen met Vedaji",
                   "text": "",
                   "buttonLabel": "Bekijk alle data",
-                  "buttonUrl": "/nl/events"
+                  "buttonUrl": "/nl/events",
+                  "image": "asset:dsc-4914-1-12-vedaji",
+                  "imageAlt": "Vedaji"
                 }
               }
             ]

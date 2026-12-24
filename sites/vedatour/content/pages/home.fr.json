@@ -19,7 +19,9 @@
                   "heading": "Ouvrir le cœur avec Vedaji",
                   "text": "",
                   "buttonLabel": "Voir toutes les dates",
-                  "buttonUrl": "/fr/events"
+                  "buttonUrl": "/fr/events",
+                  "image": "asset:dsc-4914-1-12-vedaji",
+                  "imageAlt": "Vedaji"
                 }
               }
             ]
