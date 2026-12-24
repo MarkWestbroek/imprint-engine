@@ -24,6 +24,8 @@ export type MapIslandProps = Pick<MapConfig, "center" | "zoom" | "height"> & {
   markers: MapMarker[];
   /** The texts of the zoom buttons; absent = Leaflet's English. */
   labels?: { zoomIn: string; zoomOut: string };
+  /** A click on the map hands its point here (a form that asks "where?"); the map then follows `center`. */
+  onPick?: (point: { lat: number; lng: number }) => void;
 };
 
 export function MapIsland(props: MapIslandProps) {

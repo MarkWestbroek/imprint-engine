@@ -3,7 +3,8 @@
 import "leaflet/dist/leaflet.css";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { CircleMarker, MapContainer, Popup, TileLayer, ZoomControl } from "react-leaflet";
+import { useEffect } from "react";
+import { CircleMarker, MapContainer, Popup, TileLayer, useMap, useMapEvents, ZoomControl } from "react-leaflet";
 import type { MapIslandProps } from "./map-island";
 
 /**
@@ -11,10 +12,20 @@ import type { MapIslandProps } from "./map-island";
  * CircleMarkers instead of icon markers: pure SVG, so no marker-image asset
  * headaches under the bundler, and they take the accent colour.
  */
-export default function MapInner({ center, zoom, markers, labels }: MapIslandProps) {
+/** For a map that asks for a point: a click reports it, and the view follows the centre it is given. */
+function Picker({ center, zoom, onPick }: Pick<MapIslandProps, "center" | "zoom"> & { onPick: NonNullable<MapIslandProps["onPick"]> }) {
+  const map = useMap();
+  useMapEvents({ click: (e) => onPick({ lat: e.latlng.lat, lng: e.latlng.lng }) });
+  useEffect(() => {
+    if (center) map.setView([center.lat, center.lng], Math.max(map.getZoom(), zoom ?? 13));
+  }, [map, center?.lat, center?.lng, zoom]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+}
+
+export default function MapInner({ center, zoom, markers, labels, onPick }: MapIslandProps) {
   const fallback = center ?? markers[0] ?? { lat: 52.37, lng: 4.9 }; // A'dam
   const bounds =
-    markers.length > 1
+    markers.length > 1 && !onPick
       ? ([
           [Math.min(...markers.map((m) => m.lat)), Math.min(...markers.map((m) => m.lng))],
           [Math.max(...markers.map((m) => m.lat)), Math.max(...markers.map((m) => m.lng))],
@@ -31,6 +42,7 @@ export default function MapInner({ center, zoom, markers, labels }: MapIslandPro
       className="z-0 h-full w-full rounded-lg border border-line"
     >
       {labels && <ZoomControl zoomInTitle={labels.zoomIn} zoomOutTitle={labels.zoomOut} />}
+      {onPick && <Picker center={center} zoom={zoom} onPick={onPick} />}
       <TileLayer
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

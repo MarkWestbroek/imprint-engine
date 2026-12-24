@@ -1,0 +1,63 @@
+{
+  "slug": "offer-a-place",
+  "lang": "nl",
+  "title": "Een plek aanbieden",
+  "description": "Ken of heb je een plek voor een bijeenkomst met Vedaji? Vertel ons waar het is, wanneer het vrij is en wat het kost.",
+  "publishedAt": "2026-12-24",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "We zoeken plekken voor de bijeenkomsten van de tour: een yogastudio, een zaal, een kerk of een huiskamer. Ken of heb je er een? Vul het formulier hieronder in. De organisatoren lezen elk aanbod en nemen contact op als de plek bij de tour past."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "venue-offer",
+                "config": {
+                  "title": "Jouw plek"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "De hele tour",
+                      "href": "/nl",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

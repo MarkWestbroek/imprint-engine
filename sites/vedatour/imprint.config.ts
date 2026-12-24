@@ -1,6 +1,7 @@
 import path from "node:path";
 import { defineImprint } from "@imprint/extension-api";
 import { betalingenPlugin } from "@imprint/plugin-betalingen";
+import { locatiesPlugin } from "@imprint/plugin-locaties";
 import { eventsPlugin } from "@imprint/plugin-events";
 import { widgetRegistry } from "@/widgets/registry";
 
@@ -23,7 +24,7 @@ export default defineImprint({
   locales: ["en", "nl", "fr", "de", "bg", "es"],
   defaultLocale: "en",
   // Tickets on the page of a meeting, paid at Mollie (docs/design/betalingen.md). Without a key nothing is for sale.
-  plugins: [eventsPlugin(), betalingenPlugin({ mollieApiKey: process.env.MOLLIE_API_KEY, baseUrl: process.env.PAYMENTS_BASE_URL })],
+  plugins: [eventsPlugin(), betalingenPlugin({ mollieApiKey: process.env.MOLLIE_API_KEY, baseUrl: process.env.PAYMENTS_BASE_URL }), locatiesPlugin()],
   contentTypes: ["page", "menu", "theme", "site", "relations", "asset", "taglist"],
   // Unset locally (engine default: .assets/); the container points these at a volume.
   assets: {

@@ -21,6 +21,17 @@ const opening = {
   }),
 };
 
+/** The form with which a visitor offers a place for a meeting (plugin-locaties). */
+const venueOffer = {
+  name: "venue-offer",
+  label: "Offer a place (form)",
+  version: "1.0.0",
+  help: "A form for visitors who know or have a place for a meeting: who, where (with a map), when it is free and what it costs. The offers are under Agenda → Offered places in the admin.",
+  configSchema: z.object({
+    title: z.string().optional(),
+  }),
+};
+
 /** The widgets this site offers: the opening, the agenda with its map, and a selection from the standard library. */
 export const widgetCatalog = [
   standardWidgets.hero,
@@ -39,6 +50,7 @@ export const widgetCatalog = [
   standardWidgets.embed,
   ...eventsWidgets,
   opening,
+  venueOffer,
 ] as const;
 
 export const widgetRegistry = widgetCatalog.reduce(

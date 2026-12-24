@@ -1,0 +1,63 @@
+{
+  "slug": "offer-a-place",
+  "lang": "fr",
+  "title": "Proposer un lieu",
+  "description": "Vous connaissez ou avez un lieu pour une rencontre avec Vedaji ? Dites-nous où il se trouve, quand il est libre et ce qu'il coûte.",
+  "publishedAt": "2026-12-24",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Nous cherchons des lieux pour les rencontres de la tournée : un studio de yoga, une salle, une église ou un salon. Vous en connaissez un ou en avez un ? Remplissez le formulaire ci-dessous. Les organisateurs lisent chaque proposition et vous contactent si le lieu convient à la tournée."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "venue-offer",
+                "config": {
+                  "title": "Votre lieu"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Toute la tournée",
+                      "href": "/fr",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

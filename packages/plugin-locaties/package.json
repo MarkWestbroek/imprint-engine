@@ -1,0 +1,33 @@
+{
+  "name": "@imprint/plugin-locaties",
+  "version": "0.16.0",
+  "license": "EUPL-1.2",
+  "private": true,
+  "description": "Plugin: venue offers — a visitor offers a place for a meeting (where, when it is free, what it costs); the organisers see the offers on a map. Own table (plugin storage), no ContentStore: offers are personal data and must be removable.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./storage": "./src/storage.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --tsconfig tsconfig.test.json --test \"test/**/*.test.ts\" \"test/**/*.test.tsx\"",
+    "db:generate": "drizzle-kit generate --config drizzle.config.pg.ts"
+  },
+  "dependencies": {
+    "@imprint/content-core": "*",
+    "@imprint/extension-api": "*",
+    "@imprint/runtime-admin": "*",
+    "@imprint/widgets-standard": "*",
+    "drizzle-orm": "^0.45.3"
+  },
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

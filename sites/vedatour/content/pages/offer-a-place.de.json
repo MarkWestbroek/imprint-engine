@@ -1,0 +1,63 @@
+{
+  "slug": "offer-a-place",
+  "lang": "de",
+  "title": "Einen Ort anbieten",
+  "description": "Kennst oder hast du einen Ort für ein Treffen mit Vedaji? Sag uns, wo er ist, wann er frei ist und was er kostet.",
+  "publishedAt": "2026-12-24",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Wir suchen Orte für die Treffen der Tour: ein Yogastudio, einen Saal, eine Kirche oder ein Wohnzimmer. Kennst oder hast du einen? Fülle das Formular unten aus. Die Organisatoren lesen jedes Angebot und melden sich, wenn der Ort zur Tour passt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "venue-offer",
+                "config": {
+                  "title": "Dein Ort"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "Die ganze Tour",
+                      "href": "/de",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 import { Markdown, PageRenderer } from "@imprint/runtime-admin";
 import type { Page } from "@imprint/content-core";
 import { pageReadOptions, pathPrefix } from "@/lib/locale";
+import { pluginAction } from "@/app/admin/actions";
 import { widgetContext } from "@/lib/widget-context";
 import { widgetComponents } from "@/widgets/components";
 
@@ -12,7 +13,7 @@ import { widgetComponents } from "@/widgets/components";
 export async function PageView({ page, locale }: { page: Page; locale: string }) {
   if (page.layout) {
     const opens = page.layout.rows?.[0]?.cells[0]?.widgets[0]?.type === "opening"; // it carries the page's h1
-    const ctx = { ...(await widgetContext()), locale, pathPrefix: pathPrefix(locale), readOptions: await pageReadOptions(locale) };
+    const ctx = { ...(await widgetContext()), locale, pathPrefix: pathPrefix(locale), readOptions: await pageReadOptions(locale), call: pluginAction };
     return <PageRenderer page={{ ...page, title: opens ? "" : page.title, layout: page.layout }} viewers={widgetComponents} ctx={ctx} />;
   }
   return (

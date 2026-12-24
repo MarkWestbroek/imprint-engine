@@ -1,0 +1,62 @@
+{
+  "slug": "offer-a-place",
+  "title": "Offer a place",
+  "description": "Do you know or have a place for a meeting with Vedaji? Tell us where it is, when it is free and what it costs.",
+  "publishedAt": "2026-12-24",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "We are looking for places for the meetings of the tour: a yoga studio, a hall, a church or a living room. Do you know or have one? Fill in the form below. The organisers read every offer and get in touch if the place fits the tour."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "venue-offer",
+                "config": {
+                  "title": "Your place"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "span": 1,
+            "widgets": [
+              {
+                "type": "buttons",
+                "config": {
+                  "items": [
+                    {
+                      "label": "The whole tour",
+                      "href": "/",
+                      "style": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@
               {
                 "type": "text",
                 "config": {
-                  "markdown": "This site has no advertising, no tracking cookies and no accounts for visitors.\n\n**Visits.** The web server keeps a log of visits, with shortened IP addresses, for at most 30 days. We use it to count visits and to find faults.\n\n**The map.** The map images come from OpenStreetMap. When you open a page with a map, your browser fetches them there, so OpenStreetMap sees your IP address. Read the [privacy policy of OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy)."
+                  "markdown": "This site has no advertising, no tracking cookies and no accounts for visitors.\n\n**Visits.** The web server keeps a log of visits, with shortened IP addresses, for at most 30 days. We use it to count visits and to find faults.\n\n**The map.** The map images come from OpenStreetMap. When you open a page with a map, your browser fetches them there, so OpenStreetMap sees your IP address. Read the [privacy policy of OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy).\n\n**Offering a place.** If you offer a place for a meeting, we keep what you fill in (your name, your email address and the details of the place) to get in touch with you. Only the organisers can see it. We delete it after a year at the latest, or earlier if you ask us at [info@vedatour.org](mailto:info@vedatour.org). The address search on that form asks OpenStreetMap for the address you type."
                 }
               }
             ]
