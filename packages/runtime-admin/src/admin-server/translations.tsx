@@ -54,6 +54,7 @@ export function LanguageTabs({
   current,
   state,
   markCurrent,
+  beside,
 }: {
   type: string;
   slug: string;
@@ -61,6 +62,8 @@ export function LanguageTabs({
   state: TranslationState;
   /** The site's action "this translation follows the source again"; without it, no button. */
   markCurrent?: (formData: FormData) => Promise<void>;
+  /** The studio's second language: kept when switching; switching to it swaps the two. */
+  beside?: string;
 }) {
   const own = state.versions.find((v) => v.locale === current);
   const here = own?.item ?? null;
@@ -77,7 +80,7 @@ export function LanguageTabs({
           ) : (
             <Link
               key={locale}
-              href={`/admin/${type}/edit/${slug}?lang=${locale}`}
+              href={`/admin/${type}/edit/${slug}?lang=${locale}${beside ? `&beside=${beside === locale ? current : beside}` : ""}`}
               className="rounded-md border border-line px-3 py-1 text-muted hover:border-accent hover:text-foreground"
             >
               {item ? locale : `+ ${locale}`}
@@ -133,5 +136,43 @@ export function LanguageTabs({
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * The studio's choice of a second language to set next to the one being
+ * edited (read only): every other language that has a version, and "off".
+ * Nothing to choose from = nothing shown.
+ */
+export function BesideTabs({ slug, current, beside, state }: { slug: string; current: string; beside?: string; state: TranslationState }) {
+  const others = state.versions.filter((v) => v.item && v.locale !== current).map((v) => v.locale);
+  if (others.length === 0) return null;
+  const tab = "rounded-md border border-line px-2.5 py-0.5 text-muted hover:border-accent hover:text-foreground";
+  const on = "rounded-md border border-accent px-2.5 py-0.5 font-semibold text-foreground";
+  const href = (l?: string) => `/admin/page/edit/${slug}?lang=${current}${l ? `&beside=${l}` : ""}`;
+  return (
+    <nav aria-label="Language next to this one" className="mb-4 flex flex-wrap items-center gap-2 text-xs">
+      <span className="text-muted">Show next to it:</span>
+      {beside ? (
+        <Link href={href()} className={tab}>
+          off
+        </Link>
+      ) : (
+        <span aria-current="true" className={on}>
+          off
+        </span>
+      )}
+      {others.map((l) =>
+        l === beside ? (
+          <span key={l} aria-current="true" className={on}>
+            {l}
+          </span>
+        ) : (
+          <Link key={l} href={href(l)} className={tab}>
+            {l}
+          </Link>
+        )
+      )}
+    </nav>
   );
 }

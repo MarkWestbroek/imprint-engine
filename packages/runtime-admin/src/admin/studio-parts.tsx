@@ -193,7 +193,9 @@ export function StudioTopBar({ isNew }: { isNew: boolean }) {
       if (result.ok && result.slug) {
         setMessage({ ok: true, text: "Saved ✓" });
         if (result.slug !== slug || (result.lang && result.lang !== lang)) {
-          router.replace(`/admin/page/edit/${result.slug}?lang=${result.lang ?? lang}`);
+          // The language set next to the canvas stays, also after a rename.
+          const beside = new URLSearchParams(window.location.search).get("beside");
+          router.replace(`/admin/page/edit/${result.slug}?lang=${result.lang ?? lang}${beside ? `&beside=${beside}` : ""}`);
         }
         router.refresh();
       } else {

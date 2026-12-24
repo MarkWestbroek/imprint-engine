@@ -1,5 +1,5 @@
 import type { PageLayout, WidgetInstance } from "@imprint/content-core";
-import { guardReads, userSubject } from "@imprint/content-core";
+import { guardReads, localeReadOptions, userSubject } from "@imprint/content-core";
 import {
   AddWidgetButton,
   CellChrome,
@@ -19,10 +19,12 @@ import { Widget, type WidgetContext } from "../page-renderer";
 import { readOpts } from "../preview";
 import type { PageDraft } from "../studio/layout-ops";
 import type { AdminActions } from "./actions";
+import { followedVersion, pageChanges, rowsOf } from "./compare-state";
 import { draftKey, getDraft, setDraft } from "./drafts";
+import { isOutdated } from "./translation-state";
 import { withAccessOptions, withLocaleOptions } from "../forms";
 import { accessGroups } from "./members";
-import { isTranslatable, LanguageTabs, translationStart, translationState } from "./translations";
+import { BesideTabs, isTranslatable, LanguageTabs, translationStart, translationState } from "./translations";
 
 /**
  * Server half of the page studio: loads (or initialises) the draft, renders
@@ -35,13 +37,23 @@ import { isTranslatable, LanguageTabs, translationStart, translationState } from
  * (one component around the canvas, design/fase-4 decision) and, optionally,
  * its widget editor. Everything else — drafts, forms, the widget context —
  * the package builds itself.
+ *
+ * With `beside`, a second language of the same page stands next to the
+ * canvas, read only and row by row: the saved version of that language, to
+ * translate from or to review against. Any pair of the site's languages.
  */
+const changedMark = "border-l-4 border-accent pl-3";
+const ChangedNote = () => (
+  <p className="mb-2 text-xs font-semibold text-accent">Changed in the source since the version this translation follows</p>
+);
+
 export async function PageStudioScreen({
   admin,
   actions,
   slug,
   lang: givenLang,
   previewAs,
+  beside: givenBeside,
 }: {
   admin: AdminContext;
   actions: Pick<AdminActions, "studio" | "markTranslationCurrent">;
@@ -50,6 +62,8 @@ export async function PageStudioScreen({
   lang?: string;
   /** When editing a default-view template, the sample item to bind as subject. */
   previewAs?: string;
+  /** A second language to show next to the one being edited, read only. */
+  beside?: string;
 }) {
   const studio = admin.studio;
   if (!studio) {
@@ -111,6 +125,29 @@ export async function PageStudioScreen({
     locale: locales.includes(lang) ? lang : admin.imprint.uiLocale,
     page: { slug: slug ?? String(draft.meta.slug ?? ""), title: String(draft.meta.title ?? "") },
   };
+  // The language set next to the canvas: its saved version, read in its own language.
+  const beside = givenBeside && givenBeside !== lang ? givenBeside : undefined;
+  const besideItem = (beside && translations?.versions.find((v) => v.locale === beside)?.item) || null;
+  const besideCtx: WidgetContext | null =
+    beside && besideItem
+      ? {
+          ...ctx,
+          readOptions: { ...localeReadOptions(beside, defaultLocale, await readOpts()), includeDrafts: true },
+          locale: beside,
+          pathPrefix: beside === defaultLocale ? undefined : `/${beside}`,
+          page: { slug: slug!, title: String((besideItem.data as { title?: unknown }).title ?? "") },
+        }
+      : null;
+  const besideRows = besideItem ? rowsOf(besideItem.data) : [];
+  // Row next to row when both have the same build (a translation starts as a copy); else two columns of their own.
+  const aligned =
+    besideRows.length === draft.rows.length && besideRows.every((row, r) => row.cells.length === draft.rows[r]!.cells.length);
+  // Next to the source of an outdated translation: what changed there since the version this one follows.
+  const own = translations?.versions.find((v) => v.locale === lang);
+  const changes =
+    besideItem && translations?.source && beside === translations.source.lang && isOutdated(own?.item ?? null, translations.source, own?.follows)
+      ? pageChanges(followedVersion(await store.listVersions("page", slug!, beside), own?.follows ?? null)?.data, besideItem.data)
+      : null;
   const pageLang = typeof draft.meta.lang === "string" ? draft.meta.lang : lang;
   const widgetSchemas = admin.forms.widgets();
   const widgetLabel = (type: string) => widgetSchemas.find((w) => w.name === type)?.label ?? type;
@@ -118,7 +155,7 @@ export async function PageStudioScreen({
   const Chrome = studio.chrome;
 
   /** Real viewer when the config validates; a friendly placeholder until then. */
-  const preview = (widget: WidgetInstance) => {
+  const preview = (widget: WidgetInstance, as: WidgetContext = ctx) => {
     let valid: WidgetInstance;
     try {
       valid = admin.imprint.widgets.parse(widget);
@@ -130,7 +167,58 @@ export async function PageStudioScreen({
         </div>
       );
     }
-    return <Widget widget={valid} subject={subject} viewers={studio.viewers} ctx={ctx} />;
+    return <Widget widget={valid} subject={subject} viewers={studio.viewers} ctx={as} />;
+  };
+
+  const two = besideItem ? "grid grid-cols-2 gap-6" : "";
+  const besideBody = typeof (besideItem?.data as { body?: unknown } | undefined)?.body === "string" ? ((besideItem!.data as { body: string }).body) : "";
+
+  /** One row of the canvas, with its toolbars. */
+  const editRow = (row: PageDraft["rows"][number], r: number) => (
+    <div key={r}>
+      <RowChrome r={r} cellCount={row.cells.length}>
+        <div
+          className="grid items-start gap-3 lg:[grid-template-columns:var(--cols)]"
+          style={{
+            ["--cols" as string]: row.cells.map((cell) => `minmax(0,${cell.span}fr)`).join(" "),
+          }}
+        >
+          {row.cells.map((cell, c) => (
+            <CellChrome key={c} r={r} c={c} span={cell.span} canDelete={row.cells.length > 1}>
+              {cell.widgets.map((widget, w) => (
+                <WidgetShell key={w} path={{ r, c, w }} label={widgetLabel(widget.type)}>
+                  {preview(widget)}
+                </WidgetShell>
+              ))}
+              <AddWidgetButton r={r} c={c} widgetCount={cell.widgets.length} />
+            </CellChrome>
+          ))}
+        </div>
+      </RowChrome>
+      <InsertRowBar at={r + 1} />
+    </div>
+  );
+
+  /** The same row in the language set next to it: the real viewers, nothing to edit. */
+  const besideRow = (r: number) => {
+    const row = besideRows[r]!;
+    return (
+      <div key={r} lang={beside} className={`min-w-0 ${changes?.rows[r] ? changedMark : ""}`}>
+        {changes?.rows[r] && <ChangedNote />}
+        <div
+          className="grid items-start gap-3 lg:[grid-template-columns:var(--cols)]"
+          style={{ ["--cols" as string]: row.cells.map((cell) => `minmax(0,${cell.span}fr)`).join(" ") }}
+        >
+          {row.cells.map((cell, c) => (
+            <div key={c} className="min-w-0 space-y-3">
+              {cell.widgets.map((widget, w) => (
+                <div key={w}>{preview(widget, besideCtx!)}</div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -150,7 +238,8 @@ export async function PageStudioScreen({
       {/* data-wide: the admin shell lifts its reading-width cap for the studio */}
       <div data-wide="">
       <StudioTopBar isNew={!slug} />
-      {slug && translations && <LanguageTabs type="page" slug={slug} current={lang} state={translations} markCurrent={actions.markTranslationCurrent} />}
+      {slug && translations && <LanguageTabs type="page" slug={slug} current={lang} state={translations} markCurrent={actions.markTranslationCurrent} beside={beside} />}
+      {slug && translations && <BesideTabs slug={slug} current={lang} beside={besideItem ? beside : undefined} state={translations} />}
       {!locales.includes(pageLang) && (
         <p role="alert" className="mb-4 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
           <span className="font-semibold">Language:</span> this page is stored as <code>{pageLang}</code>, and this site
@@ -168,40 +257,59 @@ export async function PageStudioScreen({
         <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-line">
           <div className="flex min-h-[60vh] flex-col bg-background">
             <Chrome locale={locales.includes(lang) ? lang : undefined}>
-              <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-              {draft.body && (
-                <div className="mt-4 max-w-3xl">
-                  <Markdown>{draft.body}</Markdown>
-                </div>
-              )}
-              <div className="mt-6">
-                {draft.rows.length === 0 && <InsertRowBar at={0} prominent />}
-                {draft.rows.length > 0 && <InsertRowBar at={0} />}
-                {draft.rows.map((row, r) => (
-                  <div key={r}>
-                    <RowChrome r={r} cellCount={row.cells.length}>
-                      <div
-                        className="grid items-start gap-3 lg:[grid-template-columns:var(--cols)]"
-                        style={{
-                          ["--cols" as string]: row.cells.map((cell) => `minmax(0,${cell.span}fr)`).join(" "),
-                        }}
-                      >
-                        {row.cells.map((cell, c) => (
-                          <CellChrome key={c} r={r} c={c} span={cell.span} canDelete={row.cells.length > 1}>
-                            {cell.widgets.map((widget, w) => (
-                              <WidgetShell key={w} path={{ r, c, w }} label={widgetLabel(widget.type)}>
-                                {preview(widget)}
-                              </WidgetShell>
-                            ))}
-                            <AddWidgetButton r={r} c={c} widgetCount={cell.widgets.length} />
-                          </CellChrome>
-                        ))}
+              <div className={two}>
+                {besideItem && (
+                  <div lang={beside} className="min-w-0">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{beside} · read only</p>
+                    <div className={changes?.title ? changedMark : ""}>
+                      <h2 className="text-3xl font-semibold tracking-tight">{String((besideItem.data as { title?: unknown }).title ?? "")}</h2>
+                    </div>
+                    {besideBody && (
+                      <div className={`mt-4 max-w-3xl ${changes?.body ? changedMark : ""}`}>
+                        {changes?.body && <ChangedNote />}
+                        <Markdown>{besideBody}</Markdown>
                       </div>
-                    </RowChrome>
-                    <InsertRowBar at={r + 1} />
+                    )}
                   </div>
-                ))}
+                )}
+                <div className="min-w-0">
+                  {besideItem && <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{lang} · editing</p>}
+                  <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+                  {draft.body && (
+                    <div className="mt-4 max-w-3xl">
+                      <Markdown>{draft.body}</Markdown>
+                    </div>
+                  )}
+                </div>
               </div>
+              {besideItem && aligned ? (
+                <div className="mt-6">
+                  {draft.rows.length === 0 && <InsertRowBar at={0} prominent />}
+                  {draft.rows.map((row, r) => (
+                    <div key={r} className={`${two} border-t border-line pt-4 ${r > 0 ? "mt-4" : ""}`}>
+                      {besideRow(r)}
+                      <div className="min-w-0">
+                        {r === 0 && <InsertRowBar at={0} />}
+                        {editRow(row, r)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  {besideItem && besideRows.length + draft.rows.length > 0 && (
+                    <p className="mt-4 text-xs text-muted">The two versions have a different build; the rows are not set next to each other.</p>
+                  )}
+                  <div className={`mt-6 ${two}`}>
+                    {besideItem && <div className="min-w-0 space-y-6">{besideRows.map((_, r) => besideRow(r))}</div>}
+                    <div className="min-w-0">
+                      {draft.rows.length === 0 && <InsertRowBar at={0} prominent />}
+                      {draft.rows.length > 0 && <InsertRowBar at={0} />}
+                      {draft.rows.map((row, r) => editRow(row, r))}
+                    </div>
+                  </div>
+                </>
+              )}
             </Chrome>
           </div>
         </div>
