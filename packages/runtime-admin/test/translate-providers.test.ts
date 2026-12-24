@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { availableTranslators, translateTexts } from "../src/translate/providers";
+import { availableTranslators, claudeUsage, translateTexts, translateWithUsage, usageNote } from "../src/translate/providers";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -37,6 +37,41 @@ describe("translation services", () => {
     await assert.rejects(translateTexts("deepl", ["a"], "en", "nl"), (e: Error) => !e.message.includes("geheim") && /refused the key/.test(e.message));
     globalThis.fetch = (async () => new Response(JSON.stringify({ translations: [{ text: "x" }] }), { status: 200 })) as never;
     await assert.rejects(translateTexts("deepl", ["a", "b"], "en", "nl"), /returned 1 texts for 2/);
+  });
+
+  it("DeepL: the usage is the number of characters sent", async () => {
+    process.env.TRANSLATE_DEEPL_API_KEY = "k";
+    globalThis.fetch = (async () => new Response(JSON.stringify({ translations: [{ text: "Hallo" }, { text: "Café" }] }), { status: 200 })) as never;
+    const made = await translateWithUsage("deepl", ["Hello", "Café"], "en", "nl");
+    assert.deepEqual(made.usage, { provider: "deepl", characters: 9 });
+    assert.equal(usageNote(made.usage), "DeepL: 9 characters of the quota");
+  });
+
+  it("Claude: the cost is tokens times the list price of the model that answered", () => {
+    // 2,000 in at $4 and 1,500 out at $20 per million: $0.008 + $0.030.
+    const usage = claudeUsage("claude-opus-5-6", { input_tokens: 2000, output_tokens: 1500, iterations: null });
+    assert.deepEqual(usage, { provider: "claude", model: "claude-opus-5-6", inputTokens: 2000, outputTokens: 1500, costMicro: 38000 });
+    assert.equal(usageNote(usage), "Claude (claude-opus-5-6): 2,000 tokens in, 1,500 out, about $0.04");
+    assert.equal(claudeUsage("claude-opus-5", { input_tokens: 1_000_000, output_tokens: 0 }).costMicro, 5_000_000, "the longest matching id decides");
+  });
+
+  it("Claude: a request another model took over counts every attempt, each at its own price", () => {
+    const usage = claudeUsage("claude-opus-4-8", {
+      input_tokens: 1000,
+      output_tokens: 800,
+      iterations: [
+        { type: "message", model: "claude-opus-5-6", input_tokens: 1000, output_tokens: 100 },
+        { type: "fallback_message", model: "claude-opus-4-8", input_tokens: 1000, output_tokens: 800 },
+      ],
+    });
+    // 1,000×4 + 100×20 for the attempt that declined, 1,000×5 + 800×25 for the one that answered.
+    assert.deepEqual([usage.inputTokens, usage.outputTokens, usage.costMicro], [2000, 900, 31000]);
+  });
+
+  it("Claude: a model without a known price gives tokens and no amount", () => {
+    const usage = claudeUsage("claude-next-9", { input_tokens: 10, output_tokens: 20 });
+    assert.equal(usage.costMicro, undefined);
+    assert.equal(usageNote(usage), "Claude (claude-next-9): 10 tokens in, 20 out, price unknown");
   });
 
   it("nothing to translate asks no service", async () => {

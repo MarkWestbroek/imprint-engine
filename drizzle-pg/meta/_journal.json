@@ -57,6 +57,13 @@
       "when": 1794570547646,
       "tag": "0007_mute_salo",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798105324298,
+      "tag": "0008_wide_siren",
+      "breakpoints": true
     }
   ]
 }

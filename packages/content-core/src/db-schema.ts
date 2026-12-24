@@ -176,6 +176,31 @@ export const searchLog = mysqlTable(
 );
 
 /**
+ * What the studio's "Translate" button spent: one row per translation a
+ * service made (who, which page, from and to which language, the tokens or
+ * characters, and for a service with a known price the cost in millionths of
+ * a US dollar). No texts. Kept 400 days.
+ */
+export const translationLog = mysqlTable(
+  "translation_log",
+  {
+    id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+    at: datetime("at", { fsp: 3 }).notNull(),
+    provider: varchar("provider", { length: 20 }).notNull(),
+    model: varchar("model", { length: 80 }),
+    fromLang: varchar("from_lang", { length: 16 }).notNull(),
+    toLang: varchar("to_lang", { length: 16 }).notNull(),
+    slug: varchar("slug", { length: 255 }).notNull(),
+    userName: varchar("user_name", { length: 100 }).notNull(),
+    inputTokens: int("input_tokens").notNull().default(0),
+    outputTokens: int("output_tokens").notNull().default(0),
+    characters: int("characters").notNull().default(0),
+    costMicro: int("cost_micro"),
+  },
+  (t) => [index("idx_translation_log_at").on(t.at)]
+);
+
+/**
  * Notifications (design/communities.md §4.4, G3c): what happened that a
  * member wants to know — a reply, a comment on your post, a changed passage
  * you annotated, a membership decision. Personal data in the user store, like

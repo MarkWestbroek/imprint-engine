@@ -697,14 +697,23 @@ export function TranslateBar({
 }) {
   const [busy, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  // What the last translation of this page used: kept over the reload that shows the new draft.
+  const noteKey = `imprint-translation-note:${slug}:${lang}`;
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    setNote(window.sessionStorage.getItem(noteKey));
+  }, [noteKey]);
   const run = (service: { id: string; label: string }) => {
     if (!window.confirm(`Replace the ${lang} draft with a translation of the saved ${from} version, made by ${service.label}?\n\nNothing is saved until you press Save; "Undo changes" brings the saved ${lang} version back.`)) return;
     setError(null);
     startTransition(async () => {
       const result = await translate(slug, lang, from, service.id);
       // A full reload: every field of the sidebar must show the new draft.
-      if (result.ok) window.location.reload();
-      else setError(result.error ?? "The translation failed");
+      if (result.ok) {
+        if (result.note) window.sessionStorage.setItem(noteKey, result.note);
+        else window.sessionStorage.removeItem(noteKey);
+        window.location.reload();
+      } else setError(result.error ?? "The translation failed");
     });
   };
   return (
@@ -724,6 +733,7 @@ export function TranslateBar({
         </button>
       ))}
       {busy && <span className="text-muted">translating… this can take a minute</span>}
+      {!busy && !error && note && <span className="text-muted">Last translation — {note}</span>}
       {error && (
         <span role="alert" className="text-red-400">
           {error}

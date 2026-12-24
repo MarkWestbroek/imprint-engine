@@ -232,6 +232,24 @@ export function userStoreContract(name: string, factory: () => Promise<UserStore
       assert.equal((await users.searchStats(at(0))).total, 1, "older than 400 days is gone");
     });
 
+    it("translation costs: summed per service, a translation without a price counted apart", async () => {
+      const users = await factory();
+      const at = (h: number) => new Date(Date.UTC(2026, 11, 24, h));
+      const page = { fromLang: "en", toLang: "nl", slug: "vedaji", userName: "ann" };
+      await users.logTranslation({ ...page, provider: "claude", model: "claude-opus-5-6", inputTokens: 1000, outputTokens: 900, costMicro: 22000 }, at(8));
+      await users.logTranslation({ ...page, toLang: "fr", provider: "claude", model: "some-new-model", inputTokens: 500, outputTokens: 400 }, at(9));
+      await users.logTranslation({ ...page, provider: "deepl", characters: 3200 }, at(10));
+      const stats = await users.translationStats(at(0));
+      assert.equal(stats.count, 3);
+      assert.deepEqual(stats.services, [
+        { provider: "claude", count: 2, inputTokens: 1500, outputTokens: 1300, characters: 0, costMicro: 22000, unpriced: 1 },
+        { provider: "deepl", count: 1, inputTokens: 0, outputTokens: 0, characters: 3200, costMicro: 0, unpriced: 1 },
+      ]);
+      assert.equal((await users.translationStats(at(9))).count, 2, "since");
+      await users.logTranslation({ ...page, provider: "deepl", characters: 10 }, new Date(Date.UTC(2028, 1, 1)));
+      assert.equal((await users.translationStats(at(0))).count, 1, "older than 400 days is gone");
+    });
+
     it("removes users; unknown names are an error", async () => {
       const users = await factory();
       await users.remove("mark");

@@ -296,7 +296,10 @@ zien, inclusief header en footer.
   opbouw, afbeeldingen en instellingen komen van de bron; alleen de teksten
   voor de lezer worden vertaald, en interne links gaan naar de juiste taal
   (`/events` wordt `/nl/events`). Er wordt niets opgeslagen: lees het na,
-  verbeter het en druk op *Save*, of zet het terug met *Undo changes*. De
+  verbeter het en druk op *Save*, of zet het terug met *Undo changes*. Na
+  de vertaling staat naast de knoppen wat die gebruikte: **Last translation —
+  Claude (…): 2,100 tokens in, 1,800 out, about $0.04**, of bij DeepL het
+  aantal tekens. Het totaal staat onder *Statistieken*. De
   tekst van de pagina gaat hiervoor naar de gekozen dienst. Zonder sleutel is
   er geen knop.
 - **Taal**: een nieuwe pagina krijgt de taal van de site. Het veld **lang** in
@@ -1968,6 +1971,11 @@ Onder **Overzicht → Statistieken** in de admin staat wat bezoekers doen:
 - **Zonder resultaat**: wat mensen zochten en niet vonden. Dat is de
   nuttigste lijst: kandidaten voor nieuwe inhoud, of voor een woord dat in
   een bestaande pagina ontbreekt.
+- **Automatische vertalingen** (onderaan, zodra de vertaalknop is
+  gebruikt): per periode en per dienst het aantal vertalingen, het verbruik
+  en bij Claude de kosten in dollars. Dat bedrag is een schatting: tokens
+  maal de catalogusprijs. De rekening zelf staat in de Claude Console. DeepL
+  rekent per teken binnen een abonnement; daar staat het aantal tekens.
 - **Bezoek**: hoeveel bezoekers, welke pagina's, waar ze vandaan komen,
   welke browsers. Het komt uit het logboek van de webserver; er staat
   niets in de pagina's en er zijn geen cookies, dus bezoekers hoeven
