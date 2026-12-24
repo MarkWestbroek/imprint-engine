@@ -199,6 +199,12 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       aan met vier wrappers, `AdminActions.translations` en het routebestand
       `[type]/changes/[...slug]`. Ook nog open: voorstellen voor andere typen
       dan pagina's, en een overzicht van alle openstaande voorstellen.
+- [ ] **Lettertypen lokaal op de andere sites** — tien sites halen hun
+      lettertypen nog met `next/font/google` op tijdens de build; een
+      mislukte download laat de build falen (gezien bij vedatour, 24-12-2026).
+      vedatour levert ze nu zelf mee (`app/fonts.css`); de rest kan dezelfde
+      weg volgen. Idem `<html lang>` per taal op paratmos, pi, omnium en
+      imprint (nu een `lang` op een omhullend element).
 - [ ] **Drafts in een tabel** i.p.v. procesgeheugen — een niet-opgeslagen
       studio-concept overleeft nu geen serverherstart. _(bekend; M)_
 - [x] **Users-beheer in de admin** — `/admin/users` (admins: toevoegen, rol,
