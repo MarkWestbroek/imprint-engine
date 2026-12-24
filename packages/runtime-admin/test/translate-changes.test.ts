@@ -50,6 +50,18 @@ describe("planChanges", () => {
     assert.equal(texts[0]!.markdown, "Kom zoals je bent. Meer over [de tour](/nl).", "links in a new translation go to the target language");
   });
 
+  it("a block removed from the source leaves the translation too, without anything to translate", () => {
+    const en2 = structuredClone(en1);
+    en2.layout.rows.shift();
+    const plan = planChanges(en1, en2, nl1, none, l);
+    assert.deepEqual(plan.changes, []);
+    const rows = (plan.apply([]).data as typeof nl1).layout.rows as ReturnType<typeof widget>[];
+    assert.equal(rows.length, 1);
+    // The block that stays keeps the translation it had, although it moved up a row.
+    assert.deepEqual(rows[0]!.cells[0]!.widgets[0]!.config, { title: "Wat je kunt verwachten", markdown: "**Kirtan** is samen zingen, zoals wij dat zeggen." });
+    assert.equal(samePage(plan.apply([]).data, nl1), false);
+  });
+
   it("without a followed version everything is translated; without changes nothing is", () => {
     assert.equal(planChanges(null, en1, nl1, none, l).changes.length, 5);
     const plan = planChanges(en1, en1, nl1, none, l);

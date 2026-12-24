@@ -121,6 +121,10 @@ wanneer, en een **Restore**-knop. Terugrollen is dus altijd veilig.
 Onder **Validity** kun je publicatie plannen: "geldig vanaf" (verschijnt dan
 pas op de site) en "geldig tot".
 
+De lijsten tonen onder **Saved** wanneer de versie is opgeslagen en onder **By**
+door wie, voor de taal die je bovenin hebt gekozen. Heb je een eigen "geldig
+vanaf" opgegeven, dan staat die er klein onder.
+
 **Tijden in de admin** staan in de tijd van je eigen computer of telefoon:
 wie in Sofia werkt ziet Bulgaarse tijd, wie in Utrecht werkt Nederlandse.
 Dat geldt voor de lijsten, de geschiedenis, de meldingen bij vertalingen, de

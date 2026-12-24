@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ALL_VERSIONS, listRows, type ListItem } from "./list-rows";
+import { ALL_VERSIONS, listRows, ownValidity, type ListItem } from "./list-rows";
 import { LocalTime } from "./local-time";
 
 /**
@@ -74,7 +74,7 @@ export function ItemList({
             <th className="py-2 pr-4">Slug</th>
             {(flat || !translatable) && <th className="py-2 pr-4">Lang</th>}
             {translatable && <th className="py-2 pr-4">{flat ? "Translations" : "Other languages"}</th>}
-            <th className="py-2 pr-4">Valid from</th>
+            <th className="py-2 pr-4">Saved</th>
             <th className="py-2 pr-4">By</th>
             <th className="py-2"></th>
           </tr>
@@ -128,7 +128,20 @@ export function ItemList({
                     </span>
                   </td>
                 )}
-                <td className="py-2.5 pr-4 text-muted">{inLang ? <LocalTime at={shown.validFrom} /> : "—"}</td>
+                <td className="py-2.5 pr-4 text-muted">
+                  {inLang ? (
+                    <>
+                      <LocalTime at={shown.savedAt} />
+                      {ownValidity(shown) && (
+                        <span className="block text-xs">
+                          valid from <LocalTime at={shown.validFrom} />
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </td>
                 <td className="py-2.5 pr-4 text-muted">{inLang ? (shown.createdBy ?? "—") : "—"}</td>
                 <td className="py-2.5 text-right">
                   <span className="flex justify-end gap-2">
