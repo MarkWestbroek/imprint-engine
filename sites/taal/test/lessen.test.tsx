@@ -354,6 +354,23 @@ describe("taal: Hindi for Dutch readers", () => {
     assert.equal(ingangVoor("/nl/polski", TAAL.ui, menus).ingang.pakket, "pl");
     assert.equal(ingangVoor("/nl", TAAL.ui, menus).ingang.pakket, "pl");
   });
+
+  it("names the reader's language per address, for <html lang> (app/(site)/[[...slug]]/layout.tsx)", () => {
+    const menus = { "main-hi": [{ href: "/over-hindi", label: "Over" }], "main-en": [{ href: "/about-the-method", label: "Method" }] };
+    const lezer = (path: string) => ingangVoor(path, TAAL.ui, menus).lezer;
+    assert.equal(lezer("/"), "pl");
+    assert.equal(lezer("/pl/nederlands/ik-ben"), "pl");
+    assert.equal(lezer("/en"), "en");
+    assert.equal(lezer("/en/nederlands"), "en");
+    assert.equal(lezer("/nl"), "nl");
+    assert.equal(lezer("/nl/polski"), "nl");
+    assert.equal(lezer("/hindi"), "nl");
+    assert.equal(lezer("/nl/hindi/namaste"), "nl");
+    // A page of the store has no language in its address: that of the entrance whose menu links to it.
+    assert.equal(lezer("/over-hindi"), "nl");
+    assert.equal(lezer("/about-the-method"), "en");
+    assert.equal(lezer("/onbekend"), "pl");
+  });
 });
 
 describe("taal: the grammar reference", () => {

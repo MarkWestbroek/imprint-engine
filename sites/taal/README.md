@@ -32,6 +32,6 @@ zonder opname leest de browser de zin zelf voor.
 De Poolse teksten (de vaste teksten in `packages/plugin-taal/src/i18n.ts`,
 het menu en de pagina *O metodzie*) zijn een eerste vertaling en moeten nog
 door iemand die Pools spreekt worden nagelezen. Tot die tijd staat de site op
-`noindex` (`src/app/layout.tsx`).
+`noindex` (`src/components/root.tsx`).
 
 Op de VPS: zie "Een site erbij" in `docs/deploy-vps.md`.
