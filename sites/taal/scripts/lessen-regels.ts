@@ -4,7 +4,7 @@ import { GRAMMATICA, WOORDEN } from "@imprint/plugin-taal/href";
 import { parseGrammatica, parseLes } from "@imprint/plugin-taal/import";
 import { zinnen } from "@imprint/plugin-taal/audio";
 import type { Grammatica, Les } from "@imprint/plugin-taal/schemas";
-import { heeftSchrift, klinktAls, metSchrift, transliteratie } from "@imprint/plugin-taal/schrift";
+import { heeftSchrift, inSchriftVan, klinktAls, metSchrift, transliteratie } from "@imprint/plugin-taal/schrift";
 import { vormenKloppen } from "@imprint/plugin-taal/tekst";
 
 /**
@@ -30,6 +30,7 @@ const PAKKET: Record<string, { lezers: string[]; ookVoor: string[]; vanaf: numbe
   nl: { lezers: ["pl", "en", "nl"], ookVoor: ["en"], vanaf: 1 },
   pl: { lezers: ["nl"], ookVoor: [], vanaf: 0 },
   hi: { lezers: ["nl"], ookVoor: [], vanaf: 0 },
+  pa: { lezers: ["nl"], ookVoor: [], vanaf: 0 },
 };
 const pakketVan = (taal: string) => PAKKET[taal] ?? { lezers: [], ookVoor: [], vanaf: 0 };
 
@@ -120,7 +121,7 @@ function controleerSchrift(les: Les): string[] {
     ...les.brokken,
     ...les.oefeningen.flatMap((o) => (o.type === "orden" ? [o.zin] : o.type === "luister" ? [o.tekst] : "antwoorden" in o ? o.antwoorden : [])),
   ];
-  for (const tekst of gezegd) if (tekst && !heeftSchrift(tekst)) fouten.push(`not in the script of ${les.taal}: ${tekst}`);
+  for (const tekst of gezegd) if (tekst && !inSchriftVan(les.taal, tekst)) fouten.push(`not in the script of ${les.taal}: ${tekst}`);
   const teksten = [...gezegd, les.titel, ...les.oefeningen.flatMap((o) => ("opties" in o ? o.opties : []))].filter(heeftSchrift).map((t) => t.trim());
   const woorden = new Set(teksten.flatMap((t) => t.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, ""))));
   for (const [tekst, rom] of Object.entries(les.uitspraak)) {

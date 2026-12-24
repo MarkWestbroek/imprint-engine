@@ -846,6 +846,7 @@ een eigen menu, allebei gewoon te bewerken in de admin:
 | Engels | `/en` | `home-en` | `main-en` |
 | Nederlands (leert Pools) | `/nl` | `home-nl` | `main-nl` |
 | Nederlands (leert Hindi) | `/hindi` | `home-hi` | `main-hi` |
+| Nederlands (leert Punjabi) | `/punjabi` | `home-pa` | `main-pa` |
 
 Een losse pagina (zoals *The method*, `/about-the-method`) hoort bij de ingang
 waarvan het menu ernaar linkt: daar krijgt hij dat menu en die voettekst.
@@ -892,6 +893,16 @@ toelaten (**-ने देना**), blijven doen (**करते रहना**
 over één persoon (**वे**, **उन्होंने**), **अपना**, **तू** en spreektaal om
 te herkennen, **चाहना कि** en **ताकि**, en de partikels **ही**, **भी**,
 **तो**. Elke les linkt naar zijn grammatica.
+
+**De Punjabi-cursus** (`/punjabi`, lessen onder `/nl/punjabi/…`) heet
+*Haulī-haulī* en werkt als de Hindi-cursus: id's met `pa-` (`pa-0-01`),
+`taal: pa`, het Punjabi in het Gurmukhi met de uitspraak in Latijnse letters
+eronder, en typen mag in gewone letters (*mainu chah chahidi hai*). Fase 0
+heeft 10 lessen (kennismaken, de markt, de riksja, de weg, familie, eten,
+afspreken) en 11 grammatica-onderwerpen. Punjabi heeft tonen; de
+romanisering laat ze niet zien, de grammatica (*Uitspraak*) legt ze uit. Een
+woordzoeker is er nog niet. De opnamen maak je in de admin (Taal → Audio)
+met de stem `pa-IN-VaaniNeural`.
 
 **Zoek een woord in het Hindi** (`/nl/hindi/woorden`, menu *Woorden*). Typ
 een zelfstandig naamwoord of werkwoord, in het Devanagari of gewoon in

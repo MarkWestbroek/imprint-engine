@@ -1399,6 +1399,22 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [ ] Hindi: verder dan fase 4 (leesteksten, **-ने वाला** als bijzin,
             gezegden, getallen boven 100 en data), bijvoeglijke naamwoorden
             in de woordenlijst. **M**
+      - [x] ~~Punjabi voor Nederlandstaligen, fase 0~~ — `/nl/punjabi`,
+            ingang `/punjabi`: 10 lessen en 11 grammatica-onderwerpen in het
+            Gurmukhi, romanisering met een tabel per schrift (24-12).
+      - [ ] Punjabi: laten nalezen door iemand die Punjabi spreekt, vóór de
+            cursus openbaar wordt. Geschreven door Claude, en minder zeker
+            dan het Hindi. De romanisering toont de tonen niet. Twijfels uit fase 0:
+            **ਭਾਜੀ** als aanspreekvorm (Amritsar; elders **ਵੀਰ ਜੀ**); **ਅੰਬ
+            ਕਿੰਨੇ ਦਾ ਹੈ?**; **ਖੰਡ** tegenover **ਚੀਨੀ**; **ਦੁਬਾਰਾ ਬੋਲੋ ਜੀ**;
+            **ਇਹ ਲਓ** (spreektaal **ਆਹ ਲਓ**); geschreven **ਹਨ** tegenover
+            gesproken **ਨੇ**; **ਚਾਹ ਪੀਂਦੇ ਹਾਂ** als voorstel en **ਕੱਲ੍ਹ ਮਿਲਦੇ
+            ਹਾਂ**; **ਖਾਣਾ ਬਹੁਤ ਸੁਆਦ ਹੈ**; **ਪਤਨੀ**; de spelling van 11–19;
+            de beschrijving van de tonen in Nederlandse letters.
+      - [ ] Punjabi: eigen hostnaam (voorstel `boli.imprint-engine.nl`:
+            A-record en Caddy-blok dat `/` naar `/punjabi` herschrijft),
+            opnamen (stem `pa-IN-VaaniNeural`, kost Azure-tegoed), fase 1,
+            en een woordzoeker (Wiktionary heeft weinig Punjabi). **M**
       - [x] ~~Hindi: plaatjes bij de woorden~~ — 217 woorden, op de
             CLDR-naam in het Hindi plus ≈150 met de hand (10-12).
       - [ ] Poolse woordenlijst: Nederlandse betekenis in plaats van de

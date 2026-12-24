@@ -16,6 +16,7 @@ export const STEMMEN: Record<string, { locale: string; voice: string }> = {
   it: { locale: "it-IT", voice: "it-IT-ElsaNeural" },
   de: { locale: "de-DE", voice: "de-DE-KatjaNeural" },
   hi: { locale: "hi-IN", voice: "hi-IN-SwaraNeural" },
+  pa: { locale: "pa-IN", voice: "pa-IN-VaaniNeural" },
 };
 export type Stemmen = typeof STEMMEN;
 

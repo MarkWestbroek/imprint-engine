@@ -2315,7 +2315,10 @@ staat er op dezelfde manier (`lessen/hi/`, `grammatica/hi/`, `/nl/hindi/…`),
 met een ingang `/hindi` (`home-hi`, `main-hi`): de lezer is net als bij het
 Pools Nederlands, dus de start kan niet `/nl` zijn. `ingangVoor` kijkt eerst of
 het adres de start van een ingang is. bhasha.imprint-engine.nl herschrijft `/`
-naar `/hindi`. Alles van de lessen zit in `@imprint/plugin-taal`.
+naar `/hindi`. Het vierde pakket, **Punjabi** (`lessen/pa/`,
+`grammatica/pa/`, `/nl/punjabi/…`, ingang `/punjabi` met `home-pa` en
+`main-pa`), gaat net zo, nog zonder woordenlijst en zonder eigen hostnaam.
+Alles van de lessen zit in `@imprint/plugin-taal`.
 
 **`<html lang>` per adres.** De site heeft geen ene root-layout: alleen een
 layout onder een dynamisch segment kent het adres, en de taal van het
@@ -2329,7 +2332,7 @@ de andere is een volledige paginalading (alleen naar account, contact en de
 admin).
 
 **Een taal met een eigen schrift** (`schrift.ts`, puur). Bij een taal uit
-`SCHRIFTTALEN` (nu `hi`) krijgt elke tekst in dat schrift een romanisering
+`SCHRIFTTALEN` (`hi` in het Devanagari, `pa` in het Gurmukhi) krijgt elke tekst in dat schrift een romanisering
 eronder (`latijn.tsx`, geen hooks: server en oefeningen). `transliteratie`
 maakt die letter voor letter, met de regel voor de ingebouwde *a* die het
 Hindi laat vallen (van rechts naar links: समझना → *samajhnā*). Uitzonderingen
@@ -2340,6 +2343,14 @@ vergeleken), en dat wat gezegd wordt in het schrift staat. `typGoed`
 vergelijkt een antwoord in Latijnse letters met de romanisering van het
 antwoord via `los()`: zonder accenten, *ee*→*i*, *chh*→*c*, een nasale *n* en
 een slot-*a* weg, zodat *main theek hoon* en *maiṁ ṭhīk hūṁ* gelijk zijn.
+De machine is één functie met een tabel per schrift (`SCHRIFTEN`); een woord
+kiest zijn tabel op zijn tekens. Gurmukhi heeft drie eigen regels: de addak ੱ
+verdubbelt de volgende medeklinker (ਪੱਕਾ → *pakkā*) en houdt de klinker
+ervoor; tippi ੰ en bindi ਂ zijn één nasaal; een ਹ, ਰ of ਵ onder een
+medeklinker hoort bij die medeklinker (ਪੜ੍ਹਨਾ → *paṛhnā*). De tonen van het
+Punjabi staan niet in de romanisering. `inSchriftVan(taal, tekst)` zegt of
+een tekst in het schrift van die taal staat (de lescontrole weigert
+Devanagari in een Punjabi-les).
 
 **Zoek een woord in het Hindi** (`woorden.ts`: `HindiWoordenlijst`,
 `hindiZoekvorm`). `sites/taal/scripts/woorden-maken-hi.ts` maakt
