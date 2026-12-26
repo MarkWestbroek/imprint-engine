@@ -9,7 +9,7 @@ import { createMemoryDb, MemoryContentStore } from "@imprint/content-core/memory
 import type { AdminContext, AdminSession } from "../src/admin-context";
 import { assetsRoute, deleteTaglist, editTag, IngestRefused, ingestFiles, normalizeTag, replaceAssetFile, saveTaglist, serveAsset } from "../src/admin-server/media";
 import { publicOrigin } from "../src/admin-server/media-api";
-import { processUpload, readMidi, readSysex, readWav, UploadError } from "../src/media/process";
+import { checkUpload, processUpload, readMidi, readMp3, readSysex, readWav, readZip, UploadError } from "../src/media/process";
 import { resolveMedia } from "../src/media/resolve";
 
 /**
@@ -59,6 +59,36 @@ describe("file kinds", () => {
     assert.equal(out.kind, "audio");
     assert.equal(out.mime, "audio/wav");
     assert.equal(out.variants.length, 0);
+  });
+
+  it("MP3: recognised by its first frame, with or without an ID3 tag; rate and channels from it", async () => {
+    // MPEG-1 layer III, 128 kbit/s, 44.1 kHz, joint stereo; then MPEG-2, 64 kbit/s, 24 kHz, mono.
+    const frame = (header: number[]) => Uint8Array.from([...header, ...new Array<number>(60).fill(0)]);
+    const stereo = frame([0xff, 0xfb, 0x90, 0x64]);
+    const tagged = Uint8Array.from([0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 12, ...new Array<number>(12).fill(0), ...stereo]);
+    assert.deepEqual(readMp3(stereo), { sampleRate: 44100, channels: 2 });
+    assert.deepEqual(readMp3(frame([0xff, 0xf3, 0x84, 0xc4])), { sampleRate: 24000, channels: 1 });
+    for (const bytes of [stereo, tagged]) {
+      const out = await processUpload(bytes, "none");
+      assert.deepEqual([out.kind, out.mime, out.ext], ["audio", "audio/mpeg", "mp3"]);
+    }
+    // A tag without a frame after it, and a JPEG (also FF …), are not MP3.
+    await assert.rejects(processUpload(tagged.subarray(0, 22), "none"), (e: unknown) => e instanceof UploadError && e.status === 415);
+    await assert.rejects(processUpload(Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0]), "none"));
+  });
+
+  it("zip: any zip is data, with its number of files; a cut-off one is refused", async () => {
+    const local = [0x50, 0x4b, 3, 4, ...new Array<number>(26).fill(0)];
+    const end = (entries: number) => [0x50, 0x4b, 5, 6, 0, 0, 0, 0, entries, 0, entries, 0, ...new Array<number>(10).fill(0)];
+    const zip = Uint8Array.from([...local, ...local, ...end(2)]);
+    assert.deepEqual(readZip(zip), { format: "zip", entries: 2 });
+    const out = await processUpload(zip, "none");
+    assert.deepEqual([out.kind, out.mime, out.ext, out.data], ["data", "application/zip", "zip", { format: "zip", entries: 2 }]);
+    assert.equal((await processUpload(Uint8Array.from(end(0)), "none")).data?.entries, 0);
+    const cut = Uint8Array.from(local);
+    await assert.rejects(processUpload(cut, "none"), (e: unknown) => e instanceof UploadError && e.status === 400);
+    assert.throws(() => checkUpload(cut), (e: unknown) => e instanceof UploadError && e.status === 400);
+    assert.equal(checkUpload(zip), "data");
   });
 
   it("MIDI: format, tracks and ppq from MThd", async () => {
