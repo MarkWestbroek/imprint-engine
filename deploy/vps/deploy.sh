@@ -181,12 +181,18 @@ dc up -d --wait postgres
 if [ -n "${MUSICBRAIN_S3_ENDPOINT:-}${IMPRINT_S3_ENDPOINT:-}${TAAL_S3_ENDPOINT:-}" ]; then dc up -d --wait minio; fi
 dc build tools
 
+# Wat een build meldt maar niet laat mislukken ("[imprint] WARNING", bv. een
+# pagina zonder haar partituur) verdwijnt in honderden regels: onderaan herhaald.
+build_log="$(mktemp)"; warnings="$(mktemp)"
+trap 'rm -f "$build_log" "$warnings"' EXIT
+
 for site in $SITES; do
   echo "── $site: migreren"
   tools "$site" npm run db:migrate:pg
   tools "$site" npm run db:migrate:plugins -- --site="$site"   # eigen tabellen van plugins (design/plugin-opslag.md)
   echo "── $site: bouwen"
-  BUILD_ID="$(date +%s)" BUILD_DATABASE_URL="$(db_url "$site" "127.0.0.1:${PG_PORT:-5434}")" dc build "$site"
+  BUILD_ID="$(date +%s)" BUILD_DATABASE_URL="$(db_url "$site" "127.0.0.1:${PG_PORT:-5434}")" dc build "$site" 2>&1 | tee "$build_log"
+  { grep -o '\[imprint\] WARNING.*' "$build_log" || true; } | sort -u | sed "s/^/$site: /" >> "$warnings"
   echo "── $site: herstarten"
   dc up -d --wait "$site"
 done
@@ -199,3 +205,7 @@ docker image prune -f >/dev/null || true
 docker builder prune -f --max-used-space "${BUILD_CACHE_MAX:-3gb}" >/dev/null || true
 dc ps
 echo "── schijf: $(df -h / | awk 'NR==2 {print $3 " van " $2 " in gebruik (" $5 "), " $4 " vrij"}')"
+if [ -s "$warnings" ]; then
+  echo "── LET OP: de build slaagde, met waarschuwingen (oorzaak weg? opnieuw uitrollen)"
+  cat "$warnings"
+fi

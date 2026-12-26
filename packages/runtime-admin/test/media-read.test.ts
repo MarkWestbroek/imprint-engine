@@ -58,7 +58,23 @@ test("a file that is not on disk (an image build) comes from the running site; e
     server.closeAllConnections();
     await new Promise((done) => server.close(done));
   }
-  await assert.rejects(async () => readMediaText(await build(baseUrl), "asset:x"), /is missing/);
+  await assert.rejects(async () => readMediaText(await build(baseUrl), "asset:x"), /"x" is missing: not on disk, and 127\.0\.0\.1:\d+ did not answer/);
+});
+
+test("a running site that has no such file: the error names the status", async () => {
+  const server = createServer((_, res) => {
+    res.statusCode = 503;
+    res.end("busy");
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const ctx = { ...(await libraryCtx("public")), assets: { urlBase: "/api/assets", read: async () => null }, store: { getSiteConfig: async () => ({ baseUrl }) } } as unknown as WidgetContext;
+  try {
+    await assert.rejects(async () => readMediaText(ctx, "asset:x"), /"x" is missing: not on disk, and 127\.0\.0\.1:\d+ answered 503/);
+  } finally {
+    server.closeAllConnections();
+    await new Promise((done) => server.close(done));
+  }
 });
 
 test("a path stays inside public/", async () => {
