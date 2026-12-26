@@ -13,21 +13,7 @@
                 "type": "liedjes",
                 "config": {
                   "titel": "Zelf zingen",
-                  "tekst": "In de film lichten de woorden op als je ze zingt. De muziek is er ook zonder melodie, voor thuis of in de klas.",
-                  "liedjes": [
-                    {
-                      "titel": "Donker is de aarde",
-                      "url": "/films/donker-is-de-aarde"
-                    },
-                    {
-                      "titel": "Daar waren eens drie Koningen",
-                      "url": "/films/daar-waren-eens-drie-koningen"
-                    },
-                    {
-                      "titel": "Als de zon is heengegaan",
-                      "url": "/films/als-de-zon-is-heengegaan"
-                    }
-                  ]
+                  "tekst": "In de film lichten de woorden op als je ze zingt. De muziek is er ook zonder melodie, voor thuis of in de klas."
                 }
               }
             ]

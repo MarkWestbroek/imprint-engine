@@ -81,6 +81,9 @@ test("with a film the three places are offered; the chosen one is drawn", async 
   assert.match(await html(film), /aria-pressed="true"[^>]*>Onder de film/);
   assert.match(await html({ ...film, place: "corner" }), /data-score-mini/);
   assert.match(await html({ ...film, place: "over" }), /data-score-over/);
+  const alone = await html({ ...film, place: "none" });
+  assert.match(alone, /aria-pressed="true"[^>]*>Alleen film/);
+  assert.doesNotMatch(alone, /data-score-bar/);
   assert.throws(() => ScoreConfig.parse({ ...film, video: "https://www.youtube.com/watch?v=abcdefg" }), /cannot follow/);
 });
 

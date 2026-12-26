@@ -26,6 +26,28 @@
           {
             "widgets": [
               {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 1 minuut 47",
+                  "tekst": "Een liedje voor de herfst en de advent, met krijt getekend. Een gouden draad beweegt met de melodie mee.",
+                  "beeld": "/beeld/donker-is-de-aarde.jpg",
+                  "alt": "Krijttekening van kale bomen in de nacht, met een draad van licht ertussen",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "advent",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/donker-is-de-aarde-opening.jpg",
+                  "openingAlt": "Krijttekening: een kind met een lichtje loopt door een spiraal van kaarsen, met huisjes op de achtergrond"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
                 "type": "text",
                 "config": {
                   "markdown": "Een liedje voor de herfst en de advent, van Michaël tot Kerstmis. De film is getekend als krijt op een schoolbord. De gouden draad beweegt met de melodie mee, en onderaan lichten de woorden op als je ze zingt."

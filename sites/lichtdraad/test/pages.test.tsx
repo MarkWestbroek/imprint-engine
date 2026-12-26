@@ -7,6 +7,7 @@ import { prerenderToNodeStream } from "react-dom/static";
 
 import { FileContentStore } from "@imprint/content-core";
 import { PageRenderer, type WidgetContext } from "@imprint/runtime-admin";
+import { dagenTot, eersteDagVanPasen, JAARFEESTEN, opKalender } from "../src/lib/jaarfeesten";
 import { threadPath } from "../src/components/draad";
 import { widgetComponents } from "../src/widgets/components";
 import { widgetRegistry } from "../src/widgets/registry";
@@ -17,14 +18,14 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const store = new FileContentStore(path.join(ROOT, "content"), { widgets: widgetRegistry });
 const ctx: WidgetContext = { store, writableStore: null, readOptions: {} };
 
-async function renderPage(slug: string): Promise<string> {
+async function renderPage(slug: string, asOf?: Date): Promise<string> {
   const page = await store.getPage(slug);
   assert.ok(page?.layout, `page ${slug}`);
-  return render({ ...page, layout: page.layout });
+  return render({ ...page, layout: page.layout }, asOf);
 }
 
-async function render(page: ComponentProps<typeof PageRenderer>["page"]): Promise<string> {
-  const element: ReactElement = <PageRenderer page={page} viewers={widgetComponents} ctx={ctx} />;
+async function render(page: ComponentProps<typeof PageRenderer>["page"], asOf?: Date): Promise<string> {
+  const element: ReactElement = <PageRenderer page={page} viewers={widgetComponents} ctx={{ ...ctx, readOptions: { asOf } }} />;
   const { prelude } = await prerenderToNodeStream(element);
   let html = "";
   for await (const chunk of prelude) html += chunk;
@@ -53,6 +54,31 @@ describe("lichtdraad.nl: the starting content", () => {
     const html = await render({ ...(await store.getPage("liedjes"))!, layout });
     assert.match(html, /<a class="ld-lied" href="\/films\/donker-is-de-aarde"/);
     assert.match(html, /<div class="ld-lied"><span>Een nieuw liedje<\/span><small>/);
+  });
+});
+
+describe("the order of the year", () => {
+  /** Titles on the home page: the opening, the thread, the songs. */
+  const titels = async (dag: string) => [...(await renderPage("home", new Date(`${dag}T12:00:00Z`))).matchAll(/<h[12][^>]*>([^<]+)<\/h[12]>|class="ld-lied"[^>]*><span>([^<]+)/g)].map((m) => m[1] ?? m[2]).filter((t) => t !== "lichtdraad");
+  const [koningen, zon, donker, huis] = ["Daar waren eens drie Koningen", "Als de zon is heengegaan", "Donker is de aarde", "Het Onmogelijke Huis"];
+
+  it("puts the song of the season first, then follows the calendar; a film without a feast last", async () => {
+    assert.deepEqual(await titels("2026-12-26"), [koningen, zon, donker, huis, "Zelf zingen", koningen, zon, donker]);
+    assert.deepEqual(await titels("2027-01-07"), [zon, donker, koningen, huis, "Zelf zingen", zon, donker, koningen]);
+    assert.deepEqual(await titels("2027-06-25"), [donker, koningen, zon, huis, "Zelf zingen", donker, koningen, zon]);
+  });
+
+  it("knows Easter, and the feasts that move with it", () => {
+    for (const [jaar, datum] of [[2024, "2024-03-31"], [2026, "2026-04-05"], [2027, "2027-03-28"], [2038, "2038-04-25"]] as const) assert.equal(new Date(eersteDagVanPasen(jaar)).toISOString().slice(0, 10), datum);
+    assert.deepEqual(JAARFEESTEN.pinksteren.laatste(2027), { maand: 5, dag: 17 });
+    // The first of May comes after Easter in 2027; a feast that is over waits for next year.
+    const nu = new Date("2027-04-01T12:00:00Z");
+    assert.deepEqual(opKalender([{ jaarfeest: "pasen" }, { jaarfeest: "sint-jan" }, { jaarfeest: "meifeest" }], nu).map((f) => f.jaarfeest), ["meifeest", "sint-jan", "pasen"]);
+  });
+
+  it("counts in Dutch days", () => {
+    assert.equal(dagenTot("driekoningen", new Date("2027-01-06T22:30:00Z")), 0);
+    assert.equal(dagenTot("driekoningen", new Date("2027-01-06T23:30:00Z")), 364);
   });
 });
 

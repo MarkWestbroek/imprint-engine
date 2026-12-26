@@ -26,6 +26,28 @@
           {
             "widgets": [
               {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 53",
+                  "tekst": "Drie koningen trekken op hun kamelen door de nacht, achter een ster aan die de melodie volgt. Met krijt getekend.",
+                  "beeld": "/beeld/daar-waren-eens-drie-koningen.jpg",
+                  "alt": "Krijttekening van drie koningen op kamelen in de nacht, onder een ster met een spoor van licht",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "driekoningen",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/daar-waren-eens-drie-koningen-opening.jpg",
+                  "openingAlt": "Krijttekening van drie koningen op kamelen in de nacht, onder een ster met een spoor van licht"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
                 "type": "text",
                 "config": {
                   "markdown": "Een liedje voor Driekoningen, op 6 januari. Drie koningen trekken op hun kamelen door de nacht, achter een ster aan die met de melodie meebeweegt. Elke koning heeft een eigen instrument: Melchior een blokfluit, Balthasar een gitaar en Kaspar een koto. Onderaan lichten de woorden op als je ze zingt."

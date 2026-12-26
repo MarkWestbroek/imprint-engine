@@ -5,6 +5,9 @@ import { store } from "@/lib/content";
 
 /** The home page is the page `home` from the store, like every other page. */
 
+/** The order of the films follows the calendar (src/lib/jaarfeesten.ts): render again every hour. */
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   const page = await store.getPage("home");
   return page?.description ? { description: page.description } : {};

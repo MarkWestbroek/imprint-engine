@@ -11,46 +11,7 @@
             "widgets": [
               {
                 "type": "draad",
-                "config": {
-                  "films": [
-                    {
-                      "titel": "Als de zon is heengegaan",
-                      "soort": "Liedje, 2 minuten 45",
-                      "tekst": "Als de zon onder is, gaat het vuur aan. Een zomerse canon voor Sint-Jan, met kinderen die over het vuur springen.",
-                      "beeld": "/beeld/als-de-zon-is-heengegaan.jpg",
-                      "alt": "Krijttekening van kinderen en twee volwassenen die met lampionnen door de nacht lopen, onder een volle maan",
-                      "knop": "Kijk en luister",
-                      "url": "/films/als-de-zon-is-heengegaan"
-                    },
-                    {
-                      "titel": "Daar waren eens drie Koningen",
-                      "soort": "Liedje, 2 minuten 53",
-                      "tekst": "Drie koningen trekken op hun kamelen door de nacht, achter een ster aan die de melodie volgt. Met krijt getekend.",
-                      "beeld": "/beeld/daar-waren-eens-drie-koningen.jpg",
-                      "alt": "Krijttekening van drie koningen op kamelen in de nacht, onder een ster met een spoor van licht",
-                      "knop": "Kijk en luister",
-                      "url": "/films/daar-waren-eens-drie-koningen"
-                    },
-                    {
-                      "titel": "Donker is de aarde",
-                      "soort": "Liedje, 1 minuut 47",
-                      "tekst": "Een liedje voor de herfst en de advent, met krijt getekend. Een gouden draad beweegt met de melodie mee.",
-                      "beeld": "/beeld/donker-is-de-aarde.jpg",
-                      "alt": "Krijttekening van kale bomen in de nacht, met een draad van licht ertussen",
-                      "knop": "Kijk en luister",
-                      "url": "/films/donker-is-de-aarde"
-                    },
-                    {
-                      "titel": "Het Onmogelijke Huis",
-                      "soort": "Film, 1 minuut 58",
-                      "tekst": "Van buiten een hutje van drie bij drie meter. Binnen zitten zes kamers waar iets niet kan. In de gang loop je over het plafond, in de kinderkamer word je twaalf keer zo klein.",
-                      "beeld": "/beeld/het-onmogelijke-huis.jpg",
-                      "alt": "Een houten hutje met een verlicht raam onder een volle maan",
-                      "knop": "Kijk de film",
-                      "url": "/films/het-onmogelijke-huis"
-                    }
-                  ]
-                }
+                "config": {}
               }
             ]
           }

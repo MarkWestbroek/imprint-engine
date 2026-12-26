@@ -449,8 +449,9 @@ meeloopt. Je vult in:
 - *video* of *audio*: wat er speelt. Vul je beide in, dan wint de video. Een
   video is een bestand (`/media/film.mp4`); YouTube en Vimeo kunnen hier niet.
 - *place*: waar de partituur begint bij een film. `below` is onder de film,
-  `corner` klein in de hoek, `over` halfdoorzichtig over het beeld. De bezoeker
-  kan altijd wisselen.
+  `corner` klein in de hoek, `over` halfdoorzichtig over het beeld, `none` alleen
+  de film. De bezoeker kan altijd wisselen; bij *Alleen film* toont volledig
+  scherm ook alleen de film.
 - *showVoices*: de lijst met klanken eronder, met links naar MusicBrain.
 
 De bezoeker klikt op de tijdsbalk om te springen (of gebruikt de pijltjes), op
@@ -1355,14 +1356,28 @@ woonwagen.markwestbroek.nl stuurt daarheen door.
 
 Op lichtdraad.nl is elke film een gewone pagina onder `films/`, met een
 video-widget, een tekst en bij een liedje een audio-widget met de muziek zonder
-melodie. De site heeft drie eigen widgets:
+melodie. De site heeft vier eigen widgets:
+
+- **Film in de lijsten**: staat op de pagina van de film zelf, met de korte tekst,
+  het beeld en het *jaarfeest*. De voorpagina, *Films* en *Liedjes* halen hun
+  gegevens hieruit. Op de filmpagina zie je alleen de regel met soort en feest.
 
 - **Opening**: een filmbeeld over de volle breedte, met titel, tekst en knop.
   Bedoeld als eerste widget; *onderKop* schuift het beeld onder het menu door.
+  Laat je de titel leeg, dan toont hij de film die nu aan de beurt is.
 - **De draad**: films onder elkaar, het beeld om en om links en rechts. De
   lichtdraad tekent zichzelf, ook als je films toevoegt, weghaalt of verplaatst.
-- **Liedjes**: de donkere strook met liedjes. Laat de URL leeg als een liedje er
+  Laat je de lijst leeg, dan staan alle films erin; *zonderEerste* laat de film weg
+  die al in de opening staat.
+- **Liedjes**: de donkere strook met liedjes. Een lege lijst vult zich met de films
+  waar *liedje* is aangevinkt. Vul je zelf in, laat dan de URL leeg als een liedje er
   nog niet is, en zet in *noot* bijvoorbeeld "komt nog".
+
+**De volgorde volgt het jaar.** Bovenaan staat het liedje van het jaarfeest dat nu
+of als eerste komt, daarna de volgende feesten. Films zonder feest staan achteraan.
+De dag na het feest schuift het volgende naar voren (de pagina's verversen elk
+uur). Alles blijft het hele jaar te bekijken. Pasen, Pinksteren en de andere
+bewegende feesten rekent de site zelf uit.
 
 **Een film toevoegen.** Een film upload je niet in de admin: het bestand moet
 eerst op de server staan (zie de README van de site). Daarna:
@@ -1370,8 +1385,9 @@ eerst op de server staan (zie de README van de site). Daarna:
 1. Zet een stilstaand beeld uit de film in *Media*.
 2. Maak een pagina `films/<naam>` met een video-widget: de URL is
    `/media/<bestand>.mp4`, de *poster* is het beeld.
-3. Voeg de film toe aan de widget *De draad* op `films` en eventueel op de
-   voorpagina, en een liedje ook aan *Liedjes*.
+3. Zet op die pagina de widget *Film in de lijsten*: tekst, beeld, een breed
+   *openingBeeld* zonder tekst, het jaarfeest, en vink *liedje* aan bij een liedje.
+   De film staat dan vanzelf op de voorpagina, bij *Films* en bij *Liedjes*.
 4. Sluit de pagina af met een tekst-widget *Bronnen*: wie de tekst en de muziek
    maakte en waar je ze vond, wie de film maakte, en met welke instrumenten het
    is gespeeld. Een MusicBrain-klank heeft een eigen adres om naar te linken:

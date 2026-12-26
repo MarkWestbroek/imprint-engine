@@ -41,6 +41,7 @@ export type WidgetMessages = {
   scoreBelow: string;
   scoreCorner: string;
   scoreOver: string;
+  scoreNone: string;
   play: string;
   pause: string;
   fullscreen: string;
@@ -79,6 +80,7 @@ export const messages = {
     scoreBelow: "Below the film",
     scoreCorner: "In the corner",
     scoreOver: "Over the film",
+    scoreNone: "Film only",
     play: "Play",
     pause: "Pause",
     fullscreen: "Full screen",
@@ -115,6 +117,7 @@ export const messages = {
     scoreBelow: "Onder de film",
     scoreCorner: "In de hoek",
     scoreOver: "Over de film",
+    scoreNone: "Alleen film",
     play: "Afspelen",
     pause: "Pauze",
     fullscreen: "Volledig scherm",
@@ -151,6 +154,7 @@ export const messages = {
     scoreBelow: "Pod filmem",
     scoreCorner: "W rogu",
     scoreOver: "Na filmie",
+    scoreNone: "Tylko film",
     play: "Odtwórz",
     pause: "Pauza",
     fullscreen: "Pełny ekran",

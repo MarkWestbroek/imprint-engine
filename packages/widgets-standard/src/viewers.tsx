@@ -1302,6 +1302,7 @@ async function ScoreWidget({ config, ctx }: { config: ScoreConfig; ctx: WidgetCo
             below: t.scoreBelow,
             corner: t.scoreCorner,
             over: t.scoreOver,
+            none: t.scoreNone,
             play: t.play,
             pause: t.pause,
             fullscreen: t.fullscreen,

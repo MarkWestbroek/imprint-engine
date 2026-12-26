@@ -10,6 +10,9 @@ import { store } from "@/lib/content";
  * served on /; `_view/*` templates are no pages; an alias redirects.
  */
 
+/** The order of the films follows the calendar (src/lib/jaarfeesten.ts): render again every hour. */
+export const revalidate = 3600;
+
 type Props = { params: Promise<{ slug: string[] }> };
 
 export async function generateStaticParams() {
