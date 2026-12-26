@@ -94,6 +94,7 @@ catalogue.
 - **Media & text**: image beside text.
 - **Video**: YouTube, Vimeo or your own file.
 - **Audio**: sound clip.
+- **Score**: a musical score that follows a film or a recording.
 - **PDF**: PDF inside the page.
 - **File download**: download button.
 - **Map**: interactive map with markers.

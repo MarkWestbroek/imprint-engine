@@ -146,6 +146,7 @@ export async function CompareScreen({
   const ctxFor = (locale: string, record: ContentRecord | null): WidgetContext => ({
     store: admin.imprint.storeFor(who),
     writableStore: guardReads(store, who, admin.imprint.pdp),
+    assets: admin.imprint.assets,
     readOptions: { ...localeReadOptions(locale, defaultLocale, base), includeDrafts: true },
     locale,
     pathPrefix: locale === defaultLocale ? undefined : `/${locale}`,

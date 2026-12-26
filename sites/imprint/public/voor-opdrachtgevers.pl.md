@@ -96,6 +96,7 @@ katalogu.
 - **Media & text**: zdjęcie obok tekstu.
 - **Video**: YouTube, Vimeo lub własny plik.
 - **Audio**: nagranie dźwiękowe.
+- **Score**: partytura, która podąża za filmem lub nagraniem.
 - **PDF**: PDF na stronie.
 - **File download**: przycisk pobierania.
 - **Map**: interaktywna mapa ze znacznikami.

@@ -1,0 +1,69 @@
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import { AssetRecordSchema, assetRefSlug } from "@imprint/content-core";
+import type { WidgetContext } from "../page-renderer";
+import { fileAccess } from "./access";
+
+/** Why a file could not be read, in words for the editor. */
+export class MediaReadError extends Error {}
+
+const MAX_BYTES = 4 * 1024 * 1024;
+
+/**
+ * The text of a data file a widget draws from (a score, a data set), for a
+ * viewer on the server. `resolveMedia` gives the address of a file; this gives
+ * what is in it. Three forms, as in every asset field, minus one:
+ *
+ * - `asset:<slug>`: a library file, and only one that is public. What a viewer
+ *   draws ends up in prerendered HTML, so a restricted file is refused, also
+ *   for an editor who may open it;
+ * - `/path`: a file in the site's own public/;
+ * - `data:`: the content itself (the widget catalogue's examples).
+ *
+ * An http(s) address is refused on purpose: the server never fetches what an
+ * editor typed (SSRF; on the demo every visitor is an editor).
+ */
+export async function readMediaText(ctx: WidgetContext, value: string, opts: { maxBytes?: number; publicDir?: string } = {}): Promise<string> {
+  const max = opts.maxBytes ?? MAX_BYTES;
+  const tooLarge = () => new MediaReadError(`The file is larger than ${Math.round(max / 1024 / 1024)} MB`);
+
+  if (value.startsWith("data:")) {
+    const m = /^data:[^,]*?(;base64)?,([\s\S]*)$/.exec(value);
+    if (!m) throw new MediaReadError("Not a valid data: address");
+    if (value.length > max * 2) throw tooLarge();
+    try {
+      return m[1] ? Buffer.from(m[2]!, "base64").toString("utf8") : decodeURIComponent(m[2]!);
+    } catch {
+      throw new MediaReadError("Not a valid data: address");
+    }
+  }
+
+  const slug = assetRefSlug(value);
+  if (slug) {
+    const record = ctx.writableStore ? await ctx.writableStore.getItem("asset", slug) : null;
+    const parsed = record ? AssetRecordSchema.safeParse(record.data) : null;
+    if (!parsed?.success) throw new MediaReadError(`There is no file "${slug}" in the media library`);
+    const { original, size } = parsed.data.file;
+    if (fileAccess(parsed.data, original) !== "public") throw new MediaReadError(`The file "${slug}" is not public`);
+    if (size > max) throw tooLarge();
+    const base = `${ctx.assets?.urlBase.replace(/\/$/, "")}/`;
+    if (!ctx.assets || !original.startsWith(base)) throw new MediaReadError("This site does not let widgets read files (WidgetContext.assets)");
+    const stream = await ctx.assets.read(original.slice(base.length));
+    if (!stream) throw new MediaReadError(`The file of "${slug}" is missing`);
+    return await new Response(stream).text();
+  }
+
+  if (!value.startsWith("/") || value.startsWith("//")) throw new MediaReadError("Choose a file from the media library, or a path in public/");
+  const root = path.resolve(/* turbopackIgnore: true */ opts.publicDir ?? path.join(process.cwd(), "public"));
+  let file: string;
+  try {
+    file = path.resolve(/* turbopackIgnore: true */ root, `.${decodeURIComponent(value.split(/[?#]/)[0]!)}`);
+  } catch {
+    throw new MediaReadError("Not a valid path");
+  }
+  if (!file.startsWith(root + path.sep)) throw new MediaReadError("Not a path in public/");
+  const stat = await fs.stat(file).catch(() => null);
+  if (!stat?.isFile()) throw new MediaReadError(`There is no file ${value} in public/`);
+  if (stat.size > max) throw tooLarge();
+  return fs.readFile(file, "utf8");
+}
