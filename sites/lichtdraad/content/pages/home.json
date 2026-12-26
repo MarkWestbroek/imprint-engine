@@ -33,6 +33,15 @@
                 "config": {
                   "films": [
                     {
+                      "titel": "Daar waren eens drie Koningen",
+                      "soort": "Liedje, 2 minuten 53",
+                      "tekst": "Drie koningen trekken op hun kamelen door de nacht, achter een ster aan die de melodie volgt. Met krijt getekend.",
+                      "beeld": "/beeld/daar-waren-eens-drie-koningen.jpg",
+                      "alt": "Krijttekening van drie koningen op kamelen in de nacht, onder een ster met een spoor van licht",
+                      "knop": "Kijk en luister",
+                      "url": "/films/daar-waren-eens-drie-koningen"
+                    },
+                    {
                       "titel": "Het Onmogelijke Huis",
                       "soort": "Film, 1 minuut 58",
                       "tekst": "Van buiten een hutje van drie bij drie meter. Binnen zitten zes kamers waar iets niet kan. In de gang loop je over het plafond, in de kinderkamer word je twaalf keer zo klein.",
@@ -64,7 +73,7 @@
                     },
                     {
                       "titel": "Daar waren eens drie Koningen",
-                      "noot": "komt nog"
+                      "url": "/films/daar-waren-eens-drie-koningen"
                     }
                   ]
                 }

@@ -1,0 +1,70 @@
+{
+  "slug": "films/daar-waren-eens-drie-koningen",
+  "title": "Daar waren eens drie Koningen",
+  "description": "Een liedje voor Driekoningen, met krijt getekend.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "video",
+                "config": {
+                  "url": "/media/daar-waren-eens-drie-koningen.mp4",
+                  "poster": "/beeld/daar-waren-eens-drie-koningen-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Een liedje voor Driekoningen, op 6 januari. Drie koningen trekken op hun kamelen door de nacht, achter een ster aan die met de melodie meebeweegt. Elke koning heeft een eigen instrument: Melchior een blokfluit, Balthasar een gitaar en Kaspar een koto. Onderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/daar-waren-eens-drie-koningen-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en muziek:** maker niet bekend bij ons. Gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/daar-waren-eens-drie-koningen.html), die geen naam noemt.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Deze klanken kun je zelf openen: [Mellotron-fluit](https://musicbrain.nl/patches/mellotron-fluit-8), [Ondes Martenot](https://musicbrain.nl/patches/martenot-diffuseur), [vibrafoon](https://musicbrain.nl/patches/samp-vibraphone-chorus-comp), [Mellotron-strijkers](https://musicbrain.nl/patches/mellotron-strijkers-8), [warme pad](https://musicbrain.nl/patches/sampler-8-auto-wah-fet-warm-pad) en [CS-80](https://musicbrain.nl/patches/cs-80-koper-4). Je hoort ook blokfluit, nylongitaar, koto, kalimba, pizzicatobas, belletjes, trommels en een ritmebox, de CR-78 uit 1978."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
