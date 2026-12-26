@@ -4,6 +4,7 @@ import { Draad, Liedjes, Opening } from "@/components/draad";
 import type { Film, LiedjesConfig, OpeningConfig } from "./registry";
 
 const Video = standardViewers.video!;
+const Score = standardViewers.score!;
 
 /** Widget type name → viewer, for every widget in ./registry.ts. */
 export const widgetComponents: WidgetViewers = {
@@ -33,7 +34,11 @@ export const widgetComponents: WidgetViewers = {
     </div>
   ),
   audio: standardViewers.audio,
-  score: standardViewers.score,
+  score: (props) => (
+    <div className="ld-video">
+      <Score {...props} />
+    </div>
+  ),
   divider: standardViewers.divider,
   quote: standardViewers.quote,
   tabs: standardViewers.tabs,

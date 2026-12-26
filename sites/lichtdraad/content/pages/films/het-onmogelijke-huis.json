@@ -10,9 +10,10 @@
           {
             "widgets": [
               {
-                "type": "video",
+                "type": "score",
                 "config": {
-                  "url": "/media/het-onmogelijke-huis.mp4",
+                  "score": "asset:partituur-het-onmogelijke-huis",
+                  "video": "/media/het-onmogelijke-huis.mp4",
                   "poster": "/beeld/het-onmogelijke-huis.jpg"
                 }
               }
