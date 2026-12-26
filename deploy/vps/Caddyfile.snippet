@@ -504,3 +504,41 @@ afspraak.imprint-engine.nl {
 imprint.musicbrain.nl {
 	redir https://imprint-engine.nl{uri} permanent
 }
+
+# lichtdraad.nl: films en liedjes. Pas aanzetten als de A-records van
+# lichtdraad.nl (en www) naar de VPS wijzen, geen AAAA. De films en geluiden zijn
+# losse bestanden in /srv/lichtdraad-media; Caddy geeft ze zelf (met spoelen), de
+# rest is van de site.
+lichtdraad.nl {
+	import veilig
+	log {
+		output file /var/log/caddy/lichtdraad.log {
+			roll_size 50MiB
+			roll_keep 5
+			roll_keep_for 720h
+			mode 0644
+		}
+		format filter {
+			request>remote_ip ip_mask 24 48
+			request>client_ip ip_mask 24 48
+			request>headers>Cookie delete
+			request>headers>Authorization delete
+			resp_headers>Set-Cookie delete
+			request>uri query {
+				delete token
+			}
+		}
+	}
+	handle_path /media/* {
+		root * /srv/lichtdraad-media
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3960
+	}
+}
+
+www.lichtdraad.nl {
+	redir https://lichtdraad.nl{uri} permanent
+}

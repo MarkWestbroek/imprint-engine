@@ -1,0 +1,39 @@
+{
+  "slug": "films/het-onmogelijke-huis",
+  "title": "Het Onmogelijke Huis",
+  "description": "Een hutje van drie bij drie meter, met zes kamers waar iets niet kan.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "video",
+                "config": {
+                  "url": "/media/het-onmogelijke-huis.mp4",
+                  "poster": "/beeld/het-onmogelijke-huis.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Van buiten een hutje van drie bij drie meter. Binnen zitten zes kamers, en in elke kamer kan er iets niet.\n\nIn de gang draait beneden met je mee, tot je over het plafond loopt. In de tuin loopt de tijd alleen als jij loopt. En in de kinderkamer word je twaalf keer zo klein, tot je door de deur van een speelgoedhuisje past."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

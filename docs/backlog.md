@@ -1127,6 +1127,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 
 ## 6. Deploy & beheer
 
+- [ ] **lichtdraad.nl** (`sites/lichtdraad`, 26-12-2026): site staat, nog
+      `noindex` en niet uitgerold. Open: domein vastleggen en DNS; uitrollen;
+      uitzoeken van wie tekst en melodie van "Donker is de aarde" zijn, vóór de
+      `noindex` eraf gaat; film bij "Daar waren eens drie Koningen"; of de
+      kerstkaart erop komt, en met welke namen.
 - [ ] **vedatour.org** (`sites/vedatour`, 23-12-2026): eerste schets van de
       toursite, `noindex`. Open: data, tijden en plaatsen bevestigen; hoe je je
       aanmeldt (tickets of donatie, zie de betaalplugin); organisatie en

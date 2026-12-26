@@ -99,6 +99,7 @@ De sites:
 | `agendaas` | datumprikker |
 | `pi` | praktijksite (Postural Integration), tweetalig |
 | `vedatour` | toursite met agenda en kaart, vijf talen |
+| `lichtdraad` | korte films, en films bij liedjes |
 | `omnium` | informatiesite met presentaties |
 | `inrichting` | wizard en overzichten voor de inrichting van e-diensten |
 

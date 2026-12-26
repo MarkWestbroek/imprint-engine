@@ -11,6 +11,7 @@
 #   taal       → 127.0.0.1:3700      (taaltraining; 3600 is de werkplek op Fundament)
 #   pi         → 127.0.0.1:3980      (pi-utrecht.nl)
 #   vedatour   → 127.0.0.1:3990      (vedatour.org)
+#   lichtdraad → 127.0.0.1:3960      (lichtdraad.nl; de films serveert Caddy zelf)
 #   demo       → 127.0.0.1:3850      (demo.imprint-engine.nl; af en toe leeg, deploy.sh reset demo)
 #   help       → 127.0.0.1:3150      (help.imprint-engine.nl; de handleiding, bij elke build uit docs/handleiding.md)
 #   postgres   → 127.0.0.1:5434      (Omnium gebruikt 5433)
@@ -54,6 +55,7 @@ services:
       AGENDAAS_DB_PASSWORD: ${AGENDAAS_DB_PASSWORD:-}
       PI_DB_PASSWORD: ${PI_DB_PASSWORD:-}
       VEDATOUR_DB_PASSWORD: ${VEDATOUR_DB_PASSWORD:-}
+      LICHTDRAAD_DB_PASSWORD: ${LICHTDRAAD_DB_PASSWORD:-}
       DEMO_DB_PASSWORD: ${DEMO_DB_PASSWORD:-}
       HELP_DB_PASSWORD: ${HELP_DB_PASSWORD:-}
     ports:
@@ -389,6 +391,28 @@ services:
       - vedatour_assets:/data/assets
       - /srv/imprint-stats/vedatour:/data/stats:ro
 
+  # lichtdraad.nl: korte films, en films bij liedjes. Site, pagina's en menu via
+  # `./deploy.sh seed lichtdraad --only=site,page,menu --lang=nl`. De films staan
+  # in /srv/lichtdraad-media en gaan buiten deze container om (Caddyfile.snippet).
+  lichtdraad:
+    <<: *site
+    image: imprint/lichtdraad:${LICHTDRAAD_TAG:-latest}
+    build:
+      context: ../..
+      args: { SITE: lichtdraad, BUILD_ID: "${BUILD_ID:-dev}", OMNIUM_URL: *omnium_url }
+      network: host
+      secrets: [database_url]
+    environment:
+      STATS_REPORT_DIR: /data/stats
+      DATABASE_URL: postgres://lichtdraad:${LICHTDRAAD_DB_PASSWORD}@postgres:5432/lichtdraad
+      SESSION_SECRET: ${LICHTDRAAD_SESSION_SECRET:-}
+      ASSET_ROOT: /data/assets
+    ports:
+      - "127.0.0.1:${LICHTDRAAD_PORT:-3960}:3000"
+    volumes:
+      - lichtdraad_assets:/data/assets
+      - /srv/imprint-stats/lichtdraad:/data/stats:ro
+
   # demo.imprint-engine.nl (docs/design/editor-demo.md): een verzonnen buurttuin
   # om de studio en de plugins voor leden te proberen. Af en toe leeg en opnieuw
   # gevuld (`./deploy.sh reset demo`, met de hand); niet in de backup. Geen
@@ -463,6 +487,7 @@ volumes:
   agendaas_assets:
   pi_assets:
   vedatour_assets:
+  lichtdraad_assets:
 
 networks:
   imprint_net:

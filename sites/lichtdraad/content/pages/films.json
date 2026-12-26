@@ -1,0 +1,43 @@
+{
+  "slug": "films",
+  "title": "Films",
+  "description": "Alle films op lichtdraad.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "draad",
+                "config": {
+                  "films": [
+                    {
+                      "titel": "Donker is de aarde",
+                      "soort": "Liedje, 1 minuut 47",
+                      "tekst": "Een liedje voor de herfst en de advent, met krijt getekend. Een gouden draad beweegt met de melodie mee.",
+                      "beeld": "/beeld/donker-is-de-aarde.jpg",
+                      "alt": "Krijttekening van kale bomen in de nacht, met een draad van licht ertussen",
+                      "knop": "Kijk en luister",
+                      "url": "/films/donker-is-de-aarde"
+                    },
+                    {
+                      "titel": "Het Onmogelijke Huis",
+                      "soort": "Film, 1 minuut 58",
+                      "tekst": "Van buiten een hutje van drie bij drie meter. Binnen zitten zes kamers waar iets niet kan. In de gang loop je over het plafond, in de kinderkamer word je twaalf keer zo klein.",
+                      "beeld": "/beeld/het-onmogelijke-huis.jpg",
+                      "alt": "Een houten hutje met een verlicht raam onder een volle maan",
+                      "knop": "Kijk de film",
+                      "url": "/films/het-onmogelijke-huis"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

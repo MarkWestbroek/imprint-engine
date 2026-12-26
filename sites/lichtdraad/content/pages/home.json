@@ -1,0 +1,78 @@
+{
+  "slug": "home",
+  "title": "lichtdraad",
+  "description": "Korte films, en films bij liedjes. Om samen te kijken en te zingen.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "opening",
+                "config": {
+                  "titel": "Donker is de aarde",
+                  "tekst": "Een liedje in krijt, voor de donkere maanden. 1 minuut 47.",
+                  "beeld": "/beeld/donker-is-de-aarde-opening.jpg",
+                  "alt": "Krijttekening: een kind met een lichtje loopt door een spiraal van kaarsen, met huisjes op de achtergrond",
+                  "knop": "Kijk en luister",
+                  "url": "/films/donker-is-de-aarde"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "draad",
+                "config": {
+                  "films": [
+                    {
+                      "titel": "Het Onmogelijke Huis",
+                      "soort": "Film, 1 minuut 58",
+                      "tekst": "Van buiten een hutje van drie bij drie meter. Binnen zitten zes kamers waar iets niet kan. In de gang loop je over het plafond, in de kinderkamer word je twaalf keer zo klein.",
+                      "beeld": "/beeld/het-onmogelijke-huis.jpg",
+                      "alt": "Een houten hutje met een verlicht raam onder een volle maan",
+                      "knop": "Kijk de film",
+                      "url": "/films/het-onmogelijke-huis"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "liedjes",
+                "config": {
+                  "titel": "Zelf zingen",
+                  "tekst": "In de film lichten de woorden op als je ze zingt. De muziek is er ook zonder melodie, voor thuis of in de klas.",
+                  "liedjes": [
+                    {
+                      "titel": "Donker is de aarde",
+                      "url": "/films/donker-is-de-aarde"
+                    },
+                    {
+                      "titel": "Daar waren eens drie Koningen",
+                      "noot": "komt nog"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
