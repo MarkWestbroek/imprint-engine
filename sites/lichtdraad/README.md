@@ -42,6 +42,11 @@ partituurbestand (JSON) en de `.mid`-bestanden horen in de mediabibliotheek:
 Songbestanden (`.mmbsong.zip`) neemt de bibliotheek niet aan; die kunnen onder
 `/media/`, en dan moet Caddy de MusicBrain-editor daar toelaten (CORS).
 
+De partituren zelf staan niet in git: het zijn de noten van andermans liedjes.
+Een pagina verwijst naar `asset:partituur-<film>`; het bestand voeg je toe in de
+admin, of met `npm run put:media --workspace=lichtdraad -- <bestanden>` (live: zie
+`docs/deploy-vps.md`). Zonder het bestand toont de pagina alleen de film.
+
 Proefpagina met verzonnen muziek, alleen lokaal (live een 404):
 
 ```bash

@@ -10,7 +10,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --tsconfig tsconfig.test.json --test \"test/**/*.test.ts\" \"test/**/*.test.tsx\"",
-    "put:content": "tsx --tsconfig tsconfig.test.json scripts/put-content.ts"
+    "put:content": "tsx --tsconfig tsconfig.test.json scripts/put-content.ts",
+    "put:media": "tsx --tsconfig tsconfig.test.json scripts/put-media.ts"
   },
   "dependencies": {
     "@imprint/content-core": "*",

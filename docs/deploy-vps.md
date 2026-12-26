@@ -670,6 +670,16 @@ docker compose run --rm -T -e DATABASE_URL="postgres://lichtdraad:$LICHTDRAAD_DB
 	tools npm run put:content --workspace=lichtdraad -- films/donker-is-de-aarde
 ```
 
+De partituren bij de films staan niet in git. Zet ze (van de machine waar ze
+staan) op de VPS in `/tmp/partituur/` en voeg ze toe aan de mediabibliotheek,
+vóór de uitrol die ze laat zien:
+
+```bash
+docker compose run --rm -T --user node -e DATABASE_URL="postgres://lichtdraad:$LICHTDRAAD_DB_PASSWORD@postgres:5432/lichtdraad" \
+	-v imprint_lichtdraad_assets:/data/assets -e ASSET_ROOT=/data/assets -v /tmp/partituur:/partituur:ro \
+	tools npm run put:media --workspace=lichtdraad -- /partituur/partituur-<film>.json
+```
+
 **vedatour.org** (`vedatour`, poort 3990; `noindex`): de tour van Vedaji, in
 vijf talen. Zelfde stappen als pi hieronder, met `vedatour` / `VEDATOUR_*`,
 `--lang=en` bij de seed, en na de seed ook de bijeenkomsten (de root-seed kent
