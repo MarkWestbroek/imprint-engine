@@ -1,0 +1,55 @@
+{
+  "slug": "films/donker-is-de-aarde",
+  "title": "Donker is de aarde",
+  "description": "Een liedje voor de herfst en de advent, met krijt getekend.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "video",
+                "config": {
+                  "url": "/media/donker-is-de-aarde.mp4",
+                  "poster": "/beeld/donker-is-de-aarde-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Een liedje voor de herfst en de advent, van Michaël tot Kerstmis. De film is getekend als krijt op een schoolbord. De gouden draad beweegt met de melodie mee, en onderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/donker-is-de-aarde-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

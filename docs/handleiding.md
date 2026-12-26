@@ -1331,6 +1331,31 @@ is de Poolse versie van `woonwagen`. Zo'n pagina wordt als Pools (of `en`,
 De woonwagen staat als gewone pagina onder `/woonwagen`; het adres
 woonwagen.markwestbroek.nl stuurt daarheen door.
 
+## lichtdraad.nl: films en liedjes
+
+Op lichtdraad.nl is elke film een gewone pagina onder `films/`, met een
+video-widget, een tekst en bij een liedje een audio-widget met de muziek zonder
+melodie. De site heeft drie eigen widgets:
+
+- **Opening**: een filmbeeld over de volle breedte, met titel, tekst en knop.
+  Bedoeld als eerste widget; *onderKop* schuift het beeld onder het menu door.
+- **De draad**: films onder elkaar, het beeld om en om links en rechts. De
+  lichtdraad tekent zichzelf, ook als je films toevoegt, weghaalt of verplaatst.
+- **Liedjes**: de donkere strook met liedjes. Laat de URL leeg als een liedje er
+  nog niet is, en zet in *noot* bijvoorbeeld "komt nog".
+
+**Een film toevoegen.** Een film upload je niet in de admin: het bestand moet
+eerst op de server staan (zie de README van de site). Daarna:
+
+1. Zet een stilstaand beeld uit de film in *Media*.
+2. Maak een pagina `films/<naam>` met een video-widget: de URL is
+   `/media/<bestand>.mp4`, de *poster* is het beeld.
+3. Voeg de film toe aan de widget *De draad* op `films` en eventueel op de
+   voorpagina, en een liedje ook aan *Liedjes*.
+
+Vervang je een film, geef het nieuwe bestand dan een andere naam; anders zien
+bezoekers nog een tijd de oude.
+
 ## paratmos.nl: pagina's, blog, kennisbank en begrippen
 
 De site van Paratmos bestaat uit vier soorten inhoud, elk met een eigen plek

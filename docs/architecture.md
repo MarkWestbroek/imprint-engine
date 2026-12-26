@@ -2880,6 +2880,29 @@ flowchart LR
   datums in de seed tellen vanaf vandaag en reiken zo'n drie maanden vooruit;
   Mark reset met de hand als de demo te vol raakt (geen cron). De demo gaat niet mee in `backup.sh`.
 
+De site `sites/lichtdraad` is **lichtdraad.nl** (poort 3960; nog `noindex`):
+korte films, en films bij liedjes. Eén taal, geen plugins, pagina's en menu uit
+de store. Wat afwijkt van de andere kleine sites:
+
+```mermaid
+flowchart LR
+    B[Browser] -->|"/media/*"| C[Caddy: file_server]
+    C --> M["/srv/lichtdraad-media"]
+    B -->|al het andere| N[Next.js, poort 3960] --> S[(store)]
+```
+
+- **Films buiten de store.** De mediabibliotheek kent geen video, en films van
+  tientallen MB horen niet in git. Caddy geeft ze zelf, met range requests
+  (spoelen, en Safari speelt zonder niet af). Lokaal staan ze in
+  `public/media/`, door git genegeerd.
+- **De draad** (`components/draad.tsx`, server-only): elke film tekent zijn eigen
+  stuk SVG in een `viewBox` van 0 tot 100 die meerekt; `threadPath` laat het
+  beginnen waar het vorige ophield. Er wordt dus niets gemeten. Staan beeld en
+  tekst onder elkaar, dan loopt de draad erachterlangs.
+- **Volle breedte** gaat met `cqw` van `.ld-site` in plaats van `vw`: in de
+  studio is dat de breedte van het canvas.
+- De lettertypen zijn eigen bestanden, zoals bij vedatour.
+
 Een elfde site, `sites/help`, is **help.imprint-engine.nl** (poort 3150;
 ontwerp in [design/help-site.md](design/help-site.md)): de handleiding voor
 redacteuren als wiki, zonder admin. De bron is `docs/handleiding.md`; de

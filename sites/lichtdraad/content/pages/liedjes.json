@@ -1,0 +1,35 @@
+{
+  "slug": "liedjes",
+  "title": "Liedjes",
+  "description": "Liedjes met een film erbij, om mee te zingen.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "liedjes",
+                "config": {
+                  "titel": "Zelf zingen",
+                  "tekst": "In de film lichten de woorden op als je ze zingt. De muziek is er ook zonder melodie, voor thuis of in de klas.",
+                  "liedjes": [
+                    {
+                      "titel": "Donker is de aarde",
+                      "url": "/films/donker-is-de-aarde"
+                    },
+                    {
+                      "titel": "Daar waren eens drie Koningen",
+                      "noot": "komt nog"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

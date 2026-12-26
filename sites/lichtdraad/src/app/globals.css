@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "../../../../packages/runtime-admin/src/print.css";
+/*
+ * Engine-packages leveren de renderer en de standaardwidgets, met classes
+ * die buiten deze site-map staan; Tailwind moet ze dus expliciet scannen.
+ */
+@source "../../../../packages/runtime-admin/src";
+@source "../../../../packages/widgets-standard/src";
+
+/*
+ * Huisstijl "De draad": nacht en krijt, zoals het filmpje Donker is de aarde.
+ * Er is een felle kleur, het licht van de draad. Koppen in Delius (een
+ * handschrift dat kinderen kunnen lezen), de rest in Nunito Sans.
+ */
+:root {
+	--background: #1b2230;
+	--surface: #0f1520;
+	--border: #3a4558;
+	--foreground: #f4efe2;
+	--muted: #c3c8d0;
+	--accent: #ffd993;
+	--accent-strong: #ffe3a8;
+	--accent-2: #9db7dc;
+	--ld-draad: #ffe3a8;
+	--ld-kop: 92px;
+	--ld-width: 1180px;
+	--ld-goot: clamp(16px, 4vw, 40px);
+	--ld-schrift: "Delius", "Comic Sans MS", cursive;
+	color-scheme: dark;
+}
+
+/* Tokencontract van de standaardwidgets (architecture.md §3). */
+@theme inline {
+	--color-background: var(--background);
+	--color-surface: var(--surface);
+	--color-line: var(--border);
+	--color-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-accent-strong: var(--accent-strong);
+	--color-accent-2: var(--accent-2);
+}
+
+/* In Tailwinds base-laag, zodat utilities (zoals de tekstkleur van widgetknoppen) winnen. */
+@layer base {
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: var(--background);
+		color: var(--foreground);
+		font-family: "Nunito Sans", system-ui, sans-serif;
+		font-size: 18px;
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+	}
+	a { color: inherit; text-decoration: none; }
+	:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+}
+
+/* `cqw` in plaats van `vw`: ook in de studio is "volle breedte" die van het canvas. */
+.ld-site { container-type: inline-size; overflow-x: clip; }
+.ld-container { max-width: calc(var(--ld-width) + 2 * var(--ld-goot)); margin: 0 auto; padding: 0 var(--ld-goot); }
+
+/* Kop en voet. De kop ligt over het beeld van de opening heen. */
+.ld-header { position: relative; z-index: 2; }
+.ld-header-row { min-height: var(--ld-kop); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; }
+.ld-naam { font-family: var(--ld-schrift); font-size: 30px; line-height: 1.2; color: var(--ld-draad); }
+.ld-nav { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3vw, 28px); }
+.ld-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.ld-nav a:hover { color: var(--accent); }
+.ld-nav a.is-active { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.ld-footer { padding: 28px 0 36px; font-size: 16px; color: var(--muted); }
+.ld-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; }
+.ld-footer a { text-decoration: underline; text-underline-offset: 4px; }
+.ld-footer a:hover { color: var(--foreground); }
+
+/* De pagina. */
+.ld-main { padding: 24px 0 72px; }
+.ld-page h1, .ld-page h2, .ld-page h3 { font-family: var(--ld-schrift); font-weight: 400; line-height: 1.1; }
+.ld-page h1 { font-size: clamp(36px, 5vw, 56px); margin: 16px 0 24px; }
+.ld-page h2 { font-size: clamp(28px, 3.4vw, 38px); }
+.ld-page h3 { font-size: 28px; }
+.eyebrow { font-size: 15px; color: var(--muted); }
+.markdown { line-height: 1.65; max-width: 68ch; }
+.markdown > * + * { margin-top: 1em; }
+.markdown a, .ld-link { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.markdown a:hover, .ld-link:hover { color: var(--foreground); }
+
+.ld-knop { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 28px; background: var(--accent); color: var(--background); font-weight: 700; }
+.ld-knop:hover { background: var(--foreground); }
+
+/* Tekst en film zonder het kader van de standaardwidgets. */
+.ld-tekst { font-size: 19px; }
+.ld-tekst h2 { margin: 16px 0 12px; }
+.ld-video > section { border: 0; padding: 0; background: none; }
+
+/* ── Opening: een filmbeeld over de volle breedte ───────────────────────── */
+.ld-vol { width: 100cqw; margin-inline: calc(50% - 50cqw); }
+.ld-opening { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(640px, 62cqw, 820px); }
+.ld-opening-beeld { position: absolute; inset: 0 0 16% 0; }
+/* Smal: het beeld houdt op waar de titel begint. */
+@container (max-width: 759px) { .ld-opening-beeld { bottom: 34%; } }
+.ld-opening-beeld img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.ld-opening-beeld::after { content: ""; position: absolute; inset: 60% 0 -1px 0; background: linear-gradient(transparent, var(--background)); }
+.ld-opening-rij { position: relative; width: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 56px; }
+.ld-page .ld-opening h1 { margin: 0; }
+.ld-opening p { margin: 12px 0 0; }
+/* Is hij de eerste widget, dan schuift hij onder de kop: voorbij de ruimte van .ld-main en die van PageRenderer (mt-8). */
+.ld-page > :first-child > :first-child > :first-child .ld-opening[data-boven="true"] { margin-top: calc(-24px - 2rem - var(--ld-kop)); }
+
+/* ── De draad: films om en om, met een lijn van licht ertussendoor ──────── */
+.ld-film { position: relative; display: grid; gap: 24px; align-items: center; padding: 56px 0; }
+.ld-film > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ld-film > svg path { fill: none; stroke: var(--ld-draad); vector-effect: non-scaling-stroke; }
+.ld-film > svg .ld-gloed { stroke-width: 10; opacity: .14; }
+.ld-film > svg .ld-lijn { stroke-width: 2.5; }
+.ld-film-beeld { position: relative; display: block; overflow: hidden; border-radius: 6px; }
+.ld-film-beeld img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+/* De achtergrond houdt de draad achter de tekst als alles onder elkaar staat. */
+.ld-film-tekst { position: relative; background: var(--background); padding-block: 8px; }
+.ld-page .ld-film-tekst h2, .ld-page .ld-film-tekst h3 { margin: 0; font-size: 36px; }
+.ld-film-tekst p { margin: 12px 0 0; max-width: 46ch; }
+.ld-film-soort { font-size: 16px; color: var(--muted); }
+.ld-film-tekst .ld-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
+@container (min-width: 760px) {
+	.ld-film { grid-template-columns: 1.2fr 1fr; column-gap: 88px; }
+	.ld-film.is-gespiegeld { grid-template-columns: 1fr 1.2fr; }
+	.ld-film.is-gespiegeld .ld-film-beeld { order: 2; }
+}
+
+/* ── Zingen ─────────────────────────────────────────────────────────────── */
+.ld-zingen { background: var(--surface); padding: 64px 0; }
+.ld-zingen-rij { display: grid; gap: 24px 64px; align-items: center; }
+.ld-page .ld-zingen h2 { margin: 0; }
+.ld-zingen p { margin: 12px 0 0; max-width: 48ch; }
+.ld-zingen ul { list-style: none; margin: 0; padding: 0; }
+.ld-zingen li + li { border-top: 1px solid var(--border); }
+.ld-lied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 68px; font-size: 20px; }
+a.ld-lied:hover { color: var(--accent); }
+.ld-lied small { font-size: 16px; color: var(--muted); }
+.ld-lied svg { color: var(--accent); }
+@container (min-width: 760px) { .ld-zingen-rij { grid-template-columns: 1fr 1fr; } }
+/* Sluit de pagina ermee af, dan ook geen strook nacht tussen dit vlak en de voet. */
+.ld-main:has(.ld-page > :last-child .ld-zingen) { padding-bottom: 0; }

@@ -1,0 +1,24 @@
+{
+  "slug": "over",
+  "title": "Over lichtdraad",
+  "description": "Wie dit maakt, en hoe.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Op lichtdraad staan korte films, en films bij liedjes. Een deel is voor kinderen van de lagere school, maar iedereen mag kijken.\n\nMark Westbroek maakt de films. De beelden worden met code getekend. De muziek klinkt uit [MusicBrain](https://musicbrain.nl), een synthesizer die Mark ook zelf bouwt. Bestaande liedjes, zoals Donker is de aarde, krijgen hier een nieuwe bewerking.\n\nJe kunt hier gewoon kijken. Er zijn geen advertenties, en je hoeft geen account te maken."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

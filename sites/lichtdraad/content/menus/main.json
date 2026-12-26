@@ -1,0 +1,17 @@
+{
+  "name": "main",
+  "items": [
+    {
+      "label": "Films",
+      "page": "films"
+    },
+    {
+      "label": "Liedjes",
+      "page": "liedjes"
+    },
+    {
+      "label": "Over",
+      "page": "over"
+    }
+  ]
+}

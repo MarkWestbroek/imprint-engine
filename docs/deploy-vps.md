@@ -646,6 +646,21 @@ De eerste site met een plugin met eigen tabellen: `deploy.sh` draait na
 Opruimen van verlopen agendazen gebeurt nu bij elke nieuwe agendaas; een
 dagelijkse taak (`PrikkerService.purge()`) volgt in fase 2.
 
+**lichtdraad.nl** (`lichtdraad`, poort 3960; `noindex`; nog niet uitgerold):
+films en liedjes. Zelfde stappen als pi hieronder, met `lichtdraad` /
+`LICHTDRAAD_*` en `--lang=nl` bij de seed. De films en geluiden gaan apart, vanaf
+de machine waar ze staan:
+
+```bash
+ssh <vps> 'sudo mkdir -p /srv/lichtdraad-media && sudo chown "$USER" /srv/lichtdraad-media'
+scp sites/lichtdraad/public/media/*.mp[34] <vps>:/srv/lichtdraad-media/
+```
+
+Caddy geeft `/media/*` rechtstreeks uit die map (`Caddyfile.snippet`); via de
+tunnel op poort 3960 doen de films het dus niet. `backup.sh` neemt de map niet
+mee: de bronnen staan op Marks pc. DNS: A-records voor `lichtdraad.nl` en `www`
+naar het VPS-adres, zonder AAAA.
+
 **vedatour.org** (`vedatour`, poort 3990; `noindex`): de tour van Vedaji, in
 vijf talen. Zelfde stappen als pi hieronder, met `vedatour` / `VEDATOUR_*`,
 `--lang=en` bij de seed, en na de seed ook de bijeenkomsten (de root-seed kent
