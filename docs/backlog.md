@@ -1132,7 +1132,8 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [ ] **lichtdraad.nl** (`sites/lichtdraad`): live sinds 26-12-2026, nog
       `noindex`. Open: nagaan of "Donker is de aarde" (tekst Martha Poldermans,
       melodie Elisabeth Lebret) nog beschermd is, en van wie "Daar waren eens
-      drie Koningen" is (Doehoek noemt geen maker), en zo nodig toestemming
+      drie Koningen" en "Als de zon is heengegaan" (uit Hongarije) zijn
+      (Doehoek noemt geen maker of vertaler), en zo nodig toestemming
       vragen, vóór de `noindex` eraf gaat; of de kerstkaart erop komt, en met welke namen.
 - [ ] **vedatour.org** (`sites/vedatour`, 23-12-2026): eerste schets van de
       toursite, `noindex`. Open: data, tijden en plaatsen bevestigen; hoe je je

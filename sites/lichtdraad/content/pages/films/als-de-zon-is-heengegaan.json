@@ -1,0 +1,71 @@
+{
+  "slug": "films/als-de-zon-is-heengegaan",
+  "title": "Als de zon is heengegaan",
+  "description": "Een zomerse canon voor Sint-Jan, met krijt getekend.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-als-de-zon-is-heengegaan",
+                  "video": "/media/als-de-zon-is-heengegaan.mp4",
+                  "poster": "/beeld/als-de-zon-is-heengegaan-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Als de zon onder is, gaat het vuur aan. Een zomerse canon voor Sint-Jan, in juni. De dieren slapen in de schuur, kinderen lopen met lampionnen door de nacht, en daarna springen ze over het vuur.\n\nHet lied klinkt drie keer: eerst met één stem, daarna twee keer als canon. De tweede stem begint dan een maat later. De eerste stem is goud, de tweede blauw, in de woorden en in de lichtjes die de melodie volgen. Zo kun je met zijn tweeën of in twee groepen meezingen."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/als-de-zon-is-heengegaan-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en muziek:** een canon uit Hongarije. Gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/als-de-zon-is-heengegaan.html), die geen schrijver of vertaler noemt.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik onder de film op een klank om die zelf te spelen, of in de partituur op een couplet om de losse sporen te openen. De ritmebox is een CR-78 uit 1978. In de canon speelt een blokfluit de eerste stem en een Ondes Martenot de tweede. Dat is een van de eerste elektronische instrumenten, in 1928 voor het eerst te horen. Je speelt hem met een ring aan een koord, en daardoor glijdt hij als een zingende stem."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

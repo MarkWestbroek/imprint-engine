@@ -33,6 +33,15 @@
                 "config": {
                   "films": [
                     {
+                      "titel": "Als de zon is heengegaan",
+                      "soort": "Liedje, 2 minuten 45",
+                      "tekst": "Als de zon onder is, gaat het vuur aan. Een zomerse canon voor Sint-Jan, met kinderen die over het vuur springen.",
+                      "beeld": "/beeld/als-de-zon-is-heengegaan.jpg",
+                      "alt": "Krijttekening van kinderen en twee volwassenen die met lampionnen door de nacht lopen, onder een volle maan",
+                      "knop": "Kijk en luister",
+                      "url": "/films/als-de-zon-is-heengegaan"
+                    },
+                    {
                       "titel": "Daar waren eens drie Koningen",
                       "soort": "Liedje, 2 minuten 53",
                       "tekst": "Drie koningen trekken op hun kamelen door de nacht, achter een ster aan die de melodie volgt. Met krijt getekend.",
@@ -74,6 +83,10 @@
                     {
                       "titel": "Daar waren eens drie Koningen",
                       "url": "/films/daar-waren-eens-drie-koningen"
+                    },
+                    {
+                      "titel": "Als de zon is heengegaan",
+                      "url": "/films/als-de-zon-is-heengegaan"
                     }
                   ]
                 }
