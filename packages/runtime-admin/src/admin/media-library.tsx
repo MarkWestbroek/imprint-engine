@@ -62,7 +62,7 @@ function tagLabel(tag: string, lists: Taglist[]): string {
 /** A short glyph for files without a picture. */
 function KindGlyph({ asset }: { asset: AssetRecord }) {
   const k = asset.file.kind;
-  const text = k === "audio" ? "♪ WAV" : k === "data" ? (asset.data?.format === "midi" ? "MIDI" : asset.data?.format === "sysex" ? "SYX" : "JSON") : k === "document" ? "PDF" : k.toUpperCase();
+  const text = k === "audio" ? (asset.file.mime === "audio/mpeg" ? "♪ MP3" : "♪ WAV") : k === "data" ? (asset.data?.format === "midi" ? "MIDI" : asset.data?.format === "sysex" ? "SYX" : asset.data?.format === "zip" ? "ZIP" : "JSON") : k === "document" ? "PDF" : k.toUpperCase();
   return <span className="font-mono text-sm text-muted">{text}</span>;
 }
 

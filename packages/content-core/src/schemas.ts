@@ -101,9 +101,9 @@ export const AssetAudio = z.object({
 });
 export type AssetAudio = z.infer<typeof AssetAudio>;
 
-/** What a data file is: a MIDI file's header, or a JSON document's declared type. */
+/** What a data file is: a MIDI file's header, a JSON document's declared type, or a zip's number of files. */
 export const AssetData = z.object({
-  format: z.enum(["midi", "json", "sysex"]),
+  format: z.enum(["midi", "json", "sysex", "zip"]),
   /** SysEx: the number of messages (F0 … F7) in the file. */
   messages: z.number().int().optional(),
   /** SysEx: the manufacturer ID of the first message, hex ("7D" = non-commercial / MusicBrain). */
@@ -113,6 +113,8 @@ export const AssetData = z.object({
   tracks: z.number().int().optional(),
   /** MIDI: ticks per quarter note. */
   ppq: z.number().int().optional(),
+  /** Zip: the number of files in it. */
+  entries: z.number().int().nonnegative().optional(),
   /** JSON: `$schema`, `type` or `kind` of the top-level object, when it names one. */
   type: z.string().optional(),
 });
