@@ -9,6 +9,17 @@ export class MediaReadError extends Error {}
 
 const MAX_BYTES = 4 * 1024 * 1024;
 
+/** The file at its public address on the site's own `baseUrl`, or null. The address holds a content hash, so any copy is the right one. */
+async function fromRunningSite(ctx: WidgetContext, original: string): Promise<string | null> {
+  try {
+    const { baseUrl } = await ctx.store.getSiteConfig();
+    const res = await fetch(new URL(original, baseUrl), { cache: "force-cache", redirect: "error", signal: AbortSignal.timeout(10_000) });
+    return res.ok ? await res.text() : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The text of a data file a widget draws from (a score, a data set), for a
  * viewer on the server. `resolveMedia` gives the address of a file; this gives
@@ -22,6 +33,11 @@ const MAX_BYTES = 4 * 1024 * 1024;
  *
  * An http(s) address is refused on purpose: the server never fetches what an
  * editor typed (SSRF; on the demo every visitor is an editor).
+ *
+ * One fetch there is: an image build has the database but not the volume with
+ * the files (docs/deploy-vps.md), and pages are prerendered there. A library
+ * file that is not on disk is then asked from the running site itself, at the
+ * address any visitor uses; the record says which, nobody types it.
  */
 export async function readMediaText(ctx: WidgetContext, value: string, opts: { maxBytes?: number; publicDir?: string } = {}): Promise<string> {
   const max = opts.maxBytes ?? MAX_BYTES;
@@ -49,8 +65,9 @@ export async function readMediaText(ctx: WidgetContext, value: string, opts: { m
     const base = `${ctx.assets?.urlBase.replace(/\/$/, "")}/`;
     if (!ctx.assets || !original.startsWith(base)) throw new MediaReadError("This site does not let widgets read files (WidgetContext.assets)");
     const stream = await ctx.assets.read(original.slice(base.length));
-    if (!stream) throw new MediaReadError(`The file of "${slug}" is missing`);
-    return await new Response(stream).text();
+    const text = stream ? await new Response(stream).text() : await fromRunningSite(ctx, original);
+    if (text === null) throw new MediaReadError(`The file of "${slug}" is missing`);
+    return text;
   }
 
   if (!value.startsWith("/") || value.startsWith("//")) throw new MediaReadError("Choose a file from the media library, or a path in public/");

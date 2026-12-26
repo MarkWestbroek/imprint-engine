@@ -358,7 +358,11 @@ flowchart LR
   `ctx.assets`, dat de site in `widget-context.ts` meegeeft. Alleen openbare
   bibliotheekbestanden, paden binnen `public/` en `data:`; een webadres wordt
   geweigerd (SSRF). Een beperkt bestand gaat ook voor een redacteur niet, want
-  wat een viewer tekent komt in voorgerenderde HTML.
+  wat een viewer tekent komt in voorgerenderde HTML. De image-build op de VPS
+  heeft de database wel, maar het volume met bestanden niet; staat een
+  bibliotheekbestand niet op schijf, dan komt het van de draaiende site zelf
+  (`baseUrl` + het openbare adres uit het record). Lukt ook dat niet, dan mist
+  de tekening tot de pagina opnieuw wordt gemaakt (een save in de admin).
 - **De `score`-widget** (`widgets-standard/src/score*.ts(x)`) leest zo een
   partituur:
 

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
@@ -35,6 +37,28 @@ test("a public library file is read; a restricted or missing one is not", async 
   await assert.rejects(async () => readMediaText(await libraryCtx("public"), "asset:y"), /no file "y"/);
   await assert.rejects(async () => readMediaText({ ...(await libraryCtx("public")), assets: undefined }, "asset:x"), /WidgetContext\.assets/);
   await assert.rejects(async () => readMediaText(await libraryCtx("public"), "asset:x", { maxBytes: 3 }), /larger than/);
+});
+
+test("a file that is not on disk (an image build) comes from the running site; else it is missing", async () => {
+  const asked: string[] = [];
+  const server = createServer((req, res) => {
+    asked.push(req.url!);
+    res.end('{"from":"site"}');
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const build = async (url: string) => {
+    const ctx = await libraryCtx("public");
+    return { ...ctx, assets: { urlBase: "/api/assets", read: async () => null }, store: { getSiteConfig: async () => ({ baseUrl: url }) } } as unknown as WidgetContext;
+  };
+  try {
+    assert.equal(await readMediaText(await build(baseUrl), "asset:x"), '{"from":"site"}');
+    assert.match(asked[0]!, /^\/api\/assets\/library\/x\/original\.[0-9a-f]{8}\.json$/);
+  } finally {
+    server.closeAllConnections();
+    await new Promise((done) => server.close(done));
+  }
+  await assert.rejects(async () => readMediaText(await build(baseUrl), "asset:x"), /is missing/);
 });
 
 test("a path stays inside public/", async () => {
