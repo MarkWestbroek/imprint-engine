@@ -33,6 +33,21 @@
             ]
           }
         ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Film:** Mark Westbroek, gemaakt met code en [three.js](https://threejs.org)\n- **Idee:** naar de opdracht *The Impossible House*, gevonden op Reddit\n- **Muziek:** voor deze film gemaakt, geen bestaand lied\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer, met de modules Plaits, Rings en een plaatgalm."
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   }

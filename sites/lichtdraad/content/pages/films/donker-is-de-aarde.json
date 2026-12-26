@@ -49,6 +49,21 @@
             ]
           }
         ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst:** Martha Poldermans\n- **Muziek:** Elisabeth Lebret\n- **Uit:** *De wereld klinkt*, gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/donker-is-de-aarde.html)\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Je hoort een lier en deze klanken, die je zelf kunt openen: [Mellotron-fluit](https://musicbrain.nl/patches/mellotron-fluit-8), [Ondes Martenot](https://musicbrain.nl/patches/martenot-diffuseur), [vibrafoon](https://musicbrain.nl/patches/samp-vibraphone-chorus-comp), [Mellotron-strijkers](https://musicbrain.nl/patches/mellotron-strijkers-8), [warme pad](https://musicbrain.nl/patches/sampler-8-auto-wah-fet-warm-pad), [CS-80](https://musicbrain.nl/patches/cs-80-koper-4), [koor](https://musicbrain.nl/patches/choir-eq-comp-at-2) en [bel](https://musicbrain.nl/patches/elements-solo-stuiterbel)."
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   }

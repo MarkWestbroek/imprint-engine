@@ -1352,6 +1352,10 @@ eerst op de server staan (zie de README van de site). Daarna:
    `/media/<bestand>.mp4`, de *poster* is het beeld.
 3. Voeg de film toe aan de widget *De draad* op `films` en eventueel op de
    voorpagina, en een liedje ook aan *Liedjes*.
+4. Sluit de pagina af met een tekst-widget *Bronnen*: wie de tekst en de muziek
+   maakte en waar je ze vond, wie de film maakte, en met welke instrumenten het
+   is gespeeld. Een MusicBrain-klank heeft een eigen adres om naar te linken:
+   `musicbrain.nl/patches/<naam>`.
 
 Vervang je een film, geef het nieuwe bestand dan een andere naam; anders zien
 bezoekers nog een tijd de oude.
