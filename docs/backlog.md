@@ -1131,12 +1131,12 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 
 ## 6. Deploy & beheer
 
-- [ ] **lichtdraad.nl** (`sites/lichtdraad`, 26-12-2026): draait op de
-      VPS, nog `noindex`. Open: DNS en het Caddy-blok; nagaan of tekst (Martha
-      Poldermans) en melodie (Elisabeth Lebret) van "Donker is de aarde" nog
-      beschermd zijn en zo nodig toestemming vragen, vóór de `noindex` eraf
-      gaat; het arrangement als widget onder de film; film bij "Daar waren eens drie Koningen"; of de
-      kerstkaart erop komt, en met welke namen.
+- [ ] **lichtdraad.nl** (`sites/lichtdraad`): live sinds 26-12-2026, nog
+      `noindex`. Open: nagaan of "Donker is de aarde" (tekst Martha Poldermans,
+      melodie Elisabeth Lebret) nog beschermd is, en van wie "Daar waren eens
+      drie Koningen" is (Doehoek noemt geen maker), en zo nodig toestemming
+      vragen, vóór de `noindex` eraf gaat; het arrangement als widget onder de
+      film; of de kerstkaart erop komt, en met welke namen.
 - [ ] **vedatour.org** (`sites/vedatour`, 23-12-2026): eerste schets van de
       toursite, `noindex`. Open: data, tijden en plaatsen bevestigen; hoe je je
       aanmeldt (tickets of donatie, zie de betaalplugin); organisatie en
