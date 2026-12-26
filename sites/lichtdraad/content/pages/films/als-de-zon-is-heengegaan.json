@@ -26,6 +26,28 @@
           {
             "widgets": [
               {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 45",
+                  "tekst": "Als de zon onder is, gaat het vuur aan. Een zomerse canon voor Sint-Jan, met kinderen die over het vuur springen.",
+                  "beeld": "/beeld/als-de-zon-is-heengegaan.jpg",
+                  "alt": "Krijttekening van kinderen en twee volwassenen die met lampionnen door de nacht lopen, onder een volle maan",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "sint-jan",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/als-de-zon-is-heengegaan-opening.jpg",
+                  "openingAlt": "Krijttekening van kinderen en volwassenen hand in hand in een kring om een vuur, onder een volle maan"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
                 "type": "text",
                 "config": {
                   "markdown": "Als de zon onder is, gaat het vuur aan. Een zomerse canon voor Sint-Jan, in juni. De dieren slapen in de schuur, kinderen lopen met lampionnen door de nacht, en daarna springen ze over het vuur.\n\nHet lied klinkt drie keer: eerst met één stem, daarna twee keer als canon. De tweede stem begint dan een maat later. De eerste stem is goud, de tweede blauw, in de woorden en in de lichtjes die de melodie volgen. Zo kun je met zijn tweeën of in twee groepen meezingen."

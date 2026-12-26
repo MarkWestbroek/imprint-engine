@@ -9,8 +9,9 @@ een film is een gewone pagina onder `films/`. De beginteksten staan in
 `content/`. Zonder `DATABASE_URL` leest de site die map direct; met een database
 seed je ze één keer en bewerk je daarna in de admin.
 
-Eigen widgets, alle drie server-only: `opening` (filmbeeld over de volle
-breedte), `draad` (films om en om) en `liedjes`.
+Eigen widgets, alle server-only: `film` (op de filmpagina: gegevens voor de lijsten,
+met het jaarfeest), `opening` (filmbeeld over de volle breedte), `draad` (films om en
+om) en `liedjes`. De lijsten volgen de kalender (`src/lib/jaarfeesten.ts`).
 
 ## Films en geluid
 

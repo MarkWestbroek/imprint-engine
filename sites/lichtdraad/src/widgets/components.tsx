@@ -1,7 +1,9 @@
 import { Markdown, resolveMedia, resolveMediaAll, type WidgetViewers } from "@imprint/runtime-admin";
 import { standardViewers } from "@imprint/widgets-standard/viewers";
 import { Draad, Liedjes, Opening } from "@/components/draad";
-import type { Film, LiedjesConfig, OpeningConfig } from "./registry";
+import { filmsOpKalender } from "@/lib/films";
+import { JAARFEESTEN } from "@/lib/jaarfeesten";
+import type { DraadConfig, FilmConfig, LiedjesConfig, OpeningConfig } from "./registry";
 
 const Video = standardViewers.video!;
 const Score = standardViewers.score!;
@@ -52,13 +54,28 @@ export const widgetComponents: WidgetViewers = {
   mediatext: standardViewers.mediatext,
   people: standardViewers.people,
   embed: standardViewers.embed,
+  // On the film's own page only this line; the rest is for the lists.
+  film: ({ config }) => {
+    const { soort, jaarfeest } = config as FilmConfig;
+    return <p className="ld-film-soort">{[soort, jaarfeest && JAARFEESTEN[jaarfeest].naam].filter(Boolean).join(" · ") || "Film"}</p>;
+  },
   opening: async ({ config, ctx }) => {
     const c = config as OpeningConfig;
-    return <Opening config={c} media={await resolveMedia(ctx, c.beeld)} />;
+    if (c.titel) return <Opening config={{ ...c, titel: c.titel }} media={c.beeld ? await resolveMedia(ctx, c.beeld) : null} />;
+    const [film] = await filmsOpKalender(ctx);
+    if (!film) return null;
+    const { titel, tekst, knop, url } = film;
+    const alt = film.openingBeeld ? film.openingAlt : film.alt;
+    return <Opening config={{ onderKop: c.onderKop, titel, tekst, knop, url, alt }} media={await resolveMedia(ctx, film.openingBeeld ?? film.beeld)} />;
   },
   draad: async ({ config, ctx }) => {
-    const { films } = config as { films: Film[] };
+    const c = config as DraadConfig;
+    const films = c.films.length ? c.films : (await filmsOpKalender(ctx)).slice(c.zonderEerste ? 1 : 0);
     return <Draad films={films} media={await resolveMediaAll(ctx, films.map((f) => f.beeld))} />;
   },
-  liedjes: ({ config }) => <Liedjes config={config as LiedjesConfig} />,
+  liedjes: async ({ config, ctx }) => {
+    const c = config as LiedjesConfig;
+    const liedjes = c.liedjes.length ? c.liedjes : (await filmsOpKalender(ctx)).filter((f) => f.liedje).map(({ titel, url }) => ({ titel, url }));
+    return <Liedjes config={{ ...c, liedjes }} />;
+  },
 };

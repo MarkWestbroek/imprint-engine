@@ -15,8 +15,8 @@ function Plaatje({ media, alt, sizes, eager }: { media: ResolvedMedia; alt?: str
   );
 }
 
-/** The film the site opens with: its picture across the full width, under the header. */
-export function Opening({ config, media }: { config: OpeningConfig; media: Beeld }) {
+/** The film a page opens with: its picture across the full width, under the header. */
+export function Opening({ config, media }: { config: Omit<OpeningConfig, "titel" | "beeld"> & { titel: string }; media: Beeld }) {
   return (
     <section className="ld-vol ld-opening" data-boven={config.onderKop}>
       <div className="ld-opening-beeld">{media && <Plaatje media={media} alt={config.alt} sizes="100vw" eager />}</div>

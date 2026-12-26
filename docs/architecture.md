@@ -2932,6 +2932,13 @@ flowchart LR
   stuk SVG in een `viewBox` van 0 tot 100 die meerekt; `threadPath` laat het
   beginnen waar het vorige ophield. Er wordt dus niets gemeten. Staan beeld en
   tekst onder elkaar, dan loopt de draad erachterlangs.
+- **Volgorde naar het jaar.** Een filmpagina draagt de widget `film` met haar
+  `jaarfeest`; `filmsOpKalender` (`src/lib/films.ts`) leest die via
+  `listPages({ prefix: "films/" })` en sorteert op de dagen tot het feest voorbij is
+  (`src/lib/jaarfeesten.ts`, datums in Nederlandse tijd, Pasen berekend). Dit is een
+  eigenschap en geen `validFrom`: de geldigheid van de inhoud verandert niet. De
+  pagina's hebben `revalidate = 3600`; de tijdreis van de admin toont ook de volgorde
+  van die dag.
 - **Volle breedte** gaat met `cqw` van `.ld-site` in plaats van `vw`: in de
   studio is dat de breedte van het canvas.
 - De lettertypen zijn eigen bestanden, zoals bij vedatour.

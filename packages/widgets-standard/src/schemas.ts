@@ -492,8 +492,8 @@ export const ScoreConfig = z.object({
   video: filmFile.optional(),
   poster: assetSrc(["image"]).optional(),
   audio: assetSrc(["audio"]).optional(),
-  /** Where the score starts with a film; a visitor can switch. */
-  place: z.enum(["below", "corner", "over"]).default("below"),
+  /** Where the score starts with a film, "none" is the film alone; a visitor can switch. */
+  place: z.enum(["below", "corner", "over", "none"]).default("below"),
   caption: z.string().optional(),
   /** List the voices below, with links to their sounds and parts. */
   showVoices: z.boolean().default(true),

@@ -6,14 +6,16 @@ import { clock, W, X0, X1 } from "./score-geometry";
 /**
  * The moving part of the score widget: one player (a film or a recording) and
  * the server-drawn score that follows it. With a film the score has three
- * places: below it, small in a corner, or over the whole picture.
+ * places: below it, small in a corner, or over the whole picture; or it is
+ * off, and the film stands alone.
  */
-export type ScorePlace = "below" | "corner" | "over";
+export type ScorePlace = "below" | "corner" | "over" | "none";
 export type ScorePlayerLabels = {
   place: string;
   below: string;
   corner: string;
   over: string;
+  none: string;
   play: string;
   pause: string;
   fullscreen: string;
@@ -98,9 +100,12 @@ export function ScorePlayer({
   // The score is drawn anew in another place: line first where the film is.
   useEffect(draw, [draw, place]);
 
+  const enterFullscreen = (el: HTMLElement | null) => void el?.requestFullscreen().catch(() => {});
   const show = (next: ScorePlace) => {
     if (next === "over" && place !== "over") setBack(place);
     setPlace(next);
+    // Already full screen with the score: go on with the film alone.
+    if (next === "none" && isFull) enterFullscreen(media.current);
   };
 
   useEffect(() => {
@@ -208,8 +213,8 @@ export function ScorePlayer({
   return (
     <div ref={root} className={isFull ? "flex h-full flex-col gap-2 bg-background p-2 text-foreground" : "space-y-3"}>
       <div className={`relative overflow-hidden rounded-lg bg-black ${isFull ? "min-h-0 flex-1" : "aspect-video border border-line"}`}>
-        {/* The browser's own full screen would show the film without the score. */}
-        <video {...mediaProps} poster={poster} playsInline controlsList={fullscreenOffered ? "nofullscreen" : undefined} className="h-full w-full object-contain" />
+        {/* The browser's own full screen shows the film without the score: right for the film alone, not beside a score. */}
+        <video {...mediaProps} poster={poster} playsInline controlsList={fullscreenOffered && place !== "none" ? "nofullscreen" : undefined} className="h-full w-full object-contain" />
         {place === "corner" && (
           <div
             ref={mini}
@@ -256,14 +261,14 @@ export function ScorePlayer({
           {playing ? labels.pause : labels.play}
         </button>
         <div role="group" aria-label={labels.place} className="inline-flex flex-wrap gap-1 rounded-lg border border-line bg-background/60 p-1">
-          {(["below", "corner", "over"] as const).map((p) => (
+          {(["below", "corner", "over", "none"] as const).map((p) => (
             <button key={p} type="button" aria-pressed={place === p} onClick={() => show(p)} className={place === p ? `${button} bg-accent text-background` : plain}>
               {labels[p]}
             </button>
           ))}
         </div>
         {fullscreenOffered && (
-          <button type="button" onClick={() => void (isFull ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => {})} className={`${plain} ml-auto border border-line`}>
+          <button type="button" onClick={() => (isFull ? void document.exitFullscreen().catch(() => {}) : enterFullscreen(place === "none" ? media.current : root.current))} className={`${plain} ml-auto border border-line`}>
             {isFull ? labels.leaveFullscreen : labels.fullscreen}
           </button>
         )}
