@@ -13,7 +13,7 @@
                 "type": "score",
                 "config": {
                   "score": "asset:partituur-daar-waren-eens-drie-koningen",
-                  "video": "/media/daar-waren-eens-drie-koningen.mp4",
+                  "video": "/media/daar-waren-eens-drie-koningen-2.mp4",
                   "poster": "/beeld/daar-waren-eens-drie-koningen-titel.jpg"
                 }
               }
@@ -42,7 +42,7 @@
               {
                 "type": "audio",
                 "config": {
-                  "src": "/media/daar-waren-eens-drie-koningen-zonder-melodie.mp3",
+                  "src": "/media/daar-waren-eens-drie-koningen-zonder-melodie-2.mp3",
                   "title": "Zelf zingen: de muziek zonder melodie",
                   "caption": "Even lang als de film."
                 }
