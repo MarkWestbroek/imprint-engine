@@ -123,9 +123,7 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 
 ### Nieuwe widgettypen
 
-- [ ] **Partituur (`score`): songs en controle op telefoon** (S): een
-      CORS-regel in Caddy voor `.mmbsong.zip` onder `/media/` op lichtdraad
-      zodra er songs zijn (vraagt Marks akkoord); testen in Safari en op een
+- [ ] **Partituur (`score`): controle op telefoon** (S): testen in Safari en op een
       echte iPhone, waar volledig scherm met partituur waarschijnlijk niet kan.- [x] ~~**`itinerary`**~~ — gedaan in 0.8.0.
 - [x] ~~**`gallery` / media**~~ — gedaan in 0.8.0 (gallery-widget + lightbox;
       `product.media` wordt op de productpagina gerenderd). Voor W3 rest **video**.
@@ -1135,8 +1133,7 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       `noindex`. Open: nagaan of "Donker is de aarde" (tekst Martha Poldermans,
       melodie Elisabeth Lebret) nog beschermd is, en van wie "Daar waren eens
       drie Koningen" is (Doehoek noemt geen maker), en zo nodig toestemming
-      vragen, vóór de `noindex` eraf gaat; links bij de partituren
-      naar losse partijen (CORS); of de kerstkaart erop komt, en met welke namen.
+      vragen, vóór de `noindex` eraf gaat; of de kerstkaart erop komt, en met welke namen.
 - [ ] **vedatour.org** (`sites/vedatour`, 23-12-2026): eerste schets van de
       toursite, `noindex`. Open: data, tijden en plaatsen bevestigen; hoe je je
       aanmeldt (tickets of donatie, zie de betaalplugin); organisatie en

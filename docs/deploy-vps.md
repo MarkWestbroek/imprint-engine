@@ -680,6 +680,10 @@ docker compose run --rm -T --user node -e DATABASE_URL="postgres://lichtdraad:$L
 	tools npm run put:media --workspace=lichtdraad -- /partituur/partituur-<film>.json
 ```
 
+Met `--replace` erbij krijgt een bestaande partituur het nieuwe bestand. De losse
+sporen en partijen waar een partituur naar verwijst, gaan met `scp` naar
+`/srv/lichtdraad-media/songs/` en `/srv/lichtdraad-media/midi/`, vóór de partituur.
+
 **vedatour.org** (`vedatour`, poort 3990; `noindex`): de tour van Vedaji, in
 vijf talen. Zelfde stappen als pi hieronder, met `vedatour` / `VEDATOUR_*`,
 `--lang=en` bij de seed, en na de seed ook de bijeenkomsten (de root-seed kent

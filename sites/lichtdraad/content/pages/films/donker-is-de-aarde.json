@@ -59,7 +59,7 @@
                 "type": "text",
                 "config": {
                   "title": "Bronnen",
-                  "markdown": "- **Tekst:** Martha Poldermans\n- **Muziek:** Elisabeth Lebret\n- **Uit:** *De wereld klinkt*, gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/donker-is-de-aarde.html)\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Onder de film staan alle klanken; klik erop om ze zelf te spelen."
+                  "markdown": "- **Tekst:** Martha Poldermans\n- **Muziek:** Elisabeth Lebret\n- **Uit:** *De wereld klinkt*, gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/donker-is-de-aarde.html)\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik onder de film op een klank om die zelf te spelen, of in de partituur op een couplet om de losse sporen te openen."
                 }
               }
             ]

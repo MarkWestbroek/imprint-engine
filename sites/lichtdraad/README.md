@@ -39,13 +39,14 @@ de oude een tijd.
 De standaardwidget *Score* tekent de muziek mee met de film. Het
 partituurbestand (JSON) en de `.mid`-bestanden horen in de mediabibliotheek:
 `/media/` staat live buiten de container, dus daar kan de widget niet lezen.
-Songbestanden (`.mmbsong.zip`) neemt de bibliotheek niet aan; die kunnen onder
-`/media/`, en dan moet Caddy de MusicBrain-editor daar toelaten (CORS).
+Songbestanden (`.mmbsong.zip`) neemt de bibliotheek niet aan; die staan met de
+partijen in `/media/songs/` en `/media/midi/`, ook buiten git. Caddy laat de
+MusicBrain-editor daar toe (CORS, `deploy/vps/Caddyfile.snippet`).
 
 De partituren zelf staan niet in git: het zijn de noten van andermans liedjes.
 Een pagina verwijst naar `asset:partituur-<film>`; het bestand voeg je toe in de
 admin, of met `npm run put:media --workspace=lichtdraad -- <bestanden>` (live: zie
-`docs/deploy-vps.md`). Zonder het bestand toont de pagina alleen de film.
+`docs/deploy-vps.md`; `--replace` vervangt een bestaand bestand). Zonder het bestand toont de pagina alleen de film.
 
 Proefpagina met verzonnen muziek, alleen lokaal (live een 404):
 
