@@ -243,6 +243,7 @@ const CONTENT_TYPES: Record<string, string> = {
   json: "application/json",
   glb: "model/gltf-binary",
   wav: "audio/wav",
+  mp3: "audio/mpeg",
   mid: "audio/midi",
   syx: "application/x-sysex",
 };

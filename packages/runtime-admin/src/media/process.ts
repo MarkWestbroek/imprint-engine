@@ -226,6 +226,51 @@ export function readWav(b: Uint8Array): AssetAudio {
   return audio;
 }
 
+const MPEG_RATES = [[11025, 12000, 8000], null, [22050, 24000, 16000], [44100, 48000, 32000]] as const;
+
+/** Where the first MPEG audio frame (layer III) starts, or -1. An ID3v2 tag in front is skipped. */
+function mp3Frame(b: Uint8Array): number {
+  let from = 0;
+  if (ascii(b, 0, 3) === "ID3" && b.byteLength >= 10) {
+    // The tag's size: four bytes of seven bits.
+    from = 10 + (((b[6]! & 0x7f) << 21) | ((b[7]! & 0x7f) << 14) | ((b[8]! & 0x7f) << 7) | (b[9]! & 0x7f));
+  }
+  // Without a tag the frame is the first thing in the file; after a tag some writers leave padding.
+  const until = Math.min(b.byteLength - 4, from === 0 ? 0 : from + 4096);
+  for (let i = from; i <= until; i++) {
+    if (b[i] !== 0xff || (b[i + 1]! & 0xe6) !== 0xe2) continue; // sync, layer III
+    const version = (b[i + 1]! >> 3) & 3;
+    const bitrate = b[i + 2]! >> 4;
+    const rate = (b[i + 2]! >> 2) & 3;
+    if (version !== 1 && bitrate !== 0 && bitrate !== 15 && rate !== 3) return i;
+  }
+  return -1;
+}
+
+/** Rate and channels from the first frame of an MP3. No duration: that needs every frame when the bitrate varies. */
+export function readMp3(b: Uint8Array): AssetAudio {
+  const i = mp3Frame(b);
+  if (i < 0) return {};
+  const rates = MPEG_RATES[(b[i + 1]! >> 3) & 3];
+  return { sampleRate: rates?.[(b[i + 2]! >> 2) & 3], channels: b[i + 3]! >> 6 === 3 ? 1 : 2 };
+}
+
+/** A zip starts with a local file header, or is empty (only the closing record). */
+function looksLikeZip(b: Uint8Array): boolean {
+  const head = ascii(b, 0, 4);
+  return head === "PK\x03\x04" || (head === "PK\x05\x06" && b.byteLength >= 22);
+}
+
+/** The number of files, from the closing record at the end; a file that has none is not a whole zip. */
+export function readZip(b: Uint8Array): AssetData {
+  const view = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  // The record is 22 bytes plus a comment of at most 65535.
+  for (let i = b.byteLength - 22; i >= Math.max(0, b.byteLength - 22 - 65535); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) return { format: "zip", entries: view.getUint16(i + 10, true) };
+  }
+  throw new UploadError("Not a complete zip file", 400);
+}
+
 /**
  * A SysEx file (.syx): one or more messages back to back, each F0, data bytes
  * < 0x80, F7 — the usual exchange format for synth patches. Null when the
@@ -289,6 +334,17 @@ export const coreKindHandlers: KindHandler[] = [
     process: async (b) => ({ kind: "audio", mime: "audio/wav", ext: "wav", variants: [], audio: readWav(b) }),
   },
   {
+    kind: "audio",
+    sniff: (b) => mp3Frame(b) >= 0,
+    process: async (b) => ({ kind: "audio", mime: "audio/mpeg", ext: "mp3", variants: [], audio: readMp3(b) }),
+  },
+  {
+    // Any zip, also one that is a document of some program: it is stored and offered as a zip.
+    kind: "data",
+    sniff: looksLikeZip,
+    process: async (b) => ({ kind: "data", mime: "application/zip", ext: "zip", variants: [], data: readZip(b) }),
+  },
+  {
     kind: "data",
     sniff: (b) => readSysex(b) !== null,
     process: async (b) => ({ kind: "data", mime: "application/x-sysex", ext: "syx", variants: [], data: readSysex(b)! }),
@@ -324,7 +380,7 @@ export const coreKindHandlers: KindHandler[] = [
 export function checkUpload(bytes: Uint8Array, maxBytes: Record<string, number> = {}, handlers: KindHandler[] = coreKindHandlers): string {
   if (bytes.byteLength === 0) throw new UploadError("Empty file", 400);
   const handler = handlers.find((h) => h.sniff(bytes));
-  if (!handler) throw new UploadError("Unsupported file type (images, SVG, PDF, WAV, MIDI, SysEx and JSON)", 415);
+  if (!handler) throw new UploadError("Unsupported file type (images, SVG, PDF, WAV, MP3, MIDI, SysEx, JSON and zip)", 415);
   const limits: Record<string, number> = { ...DEFAULT_MEDIA_MAX_BYTES, ...maxBytes };
   const limit = limits[handler.kind] ?? DEFAULT_MEDIA_MAX_BYTES.image;
   if (bytes.byteLength > limit) {
@@ -338,6 +394,7 @@ export function checkUpload(bytes: Uint8Array, maxBytes: Record<string, number> 
       throw new UploadError("Not valid JSON", 400);
     }
   }
+  if (looksLikeZip(bytes)) readZip(bytes);
   return handler.kind;
 }
 
@@ -353,7 +410,7 @@ export async function processUpload(
   if (bytes.byteLength === 0) throw new UploadError("Empty file", 400);
   const limits: Record<string, number> = { ...DEFAULT_MEDIA_MAX_BYTES, ...opts.maxBytes };
   const handler = (opts.handlers ?? coreKindHandlers).find((h) => h.sniff(bytes));
-  if (!handler) throw new UploadError("Unsupported file type (images, SVG, PDF, WAV, MIDI, SysEx and JSON)", 415);
+  if (!handler) throw new UploadError("Unsupported file type (images, SVG, PDF, WAV, MP3, MIDI, SysEx, JSON and zip)", 415);
   const limit = limits[handler.kind] ?? DEFAULT_MEDIA_MAX_BYTES.image;
   if (bytes.byteLength > limit) {
     throw new UploadError(`File is larger than ${Math.round(limit / 1024 / 1024)} MB (the limit for ${handler.kind})`, 413);
