@@ -30,6 +30,22 @@ export type WidgetMessages = {
   opensInNewTab: string;
   /** Label of the switch between a video's versions (e.g. two soundtracks). */
   chooseVersion: string;
+  /** The score widget: its drawing, its links and its player. */
+  score: string;
+  scoreTimeBar: string;
+  scorePlaySound: string;
+  scoreOpenSection: string;
+  scoreSounds: string;
+  scoreWithPart: string;
+  scorePlace: string;
+  scoreBelow: string;
+  scoreCorner: string;
+  scoreOver: string;
+  play: string;
+  pause: string;
+  fullscreen: string;
+  leaveFullscreen: string;
+  scoreDragHint: string;
 };
 
 export const messages = {
@@ -53,6 +69,21 @@ export const messages = {
     photo: "Photo",
     opensInNewTab: "opens in a new tab",
     chooseVersion: "Choose a version",
+    score: "Score",
+    scoreTimeBar: "Time bar",
+    scorePlaySound: "Play this sound in MusicBrain",
+    scoreOpenSection: "Open this part as separate tracks in MusicBrain",
+    scoreSounds: "Sounds",
+    scoreWithPart: "with its part",
+    scorePlace: "Place of the score",
+    scoreBelow: "Below the film",
+    scoreCorner: "In the corner",
+    scoreOver: "Over the film",
+    play: "Play",
+    pause: "Pause",
+    fullscreen: "Full screen",
+    leaveFullscreen: "Leave full screen",
+    scoreDragHint: "Drag to another corner; double click to enlarge",
   },
   nl: {
     nothingYet: "Hier staat nog niets.",
@@ -74,6 +105,21 @@ export const messages = {
     photo: "Foto",
     opensInNewTab: "opent in een nieuw tabblad",
     chooseVersion: "Kies een versie",
+    score: "Partituur",
+    scoreTimeBar: "Tijdsbalk",
+    scorePlaySound: "Speel deze klank in MusicBrain",
+    scoreOpenSection: "Open dit deel als losse sporen in MusicBrain",
+    scoreSounds: "Klanken",
+    scoreWithPart: "met partij",
+    scorePlace: "Plaats van de partituur",
+    scoreBelow: "Onder de film",
+    scoreCorner: "In de hoek",
+    scoreOver: "Over de film",
+    play: "Afspelen",
+    pause: "Pauze",
+    fullscreen: "Volledig scherm",
+    leaveFullscreen: "Volledig scherm sluiten",
+    scoreDragHint: "Sleep naar een andere hoek; dubbelklik om te vergroten",
   },
   pl: {
     nothingYet: "Tu jeszcze nic nie ma.",
@@ -95,5 +141,20 @@ export const messages = {
     photo: "Zdjęcie",
     opensInNewTab: "otwiera się w nowej karcie",
     chooseVersion: "Wybierz wersję",
+    score: "Partytura",
+    scoreTimeBar: "Oś czasu",
+    scorePlaySound: "Zagraj to brzmienie w MusicBrain",
+    scoreOpenSection: "Otwórz ten fragment jako osobne ścieżki w MusicBrain",
+    scoreSounds: "Brzmienia",
+    scoreWithPart: "z partią",
+    scorePlace: "Położenie partytury",
+    scoreBelow: "Pod filmem",
+    scoreCorner: "W rogu",
+    scoreOver: "Na filmie",
+    play: "Odtwórz",
+    pause: "Pauza",
+    fullscreen: "Pełny ekran",
+    leaveFullscreen: "Zamknij pełny ekran",
+    scoreDragHint: "Przeciągnij do innego rogu; kliknij dwukrotnie, aby powiększyć",
   },
 } satisfies Catalog<WidgetMessages>;

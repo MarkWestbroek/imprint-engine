@@ -33,6 +33,7 @@ export const widgetComponents: WidgetViewers = {
     </div>
   ),
   audio: standardViewers.audio,
+  score: standardViewers.score,
   divider: standardViewers.divider,
   quote: standardViewers.quote,
   tabs: standardViewers.tabs,

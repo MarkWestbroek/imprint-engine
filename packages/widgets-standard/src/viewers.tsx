@@ -2,7 +2,7 @@ import Link from "next/link";
 import Mustache from "mustache";
 import { messagesFor, type ContentType, type Page } from "@imprint/content-core";
 import { messages } from "./messages";
-import { imgProps, Markdown, resolveMedia, resolveMediaAll, WidgetFrame, type WidgetContext, type WidgetViewer } from "@imprint/runtime-admin";
+import { imgProps, Markdown, readMediaText, resolveMedia, resolveMediaAll, WidgetFrame, type WidgetContext, type WidgetViewer } from "@imprint/runtime-admin";
 import { Carousel, Gallery, type ShownImage } from "./media-islands";
 import { MapIsland } from "./map-island";
 import { Tabs } from "./tabs-island";
@@ -10,6 +10,9 @@ import { MermaidDiagram } from "./mermaid-island";
 import { TocList } from "./toc-island";
 import { highlightCode } from "./code-highlight";
 import { V3Diagram, type V3Model } from "./v3-diagram";
+import { parseScore, partLink, scoreName, songLink, soundLink, type Score } from "./score";
+import { ScorePlayer } from "./score-island";
+import { ScoreSvg } from "./score-svg";
 import { VideoSwitcher, type SwitchableVideo } from "./video-island";
 import { omniumBaseUrl, renderOmniumSvg, type OmniumProblem, type OmniumSource } from "./omnium";
 import type {
@@ -29,6 +32,7 @@ import type {
   PeopleConfig,
   PricingConfig,
   QuoteConfig,
+  ScoreConfig,
   TabsConfig,
   TestimonialConfig,
   TimelineConfig,
@@ -1225,6 +1229,125 @@ async function AudioWidget({ config, ctx }: { config: AudioConfig; ctx: WidgetCo
   );
 }
 
+/** Addresses for the editor, which fetches them itself: a library reference or a site path becomes a full address. */
+async function fullAddresses(ctx: WidgetContext, refs: (string | undefined)[]): Promise<(string | undefined)[]> {
+  const media = await resolveMediaAll(ctx, refs);
+  if (!media.some(Boolean)) return refs.map(() => undefined);
+  const base = (await ctx.store.getSiteConfig()).baseUrl;
+  return media.map((m) => (m ? new URL(m.src, base).toString() : undefined));
+}
+
+/**
+ * A score with its player. When the file cannot be read, a visitor still gets
+ * the film or the recording; the reason is for the editor, in the studio.
+ */
+async function ScoreWidget({ config, ctx }: { config: ScoreConfig; ctx: WidgetContext }) {
+  const t = messagesFor(messages, ctx.locale);
+  let score: Score | null = null;
+  let problem = "";
+  try {
+    score = parseScore(await readMediaText(ctx, config.score));
+  } catch (err) {
+    problem = err instanceof Error ? err.message : String(err);
+  }
+  const audio = config.video ? null : await resolveMedia(ctx, config.audio);
+  const poster = await resolveMedia(ctx, config.poster);
+  const caption = config.caption && <p className="mt-3 text-sm text-muted">{config.caption}</p>;
+
+  if (!score) {
+    const editing = ctx.readOptions?.includeDrafts;
+    if (!editing && !config.video && !audio) return null;
+    return (
+      <WidgetFrame title={config.title}>
+        {editing && <p className="mb-3 rounded-md border border-line px-3 py-2 text-sm">{`Score: ${problem}`}</p>}
+        {config.video ? (
+          <video src={config.video} poster={poster?.src} controls playsInline preload="metadata" className="aspect-video w-full rounded-lg border border-line bg-black" />
+        ) : (
+          audio && <audio src={audio.src} controls preload="metadata" className="w-full" />
+        )}
+        {caption}
+      </WidgetFrame>
+    );
+  }
+
+  const { voices, sections } = score;
+  const files = await fullAddresses(ctx, [...voices.map((v) => v.midi), ...sections.map((s) => s.song)]);
+  const sounds = voices.map((v) => soundLink(config.editorUrl, v, ctx.locale));
+  const parts = voices.map((v, i) => partLink(config.editorUrl, v, files[i], ctx.locale));
+  const songs = sections.map((_, i) => songLink(config.editorUrl, files[voices.length + i], ctx.locale));
+  const src = config.video ?? audio?.src;
+  const drawing = {
+    score,
+    locale: ctx.locale,
+    sounds,
+    songs,
+    playable: Boolean(src),
+    texts: { score: config.title ?? t.score, timeBar: t.scoreTimeBar, playSound: t.scorePlaySound, openSection: t.scoreOpenSection },
+  };
+  const strip = <ScoreSvg {...drawing} />;
+  const newTab = <span className="sr-only">{` (${t.opensInNewTab})`}</span>;
+  return (
+    <WidgetFrame title={config.title}>
+      {src ? (
+        <ScorePlayer
+          kind={config.video ? "video" : "audio"}
+          src={src}
+          poster={poster?.src}
+          duration={score.duration}
+          place={config.place}
+          strip={strip}
+          full={config.video ? <ScoreSvg {...drawing} fill /> : undefined}
+          labels={{
+            place: t.scorePlace,
+            below: t.scoreBelow,
+            corner: t.scoreCorner,
+            over: t.scoreOver,
+            play: t.play,
+            pause: t.pause,
+            fullscreen: t.fullscreen,
+            leaveFullscreen: t.leaveFullscreen,
+            dragHint: t.scoreDragHint,
+          }}
+        />
+      ) : (
+        <div className="overflow-x-auto rounded-lg border border-line">
+          <div className="min-w-[940px]">{strip}</div>
+        </div>
+      )}
+      {caption}
+      {config.showVoices && sounds.some(Boolean) && (
+        <>
+          <h3 className="mb-2 mt-5 font-semibold">{t.scoreSounds}</h3>
+          <ul className="grid gap-x-8 text-sm sm:grid-cols-2">
+            {voices.map((voice, i) => {
+              const name = scoreName(voice.name, ctx.locale);
+              return (
+                <li key={i} className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-line py-2">
+                  {sounds[i] ? (
+                    <a href={sounds[i]} target="_blank" rel="noopener" className="text-accent hover:underline">
+                      {name}
+                      {newTab}
+                    </a>
+                  ) : (
+                    <span>{name}</span>
+                  )}
+                  {parts[i] && (
+                    <a href={parts[i]} target="_blank" rel="noopener" className="text-muted hover:text-accent hover:underline">
+                      <span className="sr-only">{`${name} `}</span>
+                      {t.scoreWithPart}
+                      {newTab}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </WidgetFrame>
+  );
+}
+
 async function PdfWidget({ config, ctx }: { config: PdfConfig; ctx: WidgetContext }) {
   const media = await resolveMedia(ctx, config.src);
   if (!media) return null;
@@ -1458,6 +1581,7 @@ export const standardViewers = {
   toc: TocWidget as WidgetViewer,
   breadcrumb: BreadcrumbWidget as WidgetViewer,
   audio: AudioWidget as WidgetViewer,
+  score: ScoreWidget as WidgetViewer,
   pdf: PdfWidget as WidgetViewer,
   file: FileWidget as WidgetViewer,
   timeline: TimelineWidget as WidgetViewer,

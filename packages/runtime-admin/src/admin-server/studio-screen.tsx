@@ -125,6 +125,7 @@ export async function PageStudioScreen({
   const ctx: WidgetContext = {
     store: admin.imprint.storeFor(who),
     writableStore: guardReads(store, who, admin.imprint.pdp),
+    assets: admin.imprint.assets,
     readOptions: { ...(await readOpts()), includeDrafts: true },
     // A translation is previewed with the fixed texts of its own language.
     locale: locales.includes(lang) ? lang : admin.imprint.uiLocale,

@@ -34,6 +34,21 @@ ffmpeg -i bron.mp4 -c:v libx264 -crf 24 -maxrate 5M -bufsize 10M \
 Geef een nieuwe versie van een film een nieuwe bestandsnaam: browsers bewaren
 de oude een tijd.
 
+## Partituur bij een film
+
+De standaardwidget *Score* tekent de muziek mee met de film. Het
+partituurbestand (JSON) en de `.mid`-bestanden horen in de mediabibliotheek:
+`/media/` staat live buiten de container, dus daar kan de widget niet lezen.
+Songbestanden (`.mmbsong.zip`) neemt de bibliotheek niet aan; die kunnen onder
+`/media/`, en dan moet Caddy de MusicBrain-editor daar toelaten (CORS).
+
+Proefpagina met verzonnen muziek, alleen lokaal (live een 404):
+
+```bash
+node sites/lichtdraad/scripts/proef-partituur.mjs   # maakt public/media/proef/, vraagt ffmpeg
+npm run dev:lichtdraad                              # http://localhost:3960/proef/partituur
+```
+
 Nog `noindex` (`src/app/layout.tsx`).
 
 ## Lokaal

@@ -440,6 +440,26 @@ naar de koppen op de pagina, uit welke widget ze ook komen), **Breadcrumb**
 **Timeline**, **Media & text** (beeld naast tekst), **People / team**,
 **Testimonials** en **Pricing**.
 
+**Score** (partituur): een muziekstuk als tekening, met een regel per
+instrument, een streepje per noot en een lijn die met de film of de opname
+meeloopt. Je vult in:
+
+- *score*: het partituurbestand (JSON), uit de mediabibliotheek. Wie de muziek
+  maakt, levert dat aan; zet het als openbaar bestand in *Media*.
+- *video* of *audio*: wat er speelt. Vul je beide in, dan wint de video. Een
+  video is een bestand (`/media/film.mp4`); YouTube en Vimeo kunnen hier niet.
+- *place*: waar de partituur begint bij een film. `below` is onder de film,
+  `corner` klein in de hoek, `over` halfdoorzichtig over het beeld. De bezoeker
+  kan altijd wisselen.
+- *showVoices*: de lijst met klanken eronder, met links naar MusicBrain.
+
+De bezoeker klikt op de tijdsbalk om te springen (of gebruikt de pijltjes), op
+een instrument om de klank in MusicBrain te spelen, en op een deel om het als
+losse sporen te openen. In de hoek kun je de partituur verslepen; dubbelklikken
+zet hem over de film, nog eens dubbelklikken of Esc zet hem terug. Klopt het
+bestand niet, dan staat in de studio wat er mis is; de bezoeker ziet dan alleen
+de film of de speler.
+
 **Hardware assembly** (MusicBrain): de hardware-unit die zichzelf in 3D in
 elkaar zet. Je zet er *onderdelen* in — elk een board-spec (bv. `adc8@v2.0`;
 het 3D-model achter de "3D"-tab van dat bord is wat je ziet) met een positie

@@ -9,6 +9,7 @@ export { LAYOUT_PRESETS, layoutRows } from "./layout";
 export { Markdown, type MarkdownComponents } from "./markdown";
 export { PrintButton } from "./print-button";
 export { imgProps, resolveMedia, resolveMediaAll, type ResolvedMedia } from "./media/resolve";
+export { MediaReadError, readMediaText } from "./media/read";
 export { ASSET_REF_ROUTE, assetRefUrl, mediaSrc } from "./media/ref";
 export { corsHeadersFor, type CorsOffer } from "./media/cors";
 export { WidgetFrame } from "./widget-frame";

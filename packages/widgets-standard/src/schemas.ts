@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { assetSrc } from "@imprint/content-core";
 import { standardExamples } from "./examples";
+import { isWebAddress } from "./score";
 
 /**
  * The standard widgets' config schemas (library layer, architecture.md §0):
@@ -476,6 +477,31 @@ export const AudioConfig = z.object({
 });
 export type AudioConfig = z.infer<typeof AudioConfig>;
 
+/** A film the score can follow: a file, because an embedded player does not say where it is. */
+const filmFile = z
+  .string()
+  .min(1)
+  .refine((v) => /^(\/(?!\/)|https?:\/\/)/.test(v), "Use an http(s) URL or a path starting with /")
+  .refine((v) => !/^https?:\/\/([\w-]+\.)*(youtube\.com|youtu\.be|vimeo\.com)\//.test(v), "Use a video file: the score cannot follow YouTube or Vimeo");
+
+export const ScoreConfig = z.object({
+  title: z.string().optional(),
+  /** The score as JSON (./score.ts): a library file, or a path in public/. */
+  score: assetSrc(["data"]),
+  /** The film the score follows; without one, the recording below. */
+  video: filmFile.optional(),
+  poster: assetSrc(["image"]).optional(),
+  audio: assetSrc(["audio"]).optional(),
+  /** Where the score starts with a film; a visitor can switch. */
+  place: z.enum(["below", "corner", "over"]).default("below"),
+  caption: z.string().optional(),
+  /** List the voices below, with links to their sounds and parts. */
+  showVoices: z.boolean().default(true),
+  /** The editor the links open. */
+  editorUrl: z.string().refine((v) => isWebAddress(v), "Use an http(s) address").default("https://editor.musicbrain.nl/"),
+});
+export type ScoreConfig = z.infer<typeof ScoreConfig>;
+
 export const PdfConfig = z.object({
   src: assetSrc(["document"]),
   title: z.string().optional(),
@@ -610,6 +636,7 @@ export const standardWidgets = {
   toc: { name: "toc", label: "Table of contents", version: "1.0.0", help: "Links to the headings on this page, whichever widget they come from.", configSchema: TocConfig },
   breadcrumb: { name: "breadcrumb", label: "Breadcrumb", version: "1.0.0", help: "Home › section › page, from the page's slug; parents that exist as pages get their title.", configSchema: BreadcrumbConfig },
   audio: { name: "audio", label: "Audio", version: "1.0.0", help: "An audio player for a file (mp3, ogg, wav, …).", configSchema: AudioConfig },
+  score: { name: "score", label: "Score", version: "1.0.0", help: "A piece of music as a drawing: a row per instrument, a line per note, following a film or a recording. Needs a score file (JSON) from the media library.", configSchema: ScoreConfig, example: standardExamples.score },
   pdf: { name: "pdf", label: "PDF", version: "1.0.0", help: "A PDF shown inline, with a download link.", configSchema: PdfConfig },
   file: { name: "file", label: "File download", version: "1.0.0", help: "One download link with a label and a note.", configSchema: FileConfig },
   timeline: { name: "timeline", label: "Timeline", version: "1.0.0", help: "Dated steps on a vertical line.", configSchema: TimelineConfig, example: standardExamples.timeline },

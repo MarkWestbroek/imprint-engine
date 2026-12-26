@@ -80,6 +80,7 @@ export const widgetCatalog = [
   standardWidgets.album,
   standardWidgets.video,
   standardWidgets.audio,
+  standardWidgets.score,
   standardWidgets.divider,
   standardWidgets.quote,
   standardWidgets.tabs,

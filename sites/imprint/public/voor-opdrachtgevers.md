@@ -94,6 +94,7 @@ catalogus staan.
 - **Media & text**: beeld naast tekst.
 - **Video**: YouTube, Vimeo of een eigen bestand.
 - **Audio**: geluidsfragment.
+- **Score**: partituur die meeloopt met een film of opname.
 - **PDF**: PDF in de pagina.
 - **File download**: downloadknop.
 - **Map**: interactieve kaart met markers.

@@ -353,6 +353,39 @@ flowchart LR
   in `eslint.config.mjs` houdt dat zo. Precies dat maakt ze verplaatsbaar naar
   een package. De handgeschreven productpagina gebruikt dezelfde context voor
   de gedeelde productsecties.
+- **Een databestand lezen** (niet alleen ernaar linken) gaat via
+  `readMediaText(ctx, waarde)` (`runtime-admin/src/media/read.ts`) en
+  `ctx.assets`, dat de site in `widget-context.ts` meegeeft. Alleen openbare
+  bibliotheekbestanden, paden binnen `public/` en `data:`; een webadres wordt
+  geweigerd (SSRF). Een beperkt bestand gaat ook voor een redacteur niet, want
+  wat een viewer tekent komt in voorgerenderde HTML. De image-build op de VPS
+  heeft de database wel, maar het volume met bestanden niet; staat een
+  bibliotheekbestand niet op schijf, dan komt het van de draaiende site zelf
+  (`baseUrl` + het openbare adres uit het record). Lukt ook dat niet, dan mist
+  de tekening tot de pagina opnieuw wordt gemaakt (een save in de admin).
+- **De `score`-widget** (`widgets-standard/src/score*.ts(x)`) leest zo een
+  partituur:
+
+  ```mermaid
+  flowchart LR
+    J["partituur.json<br/>(mediabibliotheek)"] -- "readMediaText" --> P["parseScore<br/>(score.ts, zod)"]
+    P --> S["ScoreSvg (server)<br/>strook + hoge versie"]
+    S -- "als prop" --> I["ScorePlayer (client)<br/>film of geluid"]
+    I -- "currentTime" --> L["afspeellijn, tijdsbalk"]
+    P -- "patch, midi, song" --> E["links naar de MusicBrain-editor"]
+  ```
+
+  Het bestand: `{ type: "imprint-score", version: 1, duration, sections: [{ t,
+  name, song? }], accent?: { t, name }, voices: [{ name, patch?, set?, midi?,
+  notes: [[t, d, n, v]] }] }`. Tijden in seconden vanaf het begin van de film of
+  opname, `n` is de MIDI-noot, `v` de aanslag (0 tot 127). Een naam is een
+  tekst of een tekst per taal (`{ "nl": …, "en": … }`), dus één bestand volstaat
+  voor alle talen. `midi` en `song` zijn `asset:<slug>`, een pad op de site of
+  een volledig adres; de widget maakt er met `baseUrl` een volledig adres van,
+  want de editor haalt ze zelf op. Bibliotheekbestanden geven daarvoor al CORS;
+  bestanden die Caddy rechtstreeks serveert hebben een eigen CORS-regel nodig.
+  De noten van een stem zijn hooguit vier paden (één per aanslagniveau), geen
+  element per noot. De client verplaatst alleen de lijn en de sliderwaarde.
 - De **store** valideert elke widget-config tegen het geregistreerde schema:
   een kapotte widget breekt de build/save met een duidelijke fout, in plaats
   van stil verkeerd te renderen.

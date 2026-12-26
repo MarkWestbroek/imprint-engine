@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type {
+  AssetStore,
   ContentStore,
   Page,
   PageLayout,
@@ -34,6 +35,13 @@ export type WidgetContext = {
    * file mode. Used by viewers that list raw items (planning, list, template).
    */
   writableStore: WritableContentStore | null;
+  /**
+   * The site's stored files, for a viewer that draws from the content of a
+   * data file (the score) instead of linking to it. Viewers go through
+   * `readMediaText`, which only gives public files; absent = such a widget
+   * says it cannot read.
+   */
+  assets?: Pick<AssetStore, "urlBase" | "read">;
   /** Per request: {} for visitors, asOf + drafts in the as-of preview. Spread into store reads. */
   readOptions: ReadOptions;
   /** The page being rendered (set by the renderer/studio); breadcrumb-like widgets read it. */

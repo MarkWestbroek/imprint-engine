@@ -24,6 +24,25 @@ function picture(hue: number, width = 1200, height = 800): string {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
+/** Sixteen made-up seconds for three voices: a rising scale, long chords, a pulse. */
+function exampleScore() {
+  const steps = Array.from({ length: 32 }, (_, i) => i);
+  return {
+    type: "imprint-score",
+    version: 1,
+    duration: 16,
+    sections: [
+      { t: 0, name: { en: "Start", nl: "Begin", pl: "Początek" } },
+      { t: 8, name: { en: "Together", nl: "Samen", pl: "Razem" } },
+    ],
+    voices: [
+      { name: { en: "Flute", nl: "Fluit", pl: "Flet" }, notes: steps.filter((i) => i % 4 !== 3).map((i) => [i / 2, 0.4, 72 + ((i * 2) % 13), 60 + (i % 8) * 8]) },
+      { name: { en: "Strings", nl: "Strijkers", pl: "Smyczki" }, notes: [4, 8, 12].flatMap((t, i) => [48, 55, 64].map((n) => [t, 3.8, n + i, 50 + i * 30])) },
+      { name: { en: "Drum", nl: "Trom", pl: "Bęben" }, notes: steps.filter((i) => i >= 16).map((i) => [i / 2, 0.15, 40, i % 4 ? 50 : 120]) },
+    ],
+  };
+}
+
 /** A round placeholder portrait. */
 function portrait(hue: number): string {
   const svg =
@@ -189,6 +208,12 @@ export const standardExamples = {
       { name: "Member", price: "€ 4", period: "per month", description: "Borrow tools to take home.", features: ["Everything for visitors", "Borrow up to five tools", "Courses at half price"], buttonLabel: "Join", buttonUrl: "#", highlighted: true },
     ],
   } satisfies In<typeof S.PricingConfig>,
+  // Without a player: a film or a recording would be a file.
+  score: {
+    title: "Three voices",
+    score: `data:application/json,${encodeURIComponent(JSON.stringify(exampleScore()))}`,
+    showVoices: false,
+  } satisfies In<typeof S.ScoreConfig>,
 } as const;
 
 /**

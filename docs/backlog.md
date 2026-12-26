@@ -122,7 +122,11 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
 - [ ] **Menu-items** in de `treeview`-widget: nu nog een JSON-box. _(S)_
 
 ### Nieuwe widgettypen
-- [x] ~~**`itinerary`**~~ — gedaan in 0.8.0.
+
+- [ ] **Partituur (`score`): songs en controle op telefoon** (S): een
+      CORS-regel in Caddy voor `.mmbsong.zip` onder `/media/` op lichtdraad
+      zodra er songs zijn (vraagt Marks akkoord); testen in Safari en op een
+      echte iPhone, waar volledig scherm met partituur waarschijnlijk niet kan.- [x] ~~**`itinerary`**~~ — gedaan in 0.8.0.
 - [x] ~~**`gallery` / media**~~ — gedaan in 0.8.0 (gallery-widget + lightbox;
       `product.media` wordt op de productpagina gerenderd). Voor W3 rest **video**.
 - [x] ~~**foto-carrousel**~~ — gedaan in 0.8.0.
