@@ -10,9 +10,10 @@
           {
             "widgets": [
               {
-                "type": "video",
+                "type": "score",
                 "config": {
-                  "url": "/media/daar-waren-eens-drie-koningen.mp4",
+                  "score": "asset:partituur-daar-waren-eens-drie-koningen",
+                  "video": "/media/daar-waren-eens-drie-koningen.mp4",
                   "poster": "/beeld/daar-waren-eens-drie-koningen-titel.jpg"
                 }
               }
@@ -58,7 +59,7 @@
                 "type": "text",
                 "config": {
                   "title": "Bronnen",
-                  "markdown": "- **Tekst en muziek:** maker niet bekend bij ons. Gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/daar-waren-eens-drie-koningen.html), die geen naam noemt.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Deze klanken kun je zelf openen: [Mellotron-fluit](https://musicbrain.nl/patches/mellotron-fluit-8), [Ondes Martenot](https://musicbrain.nl/patches/martenot-diffuseur), [vibrafoon](https://musicbrain.nl/patches/samp-vibraphone-chorus-comp), [Mellotron-strijkers](https://musicbrain.nl/patches/mellotron-strijkers-8), [warme pad](https://musicbrain.nl/patches/sampler-8-auto-wah-fet-warm-pad) en [CS-80](https://musicbrain.nl/patches/cs-80-koper-4). Je hoort ook blokfluit, nylongitaar, koto, kalimba, pizzicatobas, belletjes, trommels en een ritmebox, de CR-78 uit 1978."
+                  "markdown": "- **Tekst en muziek:** maker niet bekend bij ons. Gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/daar-waren-eens-drie-koningen.html), die geen naam noemt.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Onder de film staan alle klanken; klik erop om ze zelf te spelen. Alleen de ritmebox, een CR-78 uit 1978, heeft geen link."
                 }
               }
             ]

@@ -1135,8 +1135,8 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       `noindex`. Open: nagaan of "Donker is de aarde" (tekst Martha Poldermans,
       melodie Elisabeth Lebret) nog beschermd is, en van wie "Daar waren eens
       drie Koningen" is (Doehoek noemt geen maker), en zo nodig toestemming
-      vragen, vóór de `noindex` eraf gaat; het arrangement als widget onder de
-      film; of de kerstkaart erop komt, en met welke namen.
+      vragen, vóór de `noindex` eraf gaat; de partituren in de mediabibliotheek zetten en links
+      naar losse partijen (CORS); of de kerstkaart erop komt, en met welke namen.
 - [ ] **vedatour.org** (`sites/vedatour`, 23-12-2026): eerste schets van de
       toursite, `noindex`. Open: data, tijden en plaatsen bevestigen; hoe je je
       aanmeldt (tickets of donatie, zie de betaalplugin); organisatie en
