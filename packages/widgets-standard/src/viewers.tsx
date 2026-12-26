@@ -1239,7 +1239,9 @@ async function fullAddresses(ctx: WidgetContext, refs: (string | undefined)[]): 
 
 /**
  * A score with its player. When the file cannot be read, a visitor still gets
- * the film or the recording; the reason is for the editor, in the studio.
+ * the film or the recording; the reason is for the editor, in the studio, and
+ * in the log: a page built without its score looks fine to who rolls it out.
+ * deploy.sh repeats lines with "[imprint] WARNING" at the end.
  */
 async function ScoreWidget({ config, ctx }: { config: ScoreConfig; ctx: WidgetContext }) {
   const t = messagesFor(messages, ctx.locale);
@@ -1249,6 +1251,10 @@ async function ScoreWidget({ config, ctx }: { config: ScoreConfig; ctx: WidgetCo
     score = parseScore(await readMediaText(ctx, config.score));
   } catch (err) {
     problem = err instanceof Error ? err.message : String(err);
+    if (!ctx.readOptions?.includeDrafts) {
+      const file = config.score.startsWith("data:") ? "data:" : config.score;
+      console.warn(`[imprint] WARNING: page shown without its score ${file}${config.title ? ` ("${config.title}")` : ""}: ${problem}`.replace(/\s+/g, " "));
+    }
   }
   const audio = config.video ? null : await resolveMedia(ctx, config.audio);
   const poster = await resolveMedia(ctx, config.poster);

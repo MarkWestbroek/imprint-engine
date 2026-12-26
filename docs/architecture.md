@@ -363,6 +363,8 @@ flowchart LR
   bibliotheekbestand niet op schijf, dan komt het van de draaiende site zelf
   (`baseUrl` + het openbare adres uit het record). Lukt ook dat niet, dan mist
   de tekening tot de pagina opnieuw wordt gemaakt (een save in de admin).
+  De viewer schrijft dan `[imprint] WARNING` met de reden in het log, en
+  `deploy.sh` herhaalt die regels onderaan de uitrol.
 - **De `score`-widget** (`widgets-standard/src/score*.ts(x)`) leest zo een
   partituur:
 
