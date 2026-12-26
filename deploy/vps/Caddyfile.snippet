@@ -531,6 +531,9 @@ lichtdraad.nl {
 	}
 	handle_path /media/* {
 		root * /srv/lichtdraad-media
+		# de MusicBrain-editor mag de partijen en losse sporen ophalen (links in de partituur)
+		@partijen path *.mid *.zip
+		header @partijen Access-Control-Allow-Origin "https://editor.musicbrain.nl"
 		header Cache-Control "public, max-age=604800"
 		file_server
 	}
