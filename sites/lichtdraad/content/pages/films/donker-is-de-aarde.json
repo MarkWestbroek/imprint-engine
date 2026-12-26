@@ -13,7 +13,7 @@
                 "type": "score",
                 "config": {
                   "score": "asset:partituur-donker-is-de-aarde",
-                  "video": "/media/donker-is-de-aarde-2.mp4",
+                  "video": "/media/donker-is-de-aarde-3.mp4",
                   "poster": "/beeld/donker-is-de-aarde-titel.jpg"
                 }
               }
@@ -42,7 +42,7 @@
               {
                 "type": "audio",
                 "config": {
-                  "src": "/media/donker-is-de-aarde-zonder-melodie-2.mp3",
+                  "src": "/media/donker-is-de-aarde-zonder-melodie-3.mp3",
                   "title": "Zelf zingen: de muziek zonder melodie",
                   "caption": "Even lang als de film."
                 }
