@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import type { ReactElement } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import { prerenderToNodeStream } from "react-dom/static";
 
 import { FileContentStore } from "@imprint/content-core";
@@ -20,7 +20,11 @@ const ctx: WidgetContext = { store, writableStore: null, readOptions: {} };
 async function renderPage(slug: string): Promise<string> {
   const page = await store.getPage(slug);
   assert.ok(page?.layout, `page ${slug}`);
-  const element: ReactElement = <PageRenderer page={{ ...page, layout: page.layout }} viewers={widgetComponents} ctx={ctx} />;
+  return render({ ...page, layout: page.layout });
+}
+
+async function render(page: ComponentProps<typeof PageRenderer>["page"]): Promise<string> {
+  const element: ReactElement = <PageRenderer page={page} viewers={widgetComponents} ctx={ctx} />;
   const { prelude } = await prerenderToNodeStream(element);
   let html = "";
   for await (const chunk of prelude) html += chunk;
@@ -44,9 +48,11 @@ describe("lichtdraad.nl: the starting content", () => {
   });
 
   it("shows a song without a page as text, with its note", async () => {
-    const html = await renderPage("liedjes");
+    const liedjes = [{ titel: "Donker is de aarde", url: "/films/donker-is-de-aarde" }, { titel: "Een nieuw liedje", noot: "komt nog" }];
+    const layout = widgetRegistry.parseLayout({ rows: [{ cells: [{ span: 1, widgets: [{ type: "liedjes", config: { liedjes } }] }] }] });
+    const html = await render({ ...(await store.getPage("liedjes"))!, layout });
     assert.match(html, /<a class="ld-lied" href="\/films\/donker-is-de-aarde"/);
-    assert.match(html, /<div class="ld-lied"><span>Daar waren eens drie Koningen<\/span><small>/);
+    assert.match(html, /<div class="ld-lied"><span>Een nieuw liedje<\/span><small>/);
   });
 });
 
