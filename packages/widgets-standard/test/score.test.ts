@@ -84,6 +84,16 @@ test("with a film the three places are offered; the chosen one is drawn", async 
   assert.throws(() => ScoreConfig.parse({ ...film, video: "https://www.youtube.com/watch?v=abcdefg" }), /cannot follow/);
 });
 
+test("an address that is no address is refused before it can break the page", () => {
+  for (const bad of ["http://a:b", "http://[", "http://%", "ftp://x.example/", "javascript:alert(1)", "editor"]) {
+    assert.throws(() => ScoreConfig.parse({ score: "asset:x", editorUrl: bad }), /http\(s\) address/, bad);
+  }
+  assert.equal(ScoreConfig.parse({ score: "asset:x", editorUrl: "http://localhost:5173" }).editorUrl, "http://localhost:5173");
+  const withSong = (song: string) => JSON.stringify({ ...piece, sections: [{ t: 0, name: "X", song }] });
+  for (const bad of ["http://a:b/x.zip", "https://[", "//example.org/x.zip", "/\\[/x.zip"]) assert.throws(() => parseScore(withSong(bad)), /sections\.0\.song/, bad);
+  for (const good of ["asset:one", "/media/a b.zip", "https://example.org/x.zip"]) assert.equal(parseScore(withSong(good)).sections[0]!.song, good);
+});
+
 test("a broken score leaves the player, and tells only the editor why", async () => {
   const broken = { score: asData({ type: "other" }), audio: "/media/a.mp3" };
   const visitor = await html(broken);

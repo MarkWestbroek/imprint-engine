@@ -13,8 +13,19 @@ import { z } from "zod";
 const ScoreName = z.union([z.string().min(1), z.record(z.string(), z.string().min(1)).refine((r) => Object.keys(r).length > 0, "Give at least one language")]);
 export type ScoreName = z.infer<typeof ScoreName>;
 
+/** Whether `new URL` takes it: the viewer builds links with it, and an address it refuses would take the page down. */
+export function isWebAddress(value: string, base?: string): boolean {
+  try {
+    return /^https?:$/.test(new URL(value, base).protocol);
+  } catch {
+    return false;
+  }
+}
+
 /** A file next to the score: a library asset, a path on the site, or a full address. */
-const fileRef = z.string().refine((v) => /^(asset:.|\/(?!\/)|https?:\/\/)/.test(v), "Use asset:<slug>, a path starting with / or an http(s) address");
+const fileRef = z
+  .string()
+  .refine((v) => /^asset:./.test(v) || (/^(\/(?![/\\])|https?:\/\/)/.test(v) && isWebAddress(v, "https://site.invalid")), "Use asset:<slug>, a path starting with / or an http(s) address");
 
 /** [start, duration, MIDI note, velocity] */
 const ScoreNote = z.tuple([z.number().min(0), z.number().positive(), z.number().min(0).max(127), z.number().min(0).max(127)]);

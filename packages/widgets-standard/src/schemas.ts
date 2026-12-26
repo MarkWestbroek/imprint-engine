@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { assetSrc } from "@imprint/content-core";
 import { standardExamples } from "./examples";
+import { isWebAddress } from "./score";
 
 /**
  * The standard widgets' config schemas (library layer, architecture.md §0):
@@ -497,7 +498,7 @@ export const ScoreConfig = z.object({
   /** List the voices below, with links to their sounds and parts. */
   showVoices: z.boolean().default(true),
   /** The editor the links open. */
-  editorUrl: z.string().regex(/^https?:\/\/[^\s/]+/, "Use an http(s) address").default("https://editor.musicbrain.nl/"),
+  editorUrl: z.string().refine((v) => isWebAddress(v), "Use an http(s) address").default("https://editor.musicbrain.nl/"),
 });
 export type ScoreConfig = z.infer<typeof ScoreConfig>;
 
