@@ -60,12 +60,12 @@ describe("lichtdraad.nl: the starting content", () => {
 describe("the order of the year", () => {
   /** Titles on the home page: the opening, the thread, the songs. */
   const titels = async (dag: string) => [...(await renderPage("home", new Date(`${dag}T12:00:00Z`))).matchAll(/<h[12][^>]*>([^<]+)<\/h[12]>|class="ld-lied"[^>]*><span>([^<]+)/g)].map((m) => m[1] ?? m[2]).filter((t) => t !== "lichtdraad");
-  const [koningen, winter, zon, donker, huis] = ["Daar waren eens drie Koningen", "Die winter is vergangen", "Als de zon is heengegaan", "Donker is de aarde", "Het Onmogelijke Huis"];
+  const [koningen, winter, zon, herfst, donker, huis] = ["Daar waren eens drie Koningen", "Die winter is vergangen", "Als de zon is heengegaan", "Hoor de herfstwind gaan", "Donker is de aarde", "Het Onmogelijke Huis"];
 
   it("puts the song of the season first, then follows the calendar; a film without a feast last", async () => {
-    assert.deepEqual(await titels("2026-12-26"), [koningen, winter, zon, donker, huis, "Zelf zingen", koningen, winter, zon, donker]);
-    assert.deepEqual(await titels("2027-01-07"), [winter, zon, donker, koningen, huis, "Zelf zingen", winter, zon, donker, koningen]);
-    assert.deepEqual(await titels("2027-06-25"), [donker, koningen, winter, zon, huis, "Zelf zingen", donker, koningen, winter, zon]);
+    assert.deepEqual(await titels("2026-12-26"), [koningen, winter, zon, herfst, donker, huis, "Zelf zingen", koningen, winter, zon, herfst, donker]);
+    assert.deepEqual(await titels("2027-01-07"), [winter, zon, herfst, donker, koningen, huis, "Zelf zingen", winter, zon, herfst, donker, koningen]);
+    assert.deepEqual(await titels("2027-06-25"), [herfst, donker, koningen, winter, zon, huis, "Zelf zingen", herfst, donker, koningen, winter, zon]);
   });
 
   it("knows Easter, and the feasts that move with it", () => {
