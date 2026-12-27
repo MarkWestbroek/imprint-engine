@@ -1,0 +1,108 @@
+{
+  "slug": "films/maria-die-zoude-naar-bethlehem-gaan",
+  "title": "Maria die zoude naar Bethlehem gaan",
+  "description": "Een oud Vlaams kerstlied, met krijt getekend.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-maria-die-zoude-naar-bethlehem-gaan",
+                  "video": "/media/maria-die-zoude-naar-bethlehem-gaan.mp4",
+                  "poster": "/beeld/maria-die-zoude-naar-bethlehem-gaan-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 3 minuten 6",
+                  "tekst": "Maria en Jozef trekken met hun ezel door de sneeuw, tot aan een boerenschuur. Een oud Vlaams kerstlied.",
+                  "beeld": "/beeld/maria-die-zoude-naar-bethlehem-gaan.jpg",
+                  "alt": "Krijttekening van Maria die uitrust op een boomstam in de sneeuw, met Jozef, een lantaarn en een ezel onder een volle maan",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "kerstmis",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/maria-die-zoude-naar-bethlehem-gaan-opening.jpg",
+                  "openingAlt": "Krijttekening van Maria die uitrust op een boomstam in de sneeuw, met Jozef, een lantaarn en een ezel onder een volle maan"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Een oud Vlaams kerstlied. Maria en Jozef trekken met hun ezel door de hagel en de sneeuw. Maria is moe, en in een boerenschuur zonder vensters of deuren wordt het Kind geboren. Dan komen de engelen naar beneden om Maria te kronen.\n\nHet lied haalt het verhaal naar Vlaanderen, met rijm op de daken: een oud woord voor rijp. In de film staan er ook olijfbomen, zoals die bij Bethlehem groeien.\n\nOnderaan lichten de woorden op als je ze zingt. Elk couplet heeft een eigen instrument."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/maria-die-zoude-naar-bethlehem-gaan-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Hoe de klanken gemaakt zijn",
+                  "markdown": "Dit liedje klinkt als een klein orkest, maar alles komt uit een synthesizer, op twee heel verschillende manieren.\n\n**Uitgerekend.** De luit, de celesta, de fagot, de altviool, de hoorns, de lage strijkers en de klokken komen uit een nagebouwde DX7, een synthesizer uit 1983. Er zit geen opname in. De DX7 begint met zuivere tonen en laat de ene toon de andere razendsnel trillen. Dat heet frequentiemodulatie, of FM. Met een beetje krijg je een ronde hoorn, met meer een tokkelende luit of een klok.\n\n**Opgenomen.** De dwarsfluit, de zangstemmen en het orgel zijn korte opnamen, die op elke toonhoogte worden teruggespeeld. Dat heet sampling. De stemmen in couplet 5 zingen dus echt, maar geen woorden: die mag jij erbij zingen.\n\n**Gebonden.** Een synthesizer slaat elke noot los aan, en zo zingt niemand. Daarom lopen de noten van de melodie hier in elkaar over, met alleen een klein accent als dezelfde toon terugkomt. In muzieknotatie heet dat legato.\n\nDe celesta speelt de sneeuwvlokjes en later de engelen. Bij die noten zie je sterretjes in de lucht."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud Vlaams kerstlied, onder meer opgetekend door J.A. Alberdingk Thijm in Oude en nieuwe Kerstliederen (1852). Bladmuziek gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/maria-die-zoude-naar-bethlehem-gaan.html); alleen de oude melodie is gebruikt\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik onder de film op een klank om die zelf te spelen, of in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
