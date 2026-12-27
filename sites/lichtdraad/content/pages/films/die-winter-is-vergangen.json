@@ -1,0 +1,93 @@
+{
+  "slug": "films/die-winter-is-vergangen",
+  "title": "Die winter is vergangen",
+  "description": "Een oud Nederlands meilied, met krijt getekend.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-die-winter-is-vergangen",
+                  "video": "/media/die-winter-is-vergangen.mp4",
+                  "poster": "/beeld/die-winter-is-vergangen-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 36",
+                  "tekst": "De sneeuw smelt en de nachtegaal zingt. Een oud meilied over een bloeiende tak, een afscheid en een weerzien.",
+                  "beeld": "/beeld/die-winter-is-vergangen.jpg",
+                  "alt": "Krijttekening van een meisje en een jongen hand in hand onder een bloeiende boom, met een nachtegaal op een tak",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "meifeest",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/die-winter-is-vergangen-opening.jpg",
+                  "openingAlt": "Krijttekening van een meisje en een jongen hand in hand onder een bloeiende boom, met een nachtegaal op een tak"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Een oud Nederlands meilied. De sneeuw smelt en een nachtegaal strijkt neer. Een jongen brengt een bloeiende meitak naar het meisje aan het venster. Dan neemt hij afscheid, en zij wacht onder de boom, de seizoenen door. Als de boom weer bloeit, komt hij terug.\n\nOnderaan lichten de woorden op als je ze zingt. Een paar oude woorden worden er klein bij uitgelegd."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/die-winter-is-vergangen-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst:** 15e eeuw\n- **Melodie:** uit het Luitboek van Thysius (1595-1630). Tekst en melodie gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/die-winter-is-vergangen.html)\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik onder de film op een klank om die zelf te spelen, of in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen. De melodie klinkt eerst op een blokfluit, dan op een Mellotron-fluit en in couplet 3 op een Ondes Martenot: een van de eerste elektronische instrumenten, in 1928 voor het eerst te horen. Je speelt hem met een ring aan een koord, en daardoor glijdt hij als een zingende stem."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
