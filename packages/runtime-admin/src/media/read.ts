@@ -9,15 +9,20 @@ export class MediaReadError extends Error {}
 
 const MAX_BYTES = 4 * 1024 * 1024;
 
-/** The file at its public address on the site's own `baseUrl`, or null. The address holds a content hash, so any copy is the right one. */
-async function fromRunningSite(ctx: WidgetContext, original: string): Promise<string | null> {
+/** The file at its public address on the site's own `baseUrl`. The address holds a content hash, so any copy is the right one. */
+async function fromRunningSite(ctx: WidgetContext, slug: string, original: string): Promise<string> {
+  const missing = (why: string) => new MediaReadError(`The file of "${slug}" is missing: not on disk, and ${why}`);
+  let res: Response;
+  let host = "the site";
   try {
-    const { baseUrl } = await ctx.store.getSiteConfig();
-    const res = await fetch(new URL(original, baseUrl), { cache: "force-cache", redirect: "error", signal: AbortSignal.timeout(10_000) });
-    return res.ok ? await res.text() : null;
-  } catch {
-    return null;
+    const url = new URL(original, (await ctx.store.getSiteConfig()).baseUrl);
+    host = url.host;
+    res = await fetch(url, { cache: "force-cache", redirect: "error", signal: AbortSignal.timeout(10_000) });
+    if (res.ok) return await res.text();
+  } catch (err) {
+    throw missing(`${host} did not answer (${err instanceof Error ? err.message : String(err)})`);
   }
+  throw missing(`${host} answered ${res.status}`);
 }
 
 /**
@@ -65,9 +70,7 @@ export async function readMediaText(ctx: WidgetContext, value: string, opts: { m
     const base = `${ctx.assets?.urlBase.replace(/\/$/, "")}/`;
     if (!ctx.assets || !original.startsWith(base)) throw new MediaReadError("This site does not let widgets read files (WidgetContext.assets)");
     const stream = await ctx.assets.read(original.slice(base.length));
-    const text = stream ? await new Response(stream).text() : await fromRunningSite(ctx, original);
-    if (text === null) throw new MediaReadError(`The file of "${slug}" is missing`);
-    return text;
+    return stream ? new Response(stream).text() : fromRunningSite(ctx, slug, original);
   }
 
   if (!value.startsWith("/") || value.startsWith("//")) throw new MediaReadError("Choose a file from the media library, or a path in public/");
