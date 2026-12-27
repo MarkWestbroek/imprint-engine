@@ -13,8 +13,8 @@
                 "type": "score",
                 "config": {
                   "score": "asset:partituur-als-de-zon-is-heengegaan",
-                  "video": "/media/als-de-zon-is-heengegaan.mp4",
-                  "poster": "/beeld/als-de-zon-is-heengegaan-titel.jpg"
+                  "video": "/media/als-de-zon-is-heengegaan-2.mp4",
+                  "poster": "/beeld/als-de-zon-is-heengegaan-titel-2.jpg"
                 }
               }
             ]
@@ -30,12 +30,12 @@
                 "config": {
                   "soort": "Liedje, 2 minuten 45",
                   "tekst": "Als de zon onder is, gaat het vuur aan. Een zomerse canon voor Sint-Jan, met kinderen die over het vuur springen.",
-                  "beeld": "/beeld/als-de-zon-is-heengegaan.jpg",
+                  "beeld": "/beeld/als-de-zon-is-heengegaan-2.jpg",
                   "alt": "Krijttekening van kinderen en twee volwassenen die met lampionnen door de nacht lopen, onder een volle maan",
                   "knop": "Kijk en luister",
                   "jaarfeest": "sint-jan",
                   "liedje": true,
-                  "openingBeeld": "/beeld/als-de-zon-is-heengegaan-opening.jpg",
+                  "openingBeeld": "/beeld/als-de-zon-is-heengegaan-opening-2.jpg",
                   "openingAlt": "Krijttekening van kinderen en volwassenen hand in hand in een kring om een vuur, onder een volle maan"
                 }
               }

@@ -1,0 +1,93 @@
+{
+  "slug": "films/hoor-de-herfstwind-gaan",
+  "title": "Hoor de herfstwind gaan",
+  "description": "Een herfstlied in canon, met krijt getekend.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-hoor-de-herfstwind-gaan",
+                  "video": "/media/hoor-de-herfstwind-gaan.mp4",
+                  "poster": "/beeld/hoor-de-herfstwind-gaan-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 52",
+                  "tekst": "De blaadjes dansen, de appels gaan in de mand en de ganzen vliegen naar het zuiden. Een herfstlied in canon.",
+                  "beeld": "/beeld/hoor-de-herfstwind-gaan.jpg",
+                  "alt": "Krijttekening van vier kinderen met wapperende sjaals die zwaaien naar overvliegende ganzen, bij een rode boom en een lage zon",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "herfst",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/hoor-de-herfstwind-gaan-opening.jpg",
+                  "openingAlt": "Krijttekening van vier kinderen met wapperende sjaals die zwaaien naar overvliegende ganzen, bij een rode boom en een lage zon"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vier kinderen gaan door de herfst. Ze dansen met de blaadjes in de gouden laan, plukken appels voor de regen komt en zwaaien de ganzen uit. Als het donker is, lopen ze met lichtjes naar huis, naar het vuur.\n\nHet eerste couplet heeft één stem. Couplet 2 en 3 zijn een canon in twee stemmen, couplet 4 in drie. Elke volgende stem begint twee maten later. Elke stem heeft in de film een eigen lichtje, dat de melodie volgt. Zo kun je met zijn drieën of in drie groepen meezingen."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/hoor-de-herfstwind-gaan-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Melodie:** de oude Engelse canon \"Hey ho, nobody at home\", in 1609 gedrukt in de bundel Pammelia van Thomas Ravenscroft\n- **Tekst:** nieuw geschreven voor deze film\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik onder de film op een klank om die zelf te spelen, of in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen. De melodie begint op een shakuhachi, een Japanse bamboefluit. In couplet 2 spelen een accordeon en een klarinet de canon, in couplet 3 een CS-80, een synthesizer uit 1977, en een hobo. In couplet 4 komen de klarinet, de shakuhachi en de accordeon na elkaar binnen. In couplet 3 hoor je ook de SID, de geluidschip van de Commodore 64."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
