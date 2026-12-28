@@ -13,7 +13,7 @@
                 "type": "score",
                 "config": {
                   "score": "asset:partituur-zie-ginds-komt-de-stoomboot",
-                  "video": "/media/zie-ginds-komt-de-stoomboot.mp4",
+                  "video": "/media/zie-ginds-komt-de-stoomboot-2.mp4",
                   "poster": "/beeld/zie-ginds-komt-de-stoomboot-titel.jpg"
                 }
               }
@@ -50,7 +50,7 @@
               {
                 "type": "text",
                 "config": {
-                  "markdown": "De stoomboot komt eraan, met Sinterklaas aan dek. Het paardje huppelt heen en weer, de wimpels waaien en op de kade staan de kinderen al te zwaaien. Piet deelt lekkers uit, en 's nachts rijdt Sinterklaas over de daken. Onderweg speelt Piet op een heel grote synthesizer.\n\nOnderaan lichten de woorden op als je ze zingt. Het tempo is rustig, zodat kinderen goed mee kunnen zingen."
+                  "markdown": "De stoomboot komt eraan, met Sinterklaas aan dek. Het paardje huppelt heen en weer, de wimpels waaien en op de kade staan de kinderen al te zwaaien. Piet deelt lekkers uit, en 's nachts rijdt Sinterklaas over de daken. Onderweg speelt Piet op een heel grote synthesizer. Aan boord heet dat natuurlijk een sintesizer.\n\nOnderaan lichten de woorden op als je ze zingt."
                 }
               }
             ]
@@ -81,7 +81,7 @@
                 "type": "text",
                 "config": {
                   "title": "Hoe de klanken gemaakt zijn",
-                  "markdown": "In dit liedje hoor je geen enkele opname. Alle klanken, ook de boot, de zee en het paard, zijn voor deze film gebouwd op een modulaire synthesizer. Dat is een kast vol losse onderdelen die je met snoeren aan elkaar knoopt. In 1968 speelde Wendy Carlos zo de muziek van Bach, op de plaat Switched-On Bach. Daar is dit liedje een knipoog naar.\n\n**De trompet** begint als een scherpe, zoemende golf. Die gaat door een filter, dat de hoge klanken tegenhoudt. Bij elke noot gaat het filter heel snel open, en juist dat korte \"wah\" maakt er koper van.\n\n**Het klavecimbel** gebruikt bijna dezelfde golven. Hier staat het filter meteen open en valt het dan dicht. Zo klinkt dezelfde soort golf opeens getokkeld.\n\n**De stoommachine en de zee** zijn allebei gemaakt van ruis, het geluid van een radio zonder zender. Laat je ruis heel kort door een filter, dan krijg je een pufje stoom. Laat je hem in een paar seconden aanzwellen en wegtrekken, dan hoor je een golf. Let eens op de stoommachine: hij klinkt dof als de boot ver weg is, en helderder als hij dichterbij komt.\n\n**De scheepsbel** bestaat uit zuivere tonen. De ene toon laat de andere razendsnel trillen, en daardoor komen er nieuwe tonen bij. Dat heet frequentiemodulatie, of FM.\n\n**De paardenhoefjes** zijn heel korte tikjes, door een filter dat bijna gaat fluiten."
+                  "markdown": "Dit is een Sint-liedje én een synth-liedje. In het Nederlands hoor je het verschil niet. Er zit geen enkele opname in. Alle klanken, ook de boot, de zee en het paard, zijn voor deze film gebouwd op een modulaire synthesizer. Dat is een kast vol losse onderdelen die je met snoeren aan elkaar knoopt. In 1968 speelde Wendy Carlos zo de muziek van Bach, op de plaat Switched-On Bach. Daar is dit liedje een knipoog naar.\n\n**De trompet** begint als een scherpe, zoemende golf. Die gaat door een filter, dat de hoge klanken tegenhoudt. Bij elke noot gaat het filter heel snel open, en juist dat korte \"wah\" maakt er koper van.\n\n**Het klavecimbel** gebruikt bijna dezelfde golven. Hier staat het filter meteen open en valt het dan dicht. Zo klinkt dezelfde soort golf opeens getokkeld.\n\n**De stoommachine en de zee** zijn allebei gemaakt van ruis, het geluid van een radio zonder zender. Laat je ruis heel kort door een filter, dan krijg je een pufje stoom. Laat je hem in een paar seconden aanzwellen en wegtrekken, dan hoor je een golf. Let eens op de stoommachine: hij klinkt dof als de boot ver weg is, en helderder als hij dichterbij komt.\n\n**De scheepsbel** bestaat uit zuivere tonen. De ene toon laat de andere razendsnel trillen, en daardoor komen er nieuwe tonen bij. Dat heet frequentiemodulatie, of FM.\n\n**De paardenhoefjes** zijn heel korte tikjes, door een filter dat bijna gaat fluiten."
                 }
               }
             ]
