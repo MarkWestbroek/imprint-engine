@@ -55,7 +55,8 @@ export const JAARFEESTEN = {
   herfst: { naam: "Nazomer en herfst", laatste: vast(30, 11) },
   sinterklaas: { naam: "Sinterklaas", laatste: vast(5, 12) },
   advent: { naam: "Advent", laatste: vast(24, 12) },
-  kerstmis: { naam: "Kersttijd", laatste: vast(26, 12) },
+  // Up to the day before Epiphany.
+  kerstmis: { naam: "Kersttijd", laatste: vast(5, 1) },
 } satisfies Record<string, Feest>;
 
 export type Jaarfeest = keyof typeof JAARFEESTEN;

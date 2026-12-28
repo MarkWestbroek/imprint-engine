@@ -68,6 +68,10 @@ describe("the order of the year", () => {
     assert.deepEqual(await titels("2027-06-25"), [herfst, boot, donker, maria, koningen, winter, zon, huis, "Zelf zingen", herfst, boot, donker, maria, koningen, winter, zon]);
   });
 
+  it("keeps Christmas up to the day before Epiphany", async () => {
+    for (const [dag, eerste] of [["2026-12-25", maria], ["2026-12-28", maria], ["2027-01-05", maria], ["2027-01-06", koningen]] as const) assert.equal((await titels(dag))[0], eerste, dag);
+  });
+
   it("knows Easter, and the feasts that move with it", () => {
     for (const [jaar, datum] of [[2024, "2024-03-31"], [2026, "2026-04-05"], [2027, "2027-03-28"], [2038, "2038-04-25"]] as const) assert.equal(new Date(eersteDagVanPasen(jaar)).toISOString().slice(0, 10), datum);
     assert.deepEqual(JAARFEESTEN.pinksteren.laatste(2027), { maand: 5, dag: 17 });
