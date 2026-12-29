@@ -2,6 +2,7 @@ import { AssetRecordSchema, TaglistSchema, type Taglist } from "@imprint/content
 import type { AdminContext } from "../admin-context";
 import { MediaLibrary, type AssetUsage, type LibraryAsset } from "../admin/media-library";
 import type { MediaActions } from "../admin/types";
+import { claudeKey } from "../claude";
 
 /**
  * `/admin/asset`: the media library (design/beeldbibliotheek.md). The core's
@@ -39,6 +40,7 @@ export async function MediaLibraryScreen({
     : [];
 
   const usage = await assetUsage(admin);
+  const canReview = Boolean(claudeKey()) && (await admin.auth.getSession())?.role === "admin";
 
   // Plain JSON across the client boundary (no Dates, no zod internals).
   return (
@@ -47,6 +49,7 @@ export async function MediaLibraryScreen({
       taglists={JSON.parse(JSON.stringify(taglists))}
       usage={usage}
       uploadUrl={uploadUrl}
+      canReview={canReview}
       actions={actions}
     />
   );

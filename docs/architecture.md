@@ -1844,7 +1844,20 @@ diensten, elk alleen aangeboden als de sleutel in de omgeving staat:
 Claude (`TRANSLATE_ANTHROPIC_API_KEY`, officiële SDK, JSON-uitvoer volgens
 schema) en DeepL (`TRANSLATE_DEEPL_API_KEY`). Foutmeldingen bevatten nooit de
 sleutel. Op de VPS komen de sleutels per site uit `.env`
-(`VEDATOUR_ANTHROPIC_API_KEY`, `VEDATOUR_DEEPL_API_KEY`).
+(`VEDATOUR_ANTHROPIC_API_KEY`, `VEDATOUR_DEEPL_API_KEY`). De aanroep van Claude
+zelf staat in `src/claude.ts` en wordt gedeeld met de controle hieronder.
+
+**Controle van HTML-pagina's.** `media/html-check.ts` (puur, parser `parse5`)
+leest een HTML-bestand bij het uploaden en geeft bevindingen op drie niveaus:
+`look`, `stopped` (volgt uit `HTML_CSP`; verandert die, dan ook de regels) en
+`note`. Ze staan in `AssetRecord.html.findings` en houden niets tegen: de
+bescherming is de sandbox, niet deze controle. Op verzoek van een beheerder
+beoordeelt Claude de pagina (`media/html-review.ts`) via
+`POST /admin/upload?review=<slug>`, dus zonder nieuwe route per site. De pagina
+gaat mee als materiaal, zonder data-URI's; het antwoord volgt een schema, wordt
+alleen als tekst getoond en staat in `html.review`. Een vervangen bestand krijgt
+nieuwe bevindingen en verliest de beoordeling. De kosten staan bij de
+beoordeling, niet in `translation_log`.
 
 **Wat een vertaling kost.** `translateWithUsage` geeft naast de teksten het
 verbruik terug. Bij Claude zijn dat de tokens uit `response.usage` (alle

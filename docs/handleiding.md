@@ -556,6 +556,18 @@ site op één plek.
   afgeschermd en kan niet bij de rest van de site. Toon hem met de widget
   **Embed**. Geef links naar andere sites `target="_blank"`, anders openen ze
   binnen het kader.
+  - **Check**: na het uploaden staat in het detailpaneel wat Imprint in de
+    pagina vond. *Look at this* moet je zelf beoordelen, zoals een
+    wachtwoordveld of code die de bezoeker wegstuurt. *Will not work* houdt de
+    afscherming tegen, zoals een plaatje van een andere site. *Could be better*
+    werkt wel, maar kan netter. De controle houdt niets tegen. Een pagina van
+    voor deze controle krijgt een rapport als je hem opnieuw uploadt.
+  - **Have Claude read it** (beheerders, alleen als de site een Claude-sleutel
+    heeft): Claude vertelt wat een bezoeker ziet en wat aandacht vraagt. Dat
+    duurt meestal minder dan een halve minuut en kost iets; het bedrag staat
+    erbij. De tekst van de pagina gaat daarvoor naar Anthropic, de beelden
+    erin niet. Vervang je het bestand, dan vervalt de beoordeling.
+  - Geen van beide bewijst dat een pagina veilig is; ze kunnen iets missen.
 - **Groepen**: bestanden die bij elkaar horen (een opname: wav + mid + patch;
   of RAW + JPEG) upload je samen met het vinkje **as one group**. Ze staan dan
   als één kaart in het raster ("3 files"); in het detailpaneel zie je de

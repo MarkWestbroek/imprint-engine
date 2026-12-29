@@ -1,6 +1,7 @@
 import exifr from "exifr";
 import sharp, { type Exif, type Metadata } from "sharp";
-import { DEFAULT_MEDIA_MAX_BYTES, type AssetAudio, type AssetData, type AssetPhoto, type AssetVideo, type ExifPolicy } from "@imprint/content-core";
+import { DEFAULT_MEDIA_MAX_BYTES, type AssetAudio, type AssetData, type AssetPhoto, type AssetVideo, type ExifPolicy, type HtmlFinding } from "@imprint/content-core";
+import { checkHtmlPage } from "./html-check";
 import { looksLikeMp4, looksLikeWebm, readMp4, readWebm, type VideoInfo } from "./video";
 
 /**
@@ -44,6 +45,7 @@ export type ProcessedUpload = {
   credit?: string;
   audio?: AssetAudio;
   video?: AssetVideo;
+  html?: { findings: HtmlFinding[] };
   data?: AssetData;
 };
 
@@ -347,7 +349,7 @@ export const coreKindHandlers: KindHandler[] = [
     // Holds script: only an administrator adds one (admin-server/media.ts), and it is served in a sandbox.
     kind: "html",
     sniff: looksLikeHtml,
-    process: async () => ({ kind: "html", mime: "text/html", ext: "html", variants: [] }),
+    process: async (b) => ({ kind: "html", mime: "text/html", ext: "html", variants: [], html: { findings: checkHtmlPage(Buffer.from(b).toString("utf8")) } }),
   },
   {
     kind: "document",

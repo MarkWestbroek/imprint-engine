@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { askClaude, claudeKey } from "../claude";
 
 /**
  * The translation services behind the studio's "Translate" button. A service
@@ -15,7 +15,7 @@ const env = (name: string) => process.env[name]?.trim() || undefined;
 
 export function availableTranslators(): Translator[] {
   return [
-    ...(env("TRANSLATE_ANTHROPIC_API_KEY") ? [{ id: "claude" as const, label: "Claude" }] : []),
+    ...(claudeKey() ? [{ id: "claude" as const, label: "Claude" }] : []),
     ...(env("TRANSLATE_DEEPL_API_KEY") ? [{ id: "deepl" as const, label: "DeepL" }] : []),
   ];
 }
@@ -132,51 +132,19 @@ export function claudeRequest(texts: readonly string[], from: string, to: string
 }
 
 async function withClaude(texts: readonly string[], from: string, to: string, hints?: readonly TranslationHint[]): Promise<{ texts: string[]; usage: TranslationUsage }> {
-  const apiKey = env("TRANSLATE_ANTHROPIC_API_KEY");
-  if (!apiKey) throw new Error("Claude is not configured on this site");
-  const client = new Anthropic({ apiKey });
-  const request = claudeRequest(texts, from, to, hints);
-  let response;
-  try {
-    response = await client.beta.messages.create({
-      model: "claude-opus-5-6",
-      max_tokens: 16000,
-      // A model that declines hands the request to its fallback inside the same call.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: {
-        effort: "medium",
-        format: {
-          type: "json_schema",
-          schema: {
-            type: "object",
-            properties: { translations: { type: "array", items: { type: "string" } } },
-            required: ["translations"],
-            additionalProperties: false,
-          },
-        },
-      },
-      system: request.system,
-      messages: [{ role: "user", content: request.content }],
-    });
-  } catch (err) {
-    if (err instanceof Anthropic.AuthenticationError) throw new Error("Claude refused the key of this site");
-    if (err instanceof Anthropic.RateLimitError) throw new Error("Claude is busy; try again in a minute");
-    if (err instanceof Anthropic.APIError) throw new Error(`Claude answered with an error (${err.status ?? "no status"})`);
-    throw new Error("Claude could not be reached");
-  }
-  // Anything but a finished answer (a refusal, a cut-off, a schema failure) is not a translation.
-  if (response.stop_reason !== "end_turn") throw new Error(`Claude gave no usable translation (${response.stop_reason})`);
-  const text = response.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("");
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    throw new Error("Claude gave no usable translation");
-  }
-  const list = (parsed as { translations?: unknown }).translations;
+  const { answer, model, usage } = await askClaude({
+    ...claudeRequest(texts, from, to, hints),
+    what: "translation",
+    schema: {
+      type: "object",
+      properties: { translations: { type: "array", items: { type: "string" } } },
+      required: ["translations"],
+      additionalProperties: false,
+    },
+  });
+  const list = (answer as { translations?: unknown }).translations;
   if (!Array.isArray(list) || !list.every((t) => typeof t === "string")) throw new Error("Claude gave no usable translation");
-  return { texts: list, usage: claudeUsage(response.model, response.usage) };
+  return { texts: list, usage: claudeUsage(model, usage) };
 }
 
 /** DeepL's codes: upper case, and a variant where it wants one as a target. */
