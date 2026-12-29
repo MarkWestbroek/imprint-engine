@@ -1,0 +1,123 @@
+{
+  "slug": "films/sneeuwvlokje-witrokje",
+  "title": "Sneeuwvlokje, witrokje",
+  "description": "Een winterliedje, geschilderd als een aquarel.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-sneeuwvlokje-witrokje",
+                  "video": "/media/sneeuwvlokje-witrokje.mp4",
+                  "poster": "/beeld/sneeuwvlokje-witrokje-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 12",
+                  "tekst": "Uit de wolken komt één vlokje naar beneden. Een winterliedje, geschilderd als een aquarel.",
+                  "beeld": "/beeld/sneeuwvlokje-witrokje.jpg",
+                  "alt": "Aquarel van een kind in een rode jas dat in de sneeuw de armen uitstrekt naar een vallend sneeuwvlokje, met kale bomen en een huisje met licht achter het raam",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "winter",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/sneeuwvlokje-witrokje-opening.jpg",
+                  "openingAlt": "Aquarel van een kind in een rode jas dat in de sneeuw de armen uitstrekt naar een vallend sneeuwvlokje, met kale bomen en een huisje met licht achter het raam"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Een kind staat in de sneeuw en kijkt omhoog. Uit de wolken komt één vlokje naar beneden. Het landt als een sterretje op twee wanten. Onder de sneeuw slapen de bloembollen, warm onder hun deken, en een muisje slaapt mee. De volgende dag bouwen de kinderen een sneeuwpop en glijden ze van de heuvel.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/sneeuwvlokje-witrokje-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Geschilderd met water",
+                  "markdown": "Deze film ziet eruit als een aquarel die nat-in-nat geschilderd is. De verf loopt zacht uit en nergens staat een harde lijn. De sneeuw is niet geschilderd: dat is het witte papier zelf. Ook de sneeuwpop is uitgespaard papier, met alleen een blauwe schaduwkant."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Het liedje is een rustige wals. Een fluit speelt het eerste couplet. In het tweede couplet, waar het vlokje een ster wordt, klinkt een fluit met een belletje erin. De slapende bloemen krijgen een strijkkwartet. Bij de sneeuwpop wordt het vrolijk, met een piccolo en een xylofoon. De vibrafoon speelt de vlokken: loopjes die steeds naar beneden dwarrelen."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst:** naar \"Schneeflöckchen, Weißröckchen\" van Hedwig Haberkern (1869). Couplet 1 en 2 in de bekende Nederlandse vertaling, gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/sneeuwvlokje-witrokje.html); couplet 3 en 4 zijn voor deze film vertaald\n- **Melodie:** Duitse volkswijs, maker onbekend, in liedboeken sinds 1915\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
