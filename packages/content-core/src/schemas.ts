@@ -112,6 +112,28 @@ export const AssetVideo = z.object({
 });
 export type AssetVideo = z.infer<typeof AssetVideo>;
 
+/** One thing the check of an uploaded HTML page found (runtime-admin/src/media/html-check.ts). */
+export const HtmlFinding = z.object({
+  /** "look" = judge it yourself; "stopped" = the sandbox blocks it; "note" = works, could be better. */
+  level: z.enum(["look", "stopped", "note"]),
+  text: z.string(),
+  /** How many different places; `examples` holds the first few. */
+  count: z.number().int().nonnegative(),
+  examples: z.array(z.string()),
+});
+export type HtmlFinding = z.infer<typeof HtmlFinding>;
+
+/** What Claude said about an HTML page, when an administrator asked. */
+export const HtmlReview = z.object({
+  summary: z.string(),
+  concerns: z.array(z.object({ serious: z.boolean(), text: z.string() })),
+  at: z.string(),
+  by: z.string(),
+  /** Model, tokens and estimated cost, as one line. */
+  note: z.string(),
+});
+export type HtmlReview = z.infer<typeof HtmlReview>;
+
 /** What a data file is: a MIDI file's header, a JSON document's declared type, or a zip's number of files. */
 export const AssetData = z.object({
   format: z.enum(["midi", "json", "sysex", "zip"]),
@@ -216,6 +238,8 @@ export const AssetRecordSchema = z.object({
   photo: AssetPhoto.optional(),
   audio: AssetAudio.optional(),
   video: AssetVideo.optional(),
+  /** Of an HTML page: what the check at upload found, and Claude's review of this same file. */
+  html: z.object({ findings: z.array(HtmlFinding), review: HtmlReview.optional() }).optional(),
   data: AssetData.optional(),
   /** Only kept with EXIF policy "all": the location is shown on purpose. */
   gps: z.object({ lat: z.number(), lon: z.number() }).optional(),

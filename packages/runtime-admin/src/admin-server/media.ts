@@ -13,7 +13,9 @@ import {
 import type { AdminContext } from "../admin-context";
 import type { ActionResult } from "../admin/types";
 import { displayUrl, fileAccess, thumbUrl } from "../media/access";
+import { claudeKey } from "../claude";
 import { corsHeadersFor } from "../media/cors";
+import { reviewHtmlPage } from "../media/html-review";
 import { processUpload, slugFromFilename, uniqueSlug, UploadError } from "../media/process";
 import { statsFile } from "./stats-files";
 
@@ -182,6 +184,7 @@ export async function ingestFiles(
         gps: processed.gps,
         audio: processed.audio,
         video: processed.video,
+        html: processed.html,
         data: processed.data,
       });
       await store.putItem("asset", slug, data, { lang: "en", by });
@@ -219,10 +222,47 @@ export async function readUploadForm(req: Request): Promise<{ files: IngestFile[
   };
 }
 
+/**
+ * `POST /admin/upload?review=<slug>`: have Claude read an HTML page of the
+ * library, and keep what it says with the file. Under the upload route, which
+ * every site already mounts. For administrators, like adding such a page: it
+ * costs money.
+ */
+async function reviewAsset(admin: AdminContext, session: { name: string; role: string }, slug: string): Promise<Response> {
+  const store = admin.imprint.writableStore;
+  if (session.role !== "admin") return Response.json({ error: "Only an administrator can ask for a review" }, { status: 403 });
+  if (!store || !claudeKey()) return Response.json({ error: "Claude is not configured on this site" }, { status: 409 });
+  const load = async () => {
+    const item = await store.getItem("asset", slug);
+    const parsed = item ? AssetRecordSchema.safeParse(item.data) : null;
+    return item && parsed?.success && parsed.data.file.kind === "html" ? { item, asset: parsed.data } : null;
+  };
+  const before = await load();
+  if (!before) return Response.json({ error: `No HTML page "${slug}"` }, { status: 404 });
+  const { original } = before.asset.file;
+  const stream = await admin.imprint.assets.read(original.slice(admin.imprint.assets.urlBase.replace(/\/$/, "").length + 1));
+  if (!stream) return Response.json({ error: "The file is missing" }, { status: 404 });
+  let review;
+  try {
+    review = { ...(await reviewHtmlPage(await new Response(stream).text(), admin.imprint.defaultLocale)), by: session.name };
+  } catch (err) {
+    return Response.json({ error: err instanceof Error ? err.message : "The review failed" }, { status: 502 });
+  }
+  // Reading takes a while: write to the record as it is now, and only if it is
+  // still about this page (a replaced file has another address).
+  const now = await load();
+  if (now?.asset.file.original !== original) return Response.json({ error: "The file was replaced in the meantime; ask again" }, { status: 409 });
+  const html = { findings: now.asset.html?.findings ?? [], review };
+  await store.putItem("asset", slug, { ...(now.item.data as Record<string, unknown>), html }, { lang: now.item.lang, by: session.name });
+  return Response.json({ review });
+}
+
 /** POST handler for the admin: multipart → JSON results per file. Signed in as an editor via the session cookie. */
 export async function uploadAssets(admin: AdminContext, req: Request): Promise<Response> {
   const session = await admin.auth.editingSession();
   if (!session) return Response.json({ error: "Not signed in" }, { status: 401 });
+  const review = new URL(req.url).searchParams.get("review");
+  if (review) return reviewAsset(admin, session, review);
   const upload = await readUploadForm(req);
   if (!upload) return Response.json({ error: "Expected a multipart upload" }, { status: 400 });
   if (upload.files.length === 0) return Response.json({ error: "No files" }, { status: 400 });
@@ -694,6 +734,7 @@ export async function replaceAssetFile(
     gps: processed.gps,
     audio: processed.audio,
     video: processed.video,
+    html: processed.html,
     data: processed.data,
   });
   await store.putItem("asset", slug, next, { lang: current.lang, by: opts.by ?? subject.id });

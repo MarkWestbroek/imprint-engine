@@ -344,6 +344,8 @@ services:
       STATS_REPORT_DIR: /data/stats
       DATABASE_URL: postgres://pi:${PI_DB_PASSWORD}@postgres:5432/pi
       SESSION_SECRET: ${PI_SESSION_SECRET:-}
+      # Een HTML-pagina uit Media door Claude laten nalezen; leeg = geen knop.
+      TRANSLATE_ANTHROPIC_API_KEY: ${PI_ANTHROPIC_API_KEY:-}
       # Het contactformulier (widget contact) mailt naar CONTACT_TO; alleen hier, niet in de image.
       SMTP_HOST: ${PI_SMTP_HOST:-}
       SMTP_PORT: ${PI_SMTP_PORT:-465}

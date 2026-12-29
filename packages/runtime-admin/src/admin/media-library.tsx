@@ -73,12 +73,15 @@ export function MediaLibrary({
   taglists,
   usage = {},
   uploadUrl,
+  canReview = false,
   actions,
 }: {
   assets: LibraryAsset[];
   taglists: Taglist[];
   usage?: Record<string, AssetUsage[]>;
   uploadUrl: string;
+  /** May this person have Claude read an HTML page (an administrator, on a site with a key)? */
+  canReview?: boolean;
   actions: MediaActions;
 }) {
   const router = useRouter();
@@ -556,6 +559,7 @@ export function MediaLibrary({
             usedIn={usage[current.slug] ?? []}
             folders={folders}
             taglists={taglists}
+            reviewUrl={canReview ? uploadUrl : undefined}
             actions={actions}
             onSelect={setSelected}
             onDeleted={() => setSelected(null)}
@@ -619,12 +623,92 @@ function Preview({ d, focus, onFocus }: { d: AssetRecord; focus?: Focus; onFocus
   );
 }
 
+const LEVELS = { look: "Look at this", stopped: "Will not work", note: "Could be better" } as const;
+
+/** What the check found in an HTML page, and Claude's review of it. */
+function HtmlReport({ asset, reviewUrl }: { asset: LibraryAsset; reviewUrl?: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { findings = null, review } = asset.data.html ?? {};
+
+  async function ask() {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch(`${reviewUrl}?review=${encodeURIComponent(asset.slug)}`, { method: "POST" });
+      const body = (await res.json()) as { error?: string };
+      if (!res.ok) setError(body.error ?? `The review failed (${res.status})`);
+      else router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section aria-label="Check of this page" className="space-y-2 text-sm">
+      <span className={labelCls}>Check</span>
+      {findings === null ? (
+        <p className="text-xs text-muted">Not checked yet: added before the check existed. Upload it again to check it.</p>
+      ) : findings.length === 0 ? (
+        <p className="text-xs text-muted">Nothing found.</p>
+      ) : (
+        (["look", "stopped", "note"] as const).map((level) => {
+          const list = findings.filter((f) => f.level === level);
+          return list.length === 0 ? null : (
+            <div key={level}>
+              <p className={`text-xs font-semibold ${level === "look" ? "text-red-400" : "text-foreground"}`}>{LEVELS[level]}</p>
+              <ul className="mt-0.5 list-disc space-y-1 pl-4 text-xs">
+                {list.map((f) => (
+                  <li key={f.text}>
+                    {f.text}
+                    {f.examples.length > 0 && <span className="block break-all font-mono text-[11px] text-muted">{f.examples.join(" · ")}{f.count > f.examples.length ? ` · +${f.count - f.examples.length}` : ""}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })
+      )}
+      {review && (
+        <div className="space-y-1 rounded-lg border border-line bg-background p-2 text-xs">
+          <p className="font-semibold">Claude&apos;s review</p>
+          <p className="whitespace-pre-line">{review.summary}</p>
+          {review.concerns.length === 0 ? (
+            <p>No concerns.</p>
+          ) : (
+            <ul className="list-disc space-y-1 pl-4">
+              {review.concerns.map((c, i) => (
+                <li key={i}>
+                  {c.serious && <strong className="text-red-400">Serious: </strong>}
+                  {c.text}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="text-[11px] text-muted">{review.note}</p>
+        </div>
+      )}
+      {reviewUrl && (
+        <button type="button" onClick={() => void ask()} disabled={busy} className="rounded-md border border-line px-2 py-1 text-xs hover:border-accent disabled:opacity-50">
+          {busy ? "Claude is reading…" : review ? "Have Claude read it again" : "Have Claude read it"}
+        </button>
+      )}
+      {error && <p role="alert" className="text-xs text-red-400">{error}</p>}
+      <p className="text-[11px] text-muted">A check can miss things; it does not prove that a page is safe.</p>
+    </section>
+  );
+}
+
 function AssetDetails({
   asset,
   group,
   usedIn,
   folders,
   taglists,
+  reviewUrl,
   actions,
   onSelect,
   onDeleted,
@@ -634,6 +718,8 @@ function AssetDetails({
   usedIn: AssetUsage[];
   folders: string[];
   taglists: Taglist[];
+  /** Where to ask for a review of an HTML page; absent = not offered. */
+  reviewUrl?: string;
   actions: MediaActions;
   onSelect: (slug: string) => void;
   onDeleted: () => void;
@@ -776,6 +862,7 @@ function AssetDetails({
       {audioLine && <p className="text-xs text-foreground">{audioLine}</p>}
       {videoLine && <p className="text-xs text-foreground">{videoLine}</p>}
       {dataLine && <p className="text-xs text-foreground">{dataLine}</p>}
+      {d.file.kind === "html" && <HtmlReport key={d.file.original} asset={asset} reviewUrl={reviewUrl} />}
       {p?.taken && <p className="text-xs text-muted">Taken {p.taken.slice(0, 16).replace("T", " ")}</p>}
       {d.gps && (
         <p className="text-xs">
