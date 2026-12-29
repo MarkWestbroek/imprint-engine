@@ -1,0 +1,120 @@
+{
+  "slug": "films/witte-zwanen-zwarte-zwanen",
+  "title": "Witte zwanen, zwarte zwanen",
+  "description": "Een oud zangspel, geschilderd als een Delfts-blauw tegeltableau.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-witte-zwanen-zwarte-zwanen",
+                  "video": "/media/witte-zwanen-zwarte-zwanen.mp4",
+                  "poster": "/beeld/witte-zwanen-zwarte-zwanen-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 10",
+                  "tekst": "Vijf zwanen zwemmen naar Engelland, maar de poort is dicht en de sleutel breekt. Een oud zangspel, geschilderd op Delfts-blauwe tegels.",
+                  "beeld": "/beeld/witte-zwanen-zwarte-zwanen.jpg",
+                  "alt": "Delfts-blauw tegeltableau van drie witte en twee donkere zwanen en een zeilbootje voor een kasteelpoort met een hangslot, met een molen en een dorp aan de overkant",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vijf zwanen zwemmen naar Engelland, en een bootje met kinderen vaart mee. Maar de poort is dicht en de sleutel breekt. Gelukkig staat er een smid op de kade. Hij smeedt een nieuwe sleutel, de poort gaat open en iedereen mag erdoor. Wie achteraan zwom, komt nu voor.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/witte-zwanen-zwarte-zwanen-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Een tegeltableau dat beweegt",
+                  "markdown": "Deze film is geschilderd als Delfts blauw op witte tegels. De voegen blijven staan, maar de zwanen zwemmen er gewoon onderdoor. In het tussenspel klappen alle tegels om. Dan staat op elke tegel één plaatje, en het klokkenspel laat ze een voor een oplichten."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Het liedje klinkt als een draaiorgeltje. Het orgel speelt de melodie, met een hoge orgelfluit erboven en een orgelbas eronder. Een luit slaat de akkoorden zacht aan, snaar na snaar. Luister bij \"Is er dan geen smid in 't land\": daar hoor je de hamer op het aambeeld tikken, en in de film slaat de smid precies op die tikken."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud Nederlands zangspel, makers onbekend. Tekst en bladmuziek gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/witte-zwanen-zwarte-zwanen.html)\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

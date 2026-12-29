@@ -60,12 +60,12 @@ describe("lichtdraad.nl: the starting content", () => {
 describe("the order of the year", () => {
   /** Titles on the home page: the opening, the thread, the songs. */
   const titels = async (dag: string) => [...(await renderPage("home", new Date(`${dag}T12:00:00Z`))).matchAll(/<h[12][^>]*>([^<]+)<\/h[12]>|class="ld-lied"[^>]*><span>([^<]+)/g)].map((m) => m[1] ?? m[2]).filter((t) => t !== "lichtdraad");
-  const [koningen, sneeuw, winter, zon, lantaren, herfst, boot, donker, maria, huis] = ["Daar waren eens drie Koningen", "Sneeuwvlokje, witrokje", "Die winter is vergangen", "Als de zon is heengegaan", "Ik loop hier met mijn lantaren", "Hoor de herfstwind gaan", "Zie ginds komt de stoomboot", "Donker is de aarde", "Maria die zoude naar Bethlehem gaan", "Het Onmogelijke Huis"];
+  const [koningen, sneeuw, winter, zon, lantaren, herfst, boot, donker, maria, huis, zwanen] = ["Daar waren eens drie Koningen", "Sneeuwvlokje, witrokje", "Die winter is vergangen", "Als de zon is heengegaan", "Ik loop hier met mijn lantaren", "Hoor de herfstwind gaan", "Zie ginds komt de stoomboot", "Donker is de aarde", "Maria die zoude naar Bethlehem gaan", "Het Onmogelijke Huis", "Witte zwanen, zwarte zwanen"];
 
   it("puts the song of the season first, then follows the calendar; a film without a feast last", async () => {
-    assert.deepEqual(await titels("2026-12-26"), [maria, koningen, sneeuw, winter, zon, lantaren, herfst, boot, donker, huis, "Zelf zingen", maria, koningen, sneeuw, winter, zon, lantaren, herfst, boot, donker]);
-    assert.deepEqual(await titels("2027-01-07"), [sneeuw, winter, zon, lantaren, herfst, boot, donker, maria, koningen, huis, "Zelf zingen", sneeuw, winter, zon, lantaren, herfst, boot, donker, maria, koningen]);
-    assert.deepEqual(await titels("2027-06-25"), [lantaren, herfst, boot, donker, maria, koningen, sneeuw, winter, zon, huis, "Zelf zingen", lantaren, herfst, boot, donker, maria, koningen, sneeuw, winter, zon]);
+    assert.deepEqual(await titels("2026-12-26"), [maria, koningen, sneeuw, winter, zon, lantaren, herfst, boot, donker, huis, zwanen, "Zelf zingen", maria, koningen, sneeuw, winter, zon, lantaren, herfst, boot, donker, zwanen]);
+    assert.deepEqual(await titels("2027-01-07"), [sneeuw, winter, zon, lantaren, herfst, boot, donker, maria, koningen, huis, zwanen, "Zelf zingen", sneeuw, winter, zon, lantaren, herfst, boot, donker, maria, koningen, zwanen]);
+    assert.deepEqual(await titels("2027-06-25"), [lantaren, herfst, boot, donker, maria, koningen, sneeuw, winter, zon, huis, zwanen, "Zelf zingen", lantaren, herfst, boot, donker, maria, koningen, sneeuw, winter, zon, zwanen]);
   });
 
   it("keeps Christmas up to the day before Epiphany", async () => {
