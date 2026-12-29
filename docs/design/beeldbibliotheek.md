@@ -315,6 +315,8 @@ de manier van inloggen.
 | `svg` | `<svg` | — | — (sandbox-CSP bij serveren) |
 | `document` | `%PDF-` | — | — |
 | `audio` (nieuw) | `RIFF….WAVE`, MP3 (later FLAC/OGG) | duur, samplerate, kanalen, bitdiepte | voorlopig geen (later een MP3/Opus-previewversie) |
+| `video` | MP4 (`ftyp`, geen AVIF/HEIF; alleen H.264), WebM | duur, breedte, hoogte, codec, geluid ja/nee | geen, ook geen omzetting |
+| `html` | `<!doctype html` of `<html` | — | — (sandbox-CSP bij serveren; alleen beheerders) |
 | `data` (nieuw) | MIDI `MThd`; SysEx (F0 … F7-berichten, databytes < 0x80); JSON die parst (met maximale grootte) | MIDI: sporen, ppq; SysEx: aantal berichten, fabrikant-ID; JSON: optioneel een `$schema`/`type` | — |
 
 Het record krijgt per soort een optioneel metadatablok (`photo` bestaat al;

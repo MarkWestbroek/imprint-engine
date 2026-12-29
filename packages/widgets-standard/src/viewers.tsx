@@ -14,6 +14,9 @@ import { parseScore, partLink, scoreName, songLink, soundLink, type Score } from
 import { ScorePlayer } from "./score-island";
 import { ScoreSvg } from "./score-svg";
 import { VideoSwitcher, type SwitchableVideo } from "./video-island";
+import { LoopVideo } from "./loop-video";
+import { embedSandbox, isOwnAddress } from "./embed";
+import { videoEmbedUrl } from "./schemas";
 import { omniumBaseUrl, renderOmniumSvg, type OmniumProblem, type OmniumSource } from "./omnium";
 import type {
   AccordionConfig,
@@ -533,39 +536,31 @@ async function HeroWidget({ config, ctx }: { config: HeroConfig; ctx: WidgetCont
   );
 }
 
-/** YouTube/Vimeo page URL → privacy-friendly embed URL; else null (file). */
-function videoEmbedUrl(url: string): string | null {
-  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
-  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
-  const vimeo = url.match(/vimeo\.com\/(\d+)/);
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}?dnt=1`;
-  return null;
-}
-
 async function VideoWidget({ config, ctx }: { config: VideoConfig; ctx: WidgetContext }) {
+  const t = messagesFor(messages, ctx.locale);
   const embed = videoEmbedUrl(config.url);
+  const file = embed ? null : await resolveMedia(ctx, config.url);
+  // A library video that is gone, or not for this reader.
+  if (!embed && !file) return null;
   const poster = embed ? null : await resolveMedia(ctx, config.poster);
   if (!embed && config.alternatives.length > 0) {
-    const alternativePosters = await Promise.all(
-      config.alternatives.map((video) => resolveMedia(ctx, video.poster))
-    );
+    const alternativePosters = await resolveMediaAll(ctx, config.alternatives.map((video) => video.poster));
+    const alternativeFiles = await resolveMediaAll(ctx, config.alternatives.map((video) => video.url));
     const videos: SwitchableVideo[] = [
       {
         label: config.label ?? "Main",
-        url: config.url,
+        url: file!.src,
         poster: poster?.src,
         caption: config.caption,
       },
-      ...config.alternatives.map((video, index) => ({
-        label: video.label,
-        url: video.url,
-        poster: alternativePosters[index]?.src,
-        caption: video.caption,
-      })),
+      ...config.alternatives.flatMap((video, index) => {
+        const url = alternativeFiles[index]?.src;
+        return url ? [{ label: video.label, url, poster: alternativePosters[index]?.src, caption: video.caption }] : [];
+      }),
     ];
     return (
       <WidgetFrame title={config.title}>
-        <VideoSwitcher videos={videos} label={messagesFor(messages, ctx.locale).chooseVersion} />
+        <VideoSwitcher videos={videos} label={t.chooseVersion} />
       </WidgetFrame>
     );
   }
@@ -578,11 +573,13 @@ async function VideoWidget({ config, ctx }: { config: VideoConfig; ctx: WidgetCo
             className="aspect-video w-full rounded-lg border border-line"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
-            title={config.title ?? messagesFor(messages, ctx.locale).video}
+            title={config.title ?? t.video}
           />
+        ) : config.playback === "loop" ? (
+          <LoopVideo src={file!.src} poster={poster?.src} label={config.title ?? file!.alt ?? t.video} play={t.playVideo} pause={t.pauseVideo} />
         ) : (
           <video
-            src={config.url}
+            src={file!.src}
             poster={poster?.src}
             controls
             playsInline
@@ -749,16 +746,28 @@ async function CalloutWidget({ config, ctx }: { config: CalloutConfig; ctx: Widg
 }
 
 async function EmbedWidget({ config, ctx }: { config: EmbedConfig; ctx: WidgetContext }) {
+  const t = messagesFor(messages, ctx.locale);
+  const page = await resolveMedia(ctx, config.url);
+  if (!page) return null;
+  const own = Boolean(page.asset) || isOwnAddress(page.src, (await ctx.store.getSiteConfig()).baseUrl);
   return (
     <WidgetFrame title={config.title}>
       <iframe
-        src={config.url}
+        src={page.src}
         height={config.height}
         className="w-full rounded-lg border border-line"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+        sandbox={embedSandbox(own)}
         loading="lazy"
-        title={config.title ?? messagesFor(messages, ctx.locale).embeddedContent}
+        title={config.title ?? t.embeddedContent}
       />
+      {config.fullPageLink && (
+        <p className="mt-2 text-sm">
+          <a href={page.src} target="_blank" rel="noopener" className="text-accent hover:underline">
+            {t.openFullPage}
+            <span className="sr-only"> ({t.opensInNewTab})</span>
+          </a>
+        </p>
+      )}
     </WidgetFrame>
   );
 }

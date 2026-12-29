@@ -77,7 +77,7 @@ function Thumb({ entry, url }: { entry: LibraryEntry | null; url: string }) {
     // eslint-disable-next-line @next/next/no-img-element -- library files, any size
     return <img src={entry?.thumb ?? url} alt="" className="h-full w-full object-cover" />;
   }
-  return <span className="font-mono text-[10px] text-muted">{kind === "audio" ? "♪" : kind === "document" ? "PDF" : "FILE"}</span>;
+  return <span className="font-mono text-[10px] text-muted">{kind === "audio" ? "♪" : kind === "document" ? "PDF" : kind === "video" ? "▶" : kind === "html" ? "HTML" : "FILE"}</span>;
 }
 
 /** One image/file field: preview, "Choose from library", or a pasted URL. */

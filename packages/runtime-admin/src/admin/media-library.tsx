@@ -26,7 +26,7 @@ const EXIF_LABELS: Record<ExifPolicy, string> = {
   "no-location": "Keep camera data, drop location",
   none: "Strip all EXIF",
 };
-const KIND_LABELS: Record<string, string> = { image: "Images", svg: "SVG", document: "PDF", audio: "Audio", data: "Data (MIDI, JSON)" };
+const KIND_LABELS: Record<string, string> = { image: "Images", svg: "SVG", document: "PDF", audio: "Audio", video: "Video", data: "Data (MIDI, JSON)", html: "HTML pages" };
 
 const inputCls =
   "w-full rounded-md border border-line bg-background px-2 py-1 text-sm focus:border-accent focus:outline-none";
@@ -62,7 +62,7 @@ function tagLabel(tag: string, lists: Taglist[]): string {
 /** A short glyph for files without a picture. */
 function KindGlyph({ asset }: { asset: AssetRecord }) {
   const k = asset.file.kind;
-  const text = k === "audio" ? (asset.file.mime === "audio/mpeg" ? "♪ MP3" : "♪ WAV") : k === "data" ? (asset.data?.format === "midi" ? "MIDI" : asset.data?.format === "sysex" ? "SYX" : asset.data?.format === "zip" ? "ZIP" : "JSON") : k === "document" ? "PDF" : k.toUpperCase();
+  const text = k === "audio" ? (asset.file.mime === "audio/mpeg" ? "♪ MP3" : "♪ WAV") : k === "data" ? (asset.data?.format === "midi" ? "MIDI" : asset.data?.format === "sysex" ? "SYX" : asset.data?.format === "zip" ? "ZIP" : "JSON") : k === "document" ? "PDF" : k === "video" ? (asset.file.mime === "video/webm" ? "▶ WebM" : "▶ MP4") : k.toUpperCase();
   return <span className="font-mono text-sm text-muted">{text}</span>;
 }
 
@@ -473,7 +473,7 @@ export function MediaLibrary({
             ref={fileInput}
             type="file"
             multiple
-            accept="image/*,.svg,.pdf,.wav,.mid,.midi,.syx,.json"
+            accept="image/*,.svg,.pdf,.wav,.mp3,.mp4,.webm,.mid,.midi,.syx,.json,.zip,.html"
             className="hidden"
             data-testid="media-upload"
             onChange={(e) => {
@@ -610,6 +610,7 @@ function Preview({ d, focus, onFocus }: { d: AssetRecord; focus?: Focus; onFocus
       </div>
     );
   }
+  if (k === "video") return <video controls playsInline preload="metadata" src={d.file.original} className="max-h-64 w-full bg-black" />;
   return (
     <a href={d.file.original} target="_blank" rel="noreferrer" className="grid place-items-center gap-1 p-6 text-center text-sm text-accent">
       <KindGlyph asset={d} />
@@ -708,6 +709,9 @@ function AssetDetails({
         .filter(Boolean)
         .join(" · ")
     : "";
+  const videoLine = d.video
+    ? [durationLabel(d.video.duration), d.video.codec && (d.video.codec.startsWith("avc") ? "H.264" : d.video.codec), d.video.audio ? "with sound" : "no sound"].filter(Boolean).join(" · ")
+    : "";
   const dataLine = d.data
     ? d.data.format === "midi"
       ? ["MIDI", d.data.midiFormat !== undefined && `format ${d.data.midiFormat}`, d.data.tracks !== undefined && `${d.data.tracks} tracks`, d.data.ppq && `${d.data.ppq} ppq`]
@@ -717,7 +721,9 @@ function AssetDetails({
         ? ["SysEx", d.data.messages !== undefined && `${d.data.messages} message${d.data.messages === 1 ? "" : "s"}`, d.data.manufacturer && `ID ${d.data.manufacturer}`]
             .filter(Boolean)
             .join(" · ")
-        : ["JSON", d.data.type].filter(Boolean).join(" · ")
+        : d.data.format === "zip"
+          ? ["Zip", d.data.entries !== undefined && `${d.data.entries} file${d.data.entries === 1 ? "" : "s"}`].filter(Boolean).join(" · ")
+          : ["JSON", d.data.type].filter(Boolean).join(" · ")
     : "";
   const widths = [...new Set([...d.file.variants.map((v) => v.width), ...(d.publicMaxWidth ? [d.publicMaxWidth] : [])])].sort((a, b) => a - b);
 
@@ -768,6 +774,7 @@ function AssetDetails({
       </p>
       {photoLine && <p className="text-xs text-foreground">{photoLine}</p>}
       {audioLine && <p className="text-xs text-foreground">{audioLine}</p>}
+      {videoLine && <p className="text-xs text-foreground">{videoLine}</p>}
       {dataLine && <p className="text-xs text-foreground">{dataLine}</p>}
       {p?.taken && <p className="text-xs text-muted">Taken {p.taken.slice(0, 16).replace("T", " ")}</p>}
       {d.gps && (

@@ -640,14 +640,20 @@ hoofditem + subitems + aanwijsbaar fase-veld + optionele eigenaar.
     Per bestand een eigen resultaat met status (413 te groot, 415 onbekend
     type), zodat één slecht bestand de rest niet tegenhoudt.
   - **Soorten als handlers** (§12.2): `processUpload` loopt `coreKindHandlers`
-    af (`svg`, `document`, `audio` = RIFF/WAVE of MP3 (ID3-tag of MPEG-frame), `data` = SysEx (F0 … F7), MIDI `MThd`, zip (`PK`) of JSON,
+    af (`svg`, `document`, `audio` = RIFF/WAVE of MP3 (ID3-tag of MPEG-frame), `video` = MP4 of WebM (`media/video.ts` leest alleen de tabellen; in MP4 alleen H.264), `html`, `data` = SysEx (F0 … F7), MIDI `MThd`, zip (`PK`) of JSON,
     `image` via sharp); de eerste die de bytes herkent wint. Elke soort heeft
     een limiet (`DEFAULT_MEDIA_MAX_BYTES`, per site `media.maxBytes` in
     `imprint.config.ts` → `imprint.media`). Beelden: EXIF (`exifr`) en
     WebP-varianten (400/800/1600/2400, nooit ≥ origineel) met het EXIF-beleid
     `keepExif()`, een herbouwde EXIF zonder GPS-blok, of niets. Audio: duur,
     samplerate, kanalen, bitdiepte uit de wav-header. Het origineel blijft
-    byte-gelijk. `file.kind` is een open string, zodat een plugin een soort
+    byte-gelijk. **HTML** bevat script: alleen de rol `admin` mag het toevoegen of
+    vervangen (`ingestFiles`, `replaceAssetFile`, `/api/media`), en `serveAsset`
+    geeft het altijd met `Content-Security-Policy: sandbox allow-scripts …` zonder
+    `allow-same-origin`, dus met een eigen, lege herkomst. De `embed`-widget laat
+    `allow-same-origin` ook weg voor elk adres van de site zelf
+    (`widgets-standard/src/embed.ts`): samen met `allow-scripts` zou de pagina
+    haar sandbox kunnen opheffen. `file.kind` is een open string, zodat een plugin een soort
     kan toevoegen.
   - **Groepen en tags** (§4, §12.3): `group` (slug) bindt bestanden tot één
     geheel; `saveAsset` verplaatst bij een mapwijziging de hele groep,

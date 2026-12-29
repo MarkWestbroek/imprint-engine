@@ -1618,7 +1618,7 @@ De catalogus nu: `text`, `table`, `image`, `gallery`, `carousel`, `album`,
       - [ ] De overige publieke Pleio-bestanden (`file-export.csv`: 4.896,
             waarvan zo'n 3.700 nergens gelinkt) als bestandenmap per groep;
             groeps- en privébestanden met de besloten test. Wat de
-            bibliotheek niet aanneemt (pptx, mp4) linkt nog naar Pleio.
+            bibliotheek niet aannam (pptx, mp4; mp4 kan sinds 29-12-2026) linkt nog naar Pleio.
       - [x] ~~Zoeken naar de kern~~ — `ContentTypeDefinition.search`,
             `search()` in content-core, `SearchPage` in runtime-admin (01-10).
       - [ ] Zoeken: een index (Postgres full-text) zodra het volume vraagt;

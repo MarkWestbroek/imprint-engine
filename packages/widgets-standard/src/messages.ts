@@ -30,6 +30,9 @@ export type WidgetMessages = {
   opensInNewTab: string;
   /** Label of the switch between a video's versions (e.g. two soundtracks). */
   chooseVersion: string;
+  playVideo: string;
+  pauseVideo: string;
+  openFullPage: string;
   /** The score widget: its drawing, its links and its player. */
   score: string;
   scoreTimeBar: string;
@@ -70,6 +73,9 @@ export const messages = {
     photo: "Photo",
     opensInNewTab: "opens in a new tab",
     chooseVersion: "Choose a version",
+    playVideo: "Play video",
+    pauseVideo: "Pause video",
+    openFullPage: "Open as a full page",
     score: "Score",
     scoreTimeBar: "Time bar",
     scorePlaySound: "Play this sound in MusicBrain",
@@ -107,6 +113,9 @@ export const messages = {
     photo: "Foto",
     opensInNewTab: "opent in een nieuw tabblad",
     chooseVersion: "Kies een versie",
+    playVideo: "Video afspelen",
+    pauseVideo: "Video pauzeren",
+    openFullPage: "Open als volledige pagina",
     score: "Partituur",
     scoreTimeBar: "Tijdsbalk",
     scorePlaySound: "Speel deze klank in MusicBrain",
@@ -144,6 +153,9 @@ export const messages = {
     photo: "Zdjęcie",
     opensInNewTab: "otwiera się w nowej karcie",
     chooseVersion: "Wybierz wersję",
+    playVideo: "Odtwórz wideo",
+    pauseVideo: "Wstrzymaj wideo",
+    openFullPage: "Otwórz na całej stronie",
     score: "Partytura",
     scoreTimeBar: "Oś czasu",
     scorePlaySound: "Zagraj to brzmienie w MusicBrain",

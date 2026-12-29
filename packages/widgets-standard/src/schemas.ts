@@ -102,9 +102,14 @@ export type CalloutConfig = z.infer<typeof CalloutConfig>;
 
 export const EmbedConfig = z.object({
   title: z.string().optional(),
-  /** External page to embed in a sandboxed iframe. */
-  url: z.string().url(),
+  /** The page in the frame: a web address, a path on this site, or an HTML page from the library. */
+  url: z
+    .string()
+    .refine((v) => /^asset:./.test(v) || /^\/(?![/\\])/.test(v) || (/^https?:\/\//.test(v) && URL.canParse(v)), "Use an http(s) address, a path starting with /, or an HTML page from the library")
+    .meta({ "x-imprint": { asset: ["html"] } }),
   height: z.number().int().positive().default(400),
+  /** A link under the frame that opens the page on its own: for a page longer than the frame. */
+  fullPageLink: z.boolean().default(false),
 });
 export type EmbedConfig = z.infer<typeof EmbedConfig>;
 
@@ -212,31 +217,47 @@ export const HeroConfig = z.object({
 });
 export type HeroConfig = z.infer<typeof HeroConfig>;
 
+/** A library video, a path in public/ or a web address. */
+const videoSrc = () =>
+  z
+    .string()
+    .min(1)
+    .refine((v) => v.startsWith("/") || /^https?:\/\//.test(v) || /^asset:./.test(v), "Use a video from the library, an http(s) URL or a path starting with /")
+    .meta({ "x-imprint": { asset: ["video"] } });
+
+/** YouTube/Vimeo page URL → privacy-friendly embed URL; else null (file). */
+export function videoEmbedUrl(url: string): string | null {
+  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
+  const vimeo = url.match(/vimeo\.com\/(\d+)/);
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}?dnt=1`;
+  return null;
+}
+
 export const VideoConfig = z.object({
   title: z.string().optional(),
   /** Label above the primary video when alternatives are available. */
   label: z.string().optional(),
   /**
-   * YouTube/Vimeo page URL, or a direct video file: an absolute URL or a
-   * path in the site's public/ (e.g. `/media/film.mp4`).
+   * YouTube/Vimeo page URL, or a video file: from the library, an absolute
+   * URL or a path in the site's public/ (e.g. `/media/film.mp4`).
    */
-  url: z
-    .string()
-    .min(1)
-    .refine((v) => v.startsWith("/") || /^https?:\/\//.test(v), "Use an http(s) URL or a path starting with /"),
+  url: videoSrc(),
+  /** "loop" = plays by itself, silent and over and over, with a pause button. For one video file. */
+  playback: z.enum(["controls", "loop"]).default("controls"),
   /** Still shown before a direct video file plays (asset, public/ path or URL). */
   poster: assetSrc(["image"]).optional(),
   caption: z.string().optional(),
   /** Additional direct video files visitors can select in the same player. */
   alternatives: z.array(z.object({
     label: z.string().min(1),
-    url: z
-      .string()
-      .min(1)
-      .refine((v) => v.startsWith("/") || /^https?:\/\//.test(v), "Use an http(s) URL or a path starting with /"),
+    url: videoSrc(),
     poster: assetSrc(["image"]).optional(),
     caption: z.string().optional(),
   })).default([]),
+}).refine((v) => v.playback !== "loop" || (!videoEmbedUrl(v.url) && v.alternatives.length === 0), {
+  path: ["playback"],
+  message: "A loop needs one video file: not YouTube or Vimeo, and without alternatives",
 });
 export type VideoConfig = z.infer<typeof VideoConfig>;
 
@@ -615,14 +636,14 @@ export const standardWidgets = {
   kanban: { name: "kanban", label: "Kanban board", version: "1.0.0", help: "A small board: columns with static cards.", configSchema: KanbanConfig, example: standardExamples.kanban },
   hero: { name: "hero", label: "Hero", version: "1.1.0", help: "Big heading + subtitle, optional image and CTA button. *Word* in the title gets the accent colour; variant \"open\" drops the panel.", configSchema: HeroConfig, example: standardExamples.hero },
   specs: { name: "specs", label: "Specs strip", version: "1.0.0", help: "A row of key figures in mono: big value + small caption.", configSchema: SpecsConfig, example: standardExamples.specs },
-  video: { name: "video", label: "Video", version: "1.2.0", help: "YouTube/Vimeo or a direct video file, with an optional poster and selectable alternatives.", configSchema: VideoConfig },
+  video: { name: "video", label: "Video", version: "1.3.0", help: "YouTube/Vimeo or a video file, with an optional poster and selectable alternatives; a file can also play as a silent loop.", configSchema: VideoConfig },
   accordion: { name: "accordion", label: "Accordion / FAQ", version: "1.0.0", help: "Collapsible question/answer blocks (no JS needed).", configSchema: AccordionConfig, example: standardExamples.accordion },
   divider: { name: "divider", label: "Divider", version: "1.1.0", help: "Visual rest between rows: line, dots, a scope-trace or just space.", configSchema: DividerConfig, example: standardExamples.divider },
   posts: { name: "posts", label: "Posts / news feed", version: "1.0.0", help: "Latest devlog posts as linked cards (W6).", configSchema: PostsConfig },
   template: { name: "template", label: "Template (merge fields)", version: "1.0.0", help: "Markdown with {{fields}} merged from a content item.", configSchema: TemplateConfig },
   list: { name: "list", label: "List (links)", version: "1.0.0", help: "A list of links following the content graph (e.g. a product's releases).", configSchema: ListConfig },
   callout: { name: "callout", label: "Callout / CTA", version: "1.0.0", help: "A coloured box with markdown and an optional button.", configSchema: CalloutConfig, example: standardExamples.callout },
-  embed: { name: "embed", label: "Embed (iframe)", version: "1.0.0", help: "Embed an external page in a sandboxed iframe.", configSchema: EmbedConfig },
+  embed: { name: "embed", label: "Embed (iframe)", version: "1.1.0", help: "Embed a page in a sandboxed iframe: from the web, this site or an HTML page from the library.", configSchema: EmbedConfig },
   treeview: { name: "treeview", label: "Treeview", version: "1.0.0", help: "A nested link tree; can auto-build from page slugs.", configSchema: TreeviewConfig, example: standardExamples.treeview },
   api: { name: "api", label: "API content", version: "1.0.0", help: "Fetch a JSON endpoint and show selected fields.", configSchema: ApiConfig },
   quote: { name: "quote", label: "Quote", version: "1.0.0", help: "A quotation with its source; \"pull\" makes it big.", configSchema: QuoteConfig, example: standardExamples.quote },

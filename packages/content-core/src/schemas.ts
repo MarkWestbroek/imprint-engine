@@ -101,6 +101,17 @@ export const AssetAudio = z.object({
 });
 export type AssetAudio = z.infer<typeof AssetAudio>;
 
+/** Read from the tables of an MP4 or WebM at upload; the size is in `file`. */
+export const AssetVideo = z.object({
+  /** Seconds. */
+  duration: z.number().nonnegative().optional(),
+  /** As the file names it: "avc1" (H.264), "VP9", "AV1". */
+  codec: z.string().optional(),
+  /** Is there a sound track? */
+  audio: z.boolean().optional(),
+});
+export type AssetVideo = z.infer<typeof AssetVideo>;
+
 /** What a data file is: a MIDI file's header, a JSON document's declared type, or a zip's number of files. */
 export const AssetData = z.object({
   format: z.enum(["midi", "json", "sysex", "zip"]),
@@ -125,7 +136,7 @@ export type AssetData = z.infer<typeof AssetData>;
  * record accepts any kind name, so a plugin can add one (e.g. 3D models)
  * without a schema change; these are the ones with a handler in the engine.
  */
-export const CORE_ASSET_KINDS = ["image", "svg", "document", "audio", "data"] as const;
+export const CORE_ASSET_KINDS = ["image", "svg", "document", "audio", "video", "data", "html"] as const;
 export type CoreAssetKind = (typeof CORE_ASSET_KINDS)[number];
 
 /** Default upload limits per kind, in bytes; a site overrides them in `imprint.config.ts` (`media.maxBytes`). */
@@ -134,7 +145,9 @@ export const DEFAULT_MEDIA_MAX_BYTES: Record<CoreAssetKind, number> = {
   svg: 5 * 1024 * 1024,
   document: 50 * 1024 * 1024,
   audio: 200 * 1024 * 1024,
+  video: 200 * 1024 * 1024,
   data: 20 * 1024 * 1024,
+  html: 5 * 1024 * 1024,
 };
 
 /**
@@ -202,6 +215,7 @@ export const AssetRecordSchema = z.object({
   }),
   photo: AssetPhoto.optional(),
   audio: AssetAudio.optional(),
+  video: AssetVideo.optional(),
   data: AssetData.optional(),
   /** Only kept with EXIF policy "all": the location is shown on purpose. */
   gps: z.object({ lat: z.number(), lon: z.number() }).optional(),

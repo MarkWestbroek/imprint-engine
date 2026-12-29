@@ -106,6 +106,10 @@ export type IngestResult = {
   status?: number;
 };
 
+/** An HTML page holds script. It is served in a sandbox, and still only an administrator puts one on the site. */
+const HTML_REFUSED = "Only an administrator can add an HTML page";
+const mayAddHtml = (subject: AuthzenSubject) => subject.properties?.role === "admin";
+
 export class IngestRefused extends Error {
   constructor(
     message: string,
@@ -145,6 +149,7 @@ export async function ingestFiles(
     try {
       const processed = await processUpload(file.bytes, policy, { maxBytes: admin.imprint.media.maxBytes });
       if (opts.kinds && !opts.kinds.includes(processed.kind)) throw new UploadError(`Only ${opts.kinds.join(", ")} here`, 415);
+      if (processed.kind === "html" && !mayAddHtml(subject)) throw new UploadError(HTML_REFUSED, 403);
       const slug = uniqueSlug(file.slug || slugFromFilename(file.name), taken);
       const assets = admin.imprint.assets;
       const original = await assets.put(`${LIBRARY}${slug}/original.${processed.ext}`, file.bytes);
@@ -176,6 +181,7 @@ export async function ingestFiles(
         photo: processed.photo,
         gps: processed.gps,
         audio: processed.audio,
+        video: processed.video,
         data: processed.data,
       });
       await store.putItem("asset", slug, data, { lang: "en", by });
@@ -244,9 +250,30 @@ const CONTENT_TYPES: Record<string, string> = {
   glb: "model/gltf-binary",
   wav: "audio/wav",
   mp3: "audio/mpeg",
+  mp4: "video/mp4",
+  webm: "video/webm",
+  html: "text/html; charset=utf-8",
   mid: "audio/midi",
   syx: "application/x-sysex",
 };
+
+/**
+ * An HTML page of the library, wherever it is opened: `sandbox` without
+ * `allow-same-origin` gives it an origin of its own, so its script reaches no
+ * cookie, storage or admin of the site. It is one self-contained file: inline
+ * script and style, inline pictures and sound, Google Fonts, no requests.
+ */
+const HTML_CSP = [
+  "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox",
+  "default-src 'none'",
+  "script-src 'unsafe-inline'",
+  "style-src 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src data: https://fonts.gstatic.com",
+  "img-src data: blob:",
+  "media-src data: blob:",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
 
 /**
  * A file as a streamed response, with HTTP Range support (a player seeks by
@@ -266,6 +293,7 @@ async function fileResponse(admin: AdminContext, rel: string, cache: string, ran
   };
   // An SVG opened on its own must not run script on the site's origin.
   if (ext === "svg") headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+  if (ext === "html") headers["Content-Security-Policy"] = HTML_CSP;
 
   let start = 0;
   let end = size - 1;
@@ -642,6 +670,8 @@ export async function replaceAssetFile(
     };
   }
 
+  if (processed.kind === "html" && !mayAddHtml(subject)) return { name: file.name, ok: false, status: 403, error: HTML_REFUSED };
+
   const assets = admin.imprint.assets;
   const original = await assets.put(`${LIBRARY}${slug}/original.${processed.ext}`, file.bytes);
   const variants = [];
@@ -663,6 +693,7 @@ export async function replaceAssetFile(
     photo: processed.photo ?? asset.photo,
     gps: processed.gps,
     audio: processed.audio,
+    video: processed.video,
     data: processed.data,
   });
   await store.putItem("asset", slug, next, { lang: current.lang, by: opts.by ?? subject.id });
