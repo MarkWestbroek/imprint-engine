@@ -1,0 +1,123 @@
+{
+  "slug": "films/pallem-pallem-pasen",
+  "title": "Pallem, pallem, Pasen",
+  "description": "Een oud palmpaasliedje, met een film van geknipt en gescheurd papier.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-pallem-pallem-pasen",
+                  "video": "/media/pallem-pallem-pasen.mp4",
+                  "poster": "/beeld/pallem-pallem-pasen-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 1 minuut 36",
+                  "tekst": "Vier kinderen lopen in optocht met hun palmpaasstok. Een oud liedje voor Palmpasen, geknipt en gescheurd uit gekleurd papier.",
+                  "beeld": "/beeld/pallem-pallem-pasen.jpg",
+                  "alt": "Knipselwerk van vier kinderen die met versierde palmpaasstokken in optocht langs een wit hek lopen; op elke stok zit een haantje van brood, en in de lucht hangen drie versierde eieren",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "palmpasen",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/pallem-pallem-pasen-opening.jpg",
+                  "openingAlt": "Knipselwerk van vier kinderen die met versierde palmpaasstokken in optocht langs een wit hek lopen; op elke stok zit een haantje van brood"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Vier kinderen lopen in optocht met hun palmpaasstok. Bovenop elke stok zit een haantje van brood, en bij \"Hei koerei!\" kraaien ze allemaal. Boven de stoet verschijnen de eieren: één, twee, drie. Bij het derde krijgen ze hun kleuren, want drie ei is een paasei. In het tweede tussenspel kruipen er kuikens uit, en die lopen de rest van het liedje mee.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/pallem-pallem-pasen-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Geknipt, gescheurd en geplakt",
+                  "markdown": "Deze film is knipselwerk. Alles is van gekleurd papier: de zon, de bloesembomen, de kinderen en de eieren. De kleine stukjes zijn met de schaar geknipt. De grote zijn gescheurd, en daar zie je een wit rafelrandje omheen. Elk stukje papier werpt een klein schaduwtje op het papier eronder."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Het is optochtmuziek. De eerste keer speelt een banjo de melodie, de tweede keer een trombone, en de derde keer doen ze het samen. Een tuba loopt eronder en een gitaar speelt de akkoorden. In de tussenspelen hoor je een steeldrum; daar dansen de eieren op. Het houtblok dat steeds tikt, is een kip die pikt. Vanaf het moment dat de kuikens er zijn, pikken zij op die tikken mee."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud Nederlands palmpaasliedje, makers onbekend. Tekst en bladmuziek gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/pallem-pallem-pasen-hei-koerei-.html)\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
