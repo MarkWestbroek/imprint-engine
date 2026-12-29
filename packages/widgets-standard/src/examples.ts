@@ -227,7 +227,7 @@ export const standardWidgetsWithoutExample: Record<string, string> = {
   posts: "Lists the site's own pages.",
   template: "Merges fields from one of the site's content items.",
   list: "Follows the site's content graph.",
-  embed: "Shows an external page in an iframe.",
+  embed: "Shows another page in an iframe.",
   api: "Fetches a JSON endpoint, so it needs the network.",
   v3model: "Draws a V3 model, by Omnium or from pasted model code.",
   toc: "Links to the headings of the page it is on.",

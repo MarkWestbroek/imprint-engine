@@ -415,14 +415,18 @@ en de foto's verschijnen), **Video** (YouTube/Vimeo, of een bestand: een URL of 
 site, bv. `/media/film.mp4`, met desgewenst een posterbeeld dat staat
 tot je op afspelen drukt; geef je *alternatives* op, dan kiest de bezoeker
 met knoppen boven de speler tussen versies, bv. twee soundtracks, en loopt
-de film door op hetzelfde moment), **Map**
+de film door op hetzelfde moment; met *playback* op **loop** herhaalt één
+videobestand vanzelf en zonder geluid, met een pauzeknop, en voor wie beweging
+heeft uitgezet pas na een klik), **Map**
 (interactieve kaart met markers).
 
 Data-gedreven (vullen zichzelf): **Products**, **Releases**, **Downloads**,
 **Posts** (devlog-feed), **Component itinerary**, **Board spec**, **Board
 annotations**, **List** (links die de contentstructuur volgen), **Template**
 (tekst met invulvelden zoals `{{name}}` uit een content-item), **Treeview**,
-**API content**, **Embed**, **Kanban board** (statische kaarten),
+**API content**, **Embed** (een andere pagina in een kader: een webadres, een
+pad op de eigen site of een HTML-pagina uit Media; *fullPageLink* zet er een
+link onder om hem los te openen), **Kanban board** (statische kaarten),
 **Planning board** (levend bord uit Planning-content; zie boven), **Take**
 (MusicBrain: een opname uit de patch-editor — kies de wav uit de bibliotheek;
 de .mid van dezelfde opname verschijnt als pianorol waarmee je afspeelt,
@@ -539,9 +543,19 @@ site op één plek.
 - **Uploaden**: klik **Upload** of sleep bestanden op het raster. Ze komen in
   de map die open staat (en krijgen de tags waarop je op dat moment filtert).
   Toegestaan: foto's (JPEG, PNG, WebP, GIF, AVIF, TIFF), SVG, PDF, **audio**
-  (WAV en MP3) en **data** (MIDI, SysEx/.syx, JSON en zip). Het type wordt aan de inhoud herkend, niet
-  aan de bestandsnaam. Standaardlimieten: foto en PDF 50 MB, SVG 5 MB, audio
-  200 MB, data 20 MB (per site in te stellen).
+  (WAV en MP3), **video** (MP4 met H.264, en WebM), **data** (MIDI, SysEx/.syx,
+  JSON en zip) en **HTML-pagina's**. Het type wordt aan de inhoud herkend, niet
+  aan de bestandsnaam. Standaardlimieten: foto en PDF 50 MB, SVG 5 MB, audio en
+  video 200 MB, data 20 MB, HTML 5 MB (per site in te stellen).
+- **Video** wordt niet omgezet: je ziet duur, afmetingen en of er geluid in
+  zit. Een MP4 in een ander formaat (HEVC, van veel telefoons) wordt geweigerd,
+  want niet elke browser speelt dat; exporteer hem dan als H.264.
+- **Een HTML-pagina** (een interactieve bijlage) kan alleen een beheerder
+  toevoegen. Het is één bestand met alles erin: scripts, stijl en beelden. Alleen
+  lettertypen van Google Fonts mogen van buiten komen. De pagina draait
+  afgeschermd en kan niet bij de rest van de site. Toon hem met de widget
+  **Embed**. Geef links naar andere sites `target="_blank"`, anders openen ze
+  binnen het kader.
 - **Groepen**: bestanden die bij elkaar horen (een opname: wav + mid + patch;
   of RAW + JPEG) upload je samen met het vinkje **as one group**. Ze staan dan
   als één kaart in het raster ("3 files"); in het detailpaneel zie je de

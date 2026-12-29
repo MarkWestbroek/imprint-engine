@@ -73,7 +73,8 @@ async function post(admin: AdminContext, req: Request): Promise<Response> {
   // All or nothing: check every file before storing any.
   for (const file of upload.files) {
     try {
-      checkUpload(file.bytes, admin.imprint.media.maxBytes);
+      const kind = checkUpload(file.bytes, admin.imprint.media.maxBytes);
+      if (kind === "html" && grant.user.role !== "admin") throw new UploadError("Only an administrator can add an HTML page", 403);
     } catch (err) {
       const status = err instanceof UploadError ? err.status : 400;
       return json(admin, req, { error: `${file.name}: ${err instanceof Error ? err.message : String(err)}`, file: file.name }, status);

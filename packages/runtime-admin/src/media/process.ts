@@ -1,6 +1,7 @@
 import exifr from "exifr";
 import sharp, { type Exif, type Metadata } from "sharp";
-import { DEFAULT_MEDIA_MAX_BYTES, type AssetAudio, type AssetData, type AssetPhoto, type ExifPolicy } from "@imprint/content-core";
+import { DEFAULT_MEDIA_MAX_BYTES, type AssetAudio, type AssetData, type AssetPhoto, type AssetVideo, type ExifPolicy } from "@imprint/content-core";
+import { looksLikeMp4, looksLikeWebm, readMp4, readWebm, type VideoInfo } from "./video";
 
 /**
  * What happens to an upload before it lands in the media library
@@ -42,6 +43,7 @@ export type ProcessedUpload = {
   /** From EXIF Artist/Copyright, as a starting value for the credit field. */
   credit?: string;
   audio?: AssetAudio;
+  video?: AssetVideo;
   data?: AssetData;
 };
 
@@ -49,7 +51,7 @@ export type ProcessedUpload = {
 export class UploadError extends Error {
   constructor(
     message: string,
-    readonly status: 400 | 413 | 415 = 415
+    readonly status: 400 | 403 | 413 | 415 = 415
   ) {
     super(message);
   }
@@ -67,6 +69,24 @@ const ascii = (bytes: Uint8Array, from: number, to: number) => Buffer.from(bytes
 function looksLikeSvg(bytes: Uint8Array): boolean {
   const head = Buffer.from(bytes.subarray(0, 1024)).toString("utf8").trimStart().toLowerCase();
   return head.startsWith("<svg") || (head.startsWith("<?xml") && head.includes("<svg"));
+}
+
+/** A whole HTML page: the doctype or <html> comes first (comments aside). */
+function looksLikeHtml(bytes: Uint8Array): boolean {
+  const head = Buffer.from(bytes.subarray(0, 4096)).toString("utf8").replace(/^\uFEFF/, "").replace(/^(\s|<!--[\s\S]*?-->)+/, "");
+  return /^(<!doctype html|<html)[\s>]/i.test(head);
+}
+
+/** Recognised as a video, and one that plays in every browser: nothing is converted. */
+function videoOf(b: Uint8Array): VideoInfo {
+  const mp4 = looksLikeMp4(b);
+  const info = mp4 ? readMp4(b) : readWebm(b);
+  if (!info) throw new UploadError("Not a complete video file", 400);
+  if (!info.video.codec) throw new UploadError("This file has no video in it");
+  if (mp4 && !/^avc[13]$/.test(info.video.codec)) {
+    throw new UploadError(`This MP4 uses the codec "${info.video.codec}", which not every browser plays; export it as H.264`);
+  }
+  return info;
 }
 
 function looksLikePdf(bytes: Uint8Array): boolean {
@@ -324,6 +344,12 @@ export const coreKindHandlers: KindHandler[] = [
     process: async () => ({ kind: "svg", mime: "image/svg+xml", ext: "svg", variants: [] }),
   },
   {
+    // Holds script: only an administrator adds one (admin-server/media.ts), and it is served in a sandbox.
+    kind: "html",
+    sniff: looksLikeHtml,
+    process: async () => ({ kind: "html", mime: "text/html", ext: "html", variants: [] }),
+  },
+  {
     kind: "document",
     sniff: looksLikePdf,
     process: async () => ({ kind: "document", mime: "application/pdf", ext: "pdf", variants: [] }),
@@ -337,6 +363,16 @@ export const coreKindHandlers: KindHandler[] = [
     kind: "audio",
     sniff: (b) => mp3Frame(b) >= 0,
     process: async (b) => ({ kind: "audio", mime: "audio/mpeg", ext: "mp3", variants: [], audio: readMp3(b) }),
+  },
+  {
+    // Before the images: AVIF and MP4 share a container.
+    kind: "video",
+    sniff: (b) => looksLikeMp4(b) || looksLikeWebm(b),
+    process: async (b) => {
+      const { width, height, video } = videoOf(b);
+      const mp4 = looksLikeMp4(b);
+      return { kind: "video", mime: mp4 ? "video/mp4" : "video/webm", ext: mp4 ? "mp4" : "webm", width, height, variants: [], video };
+    },
   },
   {
     // Any zip, also one that is a document of some program: it is stored and offered as a zip.
@@ -380,7 +416,7 @@ export const coreKindHandlers: KindHandler[] = [
 export function checkUpload(bytes: Uint8Array, maxBytes: Record<string, number> = {}, handlers: KindHandler[] = coreKindHandlers): string {
   if (bytes.byteLength === 0) throw new UploadError("Empty file", 400);
   const handler = handlers.find((h) => h.sniff(bytes));
-  if (!handler) throw new UploadError("Unsupported file type (images, SVG, PDF, WAV, MP3, MIDI, SysEx, JSON and zip)", 415);
+  if (!handler) throw new UploadError("Unsupported file type (images, SVG, PDF, WAV, MP3, MP4, WebM, MIDI, SysEx, JSON, zip and HTML pages)", 415);
   const limits: Record<string, number> = { ...DEFAULT_MEDIA_MAX_BYTES, ...maxBytes };
   const limit = limits[handler.kind] ?? DEFAULT_MEDIA_MAX_BYTES.image;
   if (bytes.byteLength > limit) {
@@ -395,6 +431,7 @@ export function checkUpload(bytes: Uint8Array, maxBytes: Record<string, number> 
     }
   }
   if (looksLikeZip(bytes)) readZip(bytes);
+  if (handler.kind === "video") videoOf(bytes);
   return handler.kind;
 }
 
@@ -410,7 +447,7 @@ export async function processUpload(
   if (bytes.byteLength === 0) throw new UploadError("Empty file", 400);
   const limits: Record<string, number> = { ...DEFAULT_MEDIA_MAX_BYTES, ...opts.maxBytes };
   const handler = (opts.handlers ?? coreKindHandlers).find((h) => h.sniff(bytes));
-  if (!handler) throw new UploadError("Unsupported file type (images, SVG, PDF, WAV, MP3, MIDI, SysEx, JSON and zip)", 415);
+  if (!handler) throw new UploadError("Unsupported file type (images, SVG, PDF, WAV, MP3, MP4, WebM, MIDI, SysEx, JSON, zip and HTML pages)", 415);
   const limit = limits[handler.kind] ?? DEFAULT_MEDIA_MAX_BYTES.image;
   if (bytes.byteLength > limit) {
     throw new UploadError(`File is larger than ${Math.round(limit / 1024 / 1024)} MB (the limit for ${handler.kind})`, 413);
