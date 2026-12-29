@@ -17,6 +17,11 @@ cd "$(dirname "$0")"
 
 BACKUP_DIR="${BACKUP_DIR:-/srv/imprint-backups}"
 KEEP="${KEEP:-3}"
+# Sites waarvan de asset-map niet elke nacht mee hoeft (een demo die niet meer
+# wijzigt): er staat één vaste kopie in $BACKUP_DIR/vast/<site>-assets-<datum>.tgz,
+# waar de retentie onderaan niet aan komt. Ontbreekt die, dan gaat de map gewoon mee.
+# De database gaat altijd mee.
+FIXED_ASSETS="${FIXED_ASSETS-commonground}"
 sites_arg="${SITES:-}"
 set -a; . ./.env; set +a
 SITES="${sites_arg:-${SITES:-musicbrain imprint}}"
@@ -30,6 +35,10 @@ for site in $SITES; do
   [ "$site" = demo ] && continue
   echo "[$stamp] $site: database → $dest/$site.dump"
   docker compose exec -T postgres pg_dump -U postgres -d "$site" -Fc > "$dest/$site.dump"
+  if [[ " $FIXED_ASSETS " == *" $site "* ]] && compgen -G "$BACKUP_DIR/vast/$site-assets-*.tgz" >/dev/null; then
+    echo "[$stamp] $site: assets overgeslagen, vaste kopie in $BACKUP_DIR/vast/"
+    continue
+  fi
   echo "[$stamp] $site: assets → $dest/$site-assets.tgz"
   docker run --rm --user "$(id -u):$(id -g)" \
     -v "imprint_${site}_assets":/data:ro -v "$dest":/out \

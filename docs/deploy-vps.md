@@ -295,6 +295,17 @@ bovenin het script — een site erbij is daar één vermelding
 opdracht staat bovenin het script. `npm run backup` en `npm run assets:gc`
 zijn nog MariaDB-only.
 
+- **Vaste kopie in plaats van elke nacht** (sinds 29 december 2026): de
+  bestanden van de Common Ground-demo wijzigen niet meer en waren met 569 MB
+  per nacht de helft van de backup. Er staat één kopie in
+  `/srv/imprint-backups/vast/commonground-assets-<datum>.tgz` (met
+  `SHA256SUMS`); `backup.sh` slaat de map over zolang die er is
+  (`FIXED_ASSETS` bovenin het script). De database gaat wel elke nacht mee.
+  Komen er toch bestanden bij: `FIXED_ASSETS= SITES=commonground KEEP=99
+  ./backup.sh` en de nieuwe `commonground-assets.tgz` met de datum in de naam
+  naar `vast/` kopiëren.
+- **Systeemlogboek**: journald is op de VPS begrensd op 200 MB
+  (`/etc/systemd/journald.conf.d/imprint-limiet.conf`, `SystemMaxUse=200M`).
 - **Cron** (sinds 19 september 2026, in de crontab van de deploy-gebruiker), een kwartier na
   Omnium: `15 3 * * * /srv/imprint/deploy/vps/backup.sh >>
   /srv/imprint-backups/backup.log 2>&1` — cron rekent in UTC, dus 05:15
