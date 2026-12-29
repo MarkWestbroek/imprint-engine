@@ -1,0 +1,123 @@
+{
+  "slug": "films/ik-loop-hier-met-mijn-lantaren",
+  "title": "Ik loop hier met mijn lantaren",
+  "description": "Een lantaarnliedje voor Sint-Maarten, als een transparant van gekleurd papier.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-ik-loop-hier-met-mijn-lantaren",
+                  "video": "/media/ik-loop-hier-met-mijn-lantaren.mp4",
+                  "poster": "/beeld/ik-loop-hier-met-mijn-lantaren-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 1 minuut 55",
+                  "tekst": "Het wordt donker, en kinderen trekken met hun lantaarns door de avond. Een film als een transparant van gekleurd papier.",
+                  "beeld": "/beeld/ik-loop-hier-met-mijn-lantaren.jpg",
+                  "alt": "Zwarte knipsels van kinderen en volwassenen met brandende lantaarns, onder kale bomen en een volle maan, voor een blauwe lucht van vloeipapier",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "sint-maarten",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/ik-loop-hier-met-mijn-lantaren-opening.jpg",
+                  "openingAlt": "Zwarte knipsels van kinderen en volwassenen met brandende lantaarns, onder kale bomen en een volle maan, voor een blauwe lucht van vloeipapier"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Het wordt donker en één kind stapt met een lantaarn de deur uit. Langs de weg staan andere kinderen al te wachten. Ze sluiten achteraan, tot er een hele stoet door de avond trekt. Boven gaan de sterren aan, in de toren luidt de klok en in de verte rijdt Sint-Maarten voorbij. Aan het eind doven de lantaarns en gaat iedereen naar huis.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/ik-loop-hier-met-mijn-lantaren-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Een transparant dat beweegt",
+                  "markdown": "Deze film ziet eruit als een transparant: zo'n plaatje van gekleurd vloeipapier dat je voor het raam hangt. De lucht bestaat uit banen papier die over elkaar liggen. Waar meer lagen liggen, wordt de kleur dieper. De kinderen, de bomen en de grond zijn zwarte knipsels, zoals bij een schimmenspel. De lantaarns en de ramen zijn gaatjes waar het licht doorheen komt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "De melodie wordt eerst gespeeld door een panfluit en daarna door een mondharmonica. In het tussenspel neemt een speelgoedpiano het over. Daaronder klinken een harp, een zachte elektrische piano, strijkers en een tokkelbas. Bij \"rabimmel, rabammel, rabom\" speelt een klokkenspel mee, en op \"bom\" valt een pauk. Het houtblok dat je steeds hoort, zijn de voetstappen."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud Duits lantaarnliedje uit Oost-Friesland (\"Ich geh mit meiner Laterne\"); Nederlandse vertaling: Henk Sweers. Tekst en bladmuziek gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/ik-loop-hier-al-met-mijn-lantaren.html)\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
