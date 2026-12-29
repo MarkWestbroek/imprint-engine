@@ -34,6 +34,14 @@ Zie de [bijgestelde review](review-2026-09-28.md#10-bijstelling-na-toelichting-v
 en [ontwerpopdracht](design/opdracht-review-doorontwikkeling.md). Dit zijn
 voorstellen voor vervolgwerk, geen reeds opgeleverde mogelijkheden.
 
+- [ ] **Verzoeken in Imprint zelf** (29 dec 2026, **L**): besloten, en alleen
+      op imprint-engine.nl (besluit Mark). Een contenttype `verzoek` met titel,
+      afzender (site of spoor), soort, omvang, status (nieuw, gepland, gebouwd,
+      afgewezen), tekst en de versie waarin het gebouwd is. Indienen via een
+      formulier in de admin en via de schrijf-API met een token; een lijst met
+      filter op status en afzender. Eerst de inhoudelijke punten. Nog te
+      beslissen: verwijst een verzoek naar deze backlog, of komt de backlog
+      op termijn uit de verzoeken?
 - [ ] **Imprint-site als showcase** (1 dec 2026):
       - [x] ~~Galerij "Gemaakt met Imprint"~~ (`/gemaakt-met`, widget
             `showcase`). Uitrollen: `./deploy.sh seed imprint --only=page --lang=nl`
