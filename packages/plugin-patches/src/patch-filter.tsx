@@ -1,14 +1,16 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { groupByFolder, matches, tagAxes, tagLabel, type FilterItem } from "./filter";
+import { groupByFolder, matches, tagAxes, tagCounts, tagLabel, type FilterItem } from "./filter";
 
 /**
  * A list of patches with a search box, tag chips per axis and a heading per
  * folder. The cards come in rendered (`node`), so the public lists stay
  * prerendered and the moderator's cards keep their server-side demo; this
- * only decides which ones show. Without any folder in the list there are no
- * headings; with one item there is nothing to filter.
+ * only decides which ones show. A tag that would leave nothing with the
+ * current choice is greyed out (the whole list is here, so that is a count,
+ * not a request). Without any folder in the list there are no headings; with
+ * one item there is nothing to filter.
  */
 export type PatchFilterLabels = {
   search: string;
@@ -39,6 +41,7 @@ export function PatchFilter({
   const [picked, setPicked] = useState<string[]>([]);
   const axes = useMemo(() => tagAxes(items), [items]);
   const shown = items.filter((item) => matches(item, query, picked));
+  const counts = useMemo(() => tagCounts(items, query, picked), [items, query, picked]);
   const groups = groupByFolder(shown, folders);
   const filed = items.some((item) => item.folder !== "");
   const filtering = query.trim() !== "" || picked.length > 0;
@@ -81,13 +84,16 @@ export function PatchFilter({
               <span className="w-20 shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{axis || labels.tags}</span>
               {tags.map((tag) => {
                 const on = picked.includes(tag);
+                // A dead end with the current choice; a picked tag stays clickable, to take it back.
+                const dead = !on && (counts.get(tag) ?? 0) === 0;
                 return (
                   <button
                     key={tag}
                     type="button"
                     aria-pressed={on}
+                    disabled={dead}
                     onClick={() => toggle(tag)}
-                    className={`rounded-full border px-2 py-0.5 text-xs ${on ? "border-accent bg-accent text-background" : "border-line text-muted hover:text-foreground"}`}
+                    className={`rounded-full border px-2 py-0.5 text-xs ${on ? "border-accent bg-accent text-background" : dead ? "cursor-not-allowed border-line text-muted opacity-40" : "border-line text-muted hover:text-foreground"}`}
                   >
                     {tagLabel(tag)}
                   </button>

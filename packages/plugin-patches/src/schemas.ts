@@ -66,9 +66,15 @@ const PatchBase = z.object({
   question: z.string().optional(),
   answered: z.boolean().default(false),
   license: License.default("CC-BY-4.0"),
-  /** Pool `afgewezen`: why, when and by whom (the author sees it through the API). */
+  /** Pool `afgewezen`: why, when and by whom (the author sees it through the API). `replacedBy`: rejected as a
+   *  duplicate of that patch — its page and the API forward there, so a link to this slug keeps working. */
   rejection: z
-    .object({ reason: z.string().default(""), at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), by: z.string().default("") })
+    .object({
+      reason: z.string().default(""),
+      at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      by: z.string().default(""),
+      replacedBy: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    })
     .optional(),
   /** ISO date of the first version. */
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),

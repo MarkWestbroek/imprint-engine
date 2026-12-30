@@ -4,7 +4,7 @@ import { ANONYMOUS, contentResource, permit, userSubject, type AssetRecord } fro
 import { assetRefUrl, Markdown, type PublicRouteContext, type PublicRouteResult } from "@imprint/runtime-admin";
 import { labHref, PATCHES_PREFIX, patchHref, patchesHref, questionsHref, RESERVED } from "./href";
 import { PatchFilter, type PatchFilterLabels } from "./patch-filter";
-import { derivedPatches, getPatch, listPatches, takeAssets } from "./patches";
+import { derivedPatches, getPatch, listPatches, replacementOf, takeAssets } from "./patches";
 import { LICENSE_LABELS, type Patch, type Pool } from "./schemas";
 
 /**
@@ -266,6 +266,11 @@ export function patchesPublicRoute(opts: PatchesOptions = {}) {
     if (!store) return null;
     const patch = await getPatch(store, slug[1]!);
     if (!patch) return null;
+    // Rejected as a duplicate: its address forwards to the patch that replaced it.
+    if (patch.pool === "afgewezen") {
+      const replacement = await replacementOf(store, patch.slug);
+      if (replacement) return { redirect: patchHref(replacement.slug) };
+    }
     if (patch.access !== "public") {
       if (!members) return { redirect: `/members/${slug.join("/")}` };
       if (!(await permit(imprint.pdp, subject, "read", contentResource("patch", patch.slug, patch)))) return null;

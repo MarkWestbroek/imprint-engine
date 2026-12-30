@@ -2,7 +2,7 @@ import { ANONYMOUS, permit, userSubject, type AuthzenSubject } from "@imprint/co
 import type { TokenGrant } from "@imprint/content-core/user-store";
 import { assetRefUrl, corsHeadersFor, type AdminContext } from "@imprint/runtime-admin";
 import { patchHref, patchSlug } from "./href";
-import { getPatch, listPatches } from "./patches";
+import { getPatch, listPatches, replacementOf } from "./patches";
 import { touchPatch } from "./revalidate";
 import { JUDGED_POOLS, PatchInput, PatchPromote, PatchSchema, PatchUpdate, poolAccess, type Patch, type Pool } from "./schemas";
 
@@ -21,7 +21,8 @@ import { JUDGED_POOLS, PatchInput, PatchPromote, PatchSchema, PatchUpdate, poolA
  *                                → 200 { ok, slug, pool, changed, requeued }
  *                                (the staff changing only title, description, tags or folder: not requeued)
  *   GET  /api/patches?pool=&tag=&folder=&slug=
- *                                public: experimenteel, centraal, vraag; with a token also your own proposals
+ *                                public: experimenteel, centraal, vraag; with a token also your own proposals;
+ *                                ?slug= of a patch rejected as a duplicate gives the patch that replaced it, with `replaces`
  *                                → 200 { patches: [{ slug, title, pool, tags, folder, author, license, file, syx, front, takes, requires, derivedFrom, question, answered, url, fileUrl, syxUrl, frontUrl }] }
  *
  * What the API deliberately cannot do is set a pool: a script never publishes
@@ -95,7 +96,15 @@ async function get(admin: AdminContext, req: Request): Promise<Response> {
   const reader = admin.imprint.storeFor(subjectOf(grant));
   const patches = await listPatches(reader, { pool: pool ? (pool as Pool) : undefined, tag: q.get("tag") ?? undefined, folder: q.get("folder") ?? undefined });
   const slug = q.get("slug");
-  return json(admin, req, { patches: patches.filter((p) => !slug || p.slug === slug).map((p) => wire(req, p)) });
+  const found = patches.filter((p) => !slug || p.slug === slug);
+  // A slug that was rejected as a duplicate answers with the patch that replaced it (`replaces`
+  // names the slug asked for), so a link to the old one keeps opening something — if this reader may see it.
+  if (slug && found.length === 0 && admin.imprint.writableStore) {
+    const replacement = await replacementOf(admin.imprint.writableStore, slug);
+    const visible = replacement ? await getPatch(reader, replacement.slug) : null;
+    if (visible) return json(admin, req, { patches: [{ ...wire(req, visible), replaces: slug }] });
+  }
+  return json(admin, req, { patches: found.map((p) => wire(req, p)) });
 }
 
 async function post(admin: AdminContext, req: Request): Promise<Response> {

@@ -101,6 +101,11 @@ async function Card({ patch, opts, call, me, store }: { patch: Patch; opts: Patc
               {patch.rejection.by && ` · ${patch.rejection.by}`}
             </span>
             {patch.rejection.reason || <span className="text-muted">Geen reden opgegeven.</span>}
+            {patch.rejection.replacedBy && (
+              <span className="mt-1 block text-xs text-muted">
+                Verwijst door naar <Link href={`/admin/patch/edit/${patch.rejection.replacedBy}`} className="font-mono text-accent hover:underline">{patch.rejection.replacedBy}</Link>
+              </span>
+            )}
           </p>
         )}
         {patch.pool === "vraag" && patch.question && (

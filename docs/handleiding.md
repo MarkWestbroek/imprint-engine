@@ -2086,10 +2086,25 @@ Boven de lijst staat een **zoekveld** (zoekt in titel, beschrijving, tags,
 map, maker en moduletypen; elk woord moet voorkomen) en per as een rij
 **tagknoppen**. Twee knoppen binnen één as betekent "of" (pad of lead),
 knoppen uit verschillende assen betekent "en" (pad, en uit de jaren 80).
+Een knop die met je huidige keuze niets meer zou opleveren wordt grijs en
+is niet aan te klikken, zodat je nooit op een lege lijst uitkomt.
 *Wissen* zet alles terug. De map is vrije tekst: een tikfout maakt een
 nieuwe map, die je dan vanzelf als apart kopje ziet. De volgorde van de
 bekende mappen staat in de configuratie van de site; een onbekende map
 komt daarna, op alfabet.
+
+**Een dubbele patch opruimen**: wijs de patch af onder *Beoordelen* en vul
+bij **Dubbel van** de slug in van de patch die blijft. De afgewezen patch
+verdwijnt uit de openbare lijsten, maar zijn adres blijft werken: de
+pagina `/patches/<oude-slug>` stuurt door naar de patch die blijft, en de
+editor krijgt die patch als hij om de oude vraagt. Links naar de oude
+patch gaan dus niet dood. De andere patch moet openbaar zijn (centraal,
+lab of vraag). *Terug naar voorstel* maakt het ongedaan. De oude slug blijft
+bezet. Wil je de slug echt terug, dan kun je de patch in het bewerkscherm
+**verwijderen**: hij verdwijnt dan van de site (onder *Geschiedenis* terug
+te halen), zijn adres bestaat niet meer en een nieuwe patch met dezelfde
+titel krijgt die slug weer. Doe dat alleen als je zeker weet dat niemand
+naar de patch linkt.
 
 **Hernoemen zonder opnieuw beoordelen**: wijzigt de redactie (rol admin of
 editor) alleen de **titel**, de **beschrijving**, de **tags** of de **map**

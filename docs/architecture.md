@@ -1551,7 +1551,22 @@ sequenceDiagram
   er staan. De logica is puur en getest in filter.ts: `tagAxes`, `matches`
   ("of" binnen een as, "en" tussen assen, elk zoekwoord moet voorkomen) en
   `groupByFolder` (volgorde van de site, dan alfabet, niet-ingedeeld
-  laatst).
+  laatst) en `tagCounts`: per tag het aantal items dat overblijft gegeven
+  de zoektekst en de keuzes in de *andere* assen (de eigen as telt niet
+  mee, want een tweede tag daar verbreedt); 0 = grijs en uitgeschakeld. De
+  hele lijst staat al in de pagina, dus dat is rekenwerk in de browser.
+  Doorverwijzen (30-12): `rejection.replacedBy` is de slug van de patch
+  waarvan een afgewezen patch een dubbele is. `replacementOf()` volgt die
+  verwijzing (ook een dubbele van een dubbele, hooguit vijf stappen, nooit
+  in een kring) tot een patch die niet zelf is afgewezen. De publieke route
+  antwoordt op het oude adres met een redirect; `GET /api/patches?slug=`
+  geeft voor een vervangen slug de vervanger terug met `replaces: <oude
+  slug>`, mits de lezer die mag zien (de auteur van de afgewezen patch
+  krijgt gewoon zijn eigen patch met de reden). Het doel wordt bij het
+  afwijzen gecontroleerd (`replacementRefused`: bestaat, is openbaar, is
+  niet de patch zelf); het staat in `rejection` en niet als RelationRule,
+  omdat het alleen betekenis heeft zolang de patch afgewezen is en met
+  "Terug naar voorstel" vanzelf verdwijnt.
 - **Berichten van leden** (plugin-groups): `PostForm` (client, gedeeld door
   de tijdlijn en de berichtpagina) laadt de Markdown-editor van de engine
   lui (`next/dynamic`), zodat publieke pagina's licht blijven; de editor

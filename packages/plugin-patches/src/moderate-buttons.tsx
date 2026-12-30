@@ -22,6 +22,7 @@ export function ModerateButtons({ slug, pool, license, own, answered, call }: Pr
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<"reject" | "cc0" | null>(null);
   const [reason, setReason] = useState("");
+  const [replacedBy, setReplacedBy] = useState("");
 
   const run = async (action: string, ...args: unknown[]) => {
     setBusy(true);
@@ -79,7 +80,7 @@ export function ModerateButtons({ slug, pool, license, own, answered, call }: Pr
         )}
         {pool === "afgewezen" ? null : confirming === "reject" ? (
           <>
-            <button type="button" disabled={busy} className={`${btn} border-red-400 text-red-500`} onClick={() => run("reject", reason)}>
+            <button type="button" disabled={busy} className={`${btn} border-red-400 text-red-500`} onClick={() => run("reject", reason, replacedBy)}>
               Ja, afwijzen
             </button>
             <button type="button" className={btn} onClick={() => setConfirming(null)}>
@@ -104,6 +105,14 @@ export function ModerateButtons({ slug, pool, license, own, answered, call }: Pr
             placeholder="Bijv.: lijkt te veel op een patch die er al is"
           />
           <span className="mt-1 block">De patch gaat naar Afgewezen en blijft daar; met Terug naar voorstel zet je hem terug.</span>
+          <span className="mt-3 block">Dubbel van (optioneel: de slug van de patch die blijft)</span>
+          <input
+            value={replacedBy}
+            onChange={(e) => setReplacedBy(e.target.value)}
+            className="mt-1 block w-full rounded-md border border-line bg-background px-2 py-1 font-mono text-sm text-foreground"
+            placeholder="bijv. choir-eq-comp-at-2"
+          />
+          <span className="mt-1 block">Dan verwijst het adres van deze patch door naar die andere: links naar deze patch blijven werken.</span>
         </label>
       )}
       {error && <p className="text-sm text-red-500">{error}</p>}

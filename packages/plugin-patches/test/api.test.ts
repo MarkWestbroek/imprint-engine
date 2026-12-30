@@ -5,6 +5,7 @@ import { createMemoryDb, MemoryContentStore } from "@imprint/content-core/memory
 import type { AdminContext } from "@imprint/runtime-admin";
 import { patchesApi, patchesApiItem } from "../src/api";
 import { patchesContentTypes } from "../src/content-types";
+import { replacementOf, replacementRefused } from "../src/patches";
 import { PatchSchema, type Patch } from "../src/schemas";
 
 /**
@@ -211,5 +212,54 @@ describe("a rejected patch", () => {
     await put(patchItem({ pool: "afgewezen", rejection: { reason: "", at: "2026-10-12", by: "mark" } }));
     const res = await send({ description: "Nu met minder galm." });
     assert.deepEqual([res.status, res.body.pool, res.body.requeued], [200, "afgewezen", false]);
+  });
+});
+
+describe("a rejected duplicate forwards to the patch that replaced it", () => {
+  const list = async (query: string, token = "") => {
+    const res = await patchesApi(admin, new Request(`https://musicbrain.nl/api/patches${query}`, { headers: token ? { authorization: `Bearer ${token}` } : {} }));
+    return ((await res.json()) as { patches: { slug: string; pool: string; replaces?: string }[] }).patches;
+  };
+
+  beforeEach(async () => {
+    await put(patchItem({ slug: "koor", title: "Koor", pool: "centraal", license: "CC0" }));
+    await put(patchItem({ slug: "koor-2", title: "Koor", pool: "centraal", license: "CC0" }));
+  });
+
+  /** What the moderator's "Afwijzen" writes (moderation-actions.ts), without the admin session around it. */
+  const rejected = (replacedBy?: string) => ({ pool: "afgewezen" as const, rejection: { reason: "dubbel", at: "2026-12-30", by: "mod", ...(replacedBy ? { replacedBy } : {}) } });
+
+  it("rejected as a duplicate: asking for the old slug gives the one that stays", async () => {
+    await put(patchItem({ slug: "koor", title: "Koor", license: "CC0", ...rejected("koor-2") }));
+    const old = await stored("koor");
+    assert.deepEqual([old.pool, old.access, old.rejection?.replacedBy], ["afgewezen", "private", "koor-2"]);
+    assert.equal((await replacementOf(store, "koor"))?.slug, "koor-2");
+    // A visitor (the editor opening ?patch=koor) gets the replacement, and is told which slug it stands in for.
+    assert.deepEqual((await list("?slug=koor")).map((p) => [p.slug, p.pool, p.replaces]), [["koor-2", "centraal", "koor"]]);
+    assert.deepEqual((await list("?slug=koor-2")).map((p) => [p.slug, p.replaces]), [["koor-2", undefined]]);
+    // Its author still sees the rejected patch itself, with the reason.
+    assert.deepEqual((await list("?slug=koor", "imp_ada")).map((p) => [p.slug, p.pool]), [["koor", "afgewezen"]]);
+    assert.deepEqual((await list("")).map((p) => p.slug), ["koor-2"]);
+  });
+
+  it("it must lead somewhere a visitor can land: not to itself, to nothing, or to a patch that is not public", async () => {
+    await put(patchItem({ slug: "wacht", pool: "voorstel" }));
+    assert.match((await replacementRefused(store, "koor", "koor")) ?? "", /zichzelf/);
+    assert.match((await replacementRefused(store, "koor", "bestaat-niet")) ?? "", /Onbekende patch/);
+    assert.match((await replacementRefused(store, "koor", "wacht")) ?? "", /niet openbaar/);
+    assert.equal(await replacementRefused(store, "koor", "koor-2"), null);
+  });
+
+  it("a plain rejection forwards nowhere, and a chain is followed without going in circles", async () => {
+    await put(patchItem({ slug: "koor", ...rejected() }));
+    assert.equal(await replacementOf(store, "koor"), null);
+    assert.deepEqual(await list("?slug=koor"), []);
+    // koor-0 → koor → koor-2: both forwards written by hand (the form), as a later clean-up would leave them.
+    await put(patchItem({ slug: "koor", ...rejected("koor-2") }));
+    await put(patchItem({ slug: "koor-0", ...rejected("koor") }));
+    assert.equal((await replacementOf(store, "koor-0"))?.slug, "koor-2");
+    await put(patchItem({ slug: "koor-2", ...rejected("koor-0") }));
+    assert.equal(await replacementOf(store, "koor-0"), null);
+    assert.equal(await replacementOf(store, "bestaat-niet"), null);
   });
 });

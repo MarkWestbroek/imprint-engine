@@ -41,6 +41,22 @@ export function matches(item: FilterItem, query: string, picked: string[]): bool
 }
 
 /**
+ * What picking each tag would leave: the number of items that pass the query
+ * and the picked tags of the *other* axes, and carry this tag. Its own axis
+ * is left out because a second tag there widens the result ("or"); so a tag
+ * with 0 is a dead end with the current choice, and the list greys it out.
+ */
+export function tagCounts(items: FilterItem[], query: string, picked: string[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const { axis, tags } of tagAxes(items)) {
+    const others = picked.filter((tag) => tagAxis(tag) !== axis);
+    const pool = items.filter((item) => matches(item, query, others));
+    for (const tag of tags) counts.set(tag, pool.filter((item) => item.tags.includes(tag)).length);
+  }
+  return counts;
+}
+
+/**
  * The items per folder: the folders the site lists first, in that order,
  * then any other folder alphabetically, and the unfiled ones ("") last.
  * Empty folders are left out; the items keep their order.
