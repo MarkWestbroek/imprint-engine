@@ -35,6 +35,8 @@ export default defineImprint({
       moduleComponent: (type) => `sw-${type.replace(/^tp_mmb_/, "").replace(/_/g, "-")}`,
       demo: async (audio) => createElement((await import("./src/components/take-demo")).TakeDemo, { audio }),
       // The folders of the editor's library (its field `folder` on a patch), in the editor's order.
+      // The standard-set script keeps its own ids as tags (basisset, mmb-<name>, mmb-v-<hash>): not for visitors.
+      hideTag: (tag) => tag === "basisset" || tag.startsWith("mmb-"),
       folders: ["Klassiekers", "VCO", "Wavetable", "FM", "Physical modelling", "Sampling", "SID", "Stemmen", "Drums", "Generatief", "Effect", "Onderzoek", "Test"],
     }),
   ],

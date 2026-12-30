@@ -4,7 +4,7 @@ import { patchHref } from "./href";
 import { ModerateButtons } from "./moderate-buttons";
 import { PatchFilter, type PatchFilterLabels } from "./patch-filter";
 import { listPatches, takeAssets } from "./patches";
-import { Demo, searchText, type PatchesOptions } from "./public";
+import { Demo, searchText, shownTags, type PatchesOptions } from "./public";
 import { LICENSE_LABELS, POOL_LABELS, type Patch, type Pool } from "./schemas";
 
 /**
@@ -59,7 +59,7 @@ export function patchesScreen(opts: PatchesOptions) {
           <p className="text-sm text-muted">{pool === "voorstel" ? "Geen voorstellen om te beoordelen." : "Leeg."}</p>
         ) : (
           <PatchFilter
-            items={patches.map((p) => ({ key: p.slug, folder: p.folder, tags: p.tags, text: searchText(p), node: <Card patch={p} opts={opts} call={call} me={session.name} store={store} /> }))}
+            items={patches.map((p) => ({ key: p.slug, folder: p.folder, tags: shownTags(p, opts), text: searchText(p), node: <Card patch={p} opts={opts} call={call} me={session.name} store={store} /> }))}
             folders={opts.folders}
             labels={FILTER_LABELS}
           />

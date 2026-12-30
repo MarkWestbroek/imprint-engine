@@ -2088,7 +2088,11 @@ map, maker en moduletypen; elk woord moet voorkomen) en per as een rij
 knoppen uit verschillende assen betekent "en" (pad, en uit de jaren 80).
 Een knop die met je huidige keuze niets meer zou opleveren wordt grijs en
 is niet aan te klikken, zodat je nooit op een lege lijst uitkomt.
-*Wissen* zet alles terug. De map is vrije tekst: een tikfout maakt een
+*Wissen* zet alles terug. Tags die boekhouding zijn van een script
+(MusicBrain: `basisset` en alles wat met `mmb-` begint) staan wel op de
+patch en in de API, maar niet als label of knop op de site; in
+*Beoordelen* zie je ze nog op de kaart, en zoeken op zo'n tag werkt gewoon.
+De map is vrije tekst: een tikfout maakt een
 nieuwe map, die je dan vanzelf als apart kopje ziet. De volgorde van de
 bekende mappen staat in de configuratie van de site; een onbekende map
 komt daarna, op alfabet.

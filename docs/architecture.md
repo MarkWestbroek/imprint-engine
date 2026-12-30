@@ -1555,6 +1555,9 @@ sequenceDiagram
   de zoektekst en de keuzes in de *andere* assen (de eigen as telt niet
   mee, want een tweede tag daar verbreedt); 0 = grijs en uitgeschakeld. De
   hele lijst staat al in de pagina, dus dat is rekenwerk in de browser.
+  `PatchesOptions.hideTag` houdt boekhoudtags van een script (MusicBrain:
+  `basisset`, `mmb-…`) uit de labels en de filterknoppen; ze blijven op
+  de patch, in de API en in de zoektekst.
   Doorverwijzen (30-12): `rejection.replacedBy` is de slug van de patch
   waarvan een afgewezen patch een dubbele is. `replacementOf()` volgt die
   verwijzing (ook een dubbele van een dubbele, hooguit vijf stappen, nooit

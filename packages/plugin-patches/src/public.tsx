@@ -24,7 +24,12 @@ export type PatchesOptions = {
   demo?: (audio: AssetRecord, group: string) => ReactNode | Promise<ReactNode>;
   /** The folders of the pool in the order the lists show them; a folder not listed here follows alphabetically. */
   folders?: string[];
+  /** Tags that are bookkeeping, not search terms (a script's own ids): kept on the patch and in the API, not shown as labels or filter buttons. */
+  hideTag?: (tag: string) => boolean;
 };
+
+/** The tags a reader gets to see and filter on. */
+export const shownTags = (p: Patch, opts: PatchesOptions): string[] => (opts.hideTag ? p.tags.filter((t) => !opts.hideTag!(t)) : p.tags);
 
 /** What a patch is found by in a list: the words a visitor might type. */
 export const searchText = (p: Patch): string =>
@@ -73,7 +78,7 @@ function ListView({ pool, patches, opts }: { pool: Pool; patches: Patch[]; opts:
   const items = patches.map((p) => ({
     key: p.slug,
     folder: p.folder,
-    tags: p.tags,
+    tags: shownTags(p, opts),
     text: searchText(p),
     node: (
       <div className="h-full rounded-lg border border-line bg-surface p-4">
@@ -95,7 +100,7 @@ function ListView({ pool, patches, opts }: { pool: Pool; patches: Patch[]; opts:
         </p>
         {(p.description || p.question) && <p className="mt-2 line-clamp-3 text-sm">{(p.question ?? p.description).slice(0, 240)}</p>}
         <div className="mt-3">
-          <Tags tags={p.tags} />
+          <Tags tags={shownTags(p, opts)} />
         </div>
       </div>
     ),
@@ -141,7 +146,7 @@ async function PatchView({ patch, parent, children, demos, modules, opts }: { pa
       </p>
       <h1 className="text-3xl font-semibold tracking-tight">{patch.title}</h1>
       <div className="mt-3">
-        <Tags tags={patch.tags} />
+        <Tags tags={shownTags(patch, opts)} />
       </div>
       {front && (
         <figure className="mt-6">
