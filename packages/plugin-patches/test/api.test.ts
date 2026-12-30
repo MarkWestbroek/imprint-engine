@@ -163,6 +163,25 @@ describe("updating a patch on its own slug", () => {
     assert.deepEqual([body.pool, body.requeued], ["voorstel", true]);
   });
 
+  it("filing a judged patch in a folder is the staff's as well: it stays in its pool, and the list filters on it", async () => {
+    await put(patchItem({ pool: "centraal", license: "CC0" }));
+    await put(patchItem({ slug: "bel", title: "Bel", pool: "centraal", license: "CC0", folder: "FM" }));
+    const { body } = await send({ folder: " Klassiekers " }, "imp_mod");
+    assert.deepEqual([body.pool, body.requeued, body.changed], ["centraal", false, ["folder"]]);
+    assert.equal((await stored()).folder, "Klassiekers");
+    const list = async (query: string) => {
+      const res = await patchesApi(admin, new Request(`https://musicbrain.nl/api/patches${query}`));
+      return ((await res.json()) as { patches: { slug: string; folder: string }[] }).patches;
+    };
+    assert.deepEqual((await list("?folder=Klassiekers")).map((p) => [p.slug, p.folder]), [["warm-pad", "Klassiekers"]]);
+    assert.deepEqual((await list("")).map((p) => p.slug).sort(), ["bel", "warm-pad"]);
+    // Back to unfiled with an empty folder; the submitter filing their own judged patch still asks for a judgement.
+    assert.equal((await send({ folder: "" }, "imp_mod")).body.pool, "centraal");
+    assert.equal((await stored()).folder, "");
+    assert.deepEqual((await list("?folder=")).map((p) => p.slug), ["warm-pad"]);
+    assert.equal((await send({ folder: "FM" })).body.requeued, true);
+  });
+
   it("promoting and updating in one call is refused: which pool would win?", async () => {
     await put(patchItem({ pool: "prive" }));
     const { status, body } = await send({ kind: "proposal", title: "Warm pad II" });

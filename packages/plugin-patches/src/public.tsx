@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ANONYMOUS, contentResource, permit, userSubject, type AssetRecord } from "@imprint/content-core";
 import { assetRefUrl, Markdown, type PublicRouteContext, type PublicRouteResult } from "@imprint/runtime-admin";
 import { labHref, PATCHES_PREFIX, patchHref, patchesHref, questionsHref, RESERVED } from "./href";
+import { PatchFilter, type PatchFilterLabels } from "./patch-filter";
 import { derivedPatches, getPatch, listPatches, takeAssets } from "./patches";
 import { LICENSE_LABELS, type Patch, type Pool } from "./schemas";
 
@@ -21,7 +22,15 @@ export type PatchesOptions = {
   moduleComponent?: (moduleType: string) => string;
   /** Render a take group's demo (the site's take widget); receives the audio asset and its group. */
   demo?: (audio: AssetRecord, group: string) => ReactNode | Promise<ReactNode>;
+  /** The folders of the pool in the order the lists show them; a folder not listed here follows alphabetically. */
+  folders?: string[];
 };
+
+/** What a patch is found by in a list: the words a visitor might type. */
+export const searchText = (p: Patch): string =>
+  [p.title, p.description, p.question ?? "", p.tags.join(" "), p.folder, p.author, p.requires.moduleTypes.join(" ")].join(" ");
+
+const FILTER_LABELS: PatchFilterLabels = { search: "Search patches", other: "Other", tags: "tags", clear: "Clear", none: "No patch matches.", shown: "{n} of {total}" };
 
 /** The public pages are in English (MusicBrain); the admin's moderation screen keeps POOL_LABELS. */
 const POOL_LABELS_EN: Record<Pool, string> = { prive: "private", voorstel: "proposal", experimenteel: "lab", centraal: "standard set", vraag: "question", afgewezen: "rejected" };
@@ -57,8 +66,40 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
-function ListView({ pool, patches }: { pool: Pool; patches: Patch[] }) {
+function ListView({ pool, patches, opts }: { pool: Pool; patches: Patch[]; opts: PatchesOptions }) {
   const list = LISTS.find((l) => l.pool === pool)!;
+  // Under a folder heading (h2) a card is an h3; a list without folders has no such heading.
+  const Title = patches.some((p) => p.folder !== "") ? "h3" : "h2";
+  const items = patches.map((p) => ({
+    key: p.slug,
+    folder: p.folder,
+    tags: p.tags,
+    text: searchText(p),
+    node: (
+      <div className="h-full rounded-lg border border-line bg-surface p-4">
+        {p.front && assetRefUrl(p.front) && (
+          <Link href={patchHref(p.slug)}>
+            <img src={assetRefUrl(p.front) ?? undefined} alt="" className="mb-3 w-full rounded-md border border-line" />
+          </Link>
+        )}
+        <Title className="font-semibold">
+          <Link href={patchHref(p.slug)} className="hover:underline">
+            {p.title}
+          </Link>
+          {pool === "vraag" && p.answered && <span className="ml-2 rounded-full bg-background px-2 py-0.5 text-xs text-muted">answered</span>}
+        </Title>
+        <p className="mt-1 text-xs text-muted">
+          {p.author}
+          {p.publishedAt && ` · ${p.publishedAt}`}
+          {p.takes.length > 0 && ` · ${p.takes.length === 1 ? "demo" : `${p.takes.length} demos`}`}
+        </p>
+        {(p.description || p.question) && <p className="mt-2 line-clamp-3 text-sm">{(p.question ?? p.description).slice(0, 240)}</p>}
+        <div className="mt-3">
+          <Tags tags={p.tags} />
+        </div>
+      </div>
+    ),
+  }));
   return (
     <article className="max-w-4xl">
       <h1 className="text-3xl font-semibold tracking-tight">{list.title}</h1>
@@ -66,36 +107,7 @@ function ListView({ pool, patches }: { pool: Pool; patches: Patch[] }) {
       <div className="mt-6">
         <Nav current={pool} />
       </div>
-      {patches.length === 0 ? (
-        <p className="text-muted">Nothing here yet.</p>
-      ) : (
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {patches.map((p) => (
-            <li key={p.slug} className="rounded-lg border border-line bg-surface p-4">
-              {p.front && assetRefUrl(p.front) && (
-                <Link href={patchHref(p.slug)}>
-                  <img src={assetRefUrl(p.front) ?? undefined} alt="" className="mb-3 w-full rounded-md border border-line" />
-                </Link>
-              )}
-              <h2 className="font-semibold">
-                <Link href={patchHref(p.slug)} className="hover:underline">
-                  {p.title}
-                </Link>
-                {pool === "vraag" && p.answered && <span className="ml-2 rounded-full bg-background px-2 py-0.5 text-xs text-muted">answered</span>}
-              </h2>
-              <p className="mt-1 text-xs text-muted">
-                {p.author}
-                {p.publishedAt && ` · ${p.publishedAt}`}
-                {p.takes.length > 0 && ` · ${p.takes.length === 1 ? "demo" : `${p.takes.length} demos`}`}
-              </p>
-              {(p.description || p.question) && <p className="mt-2 line-clamp-3 text-sm">{(p.question ?? p.description).slice(0, 240)}</p>}
-              <div className="mt-3">
-                <Tags tags={p.tags} />
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+      {patches.length === 0 ? <p className="text-muted">Nothing here yet.</p> : <PatchFilter items={items} folders={opts.folders} labels={FILTER_LABELS} columns />}
     </article>
   );
 }
@@ -248,7 +260,7 @@ export function patchesPublicRoute(opts: PatchesOptions = {}) {
     if (slug.length === 1 || RESERVED.has(slug[1]!)) {
       const pool: Pool = slug.length === 1 ? "centraal" : slug[1] === "lab" ? "experimenteel" : "vraag";
       const list = LISTS.find((l) => l.pool === pool)!;
-      return { render: <ListView pool={pool} patches={await listPatches(reader, { pool })} />, metadata: { title: list.title, description: list.intro } };
+      return { render: <ListView pool={pool} patches={await listPatches(reader, { pool })} opts={opts} />, metadata: { title: list.title, description: list.intro } };
     }
     const store = imprint.writableStore;
     if (!store) return null;

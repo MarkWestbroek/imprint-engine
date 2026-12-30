@@ -47,6 +47,9 @@ const PatchBase = z.object({
   author: z.string().default(""),
   /** `list/tag` for a tag from a tag list (klank/pad, techniek/fm), a bare word for a free tag. */
   tags: z.array(z.string()).default([]),
+  /** The folder it is filed under: one per patch, "" = unfiled. Folders are the arrangement, tags are
+   *  search terms; free text, and the site lists the folders it knows in their order (PatchesOptions.folders). */
+  folder: z.string().trim().max(60).default(""),
   /** The `.patch.json` in the library. */
   file: assetSrc(["data"]),
   /** The `.syx`, for a DAW or the Teensy without the editor. */
@@ -94,6 +97,7 @@ export const PatchInput = z.object({
   title: z.string().min(1).max(160),
   description: z.string().default(""),
   tags: z.array(z.string()).default([]),
+  folder: z.string().trim().max(60).default(""),
   license: License.default("CC-BY-4.0"),
   file: z.string().regex(/^asset:[a-z0-9-]+$/),
   syx: z.string().regex(/^asset:[a-z0-9-]+$/).optional(),
@@ -128,6 +132,7 @@ export const PatchUpdate = z.object({
   title: z.string().min(1).max(160).optional(),
   description: z.string().optional(),
   tags: z.array(z.string()).optional(),
+  folder: z.string().trim().max(60).optional(),
   license: License.optional(),
   file: z.string().regex(/^asset:[a-z0-9-]+$/).optional(),
   syx: z.string().regex(/^asset:[a-z0-9-]+$/).optional(),

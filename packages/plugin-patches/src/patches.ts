@@ -11,7 +11,7 @@ type Reader = ContentStore | WritableContentStore;
 
 const listing = (store: Reader) => store as Partial<WritableContentStore>;
 
-export async function listPatches(store: Reader, filter: { pool?: Pool; tag?: string } = {}): Promise<Patch[]> {
+export async function listPatches(store: Reader, filter: { pool?: Pool; tag?: string; folder?: string } = {}): Promise<Patch[]> {
   const s = listing(store);
   if (typeof s.listItems !== "function") return [];
   return (await s.listItems("patch"))
@@ -19,7 +19,7 @@ export async function listPatches(store: Reader, filter: { pool?: Pool; tag?: st
       const p = PatchSchema.safeParse(r.data);
       return p.success ? [p.data] : [];
     })
-    .filter((p) => (!filter.pool || p.pool === filter.pool) && (!filter.tag || p.tags.includes(filter.tag)))
+    .filter((p) => (!filter.pool || p.pool === filter.pool) && (!filter.tag || p.tags.includes(filter.tag)) && (filter.folder === undefined || p.folder === filter.folder))
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "") || a.title.localeCompare(b.title));
 }
 

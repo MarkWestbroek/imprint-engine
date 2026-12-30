@@ -2074,9 +2074,26 @@ goedgekeurd werd. Verandert er niets, dan gebeurt er niets (een script mag
 dus twee keer draaien). Een pool kan de editor nooit zelf zetten, en CC0
 kan niemand terugnemen.
 
+**Mappen en tags**: een patch staat in één **map** (het veld *folder*, bij
+MusicBrain bijvoorbeeld *Klassiekers*, *FM* of *Drums*); de map is de
+indeling. **Tags** zijn zoektermen, en een patch kan er zoveel hebben als
+je wilt, in de vorm `as/woord`: `klank/pad`, `sfeer/rustig`,
+`tijdperk/jaren-80`. Op `/patches`, in het lab, bij de vragen en in
+*Beoordelen* staan de patches per map onder een kopje, met het aantal
+erachter; patches zonder map staan onderaan onder *Overig* (op de site:
+*Other*). Zolang geen enkele patch een map heeft, staan er geen kopjes.
+Boven de lijst staat een **zoekveld** (zoekt in titel, beschrijving, tags,
+map, maker en moduletypen; elk woord moet voorkomen) en per as een rij
+**tagknoppen**. Twee knoppen binnen één as betekent "of" (pad of lead),
+knoppen uit verschillende assen betekent "en" (pad, en uit de jaren 80).
+*Wissen* zet alles terug. De map is vrije tekst: een tikfout maakt een
+nieuwe map, die je dan vanzelf als apart kopje ziet. De volgorde van de
+bekende mappen staat in de configuratie van de site; een onbekende map
+komt daarna, op alfabet.
+
 **Hernoemen zonder opnieuw beoordelen**: wijzigt de redactie (rol admin of
-editor) alleen de **titel**, de **beschrijving** of de **tags** van een
-patch, dan blijft hij in zijn pool staan — ook via een script met een
+editor) alleen de **titel**, de **beschrijving**, de **tags** of de **map**
+van een patch, dan blijft hij in zijn pool staan — ook via een script met een
 API-token. Je oordeel ging over wat de patch doet, niet over zijn naam. De
 link verandert niet mee: het adres van een patch (de slug) blijft wat het
 was. Stuurt hetzelfde verzoek ook een nieuw patchbestand, andere vereisten

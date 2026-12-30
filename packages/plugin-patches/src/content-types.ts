@@ -25,6 +25,7 @@ export const patchesContentTypes: ContentTypeDefinition[] = [
       pool: "experimenteel",
       author: "",
       tags: [],
+      folder: "",
       file: "",
       takes: [],
       requires: { editorVersion: "0.0.0", firmwareContract: "0.0.0", moduleTypes: [] },
@@ -46,7 +47,7 @@ export const patchesContentTypes: ContentTypeDefinition[] = [
             title: p.title,
             summary: plain(p.description || p.question || ""),
             // Module types too, so "sid" or "ladder" finds the patches that use them.
-            text: `${p.description} ${p.question ?? ""} ${p.tags.join(" ")} ${p.requires.moduleTypes.join(" ")} ${p.author}`,
+            text: `${p.description} ${p.question ?? ""} ${p.tags.join(" ")} ${p.folder} ${p.requires.moduleTypes.join(" ")} ${p.author}`,
           })),
     },
   },
