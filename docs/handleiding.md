@@ -2074,6 +2074,16 @@ goedgekeurd werd. Verandert er niets, dan gebeurt er niets (een script mag
 dus twee keer draaien). Een pool kan de editor nooit zelf zetten, en CC0
 kan niemand terugnemen.
 
+**Hernoemen zonder opnieuw beoordelen**: wijzigt de redactie (rol admin of
+editor) alleen de **titel**, de **beschrijving** of de **tags** van een
+patch, dan blijft hij in zijn pool staan — ook via een script met een
+API-token. Je oordeel ging over wat de patch doet, niet over zijn naam. De
+link verandert niet mee: het adres van een patch (de slug) blijft wat het
+was. Stuurt hetzelfde verzoek ook een nieuw patchbestand, andere vereisten
+of een andere licentie mee, dan gaat de patch wél terug naar `voorstel`,
+ook voor de redactie. Voor een gewone inzender verandert er niets: ook een
+nieuwe titel komt opnieuw langs *Beoordelen*.
+
 Tags: `klank/pad`, `techniek/fm` uit een taglijst (maak de lijsten
 *klank*, *techniek* en *stemmen* aan onder Media → taglijsten), of losse
 woorden.

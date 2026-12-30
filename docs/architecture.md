@@ -1531,6 +1531,14 @@ sequenceDiagram
   geeft 404, niet 403). Verversen gaat voor alle paden tegelijk
   (`revalidate.ts`, gedeeld met de moderatie-acties), want een poolwisseling
   haalt de patch uit de ene lijst en zet hem in de andere.
+  Eén uitzondering op het terugzetten (30-12): raakt de wijziging alleen
+  `DESCRIPTIVE` (`title`, `description`, `tags`) én heeft de aanvrager rol
+  admin of editor, dan blijft de pool staan (`requeued: false`). Het oordeel
+  ging over wat de patch doet, en wie dat oordeel geeft kon hem in het
+  admin-formulier al hernoemen. Bewust niet breder ("redactie zet nooit
+  terug"): het basisset-script draait met een admin-token, en een gewijzigd
+  bestand, andere `requires` of een andere licentie moet langs de moderatie
+  blijven gaan — één zo'n veld in dezelfde body zet de patch terug.
 - **Berichten van leden** (plugin-groups): `PostForm` (client, gedeeld door
   de tijdlijn en de berichtpagina) laadt de Markdown-editor van de engine
   lui (`next/dynamic`), zodat publieke pagina's licht blijven; de editor
