@@ -19,6 +19,7 @@ import { JUDGED_POOLS, PatchInput, PatchPromote, PatchSchema, PatchUpdate, poolA
  *                                (pool `prive`) becomes a proposal or a question → 200 { ok, slug, pool }
  *                                PatchUpdate (content fields) — the author changes their own patch
  *                                → 200 { ok, slug, pool, changed, requeued }
+ *                                (the staff changing only title, description or tags: not requeued)
  *   GET  /api/patches?pool=&tag=&slug=
  *                                public: experimenteel, centraal, vraag; with a token also your own proposals
  *                                → 200 { patches: [{ slug, title, pool, tags, author, license, file, syx, front, takes, requires, derivedFrom, question, answered, url, fileUrl, syxUrl, frontUrl }] }
@@ -162,6 +163,9 @@ async function promote(admin: AdminContext, req: Request, slug: string, body: un
 /** The content fields, in the order the schema declares them: one place to add a new one. */
 const UPDATABLE = Object.keys(PatchUpdate.shape) as (keyof PatchUpdate)[];
 
+/** How a patch is described, as opposed to what it does: the staff may change these without a new judgement. */
+const DESCRIPTIVE: (keyof PatchUpdate)[] = ["title", "description", "tags"];
+
 /** The fields this body really changes. Absent (or undefined) is "unchanged", so the API never empties a field by omission. */
 function changedFields(patch: Patch, body: PatchUpdate): (keyof PatchUpdate)[] {
   return UPDATABLE.filter((f) => body[f] !== undefined && JSON.stringify(body[f]) !== JSON.stringify(patch[f]));
@@ -178,6 +182,13 @@ function changedFields(patch: Patch, body: PatchUpdate): (keyof PatchUpdate)[] {
  * judges the content, not the name it once had. A private patch and a question
  * keep their pool — neither is waiting for a place in the set. A body that
  * changes nothing writes nothing, so a seed script may run twice.
+ *
+ * One exception (30-12): the staff changing only how a patch is described
+ * (`DESCRIPTIVE`: title, description, tags) leaves it where it is. The
+ * judgement was about what the patch does, and the people who gave it may
+ * rename it — as they can in the admin form. Anything else in the same body
+ * (the file, its requirements, the licence) sends it back as before, also for
+ * the staff: a script with an admin's token never updates the set unseen.
  */
 async function update(admin: AdminContext, req: Request, slug: string, body: unknown): Promise<Response> {
   const allowed = await writer(admin, req);
@@ -201,7 +212,8 @@ async function update(admin: AdminContext, req: Request, slug: string, body: unk
   }
   const changed = changedFields(patch, input.data);
   if (changed.length === 0) return json(admin, req, { ok: true, slug, pool: patch.pool, changed, requeued: false });
-  const requeued = JUDGED_POOLS.includes(patch.pool);
+  const staff = user.role === "admin" || user.role === "editor";
+  const requeued = JUDGED_POOLS.includes(patch.pool) && !(staff && changed.every((f) => DESCRIPTIVE.includes(f)));
   const fields = Object.fromEntries(changed.map((f) => [f, input.data[f]]));
   const next = PatchSchema.safeParse({ ...patch, ...fields, ...(requeued ? { pool: "voorstel" } : {}) });
   if (!next.success) return json(admin, req, { error: "Invalid patch", issues: issuesOf(next.error) }, 400);

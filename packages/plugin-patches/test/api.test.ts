@@ -27,6 +27,8 @@ const tokens: Record<string, { user: { name: string; role: string }; scopes: str
   "imp_ada": { user: { name: "ada", role: "reader" }, scopes: ["patch:propose"] },
   "imp_bo": { user: { name: "bo", role: "reader" }, scopes: ["patch:propose"] },
   "imp_ada-no-scope": { user: { name: "ada", role: "reader" }, scopes: ["media:read"] },
+  "imp_mod": { user: { name: "mod", role: "admin" }, scopes: ["patch:propose"] },
+  "imp_ed": { user: { name: "ed", role: "editor" }, scopes: ["patch:propose"] },
 };
 
 beforeEach(async () => {
@@ -132,6 +134,33 @@ describe("updating a patch on its own slug", () => {
     // A pool in the body is ignored, not obeyed: it is simply not a field here.
     const { body } = await send({ pool: "centraal", title: "Warm pad II" } as unknown);
     assert.deepEqual([body.changed, body.pool], [["title"], "voorstel"]);
+  });
+
+  it("the staff renaming a judged patch leaves it in its pool: title, description and tags are not what was judged", async () => {
+    await put(patchItem({ pool: "centraal", license: "CC0", tags: ["klank/pad"] }));
+    const { status, body } = await send({ title: "Studiokoor", description: "Warm en breed", tags: ["klank/pad", "sfeer/warm"] }, "imp_mod");
+    assert.equal(status, 200);
+    assert.deepEqual([body.pool, body.requeued, body.changed], ["centraal", false, ["title", "description", "tags"]]);
+    const p = await stored();
+    // Same slug, still public, and still the submitter's patch.
+    assert.deepEqual([p.slug, p.title, p.pool, p.access, p.author], ["warm-pad", "Studiokoor", "centraal", "public", "ada"]);
+    await put(patchItem({ slug: "lab", pool: "experimenteel" }));
+    assert.equal((await send({ title: "Labwerk" }, "imp_ed", "lab")).body.pool, "experimenteel");
+  });
+
+  it("but a new file goes back to voorstel for the staff too, also next to a new title", async () => {
+    await put(patchItem({ pool: "centraal", license: "CC0" }));
+    const { body } = await send({ title: "Studiokoor", file: "asset:warm-pad-v2" }, "imp_mod");
+    assert.deepEqual([body.pool, body.requeued], ["voorstel", true]);
+    await put(patchItem({ slug: "eisen", pool: "centraal", license: "CC0" }));
+    const r = await send({ requires: { ...requires, moduleTypes: ["ladder", "sid"] } }, "imp_mod", "eisen");
+    assert.deepEqual([r.body.pool, r.body.requeued], ["voorstel", true]);
+  });
+
+  it("and the submitter renaming their own judged patch still asks for a new judgement", async () => {
+    await put(patchItem({ pool: "centraal", license: "CC0" }));
+    const { body } = await send({ title: "Iets heel anders" });
+    assert.deepEqual([body.pool, body.requeued], ["voorstel", true]);
   });
 
   it("promoting and updating in one call is refused: which pool would win?", async () => {
