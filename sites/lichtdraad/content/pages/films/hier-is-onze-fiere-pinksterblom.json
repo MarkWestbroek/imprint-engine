@@ -1,0 +1,123 @@
+{
+  "slug": "films/hier-is-onze-fiere-pinksterblom",
+  "title": "Hier is onze fiere Pinksterblom",
+  "description": "Een oud pinksterliedje, met een film als een schilderij van wol.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-hier-is-onze-fiere-pinksterblom",
+                  "video": "/media/hier-is-onze-fiere-pinksterblom.mp4",
+                  "poster": "/beeld/hier-is-onze-fiere-pinksterblom-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 1 minuut 40",
+                  "tekst": "Een stoet kinderen trekt met de Pinksterblom langs de huizen. Een oud liedje voor Pinksteren, geschilderd met sprookjeswol.",
+                  "beeld": "/beeld/hier-is-onze-fiere-pinksterblom.jpg",
+                  "alt": "Schilderij van sprookjeswol: een stoet van vijf kinderen, met in het midden de Pinksterblom in het wit met een krans in het haar en een stok met linten, bij een boerin voor een huis met een rieten dak",
+                  "knop": "Kijk en luister",
+                  "jaarfeest": "pinksteren",
+                  "liedje": true,
+                  "openingBeeld": "/beeld/hier-is-onze-fiere-pinksterblom-opening.jpg",
+                  "openingAlt": "Schilderij van sprookjeswol: een stoet van vijf kinderen, met in het midden de Pinksterblom in het wit met een krans in het haar en een stok met linten, langs bloeiende bomen"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Met Pinksteren trekt een stoet kinderen langs de huizen. In het midden loopt de Pinksterblom: in het wit, met een groene krans in het haar en een stok met linten en belletjes. De anderen dragen een bellenstok, een trommel, een panfluit en een mand. Bij het eerste huis stampen ze voor de deur: \"Recht is recht, krom is krom.\" De boerin gooit een ei in de mand en de kinderen dansen in een kring. Bij het tweede huis geeft de boer een brood.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/hier-is-onze-fiere-pinksterblom-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Alles van wol",
+                  "markdown": "Deze film ziet eruit als een schilderij van sprookjeswol: plukjes gekleurde wol die op een ondergrond zijn gelegd. Daarom heeft alles een zachte rand en zie je overal losse draadjes. De lucht, de bloesembomen, de schapen en de wei vol pinksterbloemen zijn allemaal zo gemaakt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "De eerste keer zingt een panfluit de melodie, de tweede keer een mondharmonica. Daartussen speelt een vedel het dansje. Eronder bromt een draailier de hele tijd dezelfde toon, zoals bij oude dansmuziek. Meeklinkende snaren begeleiden, en een handtrom en belletjes lopen mee met de stoet. In het begin en aan het eind hoor je vogeltjes."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud pinksterliedje uit Noord-Holland, maker onbekend. Bladmuziek gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/de-fiere-pinksterblom.html). Alleen het eerste couplet is gebruikt\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

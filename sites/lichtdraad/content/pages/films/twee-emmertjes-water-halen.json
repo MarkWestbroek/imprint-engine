@@ -1,0 +1,120 @@
+{
+  "slug": "films/twee-emmertjes-water-halen",
+  "title": "Twee emmertjes water halen",
+  "description": "Een oud kinderliedje, met een film van boetseerklei.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-twee-emmertjes-water-halen",
+                  "video": "/media/twee-emmertjes-water-halen.mp4",
+                  "poster": "/beeld/twee-emmertjes-water-halen-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 1 minuut 55",
+                  "tekst": "Bij de pomp op het dorpsplein wordt water gehaald, en dan komt de koning aangereden. Een oud kinderliedje, met poppetjes van boetseerklei.",
+                  "beeld": "/beeld/twee-emmertjes-water-halen.jpg",
+                  "alt": "Dorpsplein van boetseerklei: vijf kinderen bij een waterpomp met twee emmers, een koning op een paardje bij een plas, een poort en een kerkje",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Bij de pomp op het dorpsplein wordt water gehaald. Een jongen zwengelt de emmers vol, de meisjes dansen op hun klompen en de jongens lopen op stelten. Dan komt de koning aangereden op zijn paardje: ras, ras, ras door de plas, voort door de poort en door de kerk. Bij \"één, twee, drie\" springen alle kinderen op. Het liedje gaat drie keer, elke keer een beetje vlugger.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/twee-emmertjes-water-halen-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Alles van klei",
+                  "markdown": "In deze film is alles van boetseerklei gemaakt: de poppetjes, de pomp, de poort, het kerkje en zelfs de wolken. Een bolletje is een hoofd, een rolletje een arm, en de ogen zijn kleine kraaltjes. De wolken drijven heel langzaam voorbij en de stralen van de zon draaien rustig rond."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Een fluitorgeltje speelt de melodie, zoals op de kermis. Vanaf de tweede keer doet een marimba mee, en een trompet blaast als de koning komt. Een harp en een bas begeleiden, klompen tikken de maat en de kerkklok slaat aan het eind van elk couplet. De noten zijn met opzet niet precies gelijk gespeeld, zodat het klinkt alsof mensen het spelen.\n\nLuister ook naar het plein zelf: mussen, het klotsen van het water, de hoeven van het paardje, voetstappen in het gras en heel ver weg een haan en een hond."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud Nederlands kinderliedje, maker onbekend. Bladmuziek gevonden bij [Doehoek](https://www.doehoek.nl/kinderliederen/twee-emmertjes-water-halen.html)\n- **Bewerking en film:** Mark Westbroek\n- **Buitengeluiden:** geluid van de haan: \"Medium rooster crowing\" (alys, PDSounds, 2008); geluid van de hond: \"George vuf 1996\" (Broadbeer). Beide publiek domein, via Wikimedia Commons\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
