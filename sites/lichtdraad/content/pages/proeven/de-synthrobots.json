@@ -58,7 +58,7 @@
                 "type": "text",
                 "config": {
                   "title": "Wat is hier de proef?",
-                  "markdown": "De andere films op deze site zijn met code getekend. Bij deze is het beeld gemaakt met AI, op een eigen computer. Eerst zijn er stilstaande beelden gemaakt, daarna is elk beeld in beweging gezet. De montage volgt de slagen van de muziek. Het is nog niet perfect."
+                  "markdown": "De andere films op deze site zijn met code getekend. Bij deze is het beeld gemaakt met AI, deels op een eigen computer. Eerst zijn er stilstaande beelden gemaakt, daarna is elk beeld in beweging gezet. De montage volgt de slagen van de muziek. Het is nog niet perfect."
                 }
               }
             ]
@@ -88,7 +88,7 @@
                 "type": "text",
                 "config": {
                   "title": "Bronnen",
-                  "markdown": "- **Film en muziek:** Mark Westbroek\n- **Beeld:** gemaakt met AI: stilstaande beelden met FLUX.2 Klein, beweging met Wan 2.2\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer\n\nTerug naar [Proeven](/proeven)."
+                  "markdown": "- **Film en muziek:** Mark Westbroek\n- **Beeld:** gemaakt met AI: stilstaande beelden met ChatGPT Image en FLUX.2 Klein, beweging met Wan 2.2\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer\n\nTerug naar [Proeven](/proeven)."
                 }
               }
             ]
