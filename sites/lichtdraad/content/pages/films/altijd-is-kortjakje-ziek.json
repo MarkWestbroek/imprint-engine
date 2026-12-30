@@ -1,0 +1,120 @@
+{
+  "slug": "films/altijd-is-kortjakje-ziek",
+  "title": "Altijd is Kortjakje ziek",
+  "description": "Een oud kinderliedje, met een film als een geborduurde merklap.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-altijd-is-kortjakje-ziek",
+                  "video": "/media/altijd-is-kortjakje-ziek.mp4",
+                  "poster": "/beeld/altijd-is-kortjakje-ziek-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 1 minuut 59",
+                  "tekst": "Kortjakje ligt de hele week ziek in bed, maar op zondag loopt ze naar de kerk. Een oud kinderliedje, geborduurd in kruissteekjes.",
+                  "beeld": "/beeld/altijd-is-kortjakje-ziek.jpg",
+                  "alt": "Geborduurde merklap met het alfabet en de dagen van de week, een huis met een bed, twee bomen, een zon, een kerk, en een meisje met een zwarte kat",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Kortjakje ligt de hele week ziek in bed. Maar op zondag schijnt de zon, en dan loopt ze met haar boek vol zilverwerk naar de kerk. De klok luidt, het zilver glinstert, en daarna kruipt ze gauw weer onder de dekens. Vanaf het tweede couplet loopt de kat met haar mee.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/altijd-is-kortjakje-ziek-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Een merklap",
+                  "markdown": "De film is geborduurd in kruissteekjes, zoals een merklap: een lap waarop meisjes vroeger leerden borduren. Bovenaan staat het alfabet, daaronder de dagen van de week, en rondom een rand van tulpen en hartjes. Aan het begin zie je hoe de lap steek voor steek wordt geborduurd.\n\nLet op het alfabet in de tussenspelen. Bij elke noot lichten twee letters op, en samen spellen ze de tekst van het liedje: de ene van voren af, de andere van achteren af. Onderaan groeit de zin mee, tot de twee helften elkaar vinden."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Dit liedje klinkt als een bandje met speelgoed uit de jaren tachtig. De melodie begint op een Casio VL-1, een klein keyboardje dat ook rekenmachine was, met zijn eigen tikkende ritmebox. Daarna doen de klanken van een Casio CZ mee: koper, een elektrische piano, een bas en een klok. In het eerste tussenspel speelt de piano een versierde versie van de melodie, zoals in de tijd van Mozart, die op dezelfde wijs twaalf variaties schreef. In het tweede tussenspel ratelt een spelcomputerchip de akkoorden af. Vanaf het tweede couplet speelt een echt drumstel mee.\n\nDe noten zijn met opzet niet precies gelijk gespeeld, zodat het klinkt alsof mensen het spelen."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Melodie:** de Franse wijs \"Ah! vous dirai-je, maman\", voor het eerst gedrukt in 1761, maker onbekend. Nederlandse tekst: oud kinderliedje, maker onbekend\n- **Bewerking en film:** Mark Westbroek\n- **Drumstel:** MuldjordKit van Lars Muldjord (uitgave van [FreePats](https://freepats.zenvoid.org/Percussion/acoustic-drum-kit.html)), licentie [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.nl)\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
