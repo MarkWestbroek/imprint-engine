@@ -1532,13 +1532,44 @@ sequenceDiagram
   (`revalidate.ts`, gedeeld met de moderatie-acties), want een poolwisseling
   haalt de patch uit de ene lijst en zet hem in de andere.
   Eén uitzondering op het terugzetten (30-12): raakt de wijziging alleen
-  `DESCRIPTIVE` (`title`, `description`, `tags`) én heeft de aanvrager rol
+  `DESCRIPTIVE` (`title`, `description`, `tags`, `folder`) én heeft de aanvrager rol
   admin of editor, dan blijft de pool staan (`requeued: false`). Het oordeel
   ging over wat de patch doet, en wie dat oordeel geeft kon hem in het
   admin-formulier al hernoemen. Bewust niet breder ("redactie zet nooit
   terug"): het basisset-script draait met een admin-token, en een gewijzigd
   bestand, andere `requires` of een andere licentie moet langs de moderatie
   blijven gaan — één zo'n veld in dezelfde body zet de patch terug.
+  Mappen en zoeken (30-12): `folder` is een vrij tekstveld op de patch (één
+  map per patch, `""` = niet ingedeeld), in `PatchInput`, `PatchUpdate` en
+  `GET /api/patches?folder=`; mappen zijn de indeling, tags (`as/woord`)
+  de zoektermen. De volgorde van de mappen is van de site
+  (`PatchesOptions.folders`), niet van de plugin. De lijsten (`/patches`,
+  lab, vragen, `/admin/patches`) gaan door één client-component
+  `PatchFilter` (patch-filter.tsx): de kaarten komen als gerenderde nodes
+  binnen, dus de openbare lijsten blijven prerendered en de kaarten van de
+  moderator houden hun serverside demo; het component beslist alleen welke
+  er staan. De logica is puur en getest in filter.ts: `tagAxes`, `matches`
+  ("of" binnen een as, "en" tussen assen, elk zoekwoord moet voorkomen) en
+  `groupByFolder` (volgorde van de site, dan alfabet, niet-ingedeeld
+  laatst) en `tagCounts`: per tag het aantal items dat overblijft gegeven
+  de zoektekst en de keuzes in de *andere* assen (de eigen as telt niet
+  mee, want een tweede tag daar verbreedt); 0 = grijs en uitgeschakeld. De
+  hele lijst staat al in de pagina, dus dat is rekenwerk in de browser.
+  `PatchesOptions.hideTag` houdt boekhoudtags van een script (MusicBrain:
+  `basisset`, `mmb-…`) uit de labels en de filterknoppen; ze blijven op
+  de patch, in de API en in de zoektekst.
+  Doorverwijzen (30-12): `rejection.replacedBy` is de slug van de patch
+  waarvan een afgewezen patch een dubbele is. `replacementOf()` volgt die
+  verwijzing (ook een dubbele van een dubbele, hooguit vijf stappen, nooit
+  in een kring) tot een patch die niet zelf is afgewezen. De publieke route
+  antwoordt op het oude adres met een redirect; `GET /api/patches?slug=`
+  geeft voor een vervangen slug de vervanger terug met `replaces: <oude
+  slug>`, mits de lezer die mag zien (de auteur van de afgewezen patch
+  krijgt gewoon zijn eigen patch met de reden). Het doel wordt bij het
+  afwijzen gecontroleerd (`replacementRefused`: bestaat, is openbaar, is
+  niet de patch zelf); het staat in `rejection` en niet als RelationRule,
+  omdat het alleen betekenis heeft zolang de patch afgewezen is en met
+  "Terug naar voorstel" vanzelf verdwijnt.
 - **Berichten van leden** (plugin-groups): `PostForm` (client, gedeeld door
   de tijdlijn en de berichtpagina) laadt de Markdown-editor van de engine
   lui (`next/dynamic`), zodat publieke pagina's licht blijven; de editor

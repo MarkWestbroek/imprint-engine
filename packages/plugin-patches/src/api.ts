@@ -2,7 +2,7 @@ import { ANONYMOUS, permit, userSubject, type AuthzenSubject } from "@imprint/co
 import type { TokenGrant } from "@imprint/content-core/user-store";
 import { assetRefUrl, corsHeadersFor, type AdminContext } from "@imprint/runtime-admin";
 import { patchHref, patchSlug } from "./href";
-import { getPatch, listPatches } from "./patches";
+import { getPatch, listPatches, replacementOf } from "./patches";
 import { touchPatch } from "./revalidate";
 import { JUDGED_POOLS, PatchInput, PatchPromote, PatchSchema, PatchUpdate, poolAccess, type Patch, type Pool } from "./schemas";
 
@@ -19,10 +19,11 @@ import { JUDGED_POOLS, PatchInput, PatchPromote, PatchSchema, PatchUpdate, poolA
  *                                (pool `prive`) becomes a proposal or a question → 200 { ok, slug, pool }
  *                                PatchUpdate (content fields) — the author changes their own patch
  *                                → 200 { ok, slug, pool, changed, requeued }
- *                                (the staff changing only title, description or tags: not requeued)
- *   GET  /api/patches?pool=&tag=&slug=
- *                                public: experimenteel, centraal, vraag; with a token also your own proposals
- *                                → 200 { patches: [{ slug, title, pool, tags, author, license, file, syx, front, takes, requires, derivedFrom, question, answered, url, fileUrl, syxUrl, frontUrl }] }
+ *                                (the staff changing only title, description, tags or folder: not requeued)
+ *   GET  /api/patches?pool=&tag=&folder=&slug=
+ *                                public: experimenteel, centraal, vraag; with a token also your own proposals;
+ *                                ?slug= of a patch rejected as a duplicate gives the patch that replaced it, with `replaces`
+ *                                → 200 { patches: [{ slug, title, pool, tags, folder, author, license, file, syx, front, takes, requires, derivedFrom, question, answered, url, fileUrl, syxUrl, frontUrl }] }
  *
  * What the API deliberately cannot do is set a pool: a script never publishes
  * itself into the central set. Moderation is the admin's (`/admin/patches`),
@@ -66,6 +67,7 @@ function wire(req: Request, p: Patch) {
     description: p.description,
     pool: p.pool,
     tags: p.tags,
+    folder: p.folder,
     author: p.author,
     license: p.license,
     file: p.file,
@@ -92,9 +94,17 @@ async function get(admin: AdminContext, req: Request): Promise<Response> {
   const pool = q.get("pool");
   // The reader's own view: the guarded store hides what the PDP denies (proposals of others).
   const reader = admin.imprint.storeFor(subjectOf(grant));
-  const patches = await listPatches(reader, { pool: pool ? (pool as Pool) : undefined, tag: q.get("tag") ?? undefined });
+  const patches = await listPatches(reader, { pool: pool ? (pool as Pool) : undefined, tag: q.get("tag") ?? undefined, folder: q.get("folder") ?? undefined });
   const slug = q.get("slug");
-  return json(admin, req, { patches: patches.filter((p) => !slug || p.slug === slug).map((p) => wire(req, p)) });
+  const found = patches.filter((p) => !slug || p.slug === slug);
+  // A slug that was rejected as a duplicate answers with the patch that replaced it (`replaces`
+  // names the slug asked for), so a link to the old one keeps opening something — if this reader may see it.
+  if (slug && found.length === 0 && admin.imprint.writableStore) {
+    const replacement = await replacementOf(admin.imprint.writableStore, slug);
+    const visible = replacement ? await getPatch(reader, replacement.slug) : null;
+    if (visible) return json(admin, req, { patches: [{ ...wire(req, visible), replaces: slug }] });
+  }
+  return json(admin, req, { patches: found.map((p) => wire(req, p)) });
 }
 
 async function post(admin: AdminContext, req: Request): Promise<Response> {
@@ -164,7 +174,7 @@ async function promote(admin: AdminContext, req: Request, slug: string, body: un
 const UPDATABLE = Object.keys(PatchUpdate.shape) as (keyof PatchUpdate)[];
 
 /** How a patch is described, as opposed to what it does: the staff may change these without a new judgement. */
-const DESCRIPTIVE: (keyof PatchUpdate)[] = ["title", "description", "tags"];
+const DESCRIPTIVE: (keyof PatchUpdate)[] = ["title", "description", "tags", "folder"];
 
 /** The fields this body really changes. Absent (or undefined) is "unchanged", so the API never empties a field by omission. */
 function changedFields(patch: Patch, body: PatchUpdate): (keyof PatchUpdate)[] {
@@ -184,7 +194,7 @@ function changedFields(patch: Patch, body: PatchUpdate): (keyof PatchUpdate)[] {
  * changes nothing writes nothing, so a seed script may run twice.
  *
  * One exception (30-12): the staff changing only how a patch is described
- * (`DESCRIPTIVE`: title, description, tags) leaves it where it is. The
+ * (`DESCRIPTIVE`: title, description, tags, folder) leaves it where it is. The
  * judgement was about what the patch does, and the people who gave it may
  * rename it — as they can in the admin form. Anything else in the same body
  * (the file, its requirements, the licence) sends it back as before, also for

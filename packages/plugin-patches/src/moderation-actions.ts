@@ -1,7 +1,7 @@
 import { permit } from "@imprint/content-core";
 import type { AdminContext } from "@imprint/runtime-admin";
 import { subjectFor } from "@imprint/runtime-admin/admin-server";
-import { getPatch } from "./patches";
+import { getPatch, replacementRefused } from "./patches";
 import { touchPatch } from "./revalidate";
 import { Pool, PatchSchema, type Patch } from "./schemas";
 
@@ -66,11 +66,16 @@ export async function answered(admin: AdminContext, slug: string, value: boolean
  * Reject: the patch goes to the pool `afgewezen`, with the reason. It is not
  * deleted, so its author (and a script that resubmits the standard set) sees
  * it through the API instead of sending it again; "Terug naar voorstel" undoes it.
+ * `replacedBy`: it is a duplicate of that patch, and its address forwards there.
  */
-export async function reject(admin: AdminContext, slug: string, reason = ""): Promise<ModerateResult> {
+export async function reject(admin: AdminContext, slug: string, reason = "", replacedBy = ""): Promise<ModerateResult> {
   const got = await editable(admin, slug);
   if ("ok" in got) return got;
-  const rejection = { reason: String(reason).trim().slice(0, 2000), at: new Date().toISOString().slice(0, 10), by: got.by };
+  // A duplicate: the other patch must be one a visitor can land on, or the old address would forward to nothing.
+  const other = String(replacedBy).trim();
+  const refused = other ? await replacementRefused(admin.imprint.writableStore!, slug, other) : null;
+  if (refused) return { ok: false, error: refused };
+  const rejection = { reason: String(reason).trim().slice(0, 2000), at: new Date().toISOString().slice(0, 10), by: got.by, ...(other ? { replacedBy: other } : {}) };
   return save(admin, got.patch, { pool: "afgewezen", rejection }, got.by);
 }
 

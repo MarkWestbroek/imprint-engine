@@ -2,8 +2,9 @@ import Link from "next/link";
 import { assetRefUrl, Markdown, type PluginScreenProps } from "@imprint/runtime-admin";
 import { patchHref } from "./href";
 import { ModerateButtons } from "./moderate-buttons";
+import { PatchFilter, type PatchFilterLabels } from "./patch-filter";
 import { listPatches, takeAssets } from "./patches";
-import { Demo, type PatchesOptions } from "./public";
+import { Demo, searchText, shownTags, type PatchesOptions } from "./public";
 import { LICENSE_LABELS, POOL_LABELS, type Patch, type Pool } from "./schemas";
 
 /**
@@ -11,7 +12,11 @@ import { LICENSE_LABELS, POOL_LABELS, type Patch, type Pool } from "./schemas";
  * first; per patch its front, the demo to listen to (the site's take
  * widget), what it needs, the downloads, and the buttons to move it on.
  * Details (title, tags, text) stay in the generic form, one click away.
+ * Within a pool the patches stand per folder, with the same search box and
+ * tag chips as the public lists.
  */
+const FILTER_LABELS: PatchFilterLabels = { search: "Zoek in deze pool", other: "Overig", tags: "tags", clear: "Wissen", none: "Geen patch die hierbij past.", shown: "{n} van {total}" };
+
 const TABS: { pool: Pool; label: string }[] = [
   { pool: "voorstel", label: "Voorstellen" },
   { pool: "vraag", label: "Vragen" },
@@ -53,13 +58,11 @@ export function patchesScreen(opts: PatchesOptions) {
         {patches.length === 0 ? (
           <p className="text-sm text-muted">{pool === "voorstel" ? "Geen voorstellen om te beoordelen." : "Leeg."}</p>
         ) : (
-          <ul className="space-y-6">
-            {patches.map((p) => (
-              <li key={p.slug}>
-                <Card patch={p} opts={opts} call={call} me={session.name} store={store} />
-              </li>
-            ))}
-          </ul>
+          <PatchFilter
+            items={patches.map((p) => ({ key: p.slug, folder: p.folder, tags: shownTags(p, opts), text: searchText(p), node: <Card patch={p} opts={opts} call={call} me={session.name} store={store} /> }))}
+            folders={opts.folders}
+            labels={FILTER_LABELS}
+          />
         )}
       </div>
     );
@@ -79,6 +82,7 @@ async function Card({ patch, opts, call, me, store }: { patch: Patch; opts: Patc
           {POOL_LABELS[patch.pool]} · {patch.author || "onbekend"}
           {patch.publishedAt && ` · ${patch.publishedAt}`} · {LICENSE_LABELS[patch.license]}
           {patch.pool === "vraag" && patch.answered && " · beantwoord"}
+          {patch.folder && ` · map ${patch.folder}`}
         </p>
         <h2 className="text-xl font-semibold">{patch.title}</h2>
         {patch.tags.length > 0 && (
@@ -97,6 +101,11 @@ async function Card({ patch, opts, call, me, store }: { patch: Patch; opts: Patc
               {patch.rejection.by && ` · ${patch.rejection.by}`}
             </span>
             {patch.rejection.reason || <span className="text-muted">Geen reden opgegeven.</span>}
+            {patch.rejection.replacedBy && (
+              <span className="mt-1 block text-xs text-muted">
+                Verwijst door naar <Link href={`/admin/patch/edit/${patch.rejection.replacedBy}`} className="font-mono text-accent hover:underline">{patch.rejection.replacedBy}</Link>
+              </span>
+            )}
           </p>
         )}
         {patch.pool === "vraag" && patch.question && (
