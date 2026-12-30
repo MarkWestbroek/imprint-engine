@@ -1,0 +1,100 @@
+{
+  "slug": "proeven/de-synthrobots",
+  "title": "De synthrobots",
+  "description": "Een proef met AI-beeld en eigen synthesizermuziek. Let op: flitsend licht.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "callout",
+                "config": {
+                  "title": "Let op: flitsend licht",
+                  "markdown": "In deze film zit stroboscooplicht, van 0:42 tot 1:02 en van 1:20 tot 1:33. Kijk hem niet als je gevoelig bent voor lichtflitsen, bijvoorbeeld door epilepsie.",
+                  "tone": "warning"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "video",
+                "config": {
+                  "url": "/media/de-synthrobots.mp4",
+                  "poster": "/beeld/de-synthrobots.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Proef, 1 minuut 42\n\nOp een werkbank voor een grote synthesizer liggen losse onderdelen. Daaruit staat een robotje op, met een gloeilamp als hoofd. Er komt een tweede bij, met een klok als hoofd. Samen steken ze een kabel in de synthesizer. Dan wordt de muziek zwaar en gaan ze dansen, tot er een arm losraakt. Die wordt er weer aan gesoldeerd."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Wat is hier de proef?",
+                  "markdown": "De andere films op deze site zijn met code getekend. Bij deze is het beeld gemaakt met AI, op een eigen computer. Eerst zijn er stilstaande beelden gemaakt, daarna is elk beeld in beweging gezet. De montage volgt de slagen van de muziek. Het is nog niet perfect."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "De muziek klinkt uit synthesizers. Je hoort onder meer een Ondes Martenot, een CS-80, een Synthex en de geluidschip van de Commodore 64, allemaal nagebouwd in MusicBrain."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Film en muziek:** Mark Westbroek\n- **Beeld:** gemaakt met AI: stilstaande beelden met FLUX.2 Klein, beweging met Wan 2.2\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer\n\nTerug naar [Proeven](/proeven)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

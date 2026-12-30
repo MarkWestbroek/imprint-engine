@@ -2968,6 +2968,8 @@ flowchart LR
   eigenschap en geen `validFrom`: de geldigheid van de inhoud verandert niet. De
   pagina's hebben `revalidate = 3600`; de tijdreis van de admin toont ook de volgorde
   van die dag.
+- **Proeven** (`proeven/…`) zijn gewone pagina's buiten het voorvoegsel `films/`, dus
+  `filmsOpKalender` ziet ze niet. Het overzicht is een `draad` met een ingevulde lijst.
 - **Volle breedte** gaat met `cqw` van `.ld-site` in plaats van `vw`: in de
   studio is dat de breedte van het canvas.
 - De lettertypen zijn eigen bestanden, zoals bij vedatour.

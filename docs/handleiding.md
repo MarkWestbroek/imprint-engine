@@ -1405,6 +1405,12 @@ De dag na het feest schuift het volgende naar voren (de pagina's verversen elk
 uur). Alles blijft het hele jaar te bekijken. Pasen, Pinksteren en de andere
 bewegende feesten rekent de site zelf uit.
 
+**Proeven.** Experimenten staan apart, onder `proeven/`. Ze komen niet vanzelf op de
+voorpagina, bij *Films* of bij *Liedjes*, en niet in het menu; de link staat op *Over*.
+Een nieuwe proef zet je zelf in de widget *De draad* op de pagina *Proeven*. Zit er
+flitsend licht in, zet dan een waarschuwing (widget *Callout*) boven de film en noem
+het ook in het overzicht. Meer dan drie flitsen per seconde plaatsen we niet.
+
 **Een film toevoegen.** Een film upload je niet in de admin: het bestand moet
 eerst op de server staan (zie de README van de site). Daarna:
 

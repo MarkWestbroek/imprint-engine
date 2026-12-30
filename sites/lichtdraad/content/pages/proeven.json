@@ -1,0 +1,48 @@
+{
+  "slug": "proeven",
+  "title": "Proeven",
+  "description": "Experimenten met beeld en geluid.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Hier staan experimenten: filmpjes om iets uit te proberen. Ze zijn niet af, en ze horen niet bij de liedjes. Bij elke proef staat hoe hij gemaakt is."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "draad",
+                "config": {
+                  "films": [
+                    {
+                      "titel": "De synthrobots",
+                      "soort": "Proef, 1 minuut 42 · Let op: flitsend licht",
+                      "tekst": "Twee robotjes van elektronica-onderdelen worden wakker op een werkbank en gaan dansen. Het beeld is gemaakt met AI.",
+                      "beeld": "/beeld/de-synthrobots.jpg",
+                      "alt": "Twee robotjes van elektronica-onderdelen op een werkbank voor een grote synthesizer: een blauwe met een gloeilamp als hoofd en een koperen met een klok als hoofd",
+                      "knop": "Naar de film",
+                      "url": "/proeven/de-synthrobots"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

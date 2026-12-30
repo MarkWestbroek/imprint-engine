@@ -48,6 +48,16 @@ describe("lichtdraad.nl: the starting content", () => {
     }
   });
 
+  it("keeps the experiments apart: only behind the link on Over, with the warning before the film", async () => {
+    for (const slug of ["home", "films", "liedjes"]) assert.doesNotMatch(await renderPage(slug), /proeven/, slug);
+    assert.ok(!(await store.getMenu("main"))!.items.some((i) => i.page?.startsWith("proeven")));
+    assert.match(await renderPage("over"), /href="\/proeven"/);
+    assert.match(await renderPage("proeven"), /flitsend licht/);
+    const film = await renderPage("proeven/de-synthrobots");
+    assert.ok(film.indexOf("flitsend licht") >= 0 && film.indexOf("flitsend licht") < film.indexOf("<video"), "warning before the film");
+    assert.doesNotMatch(film, /<video[^>]*autoplay/i);
+  });
+
   it("shows a song without a page as text, with its note", async () => {
     const liedjes = [{ titel: "Donker is de aarde", url: "/films/donker-is-de-aarde" }, { titel: "Een nieuw liedje", noot: "komt nog" }];
     const layout = widgetRegistry.parseLayout({ rows: [{ cells: [{ span: 1, widgets: [{ type: "liedjes", config: { liedjes } }] }] }] });
