@@ -1,0 +1,135 @@
+{
+  "slug": "films/in-de-maneschijn",
+  "title": "In de maneschijn",
+  "description": "Een oud kinderliedje, met gebaren en een film als een kraskaart.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-in-de-maneschijn",
+                  "video": "/media/in-de-maneschijn.mp4",
+                  "poster": "/beeld/in-de-maneschijn-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 23",
+                  "tekst": "Een kind klimt op een trapje naar het raam en doet met de handen alles na wat voorbijkomt. Een oud kinderliedje met gebaren, gekrast in regenboogkleuren.",
+                  "beeld": "/beeld/in-de-maneschijn.jpg",
+                  "alt": "Gekrast in regenboogkleuren op zwart: een huis met een kind in het raam en een trapje ervoor, een duizendpoot met schoenen en een grote maan",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "In de maneschijn klimt een kind op een trapje naar het raamkozijn. En je raadt het niet: daar komen een vogel, een vis en een duizendpoot voorbij, en dikke tante Kee. Het kind in het raam doet alles met de handen na. Aan het eind draait het wieltje nog eens om, en dan begint het opnieuw, elke keer een beetje vlugger.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/in-de-maneschijn-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De gebaren",
+                  "markdown": "Dit is een liedje om met je handen te zingen. Kijk naar het kind in het raam en doe mee:\n\n- de vogel: kruis je handen en wapper met je vingers\n- de vis: handen tegen elkaar en laat ze golven\n- de duizendpoot: poets een schoen\n- één en twee: steek één vinger op, dan twee\n- dikke tante Kee: maak met je armen een dikke buik\n- recht en krom: een rechte arm, een kromme arm\n- het wieltje: rol je handen om elkaar\n- in de rusten: klap twee keer"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Kraskaart",
+                  "markdown": "De film is een kraskaart: een zwart vel met alle kleuren van de regenboog eronder. Waar je krast, komt de kleur tevoorschijn. Zo zijn de maan, het huis, de dieren en ook de letters gekrast.\n\nDat kun je zelf ook: kleur een vel helemaal vol met waskrijt, schilder er zwarte verf overheen, laat het drogen en kras er met een stokje in."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Een elektrische piano speelt de eerste ronde, een klarinet de tweede, en in de derde spelen ze samen. Een gitaar slaat de akkoorden en een contrabas loopt eronder mee.\n\nHet slagwerk komt uit de hele wereld: schudders, houtblokken, bongo's en een koebel, en vanaf de tweede ronde handtrommels zoals de darbuka en de cajon. In de rusten na \"één\", \"twee\", \"Kee\", \"recht\" en \"krom\" hoor je twee klappen: klap daar zelf ook."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud kinderliedje, maker onbekend. \"Rom\" zingen we op de terts, zoals wij het kennen.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
