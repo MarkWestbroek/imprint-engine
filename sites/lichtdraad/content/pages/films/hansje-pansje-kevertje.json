@@ -1,0 +1,120 @@
+{
+  "slug": "films/hansje-pansje-kevertje",
+  "title": "Hansje Pansje Kevertje",
+  "description": "Een oud kinderliedje, met een film van vingerverf.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-hansje-pansje-kevertje",
+                  "video": "/media/hansje-pansje-kevertje.mp4",
+                  "poster": "/beeld/hansje-pansje-kevertje-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 1 minuut 48",
+                  "tekst": "Een kevertje klimt op het hek, spoelt met de regen naar beneden en begint opnieuw. Een oud kinderliedje, gestempeld met vingers in verf.",
+                  "beeld": "/beeld/hansje-pansje-kevertje.jpg",
+                  "alt": "Van vingerafdrukken in verf: een rood kevertje met zwarte stippen bovenop een bruin hek, met groen gras en een gele zon",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Hansje Pansje Kevertje klimt op het hek. Dan gaat het regenen en spoelt het hele kevertje naar beneden, zo in een plas. Maar de zon komt terug, de plas droogt op, en het kevertje schudt zich uit en begint gewoon opnieuw. Aan het eind zit het bovenop het hek, onder een regenboog.\n\nOnderaan lichten de woorden op als je ze zingt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/hansje-pansje-kevertje-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Vingerverf",
+                  "markdown": "In deze film is alles gestempeld met een vinger in verf. Kijk maar naar de ribbeltjes: het kevertje is een rode duim met zwarte stippen, het hek is een rij bruine vingers, de regen bestaat uit blauwe vingertoppen en de zon is een gele duim met een krans van vingers eromheen. Alleen de pootjes, de voelsprieten en de latten van het hek zijn er met een stift bij getekend.\n\nDat kun je zelf ook: een stempelkussen of wat verf, een vel papier en een stift is genoeg."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Een kalimba, een duimpiano, speelt de melodie: het kevertje. Een elektrische piano speelt akkoorden die steeds in drie nootjes omhoog klimmen. In het tweede couplet neemt een shakuhachi, een Japanse bamboefluit, de melodie over, met een contrabas eronder.\n\nDe regen hoor je als druppels op een vibrafoon die naar beneden vallen, met zacht geruis erbij. De zon is een warm orgel dat langzaam opkomt. In de tussenspelen regent het nog een keer en komt de zon weer terug."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud kinderliedje, maker onbekend. De wijs is in veel landen bekend, in het Engels als \"Itsy Bitsy Spider\"\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen. Het lied heeft een vrij tempo; in de editor vallen de noten daarom niet op de maatstrepen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
