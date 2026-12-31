@@ -70,16 +70,16 @@ describe("lichtdraad.nl: the starting content", () => {
 describe("the order of the year", () => {
   /** Titles on the home page: the opening, the thread, the songs. */
   const titels = async (dag: string) => [...(await renderPage("home", new Date(`${dag}T12:00:00Z`))).matchAll(/<h[12][^>]*>([^<]+)<\/h[12]>|class="ld-lied"[^>]*><span>([^<]+)/g)].map((m) => m[1] ?? m[2]).filter((t) => t !== "lichtdraad");
-  const [koningen, sneeuw, winter, zon, lantaren, herfst, boot, donker, maria, huis, zwanen, palm, pinkster, emmertjes, kortjakje] = ["Daar waren eens drie Koningen", "Sneeuwvlokje, witrokje", "Die winter is vergangen", "Als de zon is heengegaan", "Ik loop hier met mijn lantaren", "Hoor de herfstwind gaan", "Zie ginds komt de stoomboot", "Donker is de aarde", "Maria die zoude naar Bethlehem gaan", "Het Onmogelijke Huis", "Witte zwanen, zwarte zwanen", "Pallem, pallem, Pasen", "Hier is onze fiere Pinksterblom", "Twee emmertjes water halen", "Altijd is Kortjakje ziek"];
+  const [koningen, sneeuw, winter, zon, lantaren, herfst, boot, donker, maria, huis, zwanen, palm, pinkster, emmertjes, kortjakje, kevertje] = ["Daar waren eens drie Koningen", "Sneeuwvlokje, witrokje", "Die winter is vergangen", "Als de zon is heengegaan", "Ik loop hier met mijn lantaren", "Hoor de herfstwind gaan", "Zie ginds komt de stoomboot", "Donker is de aarde", "Maria die zoude naar Bethlehem gaan", "Het Onmogelijke Huis", "Witte zwanen, zwarte zwanen", "Pallem, pallem, Pasen", "Hier is onze fiere Pinksterblom", "Twee emmertjes water halen", "Altijd is Kortjakje ziek", "Hansje Pansje Kevertje"];
 
   it("puts the song of the season first, then follows the calendar; a film without a feast last", async () => {
-    assert.deepEqual(await titels("2026-12-26"), [maria, koningen, sneeuw, palm, winter, pinkster, zon, lantaren, herfst, boot, donker, kortjakje, huis, emmertjes, zwanen, "Zelf zingen", maria, koningen, sneeuw, palm, winter, pinkster, zon, lantaren, herfst, boot, donker, kortjakje, emmertjes, zwanen]);
-    assert.deepEqual(await titels("2027-01-07"), [sneeuw, palm, winter, pinkster, zon, lantaren, herfst, boot, donker, maria, koningen, kortjakje, huis, emmertjes, zwanen, "Zelf zingen", sneeuw, palm, winter, pinkster, zon, lantaren, herfst, boot, donker, maria, koningen, kortjakje, emmertjes, zwanen]);
+    assert.deepEqual(await titels("2026-12-26"), [maria, koningen, sneeuw, palm, winter, pinkster, zon, lantaren, herfst, boot, donker, kortjakje, kevertje, huis, emmertjes, zwanen, "Zelf zingen", maria, koningen, sneeuw, palm, winter, pinkster, zon, lantaren, herfst, boot, donker, kortjakje, kevertje, emmertjes, zwanen]);
+    assert.deepEqual(await titels("2027-01-07"), [sneeuw, palm, winter, pinkster, zon, lantaren, herfst, boot, donker, maria, koningen, kortjakje, kevertje, huis, emmertjes, zwanen, "Zelf zingen", sneeuw, palm, winter, pinkster, zon, lantaren, herfst, boot, donker, maria, koningen, kortjakje, kevertje, emmertjes, zwanen]);
     assert.equal((await titels("2027-03-21"))[0], palm);
     assert.equal((await titels("2027-03-28"))[0], winter);
     assert.equal((await titels("2027-05-17"))[0], pinkster);
     assert.equal((await titels("2027-05-18"))[0], zon);
-    assert.deepEqual(await titels("2027-06-25"), [lantaren, herfst, boot, donker, maria, koningen, sneeuw, palm, winter, pinkster, zon, kortjakje, huis, emmertjes, zwanen, "Zelf zingen", lantaren, herfst, boot, donker, maria, koningen, sneeuw, palm, winter, pinkster, zon, kortjakje, emmertjes, zwanen]);
+    assert.deepEqual(await titels("2027-06-25"), [lantaren, herfst, boot, donker, maria, koningen, sneeuw, palm, winter, pinkster, zon, kortjakje, kevertje, huis, emmertjes, zwanen, "Zelf zingen", lantaren, herfst, boot, donker, maria, koningen, sneeuw, palm, winter, pinkster, zon, kortjakje, kevertje, emmertjes, zwanen]);
   });
 
   it("keeps Christmas up to the day before Epiphany", async () => {
