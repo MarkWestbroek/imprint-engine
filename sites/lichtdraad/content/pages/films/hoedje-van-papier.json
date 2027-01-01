@@ -1,0 +1,120 @@
+{
+  "slug": "films/hoedje-van-papier",
+  "title": "Hoedje van papier",
+  "description": "Een oud volksliedje als straatfanfare, met een film als collage van krantenpapier.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-hoedje-van-papier",
+                  "video": "/media/hoedje-van-papier.mp4",
+                  "poster": "/beeld/hoedje-van-papier-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 4",
+                  "tekst": "Een optocht van kinderen met een hoedje van krantenpapier op. Eerst met een trom en een fluitje, dan met de hele fanfare.",
+                  "beeld": "/beeld/hoedje-van-papier.jpg",
+                  "alt": "Collage van gekleurd papier: acht kinderen met een hoed van krantenpapier lopen in optocht en spelen op trom, fluit en blaasinstrumenten, onder een slinger van vlaggetjes",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Een, twee, drie, vier: daar komt een optocht aan, en iedereen heeft een hoedje van krantenpapier op. Wie geen hoedje meer heeft, maakt er een van bordpapier. En past het niet, dan gaat het in de glazenkast. Aan het eind vliegen alle hoedjes de lucht in.\n\nOnderaan lichten de woorden op als je ze zingt. Je kunt meelopen op de maat: links, rechts, links, rechts."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/hoedje-van-papier-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Krantenpapier",
+                  "markdown": "De film is een collage van krantenpapier en gekleurd papier. De letters zijn uit de krant geknipt, elke letter uit een ander stukje. Onderaan loopt een optocht van kinderen met een hoedje van krantenpapier op. Eerst zijn het er vier, met een trom en een fluitje. Dan komt de fanfare erbij."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Straatfanfare",
+                  "markdown": "Het liedje is ontstaan uit een trommars van bijna tweehonderd jaar oud. Daarom begint het met alleen een trom, van ver, en een fluitje. Daarna wordt het een straatfanfare. De trompet speelt het tweede couplet, de altsaxofoon het derde, en in het laatste couplet speelt de hele blazerssectie mee. Tussendoor heeft de trombone een solo. De bas is een lage trombone, die klinkt als een sousafoon.\n\nDe blazers zijn opnamen van echte instrumenten. De spelers geven elkaar om beurten de ruimte: na \"papier\" vult steeds een ander het gat."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud volksliedje uit ongeveer 1830, maker onbekend.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
