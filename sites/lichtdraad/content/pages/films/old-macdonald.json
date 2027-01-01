@@ -13,8 +13,8 @@
                 "type": "score",
                 "config": {
                   "score": "asset:partituur-old-macdonald",
-                  "video": "/media/old-macdonald.mp4",
-                  "poster": "/beeld/old-macdonald-titel.jpg"
+                  "video": "/media/old-macdonald-2.mp4",
+                  "poster": "/beeld/old-macdonald-titel-2.jpg"
                 }
               }
             ]
