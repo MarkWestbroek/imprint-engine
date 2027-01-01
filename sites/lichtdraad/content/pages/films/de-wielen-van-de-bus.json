@@ -1,0 +1,135 @@
+{
+  "slug": "films/de-wielen-van-de-bus",
+  "title": "De wielen van de bus",
+  "description": "Een meezingfilm met gebaren, in het Nederlands en het Pools.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-de-wielen-van-de-bus",
+                  "video": "/media/de-wielen-van-de-bus.mp4",
+                  "poster": "/beeld/de-wielen-van-de-bus-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 1 minuut 40 · Nederlands en Pools",
+                  "tekst": "De bus rijdt door de stad en bij elk couplet hoort een geluid en een gebaar. Een meezingfilm als linodruk, in het Nederlands en het Pools.",
+                  "beeld": "/beeld/de-wielen-van-de-bus.jpg",
+                  "alt": "Linodruk: een gele bus vol lachende mensen rijdt langs een huis, met een gele zon erboven",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "De wielen van de bus gaan rond en rond. De wissers zwiepen, de toeter toetert, de deuren gaan open en dicht, de mensen hobbelen op en neer en de baby's huilen. En dan rijdt de bus weer verder, de hele dag.\n\nDit is een meezingfilm in twee talen. Onderaan staan twee regels: de bovenste in het Nederlands, de onderste in het Pools. De lettergreep die je zingt licht op. Kies je eigen taal, of zing ze om de beurt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/de-wielen-van-de-bus-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Doe mee",
+                  "markdown": "Bij elk couplet hoort een gebaar: rol je handen om elkaar voor de wielen, zwaai met je armen voor de wissers, druk op de toeter, doe je handen open en dicht, wip op en neer, en wrijf in je ogen bij de baby's."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Linodruk",
+                  "markdown": "De film is gemaakt als linodruk: je snijdt een tekening uit in linoleum, rolt er inkt op en drukt hem af. Bij elk couplet krijgt de bus een andere kleur."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Een koperklank en een synthesizer spelen om beurten de melodie. Een orgel tikt op de natel, met basgitaar en drums eronder. Na elk couplet laat de bus zijn geluid horen: een schudder voor de wielen, een guiro voor de wissers, een toeter, een ratel voor de deuren, bongo's voor de hobbels en een huilende synthesizer voor de baby's."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst:** naar \"The Wheels on the Bus\" van Verna Hills (1937). Melodie: oud kinderliedje, maker onbekend.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
