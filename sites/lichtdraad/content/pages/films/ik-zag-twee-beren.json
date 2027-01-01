@@ -1,0 +1,151 @@
+{
+  "slug": "films/ik-zag-twee-beren",
+  "title": "Ik zag twee beren",
+  "description": "Een oud kinderliedje als funk, met een film als linodruk en een proefversie in het Pools.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-ik-zag-twee-beren",
+                  "video": "/media/ik-zag-twee-beren.mp4",
+                  "poster": "/beeld/ik-zag-twee-beren-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 2 minuten 27",
+                  "tekst": "Beren smeren broodjes, slangen hangen de was op en kippen zitten op de wip. Een oud kinderliedje, gespeeld door een funkband en gedrukt als linodruk.",
+                  "beeld": "/beeld/ik-zag-twee-beren.jpg",
+                  "alt": "Linodruk in zwart, oranje en groen: twee zwarte beren smeren broodjes aan een tafeltje in het gras, met een oranje zon",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Ik zag twee beren broodjes smeren. O, het was een wonder! En daarna twee slangen die de was ophangen, twee mussen die de juffrouw kussen en twee kippen op de wip. Hi hi hi, ha ha ha, ik stond erbij en ik keek ernaar.\n\nOnderaan lichten de woorden op als je ze zingt. Bij \"hi hi hi\" en \"ha ha ha\" kun je meeklappen."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/ik-zag-twee-beren-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Linodruk",
+                  "markdown": "De film is gemaakt als linodruk: je snijdt een tekening uit in linoleum, rolt er inkt op en drukt hem af. Elke kleur is een eigen afdruk, en die liggen nooit precies op elkaar. Elk couplet is een nieuwe prent met een andere kleur inkt, en een ander kind dat staat te kijken."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Funk",
+                  "markdown": "Dit liedje is gespeeld als een funkband. Een clavinet met wah-pedaal speelt de lage riff, een gitaar tikt gedempte akkoorden, en een basgitaar en een drumstel leggen de groove. De melodie gaat rond: eerst een Fairlight-stem, dan koper van een CS-80, dan een Mellotron-fluit.\n\nDe spelers geven elkaar om beurten de ruimte. Aan het eind van een regel vult steeds een ander het gat: de clavinet, de gitaar, de bas of de drums. Het slot spelen ze samen, met een drumroffel en één laatste klap."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "In het Pools",
+                  "markdown": "Er is ook een proefversie in het Pools: Dwa niedźwiadki. In het Nederlands rijmen de regels doordat \"beren\" en \"smeren\" allebei op -en eindigen. In het Pools doen verkleinwoorden iets dergelijks: niedźwiadki, chlebki, wężyki, ręczniki."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "video",
+                "config": {
+                  "url": "/media/ik-zag-twee-beren-pools.mp4",
+                  "poster": "/beeld/ik-zag-twee-beren-pools-titel.jpg",
+                  "caption": "Een proef: de vertaling is nog niet nagekeken door iemand die Pools spreekt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud kinderliedje, maker onbekend. Poolse vertaling: eigen proef.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
