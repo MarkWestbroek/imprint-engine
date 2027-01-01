@@ -1,0 +1,135 @@
+{
+  "slug": "films/old-macdonald",
+  "title": "Old MacDonald",
+  "description": "Een meezingfilm over de dieren op de boerderij, in het Nederlands en het Pools.",
+  "body": "",
+  "layout": {
+    "rows": [
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "score",
+                "config": {
+                  "score": "asset:partituur-old-macdonald",
+                  "video": "/media/old-macdonald.mp4",
+                  "poster": "/beeld/old-macdonald-titel.jpg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "film",
+                "config": {
+                  "soort": "Liedje, 3 minuten 9 · Nederlands en Pools",
+                  "tekst": "Een koe, een varken, een eend, een schaap en een hond komen uit de schuur en laten zich horen. Een meezingfilm als linodruk, in het Nederlands en het Pools.",
+                  "beeld": "/beeld/old-macdonald.jpg",
+                  "alt": "Linodruk in zwart, rood en groen: een boer met een hooivork, een zwart-witte koe en een rode schuur, met boven de koe de woorden Boe en Mu",
+                  "knop": "Kijk en luister",
+                  "liedje": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "markdown": "Ouwe MacDonald had een boerderij, en op die boerderij had hij een koe, een varken, een eend, een schaap en een hond. Elk dier komt uit de schuur en laat zich horen: boe, knor, kwak, bè en woef.\n\nDit is een meezingfilm in twee talen. Onderaan staan twee regels: de bovenste in het Nederlands, de onderste in het Pools. De lettergreep die je zingt licht op. Kies je eigen taal, of zing ze om de beurt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "audio",
+                "config": {
+                  "src": "/media/old-macdonald-zonder-melodie.mp3",
+                  "title": "Zelf zingen: de muziek zonder melodie",
+                  "caption": "Even lang als de film."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Dieren in twee talen",
+                  "markdown": "Dieren klinken niet overal hetzelfde. In het Pools zegt de koe \"mu\", het varken \"chrum\", de eend \"kwa\", het schaap \"be\" en de hond \"hau\". In de film staan beide geluiden als stempel in de lucht."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Linodruk",
+                  "markdown": "De film is gemaakt als linodruk: je snijdt een tekening uit in linoleum, rolt er inkt op en drukt hem af. Elke kleur is een eigen afdruk, en die liggen nooit precies op elkaar. Elk couplet heeft een andere kleur inkt."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "De klanken",
+                  "markdown": "Een mondharmonica en een banjo spelen om beurten de melodie, met gitaar, contrabas, drums en een koebel eronder. Bij \"met een boe boe hier\" zwijgt de melodie en antwoordt het dier. De dieren zijn synthesizers: de koe is een bas met een octaaf eronder, het varken een clavinet met wah, de eend en het schaap een synthesizer, de hond een koperklank."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "widgets": [
+              {
+                "type": "text",
+                "config": {
+                  "title": "Bronnen",
+                  "markdown": "- **Tekst en melodie:** oud Amerikaans kinderliedje, maker onbekend. De Nederlandse en Poolse woorden zijn de versies zoals wij ze kennen, met eigen aanvullingen.\n- **Bewerking en film:** Mark Westbroek\n- **Instrumenten:** gespeeld met [MusicBrain](https://musicbrain.nl), een open synthesizer. Klik in de partituur op een couplet om de losse sporen te openen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
